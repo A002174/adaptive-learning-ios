@@ -9,7 +9,7 @@
   "completedScope": [
     "Defender for Endpoint automated investigation and remediation configuration uses device groups: in the Defender portal, open Settings > Permissions > Device groups, select Add device group, provide name and description, select an automation level, define membership conditions, and finish the group.",
     "A device group automation level determines whether remediation actions from automated investigation are taken automatically or require approval. The setting is a response-authority boundary, not merely an alert display preference.",
-    "Microsoft documents that, as of September 1, 2026, Automated Investigation and Response no longer runs automatically or only on approval by the security team. The advanced-features Automated Investigation option was removed and automated investigation is enabled by default; current device-group controls and documentation must be checked before assuming legacy behavior.",
+    "Microsoft documents that, as of September 1, 2026, AIR no longer runs as a separate investigation experience or supports manual triggering in Microsoft Defender. Its detection and response capabilities are part of the default protection stack and run automatically; remediation approval behavior is configured through current device-group and Action Center workflows, not a retired Advanced features toggle.",
     "After automated investigation and remediation configuration, use Action Center to review pending and completed remediation actions and approve pending actions where the configured workflow requires approval.",
     "Device groups can limit related alerts and data to Microsoft Entra user groups assigned RBAC roles, apply different auto-remediation settings, and filter the Devices list. If no Microsoft Entra group is assigned to a device group, the group is accessible to all users."
   ],
@@ -58,7 +58,12 @@
           ]
         }
       ],
-      "validation": "The application scenario is optional objective evidence; Glance and the scenario walkthrough remain non-assessment instructional exposure."
+      "validation": "The application scenario is optional objective evidence; Glance and the scenario walkthrough remain non-assessment instructional exposure.",
+      "sourceReview": {
+        "sourceStatementAccuracy": "Paraphrase checked against the cited official Microsoft Learn locator.",
+        "objectiveRelevance": "Directly supports OPS-AUTO-04.",
+        "instructionalEquivalence": "Mapped to Glance, Understand, Recall, Apply, and Create; optional objective evidence is separate."
+      }
     },
     {
       "id": "air-automation-level-effect",
@@ -101,11 +106,16 @@
           ]
         }
       ],
-      "validation": "The application scenario is optional objective evidence; Glance and the scenario walkthrough remain non-assessment instructional exposure."
+      "validation": "The application scenario is optional objective evidence; Glance and the scenario walkthrough remain non-assessment instructional exposure.",
+      "sourceReview": {
+        "sourceStatementAccuracy": "Paraphrase checked against the cited official Microsoft Learn locator.",
+        "objectiveRelevance": "Directly supports OPS-AUTO-04.",
+        "instructionalEquivalence": "Mapped to Glance, Understand, Recall, Apply, and Create; optional objective evidence is separate."
+      }
     },
     {
       "id": "air-default-change",
-      "statement": "Microsoft documents that, as of September 1, 2026, Automated Investigation and Response no longer runs automatically or only on approval by the security team. The advanced-features Automated Investigation option was removed and automated investigation is enabled by default; current device-group controls and documentation must be checked before assuming legacy behavior.",
+      "statement": "Microsoft documents that, as of September 1, 2026, AIR no longer runs as a separate investigation experience or supports manual triggering in Microsoft Defender. Its detection and response capabilities are part of the default protection stack and run automatically; remediation approval behavior is configured through current device-group and Action Center workflows, not a retired Advanced features toggle.",
       "source": {
         "sourceId": "B-AIR",
         "locator": "important"
@@ -115,7 +125,8 @@
           "architecture": "acquisition",
           "activityIds": [
             "ops-auto-depth-ops-auto-04-acquisition-air-default-change-0",
-            "ops-auto-depth-ops-auto-04-acquisition-air-default-change-1"
+            "ops-auto-depth-ops-auto-04-acquisition-air-default-change-1",
+            "ops-auto-depth-ops-auto-04-acquisition-air-default-change-2"
           ]
         },
         {
@@ -144,7 +155,12 @@
           ]
         }
       ],
-      "validation": "The application scenario is optional objective evidence; Glance and the scenario walkthrough remain non-assessment instructional exposure."
+      "validation": "The application scenario is optional objective evidence; Glance and the scenario walkthrough remain non-assessment instructional exposure.",
+      "sourceReview": {
+        "sourceStatementAccuracy": "Paraphrase checked against the cited official Microsoft Learn locator.",
+        "objectiveRelevance": "Directly supports OPS-AUTO-04.",
+        "instructionalEquivalence": "Mapped to Glance, Understand, Recall, Apply, and Create; optional objective evidence is separate."
+      }
     },
     {
       "id": "air-action-center-validation",
@@ -187,7 +203,12 @@
           ]
         }
       ],
-      "validation": "The application scenario is optional objective evidence; Glance and the scenario walkthrough remain non-assessment instructional exposure."
+      "validation": "The application scenario is optional objective evidence; Glance and the scenario walkthrough remain non-assessment instructional exposure.",
+      "sourceReview": {
+        "sourceStatementAccuracy": "Paraphrase checked against the cited official Microsoft Learn locator.",
+        "objectiveRelevance": "Directly supports OPS-AUTO-04.",
+        "instructionalEquivalence": "Mapped to Glance, Understand, Recall, Apply, and Create; optional objective evidence is separate."
+      }
     },
     {
       "id": "device-group-access-effect",
@@ -230,7 +251,17 @@
           ]
         }
       ],
-      "validation": "The application scenario is optional objective evidence; Glance and the scenario walkthrough remain non-assessment instructional exposure."
+      "validation": "The application scenario is optional objective evidence; Glance and the scenario walkthrough remain non-assessment instructional exposure.",
+      "sourceReview": {
+        "sourceStatementAccuracy": "Paraphrase checked against the cited official Microsoft Learn locator.",
+        "objectiveRelevance": "Directly supports OPS-AUTO-04.",
+        "instructionalEquivalence": "Mapped to Glance, Understand, Recall, Apply, and Create; optional objective evidence is separate."
+      }
     }
-  ]
+  ],
+  "sourceReview": {
+    "statementAccuracy": "Official Microsoft Learn source locator reviewed against the authored paraphrase on 2026-12-22.",
+    "objectiveRelevance": "Each fact was checked for direct relevance to the named SC-200 objective.",
+    "instructionalEquivalence": "Each fact maps to all five architectures; Glance and a Self-directed walkthrough remain non-assessment exposure."
+  }
 }

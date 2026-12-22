@@ -1,0 +1,273 @@
+{
+  "objectiveId": "OPS-AUTO-05",
+  "examBlueprint": {
+    "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200",
+    "version": "Skills measured as of January 19, 2027",
+    "checkedAt": "2026-12-22"
+  },
+  "status": "partial_source_semantic_review",
+  "sourceReview": {
+    "statementAccuracy": "Rebuilt from objective-specific official Microsoft Learn pages and checked 2026-12-22.",
+    "objectiveRelevance": "Each fact maps to the named SC-200 objective rather than a neighboring capability.",
+    "instructionalEquivalence": "Every fact has non-assessment Glance, Understand, Recall, Apply walkthrough, and Create mappings; objective scenario choice remains optional."
+  },
+  "completedScope": [
+    "Custom data collection rules capture selected endpoint events beyond default telemetry and send them to Microsoft Sentinel for advanced hunting and investigation. They are created, edited, monitored, and deleted in the Microsoft Defender portal.",
+    "Custom data collection rules require an eligible Defender for Endpoint license, a connected Microsoft Sentinel workspace selected during rule creation, and dynamic tags configured in Asset Rule Management and run at least once. The feature currently supports one Sentinel workspace per tenant for custom data collection; static tags are not supported for rule targeting.",
+    "Create a custom data collection rule at Settings > Endpoints > Rules > Custom Data Collection. Select the Sentinel workspace, choose Create rule, name and describe it, select an event table and action, add table-based conditions, define all-applicable-device or dynamic-tag scope, review, and submit.",
+    "Each custom data collection rule can capture up to 75,000 events per device in a rolling 24-hour window. When a device reaches the threshold, telemetry for that rule stops until the window resets; deployment typically takes 20 minutes to one hour.",
+    "After deployment, verify custom collection by querying the documented DeviceCustom event tables in advanced hunting and filtering the target DeviceId. For no events, first account for deployment delay, dynamic-tag targeting, OS/client prerequisites, and the per-device limit before assuming the event condition is absent."
+  ],
+  "explicitGaps": [
+    "Complete table-by-table custom-event schema and version-compatibility review remains before OPS-AUTO-05 promotion.",
+    "Complete policy-template-by-platform and every policy-conflict exception review remains before OPS-AUTO-04 promotion."
+  ],
+  "completionBoundary": "Reopened correction dossier. It is not promoted and does not claim certification or practical skills.",
+  "atomicFacts": [
+    {
+      "id": "custom-rule-purpose-sentinel",
+      "statement": "Custom data collection rules capture selected endpoint events beyond default telemetry and send them to Microsoft Sentinel for advanced hunting and investigation. They are created, edited, monitored, and deleted in the Microsoft Defender portal.",
+      "source": {
+        "sourceId": "B-CUSTOM-RULES",
+        "locator": "overview"
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-corrected-ops-auto-05-acquisition-custom-rule-purpose-sentinel-0",
+            "ops-auto-corrected-ops-auto-05-acquisition-custom-rule-purpose-sentinel-1",
+            "ops-auto-corrected-ops-auto-05-acquisition-custom-rule-purpose-sentinel-2"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-corrected-ops-auto-05-comprehension-custom-rule-purpose-sentinel-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-corrected-ops-auto-05-consolidation-custom-rule-purpose-sentinel-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-corrected-ops-auto-05-application-custom-rule-purpose-sentinel-walkthrough",
+            "ops-auto-corrected-ops-auto-05-application-custom-rule-purpose-sentinel-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-corrected-ops-auto-05-creation-custom-rule-purpose-sentinel-0"
+          ]
+        }
+      ],
+      "validation": "Optional application scenario is distinct from instructional exposure. Self-directed learners can complete non-assessment routes.",
+      "sourceReview": {
+        "sourceStatementAccuracy": "Paraphrase checked against the cited official Microsoft Learn locator.",
+        "objectiveRelevance": "Directly supports OPS-AUTO-05.",
+        "instructionalEquivalence": "Mapped to Glance, Understand, Recall, Apply, and Create; optional objective evidence is separate."
+      }
+    },
+    {
+      "id": "custom-rule-prerequisites",
+      "statement": "Custom data collection rules require an eligible Defender for Endpoint license, a connected Microsoft Sentinel workspace selected during rule creation, and dynamic tags configured in Asset Rule Management and run at least once. The feature currently supports one Sentinel workspace per tenant for custom data collection; static tags are not supported for rule targeting.",
+      "source": {
+        "sourceId": "B-CUSTOM-RULES",
+        "locator": "prerequisites"
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-corrected-ops-auto-05-acquisition-custom-rule-prerequisites-0",
+            "ops-auto-corrected-ops-auto-05-acquisition-custom-rule-prerequisites-1",
+            "ops-auto-corrected-ops-auto-05-acquisition-custom-rule-prerequisites-2"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-corrected-ops-auto-05-comprehension-custom-rule-prerequisites-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-corrected-ops-auto-05-consolidation-custom-rule-prerequisites-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-corrected-ops-auto-05-application-custom-rule-prerequisites-walkthrough",
+            "ops-auto-corrected-ops-auto-05-application-custom-rule-prerequisites-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-corrected-ops-auto-05-creation-custom-rule-prerequisites-0"
+          ]
+        }
+      ],
+      "validation": "Optional application scenario is distinct from instructional exposure. Self-directed learners can complete non-assessment routes.",
+      "sourceReview": {
+        "sourceStatementAccuracy": "Paraphrase checked against the cited official Microsoft Learn locator.",
+        "objectiveRelevance": "Directly supports OPS-AUTO-05.",
+        "instructionalEquivalence": "Mapped to Glance, Understand, Recall, Apply, and Create; optional objective evidence is separate."
+      }
+    },
+    {
+      "id": "custom-rule-create-flow",
+      "statement": "Create a custom data collection rule at Settings > Endpoints > Rules > Custom Data Collection. Select the Sentinel workspace, choose Create rule, name and describe it, select an event table and action, add table-based conditions, define all-applicable-device or dynamic-tag scope, review, and submit.",
+      "source": {
+        "sourceId": "B-CUSTOM-RULES",
+        "locator": "create-rules"
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-corrected-ops-auto-05-acquisition-custom-rule-create-flow-0",
+            "ops-auto-corrected-ops-auto-05-acquisition-custom-rule-create-flow-1",
+            "ops-auto-corrected-ops-auto-05-acquisition-custom-rule-create-flow-2"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-corrected-ops-auto-05-comprehension-custom-rule-create-flow-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-corrected-ops-auto-05-consolidation-custom-rule-create-flow-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-corrected-ops-auto-05-application-custom-rule-create-flow-walkthrough",
+            "ops-auto-corrected-ops-auto-05-application-custom-rule-create-flow-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-corrected-ops-auto-05-creation-custom-rule-create-flow-0"
+          ]
+        }
+      ],
+      "validation": "Optional application scenario is distinct from instructional exposure. Self-directed learners can complete non-assessment routes.",
+      "sourceReview": {
+        "sourceStatementAccuracy": "Paraphrase checked against the cited official Microsoft Learn locator.",
+        "objectiveRelevance": "Directly supports OPS-AUTO-05.",
+        "instructionalEquivalence": "Mapped to Glance, Understand, Recall, Apply, and Create; optional objective evidence is separate."
+      }
+    },
+    {
+      "id": "custom-rule-performance-limit",
+      "statement": "Each custom data collection rule can capture up to 75,000 events per device in a rolling 24-hour window. When a device reaches the threshold, telemetry for that rule stops until the window resets; deployment typically takes 20 minutes to one hour.",
+      "source": {
+        "sourceId": "B-CUSTOM-RULES",
+        "locator": "performance-and-limits"
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-corrected-ops-auto-05-acquisition-custom-rule-performance-limit-0",
+            "ops-auto-corrected-ops-auto-05-acquisition-custom-rule-performance-limit-1",
+            "ops-auto-corrected-ops-auto-05-acquisition-custom-rule-performance-limit-2"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-corrected-ops-auto-05-comprehension-custom-rule-performance-limit-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-corrected-ops-auto-05-consolidation-custom-rule-performance-limit-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-corrected-ops-auto-05-application-custom-rule-performance-limit-walkthrough",
+            "ops-auto-corrected-ops-auto-05-application-custom-rule-performance-limit-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-corrected-ops-auto-05-creation-custom-rule-performance-limit-0"
+          ]
+        }
+      ],
+      "validation": "Optional application scenario is distinct from instructional exposure. Self-directed learners can complete non-assessment routes.",
+      "sourceReview": {
+        "sourceStatementAccuracy": "Paraphrase checked against the cited official Microsoft Learn locator.",
+        "objectiveRelevance": "Directly supports OPS-AUTO-05.",
+        "instructionalEquivalence": "Mapped to Glance, Understand, Recall, Apply, and Create; optional objective evidence is separate."
+      }
+    },
+    {
+      "id": "custom-rule-verify-troubleshoot",
+      "statement": "After deployment, verify custom collection by querying the documented DeviceCustom event tables in advanced hunting and filtering the target DeviceId. For no events, first account for deployment delay, dynamic-tag targeting, OS/client prerequisites, and the per-device limit before assuming the event condition is absent.",
+      "source": {
+        "sourceId": "B-CUSTOM-RULES",
+        "locator": "monitor-and-troubleshoot"
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-corrected-ops-auto-05-acquisition-custom-rule-verify-troubleshoot-0",
+            "ops-auto-corrected-ops-auto-05-acquisition-custom-rule-verify-troubleshoot-1",
+            "ops-auto-corrected-ops-auto-05-acquisition-custom-rule-verify-troubleshoot-2"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-corrected-ops-auto-05-comprehension-custom-rule-verify-troubleshoot-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-corrected-ops-auto-05-consolidation-custom-rule-verify-troubleshoot-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-corrected-ops-auto-05-application-custom-rule-verify-troubleshoot-walkthrough",
+            "ops-auto-corrected-ops-auto-05-application-custom-rule-verify-troubleshoot-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-corrected-ops-auto-05-creation-custom-rule-verify-troubleshoot-0"
+          ]
+        }
+      ],
+      "validation": "Optional application scenario is distinct from instructional exposure. Self-directed learners can complete non-assessment routes.",
+      "sourceReview": {
+        "sourceStatementAccuracy": "Paraphrase checked against the cited official Microsoft Learn locator.",
+        "objectiveRelevance": "Directly supports OPS-AUTO-05.",
+        "instructionalEquivalence": "Mapped to Glance, Understand, Recall, Apply, and Create; optional objective evidence is separate."
+      }
+    }
+  ]
+}

@@ -7,7 +7,14 @@ const root = path.resolve(__dirname, '..');
 const manifestPath = path.join(root, 'curriculum', 'sc200-2027-coverage-manifest.json');
 const reviewDir = path.join(root, 'curriculum', 'reviews');
 const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
-const dossiers = fs.readdirSync(reviewDir).filter((file) => /atomic-fact-dossier.*\.json$/.test(file)).map((file) => JSON.parse(fs.readFileSync(path.join(reviewDir, file), 'utf8')));
+const latestDossiers = new Map();
+for (const file of fs.readdirSync(reviewDir).filter((name) => /atomic-fact-dossier.*\.json$/.test(name)).sort()) {
+  const dossier = JSON.parse(fs.readFileSync(path.join(reviewDir, file), 'utf8'));
+  // Versioned dossiers are immutable evidence. Only the latest revision for
+  // an objective controls current promotion; superseded history remains.
+  latestDossiers.set(dossier.objectiveId, dossier);
+}
+const dossiers = [...latestDossiers.values()];
 let promoted = 0;
 for (const dossier of dossiers.filter((item) => item.status === 'source_semantic_review_complete')) {
   if ((dossier.explicitGaps || []).length) throw new Error(`${dossier.objectiveId}: a complete dossier cannot retain explicit gaps.`);

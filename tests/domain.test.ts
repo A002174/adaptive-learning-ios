@@ -77,11 +77,12 @@ assert.equal(reviewStatusForActivity(outOfOrderReview, 'q-recognize-a', new Date
 const batchDirectory = path.join(process.cwd(), 'curriculum', 'batches');
 const batchFiles = fs.readdirSync(batchDirectory).filter((file) => file.endsWith('.json'));
 const dossierDirectory = path.join(process.cwd(), 'curriculum', 'reviews');
-const completedDossierObjectives = new Set(fs.readdirSync(dossierDirectory)
-  .filter((file) => /atomic-fact-dossier.*\.json$/.test(file))
-  .map((file) => JSON.parse(fs.readFileSync(path.join(dossierDirectory, file), 'utf8')))
-  .filter((dossier) => dossier.status === 'source_semantic_review_complete' && dossier.explicitGaps.length === 0)
-  .map((dossier) => dossier.objectiveId));
+const latestDossiers = new Map<string, { status: string; explicitGaps: string[] }>();
+for (const file of fs.readdirSync(dossierDirectory).filter((name) => /atomic-fact-dossier.*\.json$/.test(name)).sort()) {
+  const dossier = JSON.parse(fs.readFileSync(path.join(dossierDirectory, file), 'utf8')) as { objectiveId: string; status: string; explicitGaps: string[] };
+  latestDossiers.set(dossier.objectiveId, dossier);
+}
+const completedDossierObjectives = new Set([...latestDossiers.entries()].filter(([, dossier]) => dossier.status === 'source_semantic_review_complete' && dossier.explicitGaps.length === 0).map(([objectiveId]) => objectiveId));
 assert.ok(batchFiles.length >= 4, 'SC-200 intake must retain every generated batch');
 for (const file of batchFiles) {
   const batch = JSON.parse(fs.readFileSync(path.join(batchDirectory, file), 'utf8')) as LearningPackage;

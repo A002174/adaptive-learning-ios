@@ -4,10 +4,10 @@
   "packageId": "sc200-2027-mobile-course",
   "objectives": 54,
   "concepts": 173,
-  "activities": 1865,
+  "activities": 1878,
   "inAppRouteCoverageComplete": true,
-  "sourceSemanticObjectivesComplete": 6,
-  "sourceSemanticObjectivesPartial": 48,
+  "sourceSemanticObjectivesComplete": 4,
+  "sourceSemanticObjectivesPartial": 50,
   "externalPracticeRequired": false,
   "errors": [],
   "note": "Structural route presence is distinct from source-semantic status. Only objectives promoted by a complete atomic-fact dossier count as source-semantic complete; external labs are optional practice verification."

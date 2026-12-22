@@ -1213,29 +1213,33 @@
       "requiredRoutes": [
         {
           "architecture": "acquisition",
-          "state": "complete",
+          "state": "partial_source_grounded_decomposition",
           "conceptIds": [
             "mde-rule-deployment-boundary",
-            "air-device-group-setup",
-            "air-automation-level-effect",
-            "air-default-change",
-            "air-action-center-validation",
-            "device-group-access-effect"
+            "endpoint-policy-management-boundary",
+            "endpoint-policy-permission-scope",
+            "endpoint-policy-create-wizard",
+            "endpoint-policy-assignment-constraint",
+            "endpoint-policy-supported-types"
           ],
           "activityIds": [
             "acquisition-mde-rule-deployment-boundary-1",
             "acquisition-mde-rule-deployment-boundary-2",
-            "ops-auto-depth-ops-auto-04-acquisition-air-device-group-setup-0",
-            "ops-auto-depth-ops-auto-04-acquisition-air-device-group-setup-1",
-            "ops-auto-depth-ops-auto-04-acquisition-air-device-group-setup-2",
-            "ops-auto-depth-ops-auto-04-acquisition-air-automation-level-effect-0",
-            "ops-auto-depth-ops-auto-04-acquisition-air-automation-level-effect-1",
-            "ops-auto-depth-ops-auto-04-acquisition-air-default-change-0",
-            "ops-auto-depth-ops-auto-04-acquisition-air-default-change-1",
-            "ops-auto-depth-ops-auto-04-acquisition-air-action-center-validation-0",
-            "ops-auto-depth-ops-auto-04-acquisition-air-action-center-validation-1",
-            "ops-auto-depth-ops-auto-04-acquisition-device-group-access-effect-0",
-            "ops-auto-depth-ops-auto-04-acquisition-device-group-access-effect-1"
+            "ops-auto-corrected-ops-auto-04-acquisition-endpoint-policy-management-boundary-0",
+            "ops-auto-corrected-ops-auto-04-acquisition-endpoint-policy-management-boundary-1",
+            "ops-auto-corrected-ops-auto-04-acquisition-endpoint-policy-management-boundary-2",
+            "ops-auto-corrected-ops-auto-04-acquisition-endpoint-policy-permission-scope-0",
+            "ops-auto-corrected-ops-auto-04-acquisition-endpoint-policy-permission-scope-1",
+            "ops-auto-corrected-ops-auto-04-acquisition-endpoint-policy-permission-scope-2",
+            "ops-auto-corrected-ops-auto-04-acquisition-endpoint-policy-create-wizard-0",
+            "ops-auto-corrected-ops-auto-04-acquisition-endpoint-policy-create-wizard-1",
+            "ops-auto-corrected-ops-auto-04-acquisition-endpoint-policy-create-wizard-2",
+            "ops-auto-corrected-ops-auto-04-acquisition-endpoint-policy-assignment-constraint-0",
+            "ops-auto-corrected-ops-auto-04-acquisition-endpoint-policy-assignment-constraint-1",
+            "ops-auto-corrected-ops-auto-04-acquisition-endpoint-policy-assignment-constraint-2",
+            "ops-auto-corrected-ops-auto-04-acquisition-endpoint-policy-supported-types-0",
+            "ops-auto-corrected-ops-auto-04-acquisition-endpoint-policy-supported-types-1",
+            "ops-auto-corrected-ops-auto-04-acquisition-endpoint-policy-supported-types-2"
           ],
           "assessmentTargetIds": [
             "acquisition-mde-rule-deployment-boundary-1",
@@ -1250,7 +1254,22 @@
             "ops-auto-depth-ops-auto-04-acquisition-air-action-center-validation-0",
             "ops-auto-depth-ops-auto-04-acquisition-air-action-center-validation-1",
             "ops-auto-depth-ops-auto-04-acquisition-device-group-access-effect-0",
-            "ops-auto-depth-ops-auto-04-acquisition-device-group-access-effect-1"
+            "ops-auto-depth-ops-auto-04-acquisition-device-group-access-effect-1",
+            "ops-auto-corrected-ops-auto-04-acquisition-endpoint-policy-management-boundary-0",
+            "ops-auto-corrected-ops-auto-04-acquisition-endpoint-policy-management-boundary-1",
+            "ops-auto-corrected-ops-auto-04-acquisition-endpoint-policy-management-boundary-2",
+            "ops-auto-corrected-ops-auto-04-acquisition-endpoint-policy-permission-scope-0",
+            "ops-auto-corrected-ops-auto-04-acquisition-endpoint-policy-permission-scope-1",
+            "ops-auto-corrected-ops-auto-04-acquisition-endpoint-policy-permission-scope-2",
+            "ops-auto-corrected-ops-auto-04-acquisition-endpoint-policy-create-wizard-0",
+            "ops-auto-corrected-ops-auto-04-acquisition-endpoint-policy-create-wizard-1",
+            "ops-auto-corrected-ops-auto-04-acquisition-endpoint-policy-create-wizard-2",
+            "ops-auto-corrected-ops-auto-04-acquisition-endpoint-policy-assignment-constraint-0",
+            "ops-auto-corrected-ops-auto-04-acquisition-endpoint-policy-assignment-constraint-1",
+            "ops-auto-corrected-ops-auto-04-acquisition-endpoint-policy-assignment-constraint-2",
+            "ops-auto-corrected-ops-auto-04-acquisition-endpoint-policy-supported-types-0",
+            "ops-auto-corrected-ops-auto-04-acquisition-endpoint-policy-supported-types-1",
+            "ops-auto-corrected-ops-auto-04-acquisition-endpoint-policy-supported-types-2"
           ],
           "sourceRefs": [
             {
@@ -1276,28 +1295,48 @@
             {
               "sourceId": "B-GROUPS",
               "locator": "overview"
+            },
+            {
+              "sourceId": "B-ENDPOINT-POLICY",
+              "locator": "overview"
+            },
+            {
+              "sourceId": "B-ENDPOINT-POLICY",
+              "locator": "prerequisites"
+            },
+            {
+              "sourceId": "B-ENDPOINT-POLICY",
+              "locator": "create-an-endpoint-security-policy"
+            },
+            {
+              "sourceId": "B-ENDPOINT-POLICY",
+              "locator": "assignments"
+            },
+            {
+              "sourceId": "B-ENDPOINT-POLICY",
+              "locator": "supported-endpoint-security-policies"
             }
           ],
-          "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
+          "gap": "Reopened after objective-specific source correction; final source-semantic promotion is pending expanded fact-level review. Source-batch reconciliation: sc200-2027-defender-operations-foundations.v0.1.0.json; objective remains partial pending atomic fact review. Source-batch reconciliation: sc200-2027-ops-auto-02-06-depth.v0.1.0.json; objective remains partial pending atomic fact review."
         },
         {
           "architecture": "comprehension",
-          "state": "complete",
+          "state": "partial_source_grounded_decomposition",
           "conceptIds": [
             "mde-rule-deployment-boundary",
-            "air-device-group-setup",
-            "air-automation-level-effect",
-            "air-default-change",
-            "air-action-center-validation",
-            "device-group-access-effect"
+            "endpoint-policy-management-boundary",
+            "endpoint-policy-permission-scope",
+            "endpoint-policy-create-wizard",
+            "endpoint-policy-assignment-constraint",
+            "endpoint-policy-supported-types"
           ],
           "activityIds": [
             "comprehension-mde-rule-deployment-boundary-1",
-            "ops-auto-depth-ops-auto-04-comprehension-air-device-group-setup-0",
-            "ops-auto-depth-ops-auto-04-comprehension-air-automation-level-effect-0",
-            "ops-auto-depth-ops-auto-04-comprehension-air-default-change-0",
-            "ops-auto-depth-ops-auto-04-comprehension-air-action-center-validation-0",
-            "ops-auto-depth-ops-auto-04-comprehension-device-group-access-effect-0"
+            "ops-auto-corrected-ops-auto-04-comprehension-endpoint-policy-management-boundary-0",
+            "ops-auto-corrected-ops-auto-04-comprehension-endpoint-policy-permission-scope-0",
+            "ops-auto-corrected-ops-auto-04-comprehension-endpoint-policy-create-wizard-0",
+            "ops-auto-corrected-ops-auto-04-comprehension-endpoint-policy-assignment-constraint-0",
+            "ops-auto-corrected-ops-auto-04-comprehension-endpoint-policy-supported-types-0"
           ],
           "assessmentTargetIds": [
             "comprehension-mde-rule-deployment-boundary-1",
@@ -1305,7 +1344,12 @@
             "ops-auto-depth-ops-auto-04-comprehension-air-automation-level-effect-0",
             "ops-auto-depth-ops-auto-04-comprehension-air-default-change-0",
             "ops-auto-depth-ops-auto-04-comprehension-air-action-center-validation-0",
-            "ops-auto-depth-ops-auto-04-comprehension-device-group-access-effect-0"
+            "ops-auto-depth-ops-auto-04-comprehension-device-group-access-effect-0",
+            "ops-auto-corrected-ops-auto-04-comprehension-endpoint-policy-management-boundary-0",
+            "ops-auto-corrected-ops-auto-04-comprehension-endpoint-policy-permission-scope-0",
+            "ops-auto-corrected-ops-auto-04-comprehension-endpoint-policy-create-wizard-0",
+            "ops-auto-corrected-ops-auto-04-comprehension-endpoint-policy-assignment-constraint-0",
+            "ops-auto-corrected-ops-auto-04-comprehension-endpoint-policy-supported-types-0"
           ],
           "sourceRefs": [
             {
@@ -1331,28 +1375,48 @@
             {
               "sourceId": "B-GROUPS",
               "locator": "overview"
+            },
+            {
+              "sourceId": "B-ENDPOINT-POLICY",
+              "locator": "overview"
+            },
+            {
+              "sourceId": "B-ENDPOINT-POLICY",
+              "locator": "prerequisites"
+            },
+            {
+              "sourceId": "B-ENDPOINT-POLICY",
+              "locator": "create-an-endpoint-security-policy"
+            },
+            {
+              "sourceId": "B-ENDPOINT-POLICY",
+              "locator": "assignments"
+            },
+            {
+              "sourceId": "B-ENDPOINT-POLICY",
+              "locator": "supported-endpoint-security-policies"
             }
           ],
-          "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
+          "gap": "Reopened after objective-specific source correction; final source-semantic promotion is pending expanded fact-level review. Source-batch reconciliation: sc200-2027-defender-operations-foundations.v0.1.0.json; objective remains partial pending atomic fact review. Source-batch reconciliation: sc200-2027-ops-auto-02-06-depth.v0.1.0.json; objective remains partial pending atomic fact review."
         },
         {
           "architecture": "consolidation",
-          "state": "complete",
+          "state": "partial_source_grounded_decomposition",
           "conceptIds": [
             "mde-rule-deployment-boundary",
-            "air-device-group-setup",
-            "air-automation-level-effect",
-            "air-default-change",
-            "air-action-center-validation",
-            "device-group-access-effect"
+            "endpoint-policy-management-boundary",
+            "endpoint-policy-permission-scope",
+            "endpoint-policy-create-wizard",
+            "endpoint-policy-assignment-constraint",
+            "endpoint-policy-supported-types"
           ],
           "activityIds": [
             "consolidation-mde-rule-deployment-boundary-1",
-            "ops-auto-depth-ops-auto-04-consolidation-air-device-group-setup-0",
-            "ops-auto-depth-ops-auto-04-consolidation-air-automation-level-effect-0",
-            "ops-auto-depth-ops-auto-04-consolidation-air-default-change-0",
-            "ops-auto-depth-ops-auto-04-consolidation-air-action-center-validation-0",
-            "ops-auto-depth-ops-auto-04-consolidation-device-group-access-effect-0"
+            "ops-auto-corrected-ops-auto-04-consolidation-endpoint-policy-management-boundary-0",
+            "ops-auto-corrected-ops-auto-04-consolidation-endpoint-policy-permission-scope-0",
+            "ops-auto-corrected-ops-auto-04-consolidation-endpoint-policy-create-wizard-0",
+            "ops-auto-corrected-ops-auto-04-consolidation-endpoint-policy-assignment-constraint-0",
+            "ops-auto-corrected-ops-auto-04-consolidation-endpoint-policy-supported-types-0"
           ],
           "assessmentTargetIds": [
             "consolidation-mde-rule-deployment-boundary-1",
@@ -1360,7 +1424,12 @@
             "ops-auto-depth-ops-auto-04-consolidation-air-automation-level-effect-0",
             "ops-auto-depth-ops-auto-04-consolidation-air-default-change-0",
             "ops-auto-depth-ops-auto-04-consolidation-air-action-center-validation-0",
-            "ops-auto-depth-ops-auto-04-consolidation-device-group-access-effect-0"
+            "ops-auto-depth-ops-auto-04-consolidation-device-group-access-effect-0",
+            "ops-auto-corrected-ops-auto-04-consolidation-endpoint-policy-management-boundary-0",
+            "ops-auto-corrected-ops-auto-04-consolidation-endpoint-policy-permission-scope-0",
+            "ops-auto-corrected-ops-auto-04-consolidation-endpoint-policy-create-wizard-0",
+            "ops-auto-corrected-ops-auto-04-consolidation-endpoint-policy-assignment-constraint-0",
+            "ops-auto-corrected-ops-auto-04-consolidation-endpoint-policy-supported-types-0"
           ],
           "sourceRefs": [
             {
@@ -1386,33 +1455,53 @@
             {
               "sourceId": "B-GROUPS",
               "locator": "overview"
+            },
+            {
+              "sourceId": "B-ENDPOINT-POLICY",
+              "locator": "overview"
+            },
+            {
+              "sourceId": "B-ENDPOINT-POLICY",
+              "locator": "prerequisites"
+            },
+            {
+              "sourceId": "B-ENDPOINT-POLICY",
+              "locator": "create-an-endpoint-security-policy"
+            },
+            {
+              "sourceId": "B-ENDPOINT-POLICY",
+              "locator": "assignments"
+            },
+            {
+              "sourceId": "B-ENDPOINT-POLICY",
+              "locator": "supported-endpoint-security-policies"
             }
           ],
-          "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
+          "gap": "Reopened after objective-specific source correction; final source-semantic promotion is pending expanded fact-level review. Source-batch reconciliation: sc200-2027-defender-operations-foundations.v0.1.0.json; objective remains partial pending atomic fact review. Source-batch reconciliation: sc200-2027-ops-auto-02-06-depth.v0.1.0.json; objective remains partial pending atomic fact review."
         },
         {
           "architecture": "application",
-          "state": "complete",
+          "state": "partial_source_grounded_decomposition",
           "conceptIds": [
             "mde-rule-deployment-boundary",
-            "air-device-group-setup",
-            "air-automation-level-effect",
-            "air-default-change",
-            "air-action-center-validation",
-            "device-group-access-effect"
+            "endpoint-policy-management-boundary",
+            "endpoint-policy-permission-scope",
+            "endpoint-policy-create-wizard",
+            "endpoint-policy-assignment-constraint",
+            "endpoint-policy-supported-types"
           ],
           "activityIds": [
             "application-mde-rule-deployment-boundary-1",
-            "ops-auto-depth-ops-auto-04-application-air-device-group-setup-walkthrough",
-            "ops-auto-depth-ops-auto-04-application-air-device-group-setup-0",
-            "ops-auto-depth-ops-auto-04-application-air-automation-level-effect-walkthrough",
-            "ops-auto-depth-ops-auto-04-application-air-automation-level-effect-0",
-            "ops-auto-depth-ops-auto-04-application-air-default-change-walkthrough",
-            "ops-auto-depth-ops-auto-04-application-air-default-change-0",
-            "ops-auto-depth-ops-auto-04-application-air-action-center-validation-walkthrough",
-            "ops-auto-depth-ops-auto-04-application-air-action-center-validation-0",
-            "ops-auto-depth-ops-auto-04-application-device-group-access-effect-walkthrough",
-            "ops-auto-depth-ops-auto-04-application-device-group-access-effect-0"
+            "ops-auto-corrected-ops-auto-04-application-endpoint-policy-management-boundary-walkthrough",
+            "ops-auto-corrected-ops-auto-04-application-endpoint-policy-management-boundary-0",
+            "ops-auto-corrected-ops-auto-04-application-endpoint-policy-permission-scope-walkthrough",
+            "ops-auto-corrected-ops-auto-04-application-endpoint-policy-permission-scope-0",
+            "ops-auto-corrected-ops-auto-04-application-endpoint-policy-create-wizard-walkthrough",
+            "ops-auto-corrected-ops-auto-04-application-endpoint-policy-create-wizard-0",
+            "ops-auto-corrected-ops-auto-04-application-endpoint-policy-assignment-constraint-walkthrough",
+            "ops-auto-corrected-ops-auto-04-application-endpoint-policy-assignment-constraint-0",
+            "ops-auto-corrected-ops-auto-04-application-endpoint-policy-supported-types-walkthrough",
+            "ops-auto-corrected-ops-auto-04-application-endpoint-policy-supported-types-0"
           ],
           "assessmentTargetIds": [
             "application-mde-rule-deployment-boundary-1",
@@ -1425,7 +1514,17 @@
             "ops-auto-depth-ops-auto-04-application-air-action-center-validation-walkthrough",
             "ops-auto-depth-ops-auto-04-application-air-action-center-validation-0",
             "ops-auto-depth-ops-auto-04-application-device-group-access-effect-walkthrough",
-            "ops-auto-depth-ops-auto-04-application-device-group-access-effect-0"
+            "ops-auto-depth-ops-auto-04-application-device-group-access-effect-0",
+            "ops-auto-corrected-ops-auto-04-application-endpoint-policy-management-boundary-walkthrough",
+            "ops-auto-corrected-ops-auto-04-application-endpoint-policy-management-boundary-0",
+            "ops-auto-corrected-ops-auto-04-application-endpoint-policy-permission-scope-walkthrough",
+            "ops-auto-corrected-ops-auto-04-application-endpoint-policy-permission-scope-0",
+            "ops-auto-corrected-ops-auto-04-application-endpoint-policy-create-wizard-walkthrough",
+            "ops-auto-corrected-ops-auto-04-application-endpoint-policy-create-wizard-0",
+            "ops-auto-corrected-ops-auto-04-application-endpoint-policy-assignment-constraint-walkthrough",
+            "ops-auto-corrected-ops-auto-04-application-endpoint-policy-assignment-constraint-0",
+            "ops-auto-corrected-ops-auto-04-application-endpoint-policy-supported-types-walkthrough",
+            "ops-auto-corrected-ops-auto-04-application-endpoint-policy-supported-types-0"
           ],
           "sourceRefs": [
             {
@@ -1451,28 +1550,48 @@
             {
               "sourceId": "B-GROUPS",
               "locator": "overview"
+            },
+            {
+              "sourceId": "B-ENDPOINT-POLICY",
+              "locator": "overview"
+            },
+            {
+              "sourceId": "B-ENDPOINT-POLICY",
+              "locator": "prerequisites"
+            },
+            {
+              "sourceId": "B-ENDPOINT-POLICY",
+              "locator": "create-an-endpoint-security-policy"
+            },
+            {
+              "sourceId": "B-ENDPOINT-POLICY",
+              "locator": "assignments"
+            },
+            {
+              "sourceId": "B-ENDPOINT-POLICY",
+              "locator": "supported-endpoint-security-policies"
             }
           ],
-          "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
+          "gap": "Reopened after objective-specific source correction; final source-semantic promotion is pending expanded fact-level review. Source-batch reconciliation: sc200-2027-defender-operations-foundations.v0.1.0.json; objective remains partial pending atomic fact review. Source-batch reconciliation: sc200-2027-ops-auto-02-06-depth.v0.1.0.json; objective remains partial pending atomic fact review."
         },
         {
           "architecture": "creation",
-          "state": "complete",
+          "state": "partial_source_grounded_decomposition",
           "conceptIds": [
             "mde-rule-deployment-boundary",
-            "air-device-group-setup",
-            "air-automation-level-effect",
-            "air-default-change",
-            "air-action-center-validation",
-            "device-group-access-effect"
+            "endpoint-policy-management-boundary",
+            "endpoint-policy-permission-scope",
+            "endpoint-policy-create-wizard",
+            "endpoint-policy-assignment-constraint",
+            "endpoint-policy-supported-types"
           ],
           "activityIds": [
             "creation-mde-rule-deployment-boundary-1",
-            "ops-auto-depth-ops-auto-04-creation-air-device-group-setup-0",
-            "ops-auto-depth-ops-auto-04-creation-air-automation-level-effect-0",
-            "ops-auto-depth-ops-auto-04-creation-air-default-change-0",
-            "ops-auto-depth-ops-auto-04-creation-air-action-center-validation-0",
-            "ops-auto-depth-ops-auto-04-creation-device-group-access-effect-0"
+            "ops-auto-corrected-ops-auto-04-creation-endpoint-policy-management-boundary-0",
+            "ops-auto-corrected-ops-auto-04-creation-endpoint-policy-permission-scope-0",
+            "ops-auto-corrected-ops-auto-04-creation-endpoint-policy-create-wizard-0",
+            "ops-auto-corrected-ops-auto-04-creation-endpoint-policy-assignment-constraint-0",
+            "ops-auto-corrected-ops-auto-04-creation-endpoint-policy-supported-types-0"
           ],
           "assessmentTargetIds": [
             "creation-mde-rule-deployment-boundary-1",
@@ -1480,7 +1599,12 @@
             "ops-auto-depth-ops-auto-04-creation-air-automation-level-effect-0",
             "ops-auto-depth-ops-auto-04-creation-air-default-change-0",
             "ops-auto-depth-ops-auto-04-creation-air-action-center-validation-0",
-            "ops-auto-depth-ops-auto-04-creation-device-group-access-effect-0"
+            "ops-auto-depth-ops-auto-04-creation-device-group-access-effect-0",
+            "ops-auto-corrected-ops-auto-04-creation-endpoint-policy-management-boundary-0",
+            "ops-auto-corrected-ops-auto-04-creation-endpoint-policy-permission-scope-0",
+            "ops-auto-corrected-ops-auto-04-creation-endpoint-policy-create-wizard-0",
+            "ops-auto-corrected-ops-auto-04-creation-endpoint-policy-assignment-constraint-0",
+            "ops-auto-corrected-ops-auto-04-creation-endpoint-policy-supported-types-0"
           ],
           "sourceRefs": [
             {
@@ -1506,9 +1630,29 @@
             {
               "sourceId": "B-GROUPS",
               "locator": "overview"
+            },
+            {
+              "sourceId": "B-ENDPOINT-POLICY",
+              "locator": "overview"
+            },
+            {
+              "sourceId": "B-ENDPOINT-POLICY",
+              "locator": "prerequisites"
+            },
+            {
+              "sourceId": "B-ENDPOINT-POLICY",
+              "locator": "create-an-endpoint-security-policy"
+            },
+            {
+              "sourceId": "B-ENDPOINT-POLICY",
+              "locator": "assignments"
+            },
+            {
+              "sourceId": "B-ENDPOINT-POLICY",
+              "locator": "supported-endpoint-security-policies"
             }
           ],
-          "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
+          "gap": "Reopened after objective-specific source correction; final source-semantic promotion is pending expanded fact-level review. Source-batch reconciliation: sc200-2027-defender-operations-foundations.v0.1.0.json; objective remains partial pending atomic fact review. Source-batch reconciliation: sc200-2027-ops-auto-02-06-depth.v0.1.0.json; objective remains partial pending atomic fact review."
         }
       ]
     },
@@ -1520,28 +1664,33 @@
       "requiredRoutes": [
         {
           "architecture": "acquisition",
-          "state": "complete",
+          "state": "partial_source_grounded_decomposition",
           "conceptIds": [
             "mde-custom-collection-boundary",
-            "custom-collection-purpose",
-            "custom-collection-navigation",
-            "custom-collection-role-boundary",
-            "custom-collection-result-boundary",
-            "custom-collection-minimization"
+            "custom-rule-purpose-sentinel",
+            "custom-rule-prerequisites",
+            "custom-rule-create-flow",
+            "custom-rule-performance-limit",
+            "custom-rule-verify-troubleshoot"
           ],
           "activityIds": [
             "acquisition-mde-custom-collection-boundary-1",
             "acquisition-mde-custom-collection-boundary-2",
-            "ops-auto-depth-ops-auto-05-acquisition-custom-collection-purpose-0",
-            "ops-auto-depth-ops-auto-05-acquisition-custom-collection-purpose-1",
-            "ops-auto-depth-ops-auto-05-acquisition-custom-collection-navigation-0",
-            "ops-auto-depth-ops-auto-05-acquisition-custom-collection-navigation-1",
-            "ops-auto-depth-ops-auto-05-acquisition-custom-collection-role-boundary-0",
-            "ops-auto-depth-ops-auto-05-acquisition-custom-collection-role-boundary-1",
-            "ops-auto-depth-ops-auto-05-acquisition-custom-collection-result-boundary-0",
-            "ops-auto-depth-ops-auto-05-acquisition-custom-collection-result-boundary-1",
-            "ops-auto-depth-ops-auto-05-acquisition-custom-collection-minimization-0",
-            "ops-auto-depth-ops-auto-05-acquisition-custom-collection-minimization-1"
+            "ops-auto-corrected-ops-auto-05-acquisition-custom-rule-purpose-sentinel-0",
+            "ops-auto-corrected-ops-auto-05-acquisition-custom-rule-purpose-sentinel-1",
+            "ops-auto-corrected-ops-auto-05-acquisition-custom-rule-purpose-sentinel-2",
+            "ops-auto-corrected-ops-auto-05-acquisition-custom-rule-prerequisites-0",
+            "ops-auto-corrected-ops-auto-05-acquisition-custom-rule-prerequisites-1",
+            "ops-auto-corrected-ops-auto-05-acquisition-custom-rule-prerequisites-2",
+            "ops-auto-corrected-ops-auto-05-acquisition-custom-rule-create-flow-0",
+            "ops-auto-corrected-ops-auto-05-acquisition-custom-rule-create-flow-1",
+            "ops-auto-corrected-ops-auto-05-acquisition-custom-rule-create-flow-2",
+            "ops-auto-corrected-ops-auto-05-acquisition-custom-rule-performance-limit-0",
+            "ops-auto-corrected-ops-auto-05-acquisition-custom-rule-performance-limit-1",
+            "ops-auto-corrected-ops-auto-05-acquisition-custom-rule-performance-limit-2",
+            "ops-auto-corrected-ops-auto-05-acquisition-custom-rule-verify-troubleshoot-0",
+            "ops-auto-corrected-ops-auto-05-acquisition-custom-rule-verify-troubleshoot-1",
+            "ops-auto-corrected-ops-auto-05-acquisition-custom-rule-verify-troubleshoot-2"
           ],
           "assessmentTargetIds": [
             "acquisition-mde-custom-collection-boundary-1",
@@ -1555,7 +1704,22 @@
             "ops-auto-depth-ops-auto-05-acquisition-custom-collection-result-boundary-0",
             "ops-auto-depth-ops-auto-05-acquisition-custom-collection-result-boundary-1",
             "ops-auto-depth-ops-auto-05-acquisition-custom-collection-minimization-0",
-            "ops-auto-depth-ops-auto-05-acquisition-custom-collection-minimization-1"
+            "ops-auto-depth-ops-auto-05-acquisition-custom-collection-minimization-1",
+            "ops-auto-corrected-ops-auto-05-acquisition-custom-rule-purpose-sentinel-0",
+            "ops-auto-corrected-ops-auto-05-acquisition-custom-rule-purpose-sentinel-1",
+            "ops-auto-corrected-ops-auto-05-acquisition-custom-rule-purpose-sentinel-2",
+            "ops-auto-corrected-ops-auto-05-acquisition-custom-rule-prerequisites-0",
+            "ops-auto-corrected-ops-auto-05-acquisition-custom-rule-prerequisites-1",
+            "ops-auto-corrected-ops-auto-05-acquisition-custom-rule-prerequisites-2",
+            "ops-auto-corrected-ops-auto-05-acquisition-custom-rule-create-flow-0",
+            "ops-auto-corrected-ops-auto-05-acquisition-custom-rule-create-flow-1",
+            "ops-auto-corrected-ops-auto-05-acquisition-custom-rule-create-flow-2",
+            "ops-auto-corrected-ops-auto-05-acquisition-custom-rule-performance-limit-0",
+            "ops-auto-corrected-ops-auto-05-acquisition-custom-rule-performance-limit-1",
+            "ops-auto-corrected-ops-auto-05-acquisition-custom-rule-performance-limit-2",
+            "ops-auto-corrected-ops-auto-05-acquisition-custom-rule-verify-troubleshoot-0",
+            "ops-auto-corrected-ops-auto-05-acquisition-custom-rule-verify-troubleshoot-1",
+            "ops-auto-corrected-ops-auto-05-acquisition-custom-rule-verify-troubleshoot-2"
           ],
           "sourceRefs": [
             {
@@ -1585,28 +1749,48 @@
             {
               "sourceId": "B-COLLECT",
               "locator": "limitations"
+            },
+            {
+              "sourceId": "B-CUSTOM-RULES",
+              "locator": "overview"
+            },
+            {
+              "sourceId": "B-CUSTOM-RULES",
+              "locator": "prerequisites"
+            },
+            {
+              "sourceId": "B-CUSTOM-RULES",
+              "locator": "create-rules"
+            },
+            {
+              "sourceId": "B-CUSTOM-RULES",
+              "locator": "performance-and-limits"
+            },
+            {
+              "sourceId": "B-CUSTOM-RULES",
+              "locator": "monitor-and-troubleshoot"
             }
           ],
-          "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
+          "gap": "Reopened after objective-specific source correction; final source-semantic promotion is pending expanded fact-level review. Source-batch reconciliation: sc200-2027-defender-operations-foundations.v0.1.0.json; objective remains partial pending atomic fact review. Source-batch reconciliation: sc200-2027-ops-auto-02-06-depth.v0.1.0.json; objective remains partial pending atomic fact review."
         },
         {
           "architecture": "comprehension",
-          "state": "complete",
+          "state": "partial_source_grounded_decomposition",
           "conceptIds": [
             "mde-custom-collection-boundary",
-            "custom-collection-purpose",
-            "custom-collection-navigation",
-            "custom-collection-role-boundary",
-            "custom-collection-result-boundary",
-            "custom-collection-minimization"
+            "custom-rule-purpose-sentinel",
+            "custom-rule-prerequisites",
+            "custom-rule-create-flow",
+            "custom-rule-performance-limit",
+            "custom-rule-verify-troubleshoot"
           ],
           "activityIds": [
             "comprehension-mde-custom-collection-boundary-1",
-            "ops-auto-depth-ops-auto-05-comprehension-custom-collection-purpose-0",
-            "ops-auto-depth-ops-auto-05-comprehension-custom-collection-navigation-0",
-            "ops-auto-depth-ops-auto-05-comprehension-custom-collection-role-boundary-0",
-            "ops-auto-depth-ops-auto-05-comprehension-custom-collection-result-boundary-0",
-            "ops-auto-depth-ops-auto-05-comprehension-custom-collection-minimization-0"
+            "ops-auto-corrected-ops-auto-05-comprehension-custom-rule-purpose-sentinel-0",
+            "ops-auto-corrected-ops-auto-05-comprehension-custom-rule-prerequisites-0",
+            "ops-auto-corrected-ops-auto-05-comprehension-custom-rule-create-flow-0",
+            "ops-auto-corrected-ops-auto-05-comprehension-custom-rule-performance-limit-0",
+            "ops-auto-corrected-ops-auto-05-comprehension-custom-rule-verify-troubleshoot-0"
           ],
           "assessmentTargetIds": [
             "comprehension-mde-custom-collection-boundary-1",
@@ -1614,7 +1798,12 @@
             "ops-auto-depth-ops-auto-05-comprehension-custom-collection-navigation-0",
             "ops-auto-depth-ops-auto-05-comprehension-custom-collection-role-boundary-0",
             "ops-auto-depth-ops-auto-05-comprehension-custom-collection-result-boundary-0",
-            "ops-auto-depth-ops-auto-05-comprehension-custom-collection-minimization-0"
+            "ops-auto-depth-ops-auto-05-comprehension-custom-collection-minimization-0",
+            "ops-auto-corrected-ops-auto-05-comprehension-custom-rule-purpose-sentinel-0",
+            "ops-auto-corrected-ops-auto-05-comprehension-custom-rule-prerequisites-0",
+            "ops-auto-corrected-ops-auto-05-comprehension-custom-rule-create-flow-0",
+            "ops-auto-corrected-ops-auto-05-comprehension-custom-rule-performance-limit-0",
+            "ops-auto-corrected-ops-auto-05-comprehension-custom-rule-verify-troubleshoot-0"
           ],
           "sourceRefs": [
             {
@@ -1644,28 +1833,48 @@
             {
               "sourceId": "B-COLLECT",
               "locator": "limitations"
+            },
+            {
+              "sourceId": "B-CUSTOM-RULES",
+              "locator": "overview"
+            },
+            {
+              "sourceId": "B-CUSTOM-RULES",
+              "locator": "prerequisites"
+            },
+            {
+              "sourceId": "B-CUSTOM-RULES",
+              "locator": "create-rules"
+            },
+            {
+              "sourceId": "B-CUSTOM-RULES",
+              "locator": "performance-and-limits"
+            },
+            {
+              "sourceId": "B-CUSTOM-RULES",
+              "locator": "monitor-and-troubleshoot"
             }
           ],
-          "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
+          "gap": "Reopened after objective-specific source correction; final source-semantic promotion is pending expanded fact-level review. Source-batch reconciliation: sc200-2027-defender-operations-foundations.v0.1.0.json; objective remains partial pending atomic fact review. Source-batch reconciliation: sc200-2027-ops-auto-02-06-depth.v0.1.0.json; objective remains partial pending atomic fact review."
         },
         {
           "architecture": "consolidation",
-          "state": "complete",
+          "state": "partial_source_grounded_decomposition",
           "conceptIds": [
             "mde-custom-collection-boundary",
-            "custom-collection-purpose",
-            "custom-collection-navigation",
-            "custom-collection-role-boundary",
-            "custom-collection-result-boundary",
-            "custom-collection-minimization"
+            "custom-rule-purpose-sentinel",
+            "custom-rule-prerequisites",
+            "custom-rule-create-flow",
+            "custom-rule-performance-limit",
+            "custom-rule-verify-troubleshoot"
           ],
           "activityIds": [
             "consolidation-mde-custom-collection-boundary-1",
-            "ops-auto-depth-ops-auto-05-consolidation-custom-collection-purpose-0",
-            "ops-auto-depth-ops-auto-05-consolidation-custom-collection-navigation-0",
-            "ops-auto-depth-ops-auto-05-consolidation-custom-collection-role-boundary-0",
-            "ops-auto-depth-ops-auto-05-consolidation-custom-collection-result-boundary-0",
-            "ops-auto-depth-ops-auto-05-consolidation-custom-collection-minimization-0"
+            "ops-auto-corrected-ops-auto-05-consolidation-custom-rule-purpose-sentinel-0",
+            "ops-auto-corrected-ops-auto-05-consolidation-custom-rule-prerequisites-0",
+            "ops-auto-corrected-ops-auto-05-consolidation-custom-rule-create-flow-0",
+            "ops-auto-corrected-ops-auto-05-consolidation-custom-rule-performance-limit-0",
+            "ops-auto-corrected-ops-auto-05-consolidation-custom-rule-verify-troubleshoot-0"
           ],
           "assessmentTargetIds": [
             "consolidation-mde-custom-collection-boundary-1",
@@ -1673,7 +1882,12 @@
             "ops-auto-depth-ops-auto-05-consolidation-custom-collection-navigation-0",
             "ops-auto-depth-ops-auto-05-consolidation-custom-collection-role-boundary-0",
             "ops-auto-depth-ops-auto-05-consolidation-custom-collection-result-boundary-0",
-            "ops-auto-depth-ops-auto-05-consolidation-custom-collection-minimization-0"
+            "ops-auto-depth-ops-auto-05-consolidation-custom-collection-minimization-0",
+            "ops-auto-corrected-ops-auto-05-consolidation-custom-rule-purpose-sentinel-0",
+            "ops-auto-corrected-ops-auto-05-consolidation-custom-rule-prerequisites-0",
+            "ops-auto-corrected-ops-auto-05-consolidation-custom-rule-create-flow-0",
+            "ops-auto-corrected-ops-auto-05-consolidation-custom-rule-performance-limit-0",
+            "ops-auto-corrected-ops-auto-05-consolidation-custom-rule-verify-troubleshoot-0"
           ],
           "sourceRefs": [
             {
@@ -1703,33 +1917,53 @@
             {
               "sourceId": "B-COLLECT",
               "locator": "limitations"
+            },
+            {
+              "sourceId": "B-CUSTOM-RULES",
+              "locator": "overview"
+            },
+            {
+              "sourceId": "B-CUSTOM-RULES",
+              "locator": "prerequisites"
+            },
+            {
+              "sourceId": "B-CUSTOM-RULES",
+              "locator": "create-rules"
+            },
+            {
+              "sourceId": "B-CUSTOM-RULES",
+              "locator": "performance-and-limits"
+            },
+            {
+              "sourceId": "B-CUSTOM-RULES",
+              "locator": "monitor-and-troubleshoot"
             }
           ],
-          "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
+          "gap": "Reopened after objective-specific source correction; final source-semantic promotion is pending expanded fact-level review. Source-batch reconciliation: sc200-2027-defender-operations-foundations.v0.1.0.json; objective remains partial pending atomic fact review. Source-batch reconciliation: sc200-2027-ops-auto-02-06-depth.v0.1.0.json; objective remains partial pending atomic fact review."
         },
         {
           "architecture": "application",
-          "state": "complete",
+          "state": "partial_source_grounded_decomposition",
           "conceptIds": [
             "mde-custom-collection-boundary",
-            "custom-collection-purpose",
-            "custom-collection-navigation",
-            "custom-collection-role-boundary",
-            "custom-collection-result-boundary",
-            "custom-collection-minimization"
+            "custom-rule-purpose-sentinel",
+            "custom-rule-prerequisites",
+            "custom-rule-create-flow",
+            "custom-rule-performance-limit",
+            "custom-rule-verify-troubleshoot"
           ],
           "activityIds": [
             "application-mde-custom-collection-boundary-1",
-            "ops-auto-depth-ops-auto-05-application-custom-collection-purpose-walkthrough",
-            "ops-auto-depth-ops-auto-05-application-custom-collection-purpose-0",
-            "ops-auto-depth-ops-auto-05-application-custom-collection-navigation-walkthrough",
-            "ops-auto-depth-ops-auto-05-application-custom-collection-navigation-0",
-            "ops-auto-depth-ops-auto-05-application-custom-collection-role-boundary-walkthrough",
-            "ops-auto-depth-ops-auto-05-application-custom-collection-role-boundary-0",
-            "ops-auto-depth-ops-auto-05-application-custom-collection-result-boundary-walkthrough",
-            "ops-auto-depth-ops-auto-05-application-custom-collection-result-boundary-0",
-            "ops-auto-depth-ops-auto-05-application-custom-collection-minimization-walkthrough",
-            "ops-auto-depth-ops-auto-05-application-custom-collection-minimization-0"
+            "ops-auto-corrected-ops-auto-05-application-custom-rule-purpose-sentinel-walkthrough",
+            "ops-auto-corrected-ops-auto-05-application-custom-rule-purpose-sentinel-0",
+            "ops-auto-corrected-ops-auto-05-application-custom-rule-prerequisites-walkthrough",
+            "ops-auto-corrected-ops-auto-05-application-custom-rule-prerequisites-0",
+            "ops-auto-corrected-ops-auto-05-application-custom-rule-create-flow-walkthrough",
+            "ops-auto-corrected-ops-auto-05-application-custom-rule-create-flow-0",
+            "ops-auto-corrected-ops-auto-05-application-custom-rule-performance-limit-walkthrough",
+            "ops-auto-corrected-ops-auto-05-application-custom-rule-performance-limit-0",
+            "ops-auto-corrected-ops-auto-05-application-custom-rule-verify-troubleshoot-walkthrough",
+            "ops-auto-corrected-ops-auto-05-application-custom-rule-verify-troubleshoot-0"
           ],
           "assessmentTargetIds": [
             "application-mde-custom-collection-boundary-1",
@@ -1742,7 +1976,17 @@
             "ops-auto-depth-ops-auto-05-application-custom-collection-result-boundary-walkthrough",
             "ops-auto-depth-ops-auto-05-application-custom-collection-result-boundary-0",
             "ops-auto-depth-ops-auto-05-application-custom-collection-minimization-walkthrough",
-            "ops-auto-depth-ops-auto-05-application-custom-collection-minimization-0"
+            "ops-auto-depth-ops-auto-05-application-custom-collection-minimization-0",
+            "ops-auto-corrected-ops-auto-05-application-custom-rule-purpose-sentinel-walkthrough",
+            "ops-auto-corrected-ops-auto-05-application-custom-rule-purpose-sentinel-0",
+            "ops-auto-corrected-ops-auto-05-application-custom-rule-prerequisites-walkthrough",
+            "ops-auto-corrected-ops-auto-05-application-custom-rule-prerequisites-0",
+            "ops-auto-corrected-ops-auto-05-application-custom-rule-create-flow-walkthrough",
+            "ops-auto-corrected-ops-auto-05-application-custom-rule-create-flow-0",
+            "ops-auto-corrected-ops-auto-05-application-custom-rule-performance-limit-walkthrough",
+            "ops-auto-corrected-ops-auto-05-application-custom-rule-performance-limit-0",
+            "ops-auto-corrected-ops-auto-05-application-custom-rule-verify-troubleshoot-walkthrough",
+            "ops-auto-corrected-ops-auto-05-application-custom-rule-verify-troubleshoot-0"
           ],
           "sourceRefs": [
             {
@@ -1772,28 +2016,48 @@
             {
               "sourceId": "B-COLLECT",
               "locator": "limitations"
+            },
+            {
+              "sourceId": "B-CUSTOM-RULES",
+              "locator": "overview"
+            },
+            {
+              "sourceId": "B-CUSTOM-RULES",
+              "locator": "prerequisites"
+            },
+            {
+              "sourceId": "B-CUSTOM-RULES",
+              "locator": "create-rules"
+            },
+            {
+              "sourceId": "B-CUSTOM-RULES",
+              "locator": "performance-and-limits"
+            },
+            {
+              "sourceId": "B-CUSTOM-RULES",
+              "locator": "monitor-and-troubleshoot"
             }
           ],
-          "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
+          "gap": "Reopened after objective-specific source correction; final source-semantic promotion is pending expanded fact-level review. Source-batch reconciliation: sc200-2027-defender-operations-foundations.v0.1.0.json; objective remains partial pending atomic fact review. Source-batch reconciliation: sc200-2027-ops-auto-02-06-depth.v0.1.0.json; objective remains partial pending atomic fact review."
         },
         {
           "architecture": "creation",
-          "state": "complete",
+          "state": "partial_source_grounded_decomposition",
           "conceptIds": [
             "mde-custom-collection-boundary",
-            "custom-collection-purpose",
-            "custom-collection-navigation",
-            "custom-collection-role-boundary",
-            "custom-collection-result-boundary",
-            "custom-collection-minimization"
+            "custom-rule-purpose-sentinel",
+            "custom-rule-prerequisites",
+            "custom-rule-create-flow",
+            "custom-rule-performance-limit",
+            "custom-rule-verify-troubleshoot"
           ],
           "activityIds": [
             "creation-mde-custom-collection-boundary-1",
-            "ops-auto-depth-ops-auto-05-creation-custom-collection-purpose-0",
-            "ops-auto-depth-ops-auto-05-creation-custom-collection-navigation-0",
-            "ops-auto-depth-ops-auto-05-creation-custom-collection-role-boundary-0",
-            "ops-auto-depth-ops-auto-05-creation-custom-collection-result-boundary-0",
-            "ops-auto-depth-ops-auto-05-creation-custom-collection-minimization-0"
+            "ops-auto-corrected-ops-auto-05-creation-custom-rule-purpose-sentinel-0",
+            "ops-auto-corrected-ops-auto-05-creation-custom-rule-prerequisites-0",
+            "ops-auto-corrected-ops-auto-05-creation-custom-rule-create-flow-0",
+            "ops-auto-corrected-ops-auto-05-creation-custom-rule-performance-limit-0",
+            "ops-auto-corrected-ops-auto-05-creation-custom-rule-verify-troubleshoot-0"
           ],
           "assessmentTargetIds": [
             "creation-mde-custom-collection-boundary-1",
@@ -1801,7 +2065,12 @@
             "ops-auto-depth-ops-auto-05-creation-custom-collection-navigation-0",
             "ops-auto-depth-ops-auto-05-creation-custom-collection-role-boundary-0",
             "ops-auto-depth-ops-auto-05-creation-custom-collection-result-boundary-0",
-            "ops-auto-depth-ops-auto-05-creation-custom-collection-minimization-0"
+            "ops-auto-depth-ops-auto-05-creation-custom-collection-minimization-0",
+            "ops-auto-corrected-ops-auto-05-creation-custom-rule-purpose-sentinel-0",
+            "ops-auto-corrected-ops-auto-05-creation-custom-rule-prerequisites-0",
+            "ops-auto-corrected-ops-auto-05-creation-custom-rule-create-flow-0",
+            "ops-auto-corrected-ops-auto-05-creation-custom-rule-performance-limit-0",
+            "ops-auto-corrected-ops-auto-05-creation-custom-rule-verify-troubleshoot-0"
           ],
           "sourceRefs": [
             {
@@ -1831,9 +2100,29 @@
             {
               "sourceId": "B-COLLECT",
               "locator": "limitations"
+            },
+            {
+              "sourceId": "B-CUSTOM-RULES",
+              "locator": "overview"
+            },
+            {
+              "sourceId": "B-CUSTOM-RULES",
+              "locator": "prerequisites"
+            },
+            {
+              "sourceId": "B-CUSTOM-RULES",
+              "locator": "create-rules"
+            },
+            {
+              "sourceId": "B-CUSTOM-RULES",
+              "locator": "performance-and-limits"
+            },
+            {
+              "sourceId": "B-CUSTOM-RULES",
+              "locator": "monitor-and-troubleshoot"
             }
           ],
-          "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
+          "gap": "Reopened after objective-specific source correction; final source-semantic promotion is pending expanded fact-level review. Source-batch reconciliation: sc200-2027-defender-operations-foundations.v0.1.0.json; objective remains partial pending atomic fact review. Source-batch reconciliation: sc200-2027-ops-auto-02-06-depth.v0.1.0.json; objective remains partial pending atomic fact review."
         }
       ]
     },
@@ -12018,10 +12307,10 @@
   "summary": {
     "objectiveCount": 54,
     "requiredRouteMappings": 270,
-    "coveredRouteMappings": 30,
-    "partialRouteMappings": 240,
+    "coveredRouteMappings": 20,
+    "partialRouteMappings": 250,
     "pendingRouteMappings": 0,
-    "objectivesSourceSemanticComplete": 6
+    "objectivesSourceSemanticComplete": 4
   },
   "completionRule": "No objective can be marked curriculum-complete until each route has source-supported semantic coverage, activity IDs, an assessment or explicitly documented non-assessment reason, and no unresolved source/version conflict.",
   "reconciliation": {

@@ -56,7 +56,12 @@
           ]
         }
       ],
-      "validation": "The application scenario is optional objective evidence; Glance and the scenario walkthrough remain non-assessment instructional exposure."
+      "validation": "The application scenario is optional objective evidence; Glance and the scenario walkthrough remain non-assessment instructional exposure.",
+      "sourceReview": {
+        "sourceStatementAccuracy": "Paraphrase checked against the cited official Microsoft Learn locator.",
+        "objectiveRelevance": "Directly supports OPS-AUTO-03.",
+        "instructionalEquivalence": "Mapped to Glance, Understand, Recall, Apply, and Create; optional objective evidence is separate."
+      }
     },
     {
       "id": "scoped-correlation-boundary",
@@ -99,7 +104,12 @@
           ]
         }
       ],
-      "validation": "The application scenario is optional objective evidence; Glance and the scenario walkthrough remain non-assessment instructional exposure."
+      "validation": "The application scenario is optional objective evidence; Glance and the scenario walkthrough remain non-assessment instructional exposure.",
+      "sourceReview": {
+        "sourceStatementAccuracy": "Paraphrase checked against the cited official Microsoft Learn locator.",
+        "objectiveRelevance": "Directly supports OPS-AUTO-03.",
+        "instructionalEquivalence": "Mapped to Glance, Understand, Recall, Apply, and Create; optional objective evidence is separate."
+      }
     },
     {
       "id": "allow-block-prerequisites",
@@ -142,7 +152,12 @@
           ]
         }
       ],
-      "validation": "The application scenario is optional objective evidence; Glance and the scenario walkthrough remain non-assessment instructional exposure."
+      "validation": "The application scenario is optional objective evidence; Glance and the scenario walkthrough remain non-assessment instructional exposure.",
+      "sourceReview": {
+        "sourceStatementAccuracy": "Paraphrase checked against the cited official Microsoft Learn locator.",
+        "objectiveRelevance": "Directly supports OPS-AUTO-03.",
+        "instructionalEquivalence": "Mapped to Glance, Understand, Recall, Apply, and Create; optional objective evidence is separate."
+      }
     },
     {
       "id": "advanced-feature-change-validation",
@@ -185,7 +200,17 @@
           ]
         }
       ],
-      "validation": "The application scenario is optional objective evidence; Glance and the scenario walkthrough remain non-assessment instructional exposure."
+      "validation": "The application scenario is optional objective evidence; Glance and the scenario walkthrough remain non-assessment instructional exposure.",
+      "sourceReview": {
+        "sourceStatementAccuracy": "Paraphrase checked against the cited official Microsoft Learn locator.",
+        "objectiveRelevance": "Directly supports OPS-AUTO-03.",
+        "instructionalEquivalence": "Mapped to Glance, Understand, Recall, Apply, and Create; optional objective evidence is separate."
+      }
     }
-  ]
+  ],
+  "sourceReview": {
+    "statementAccuracy": "Official Microsoft Learn source locator reviewed against the authored paraphrase on 2026-12-22.",
+    "objectiveRelevance": "Each fact was checked for direct relevance to the named SC-200 objective.",
+    "instructionalEquivalence": "Each fact maps to all five architectures; Glance and a Self-directed walkthrough remain non-assessment exposure."
+  }
 }

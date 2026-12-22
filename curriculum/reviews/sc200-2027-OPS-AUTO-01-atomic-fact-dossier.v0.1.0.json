@@ -62,7 +62,12 @@
           ]
         }
       ],
-      "validation": "Application scenario is optional objective evidence; the source-grounded walkthrough and Glance exposure never require it."
+      "validation": "Application scenario is optional objective evidence; the source-grounded walkthrough and Glance exposure never require it.",
+      "sourceReview": {
+        "sourceStatementAccuracy": "Paraphrase checked against the cited official Microsoft Learn locator.",
+        "objectiveRelevance": "Directly supports OPS-AUTO-01.",
+        "instructionalEquivalence": "Mapped to Glance, Understand, Recall, Apply, and Create; optional objective evidence is separate."
+      }
     },
     {
       "id": "xdr-incident-notification-navigation",
@@ -106,7 +111,12 @@
           ]
         }
       ],
-      "validation": "Application scenario is optional objective evidence; the source-grounded walkthrough and Glance exposure never require it."
+      "validation": "Application scenario is optional objective evidence; the source-grounded walkthrough and Glance exposure never require it.",
+      "sourceReview": {
+        "sourceStatementAccuracy": "Paraphrase checked against the cited official Microsoft Learn locator.",
+        "objectiveRelevance": "Directly supports OPS-AUTO-01.",
+        "instructionalEquivalence": "Mapped to Glance, Understand, Recall, Apply, and Create; optional objective evidence is separate."
+      }
     },
     {
       "id": "xdr-incident-notification-conditions",
@@ -150,7 +160,12 @@
           ]
         }
       ],
-      "validation": "Application scenario is optional objective evidence; the source-grounded walkthrough and Glance exposure never require it."
+      "validation": "Application scenario is optional objective evidence; the source-grounded walkthrough and Glance exposure never require it.",
+      "sourceReview": {
+        "sourceStatementAccuracy": "Paraphrase checked against the cited official Microsoft Learn locator.",
+        "objectiveRelevance": "Directly supports OPS-AUTO-01.",
+        "instructionalEquivalence": "Mapped to Glance, Understand, Recall, Apply, and Create; optional objective evidence is separate."
+      }
     },
     {
       "id": "xdr-incident-notification-recipients-test",
@@ -194,7 +209,12 @@
           ]
         }
       ],
-      "validation": "Application scenario is optional objective evidence; the source-grounded walkthrough and Glance exposure never require it."
+      "validation": "Application scenario is optional objective evidence; the source-grounded walkthrough and Glance exposure never require it.",
+      "sourceReview": {
+        "sourceStatementAccuracy": "Paraphrase checked against the cited official Microsoft Learn locator.",
+        "objectiveRelevance": "Directly supports OPS-AUTO-01.",
+        "instructionalEquivalence": "Mapped to Glance, Understand, Recall, Apply, and Create; optional objective evidence is separate."
+      }
     },
     {
       "id": "xdr-alert-notification-navigation",
@@ -238,7 +258,12 @@
           ]
         }
       ],
-      "validation": "Application scenario is optional objective evidence; the source-grounded walkthrough and Glance exposure never require it."
+      "validation": "Application scenario is optional objective evidence; the source-grounded walkthrough and Glance exposure never require it.",
+      "sourceReview": {
+        "sourceStatementAccuracy": "Paraphrase checked against the cited official Microsoft Learn locator.",
+        "objectiveRelevance": "Directly supports OPS-AUTO-01.",
+        "instructionalEquivalence": "Mapped to Glance, Understand, Recall, Apply, and Create; optional objective evidence is separate."
+      }
     },
     {
       "id": "xdr-alert-notification-device-scope",
@@ -282,7 +307,12 @@
           ]
         }
       ],
-      "validation": "Application scenario is optional objective evidence; the source-grounded walkthrough and Glance exposure never require it."
+      "validation": "Application scenario is optional objective evidence; the source-grounded walkthrough and Glance exposure never require it.",
+      "sourceReview": {
+        "sourceStatementAccuracy": "Paraphrase checked against the cited official Microsoft Learn locator.",
+        "objectiveRelevance": "Directly supports OPS-AUTO-01.",
+        "instructionalEquivalence": "Mapped to Glance, Understand, Recall, Apply, and Create; optional objective evidence is separate."
+      }
     },
     {
       "id": "xdr-notification-troubleshoot-delivery",
@@ -326,7 +356,12 @@
           ]
         }
       ],
-      "validation": "Application scenario is optional objective evidence; the source-grounded walkthrough and Glance exposure never require it."
+      "validation": "Application scenario is optional objective evidence; the source-grounded walkthrough and Glance exposure never require it.",
+      "sourceReview": {
+        "sourceStatementAccuracy": "Paraphrase checked against the cited official Microsoft Learn locator.",
+        "objectiveRelevance": "Directly supports OPS-AUTO-01.",
+        "instructionalEquivalence": "Mapped to Glance, Understand, Recall, Apply, and Create; optional objective evidence is separate."
+      }
     },
     {
       "id": "xdr-notification-deletion-boundary",
@@ -370,7 +405,12 @@
           ]
         }
       ],
-      "validation": "Application scenario is optional objective evidence; the source-grounded walkthrough and Glance exposure never require it."
+      "validation": "Application scenario is optional objective evidence; the source-grounded walkthrough and Glance exposure never require it.",
+      "sourceReview": {
+        "sourceStatementAccuracy": "Paraphrase checked against the cited official Microsoft Learn locator.",
+        "objectiveRelevance": "Directly supports OPS-AUTO-01.",
+        "instructionalEquivalence": "Mapped to Glance, Understand, Recall, Apply, and Create; optional objective evidence is separate."
+      }
     },
     {
       "id": "xdr-response-action-notification-permission",
@@ -414,7 +454,12 @@
           ]
         }
       ],
-      "validation": "Application scenario is optional objective evidence; the source-grounded walkthrough and Glance exposure never require it."
+      "validation": "Application scenario is optional objective evidence; the source-grounded walkthrough and Glance exposure never require it.",
+      "sourceReview": {
+        "sourceStatementAccuracy": "Paraphrase checked against the cited official Microsoft Learn locator.",
+        "objectiveRelevance": "Directly supports OPS-AUTO-01.",
+        "instructionalEquivalence": "Mapped to Glance, Understand, Recall, Apply, and Create; optional objective evidence is separate."
+      }
     },
     {
       "id": "xdr-response-action-notification-filters",
@@ -458,7 +503,12 @@
           ]
         }
       ],
-      "validation": "Application scenario is optional objective evidence; the source-grounded walkthrough and Glance exposure never require it."
+      "validation": "Application scenario is optional objective evidence; the source-grounded walkthrough and Glance exposure never require it.",
+      "sourceReview": {
+        "sourceStatementAccuracy": "Paraphrase checked against the cited official Microsoft Learn locator.",
+        "objectiveRelevance": "Directly supports OPS-AUTO-01.",
+        "instructionalEquivalence": "Mapped to Glance, Understand, Recall, Apply, and Create; optional objective evidence is separate."
+      }
     },
     {
       "id": "xdr-response-action-notification-constraints",
@@ -502,7 +552,12 @@
           ]
         }
       ],
-      "validation": "Application scenario is optional objective evidence; the source-grounded walkthrough and Glance exposure never require it."
+      "validation": "Application scenario is optional objective evidence; the source-grounded walkthrough and Glance exposure never require it.",
+      "sourceReview": {
+        "sourceStatementAccuracy": "Paraphrase checked against the cited official Microsoft Learn locator.",
+        "objectiveRelevance": "Directly supports OPS-AUTO-01.",
+        "instructionalEquivalence": "Mapped to Glance, Understand, Recall, Apply, and Create; optional objective evidence is separate."
+      }
     },
     {
       "id": "xdr-threat-analytics-notification-scope",
@@ -546,7 +601,12 @@
           ]
         }
       ],
-      "validation": "Application scenario is optional objective evidence; the source-grounded walkthrough and Glance exposure never require it."
+      "validation": "Application scenario is optional objective evidence; the source-grounded walkthrough and Glance exposure never require it.",
+      "sourceReview": {
+        "sourceStatementAccuracy": "Paraphrase checked against the cited official Microsoft Learn locator.",
+        "objectiveRelevance": "Directly supports OPS-AUTO-01.",
+        "instructionalEquivalence": "Mapped to Glance, Understand, Recall, Apply, and Create; optional objective evidence is separate."
+      }
     },
     {
       "id": "xdr-threat-analytics-notification-creation-boundary",
@@ -590,7 +650,17 @@
           ]
         }
       ],
-      "validation": "Application scenario is optional objective evidence; the source-grounded walkthrough and Glance exposure never require it."
+      "validation": "Application scenario is optional objective evidence; the source-grounded walkthrough and Glance exposure never require it.",
+      "sourceReview": {
+        "sourceStatementAccuracy": "Paraphrase checked against the cited official Microsoft Learn locator.",
+        "objectiveRelevance": "Directly supports OPS-AUTO-01.",
+        "instructionalEquivalence": "Mapped to Glance, Understand, Recall, Apply, and Create; optional objective evidence is separate."
+      }
     }
-  ]
+  ],
+  "sourceReview": {
+    "statementAccuracy": "Official Microsoft Learn source locator reviewed against the authored paraphrase on 2026-12-22.",
+    "objectiveRelevance": "Each fact was checked for direct relevance to the named SC-200 objective.",
+    "instructionalEquivalence": "Each fact maps to all five architectures; Glance and a Self-directed walkthrough remain non-assessment exposure."
+  }
 }

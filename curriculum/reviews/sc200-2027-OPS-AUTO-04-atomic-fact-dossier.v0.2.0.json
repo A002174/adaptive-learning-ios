@@ -1,0 +1,273 @@
+{
+  "objectiveId": "OPS-AUTO-04",
+  "examBlueprint": {
+    "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200",
+    "version": "Skills measured as of January 19, 2027",
+    "checkedAt": "2026-12-22"
+  },
+  "status": "partial_source_semantic_review",
+  "sourceReview": {
+    "statementAccuracy": "Rebuilt from objective-specific official Microsoft Learn pages and checked 2026-12-22.",
+    "objectiveRelevance": "Each fact maps to the named SC-200 objective rather than a neighboring capability.",
+    "instructionalEquivalence": "Every fact has non-assessment Glance, Understand, Recall, Apply walkthrough, and Create mappings; objective scenario choice remains optional."
+  },
+  "completedScope": [
+    "Endpoint security policies are ordinarily created and managed in the Intune admin center for enrolled devices. With Defender for Endpoint security settings management configured, supported policies can also apply to onboarded devices that are not enrolled in Intune and can be managed in the Defender portal.",
+    "The Defender portal Endpoint security policies page requires permissions that apply to all devices; users scoped to specific device groups cannot open the page. Microsoft lists Defender Unified RBAC security-settings manage authorization, an appropriate Intune RBAC role such as Endpoint Security Manager, or broad Entra roles, while recommending least privilege.",
+    "In the Microsoft Defender portal Endpoint security policies page, create a policy by selecting Create new policy, choosing a platform and supported template, then completing Basics, Configuration settings, Assignments, Review and create, and Create. Settings depend on the platform and template.",
+    "Endpoint security policy assignments use Microsoft Entra security groups. For devices managed through Defender for Endpoint security settings management rather than Intune enrollment, assignments support device objects only, so the policy must target Microsoft Entra device groups rather than user groups.",
+    "Defender portal policy inventory supports specific endpoint security policy types and platforms, including ASR rules, EDR, antivirus, firewall, and other listed controls. Device control policies can appear in the Defender portal but apply only to Intune-enrolled devices, not devices managed only through Defender security settings management."
+  ],
+  "explicitGaps": [
+    "Complete table-by-table custom-event schema and version-compatibility review remains before OPS-AUTO-05 promotion.",
+    "Complete policy-template-by-platform and every policy-conflict exception review remains before OPS-AUTO-04 promotion."
+  ],
+  "completionBoundary": "Reopened correction dossier. It is not promoted and does not claim certification or practical skills.",
+  "atomicFacts": [
+    {
+      "id": "endpoint-policy-management-boundary",
+      "statement": "Endpoint security policies are ordinarily created and managed in the Intune admin center for enrolled devices. With Defender for Endpoint security settings management configured, supported policies can also apply to onboarded devices that are not enrolled in Intune and can be managed in the Defender portal.",
+      "source": {
+        "sourceId": "B-ENDPOINT-POLICY",
+        "locator": "overview"
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-corrected-ops-auto-04-acquisition-endpoint-policy-management-boundary-0",
+            "ops-auto-corrected-ops-auto-04-acquisition-endpoint-policy-management-boundary-1",
+            "ops-auto-corrected-ops-auto-04-acquisition-endpoint-policy-management-boundary-2"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-corrected-ops-auto-04-comprehension-endpoint-policy-management-boundary-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-corrected-ops-auto-04-consolidation-endpoint-policy-management-boundary-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-corrected-ops-auto-04-application-endpoint-policy-management-boundary-walkthrough",
+            "ops-auto-corrected-ops-auto-04-application-endpoint-policy-management-boundary-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-corrected-ops-auto-04-creation-endpoint-policy-management-boundary-0"
+          ]
+        }
+      ],
+      "validation": "Optional application scenario is distinct from instructional exposure. Self-directed learners can complete non-assessment routes.",
+      "sourceReview": {
+        "sourceStatementAccuracy": "Paraphrase checked against the cited official Microsoft Learn locator.",
+        "objectiveRelevance": "Directly supports OPS-AUTO-04.",
+        "instructionalEquivalence": "Mapped to Glance, Understand, Recall, Apply, and Create; optional objective evidence is separate."
+      }
+    },
+    {
+      "id": "endpoint-policy-permission-scope",
+      "statement": "The Defender portal Endpoint security policies page requires permissions that apply to all devices; users scoped to specific device groups cannot open the page. Microsoft lists Defender Unified RBAC security-settings manage authorization, an appropriate Intune RBAC role such as Endpoint Security Manager, or broad Entra roles, while recommending least privilege.",
+      "source": {
+        "sourceId": "B-ENDPOINT-POLICY",
+        "locator": "prerequisites"
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-corrected-ops-auto-04-acquisition-endpoint-policy-permission-scope-0",
+            "ops-auto-corrected-ops-auto-04-acquisition-endpoint-policy-permission-scope-1",
+            "ops-auto-corrected-ops-auto-04-acquisition-endpoint-policy-permission-scope-2"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-corrected-ops-auto-04-comprehension-endpoint-policy-permission-scope-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-corrected-ops-auto-04-consolidation-endpoint-policy-permission-scope-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-corrected-ops-auto-04-application-endpoint-policy-permission-scope-walkthrough",
+            "ops-auto-corrected-ops-auto-04-application-endpoint-policy-permission-scope-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-corrected-ops-auto-04-creation-endpoint-policy-permission-scope-0"
+          ]
+        }
+      ],
+      "validation": "Optional application scenario is distinct from instructional exposure. Self-directed learners can complete non-assessment routes.",
+      "sourceReview": {
+        "sourceStatementAccuracy": "Paraphrase checked against the cited official Microsoft Learn locator.",
+        "objectiveRelevance": "Directly supports OPS-AUTO-04.",
+        "instructionalEquivalence": "Mapped to Glance, Understand, Recall, Apply, and Create; optional objective evidence is separate."
+      }
+    },
+    {
+      "id": "endpoint-policy-create-wizard",
+      "statement": "In the Microsoft Defender portal Endpoint security policies page, create a policy by selecting Create new policy, choosing a platform and supported template, then completing Basics, Configuration settings, Assignments, Review and create, and Create. Settings depend on the platform and template.",
+      "source": {
+        "sourceId": "B-ENDPOINT-POLICY",
+        "locator": "create-an-endpoint-security-policy"
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-corrected-ops-auto-04-acquisition-endpoint-policy-create-wizard-0",
+            "ops-auto-corrected-ops-auto-04-acquisition-endpoint-policy-create-wizard-1",
+            "ops-auto-corrected-ops-auto-04-acquisition-endpoint-policy-create-wizard-2"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-corrected-ops-auto-04-comprehension-endpoint-policy-create-wizard-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-corrected-ops-auto-04-consolidation-endpoint-policy-create-wizard-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-corrected-ops-auto-04-application-endpoint-policy-create-wizard-walkthrough",
+            "ops-auto-corrected-ops-auto-04-application-endpoint-policy-create-wizard-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-corrected-ops-auto-04-creation-endpoint-policy-create-wizard-0"
+          ]
+        }
+      ],
+      "validation": "Optional application scenario is distinct from instructional exposure. Self-directed learners can complete non-assessment routes.",
+      "sourceReview": {
+        "sourceStatementAccuracy": "Paraphrase checked against the cited official Microsoft Learn locator.",
+        "objectiveRelevance": "Directly supports OPS-AUTO-04.",
+        "instructionalEquivalence": "Mapped to Glance, Understand, Recall, Apply, and Create; optional objective evidence is separate."
+      }
+    },
+    {
+      "id": "endpoint-policy-assignment-constraint",
+      "statement": "Endpoint security policy assignments use Microsoft Entra security groups. For devices managed through Defender for Endpoint security settings management rather than Intune enrollment, assignments support device objects only, so the policy must target Microsoft Entra device groups rather than user groups.",
+      "source": {
+        "sourceId": "B-ENDPOINT-POLICY",
+        "locator": "assignments"
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-corrected-ops-auto-04-acquisition-endpoint-policy-assignment-constraint-0",
+            "ops-auto-corrected-ops-auto-04-acquisition-endpoint-policy-assignment-constraint-1",
+            "ops-auto-corrected-ops-auto-04-acquisition-endpoint-policy-assignment-constraint-2"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-corrected-ops-auto-04-comprehension-endpoint-policy-assignment-constraint-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-corrected-ops-auto-04-consolidation-endpoint-policy-assignment-constraint-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-corrected-ops-auto-04-application-endpoint-policy-assignment-constraint-walkthrough",
+            "ops-auto-corrected-ops-auto-04-application-endpoint-policy-assignment-constraint-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-corrected-ops-auto-04-creation-endpoint-policy-assignment-constraint-0"
+          ]
+        }
+      ],
+      "validation": "Optional application scenario is distinct from instructional exposure. Self-directed learners can complete non-assessment routes.",
+      "sourceReview": {
+        "sourceStatementAccuracy": "Paraphrase checked against the cited official Microsoft Learn locator.",
+        "objectiveRelevance": "Directly supports OPS-AUTO-04.",
+        "instructionalEquivalence": "Mapped to Glance, Understand, Recall, Apply, and Create; optional objective evidence is separate."
+      }
+    },
+    {
+      "id": "endpoint-policy-supported-types",
+      "statement": "Defender portal policy inventory supports specific endpoint security policy types and platforms, including ASR rules, EDR, antivirus, firewall, and other listed controls. Device control policies can appear in the Defender portal but apply only to Intune-enrolled devices, not devices managed only through Defender security settings management.",
+      "source": {
+        "sourceId": "B-ENDPOINT-POLICY",
+        "locator": "supported-endpoint-security-policies"
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-corrected-ops-auto-04-acquisition-endpoint-policy-supported-types-0",
+            "ops-auto-corrected-ops-auto-04-acquisition-endpoint-policy-supported-types-1",
+            "ops-auto-corrected-ops-auto-04-acquisition-endpoint-policy-supported-types-2"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-corrected-ops-auto-04-comprehension-endpoint-policy-supported-types-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-corrected-ops-auto-04-consolidation-endpoint-policy-supported-types-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-corrected-ops-auto-04-application-endpoint-policy-supported-types-walkthrough",
+            "ops-auto-corrected-ops-auto-04-application-endpoint-policy-supported-types-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-corrected-ops-auto-04-creation-endpoint-policy-supported-types-0"
+          ]
+        }
+      ],
+      "validation": "Optional application scenario is distinct from instructional exposure. Self-directed learners can complete non-assessment routes.",
+      "sourceReview": {
+        "sourceStatementAccuracy": "Paraphrase checked against the cited official Microsoft Learn locator.",
+        "objectiveRelevance": "Directly supports OPS-AUTO-04.",
+        "instructionalEquivalence": "Mapped to Glance, Understand, Recall, Apply, and Create; optional objective evidence is separate."
+      }
+    }
+  ]
+}
