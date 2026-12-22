@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import seedJson from '../fixtures/networking-demo.json';
-import { activityFingerprint, chooseNext, coverageMatrix, dueReviewActivityIds, freshState, isRetainedAttempt, personalRouteProgress, radar, recordEvent, upgradeLearnerHistory } from '../src/domain/engine';
+import { activityFingerprint, chooseNext, coverageMatrix, dueReviewActivityIds, freshState, isRetainedAttempt, personalRouteProgress, radar, recordEvent, reviewStatusForActivity, upgradeLearnerHistory } from '../src/domain/engine';
 import { evaluateObjective } from '../src/domain/assessment';
 import { LearningPackage } from '../src/domain/types';
 import { validatePackage } from '../src/domain/validation';
@@ -66,6 +66,11 @@ const delayedState = recordEvent(freshState(), { id: 'prior-correct', activityId
 assert.equal(isRetainedAttempt(delayedState, 'q-recognize-a', new Date('2026-12-22T00:00:01.000Z')), true, 'a correct objective reattempt after one day is retained evidence');
 assert.equal(isRetainedAttempt(delayedState, 'q-recognize-a', new Date('2026-12-20T12:00:00.000Z')), false, 'same-day repetitions cannot be retained evidence');
 assert.ok(dueReviewActivityIds(pkg, delayedState, new Date('2026-12-22T00:00:01.000Z')).has('q-recognize-a'), 'a verified check becomes due after its first spaced-review interval');
+const failedDueReview = recordEvent(delayedState, { id: 'failed-due-review', activityId: 'q-recognize-a', conceptIds: ['a'], architecture: 'acquisition', type: 'demonstrated', credit: 0, dimension: 'recognition', timestamp: '2026-12-22T00:00:02.000Z' });
+assert.equal(reviewStatusForActivity(failedDueReview, 'q-recognize-a', new Date('2026-12-22T00:01:00.000Z')), 'cooldown', 'a failed review must not immediately loop back as due');
+assert.equal(isRetainedAttempt(failedDueReview, 'q-recognize-a', new Date('2026-12-22T00:01:00.000Z')), false, 'a failed review cannot create premature retained credit');
+const skippedDueReview = recordEvent(delayedState, { id: 'skipped-due-review', activityId: 'q-recognize-a', conceptIds: ['a'], architecture: 'acquisition', type: 'skipped', timestamp: '2026-12-22T00:00:02.000Z' });
+assert.equal(reviewStatusForActivity(skippedDueReview, 'q-recognize-a', new Date('2026-12-22T00:01:00.000Z')), 'cooldown', 'a skipped review must not immediately loop back as due');
 
 const batchDirectory = path.join(process.cwd(), 'curriculum', 'batches');
 const batchFiles = fs.readdirSync(batchDirectory).filter((file) => file.endsWith('.json'));
@@ -176,6 +181,17 @@ assert.equal(upgradedHistory.events.length, 1, 'course upgrades preserve histori
 assert.equal(upgradedHistory.events[0].validForCurrentRevision, false, 'materially changed questions retire old verified evidence without deleting it');
 const exposure = personalRouteProgress(mobileCourse, freshState());
 assert.ok(exposure.every((row) => row.exposure === 0 && row.confidence === 0 && row.verified === 0 && row.retained === 0), 'personal completion dimensions begin independently at zero');
+const latestWrong = recordEvent(recordEvent(freshState(), { id: 'first-right', activityId: 'q-recognize-a', conceptIds: ['a'], architecture: 'acquisition', type: 'demonstrated', credit: 1, dimension: 'recognition', timestamp: '2026-12-20T00:00:00.000Z' }), { id: 'later-wrong', activityId: 'q-recognize-a', conceptIds: ['a'], architecture: 'acquisition', type: 'demonstrated', credit: 0, dimension: 'recognition', timestamp: '2026-12-21T00:00:00.000Z' });
+const unifiedRadar = radar(pkg, latestWrong).find((row) => row.architecture === 'acquisition')!;
+const unifiedProgress = personalRouteProgress(pkg, latestWrong).find((row) => row.architecture === 'acquisition')!;
+assert.equal(unifiedRadar.verifiedCoverage, unifiedProgress.verified, 'radar and personal completion must share the same latest-assessment mastery calculation');
+const multiUnitConceptId = mobileCourse.concepts.find((concept) => mobileCourse.activities.filter((activity) => activity.architecture === 'acquisition' && activity.format === 'glance' && activity.conceptIds.includes(concept.id)).length > 1)?.id!;
+const twoGlanceUnits = mobileCourse.activities.filter((activity) => activity.architecture === 'acquisition' && activity.format === 'glance' && activity.conceptIds.includes(multiUnitConceptId));
+let unitState = freshState();
+unitState = recordEvent(unitState, { id: 'one-glance-unit', activityId: twoGlanceUnits[0].id, conceptIds: [multiUnitConceptId], architecture: 'acquisition', type: 'exposure', timestamp: new Date().toISOString() });
+const unitProgress = personalRouteProgress(mobileCourse, unitState).find((row) => row.architecture === 'acquisition')!;
+assert.equal(unitProgress.exposure, 1, 'one concept can be encountered after its first unit');
+assert.ok(unitProgress.completedUnits < unitProgress.totalUnits, 'unit completion remains incomplete when a multi-card concept has only one encountered unit');
 
 const coverageManifest = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'curriculum', 'sc200-2027-coverage-manifest.json'), 'utf8')) as {
   summary: { coveredRouteMappings: number; partialRouteMappings: number };

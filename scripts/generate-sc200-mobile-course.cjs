@@ -161,7 +161,7 @@ const specialChecks = [
 const mobileCourse = {
   schemaVersion: '1.0',
   packageId: 'sc200-2027-mobile-course',
-  revision: '0.4.0',
+  revision: '0.5.0',
   title: 'SC-200 Security Operations Analyst — Mobile Course',
   description: 'Original, source-grounded mobile course covering the current SC-200 objectives through five independent learning routes. Optional external practice is not required for in-app curriculum completion.',
   syntheticDemo: false,
@@ -169,7 +169,11 @@ const mobileCourse = {
   topics: uniqueById(batches.flatMap((item) => item.topics || [])),
   concepts,
   relationships: uniqueRelationships(batches.flatMap((item) => item.relationships || [])),
-  activities: uniqueById([...baseActivities.filter((activity) => activity.architecture !== 'acquisition'), ...microGlances, ...shortVariants, ...specialChecks]),
+  // Keep deliberately authored micro-facts from the procedure-depth batches.
+  // Older broad batch acquisition cards are replaced by the canonical Glance
+  // corpus above, but authored procedure cards carry details that an automatic
+  // statement splitter cannot safely reconstruct.
+  activities: uniqueById([...baseActivities.filter((activity) => activity.architecture !== 'acquisition' || activity.id.startsWith('procedure-acquisition-')), ...microGlances, ...shortVariants, ...specialChecks]),
   coverage
 };
 

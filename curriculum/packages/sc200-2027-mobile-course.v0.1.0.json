@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "packageId": "sc200-2027-mobile-course",
-  "revision": "0.4.0",
+  "revision": "0.5.0",
   "title": "SC-200 Security Operations Analyst — Mobile Course",
   "description": "Original, source-grounded mobile course covering the current SC-200 objectives through five independent learning routes. Optional external practice is not required for in-app curriculum completion.",
   "syntheticDemo": false,
@@ -237,6 +237,46 @@
       "origin": "public",
       "revision": "retrieved 2026-12-22",
       "rightsNote": "Original paraphrases with official locators; no source-text mirror."
+    },
+    {
+      "id": "B-PROC-CONNECTORS",
+      "title": "Connect data sources to Microsoft Sentinel",
+      "reference": "https://learn.microsoft.com/en-us/azure/sentinel/connect-data-sources",
+      "origin": "public",
+      "revision": "current",
+      "rightsNote": "Original paraphrase with official locator."
+    },
+    {
+      "id": "B-PROC-ANALYTICS",
+      "title": "Detect threats with analytics rules",
+      "reference": "https://learn.microsoft.com/en-us/azure/sentinel/detect-threats-built-in",
+      "origin": "public",
+      "revision": "current",
+      "rightsNote": "Original paraphrase with official locator."
+    },
+    {
+      "id": "B-PROC-AUTOMATION",
+      "title": "Automate threat responses with playbooks",
+      "reference": "https://learn.microsoft.com/en-us/azure/sentinel/automate-responses-with-playbooks",
+      "origin": "public",
+      "revision": "current",
+      "rightsNote": "Original paraphrase with official locator."
+    },
+    {
+      "id": "B-PROC-KQL",
+      "title": "Write KQL queries in Microsoft Sentinel",
+      "reference": "https://learn.microsoft.com/en-us/azure/sentinel/write-queries",
+      "origin": "public",
+      "revision": "current",
+      "rightsNote": "Original paraphrase with official locator."
+    },
+    {
+      "id": "B-PROC-XDR-INCIDENTS",
+      "title": "Investigate incidents in Microsoft Defender XDR",
+      "reference": "https://learn.microsoft.com/en-us/defender-xdr/m365d-incidents-overview",
+      "origin": "public",
+      "revision": "current",
+      "rightsNote": "Original paraphrase with official locator."
     },
     {
       "id": "B10-EDISCOVERY",
@@ -545,6 +585,12 @@
     {
       "id": "sc200-m365-identity-response",
       "title": "Microsoft 365 and identity response foundations",
+      "parentId": null,
+      "weight": 1
+    },
+    {
+      "id": "sc200-official-procedure-depth",
+      "title": "Official-source procedure depth",
       "parentId": null,
       "weight": 1
     },
@@ -2142,6 +2188,131 @@
         {
           "sourceId": "B09-AUDIT",
           "locator": "audit-search#before-you-search-the-audit-log"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "sentinel-connector-acceptance",
+      "revision": "0.1.0",
+      "statement": "Treat a Sentinel connector as accepted only after its expected table contains recent, queryable events from the intended source; a connector page showing enabled status alone does not prove usable telemetry.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-official-procedure-depth"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-CONNECTORS",
+          "locator": "connect-data-sources#validate-data-collection"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "sentinel-scheduled-rule-window",
+      "revision": "0.1.0",
+      "statement": "A scheduled Sentinel analytics rule evaluates a query on its configured frequency over a configured lookup period; query time bounds, evaluation frequency, suppression, and incident grouping must be reviewed together to avoid blind spots or duplicate incidents.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-official-procedure-depth"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-ANALYTICS",
+          "locator": "detect-threats-built-in#configure-scheduled-analytics-rules"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "sentinel-automation-authority",
+      "revision": "0.1.0",
+      "statement": "In Microsoft Sentinel, automation rules can add tags, change status, assign owners, or trigger playbooks when incident conditions match; playbook actions that change systems require approved permissions, scope, and a safe failure path.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-official-procedure-depth"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-AUTOMATION",
+          "locator": "automate-responses-with-playbooks#automation-rules-and-playbooks"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "kql-filter-project-summarize",
+      "revision": "0.1.0",
+      "statement": "In KQL, where narrows rows, project selects or renames output columns, and summarize aggregates rows by specified expressions; apply time and high-selectivity filters before aggregation, then project only the fields needed to interpret results.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-official-procedure-depth"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-KQL",
+          "locator": "write-queries#where-project-and-summarize"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "xdr-incident-scope-entities",
+      "revision": "0.1.0",
+      "statement": "A Defender XDR incident can group related alerts and entities across products, but grouping is an investigation starting point: analysts must inspect alert evidence, affected identities/devices/mailboxes, timeline, and scope before concluding one causal story or taking response action.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-official-procedure-depth"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-XDR-INCIDENTS",
+          "locator": "m365d-incidents-overview#investigate-an-incident"
         }
       ],
       "provenance": "source_grounded",
@@ -4009,6 +4180,34 @@
       "kind": "prerequisite",
       "strength": 0.8,
       "explanation": "The preceding concept provides necessary investigation context."
+    },
+    {
+      "from": "sentinel-connector-acceptance",
+      "to": "sentinel-scheduled-rule-window",
+      "kind": "related",
+      "strength": 0.5,
+      "explanation": "Each procedure relies on evidence, scope, and documented operational boundaries."
+    },
+    {
+      "from": "sentinel-scheduled-rule-window",
+      "to": "sentinel-automation-authority",
+      "kind": "related",
+      "strength": 0.5,
+      "explanation": "Each procedure relies on evidence, scope, and documented operational boundaries."
+    },
+    {
+      "from": "sentinel-automation-authority",
+      "to": "kql-filter-project-summarize",
+      "kind": "related",
+      "strength": 0.5,
+      "explanation": "Each procedure relies on evidence, scope, and documented operational boundaries."
+    },
+    {
+      "from": "kql-filter-project-summarize",
+      "to": "xdr-incident-scope-entities",
+      "kind": "related",
+      "strength": 0.5,
+      "explanation": "Each procedure relies on evidence, scope, and documented operational boundaries."
     },
     {
       "from": "ediscovery-scope",
@@ -14675,6 +14874,1246 @@
         ]
       },
       "feedback": "This is a synthetic exercise, not a production-response instruction."
+    },
+    {
+      "id": "procedure-acquisition-sentinel-connector-acceptance-0",
+      "conceptIds": [
+        "sentinel-connector-acceptance"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-CONNECTORS",
+          "locator": "connect-data-sources#validate-data-collection"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Procedure micro-fact 1/3",
+      "content": [
+        "Sentinel connector status is not evidence that events are queryable."
+      ],
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "procedure-acquisition-sentinel-connector-acceptance-1",
+      "conceptIds": [
+        "sentinel-connector-acceptance"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-CONNECTORS",
+          "locator": "connect-data-sources#validate-data-collection"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Procedure micro-fact 2/3",
+      "content": [
+        "Validate ingestion by querying the expected table for recent source events."
+      ],
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "procedure-acquisition-sentinel-connector-acceptance-2",
+      "conceptIds": [
+        "sentinel-connector-acceptance"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-CONNECTORS",
+          "locator": "connect-data-sources#validate-data-collection"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Procedure micro-fact 3/3",
+      "content": [
+        "Record the table, time window, source identity, and observed result as acceptance evidence."
+      ],
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "procedure-comprehension-sentinel-connector-acceptance-0",
+      "conceptIds": [
+        "sentinel-connector-acceptance"
+      ],
+      "architecture": "comprehension",
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-CONNECTORS",
+          "locator": "connect-data-sources#validate-data-collection"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "explanation",
+      "prompt": "A connector can authenticate or report enabled while the source, permissions, table mapping, or ingestion path still prevents useful events from arriving.",
+      "content": [
+        "Explain the cause-and-effect relationship, then compare with the source-linked procedure."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-connector-acceptance",
+            "dimension": "comprehension",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "evidence-and-boundary",
+            "description": "Uses the cited procedure, names evidence or configuration details, and preserves the authority/limitation boundary.",
+            "weight": 1,
+            "expected": "Treat a Sentinel connector as accepted only after its expected table contains recent, queryable events from the intended source; a connector page showing enabled status alone does not prove usable telemetry."
+          }
+        ]
+      }
+    },
+    {
+      "id": "procedure-consolidation-sentinel-connector-acceptance-0",
+      "conceptIds": [
+        "sentinel-connector-acceptance"
+      ],
+      "architecture": "consolidation",
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-CONNECTORS",
+          "locator": "connect-data-sources#validate-data-collection"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "open_response",
+      "prompt": "What evidence turns a connector configuration into an accepted telemetry source?",
+      "content": [
+        "Answer from memory. Expected criteria remain hidden until you answer or reveal them."
+      ],
+      "estimatedSeconds": 60,
+      "effort": 2,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-connector-acceptance",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "evidence-and-boundary",
+            "description": "Uses the cited procedure, names evidence or configuration details, and preserves the authority/limitation boundary.",
+            "weight": 1,
+            "expected": "Treat a Sentinel connector as accepted only after its expected table contains recent, queryable events from the intended source; a connector page showing enabled status alone does not prove usable telemetry."
+          }
+        ]
+      }
+    },
+    {
+      "id": "procedure-application-sentinel-connector-acceptance-0",
+      "conceptIds": [
+        "sentinel-connector-acceptance"
+      ],
+      "architecture": "application",
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-CONNECTORS",
+          "locator": "connect-data-sources#validate-data-collection"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "open_response",
+      "prompt": "A connector reports Connected, but the expected table has no events in the agreed validation window. What conclusion and next troubleshooting boundary should the analyst document?",
+      "content": [
+        "Use only synthetic evidence. State the decision, supporting evidence, and one boundary."
+      ],
+      "estimatedSeconds": 150,
+      "effort": 3,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-connector-acceptance",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "evidence-and-boundary",
+            "description": "Uses the cited procedure, names evidence or configuration details, and preserves the authority/limitation boundary.",
+            "weight": 1,
+            "expected": "Treat a Sentinel connector as accepted only after its expected table contains recent, queryable events from the intended source; a connector page showing enabled status alone does not prove usable telemetry."
+          }
+        ]
+      }
+    },
+    {
+      "id": "procedure-creation-sentinel-connector-acceptance-0",
+      "conceptIds": [
+        "sentinel-connector-acceptance"
+      ],
+      "architecture": "creation",
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-CONNECTORS",
+          "locator": "connect-data-sources#validate-data-collection"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "design_challenge",
+      "prompt": "Draft a connector acceptance record with expected table, source identity, time window, sample query, result, owner, and a follow-up if no events are found.",
+      "content": [
+        "Build a synthetic artifact; include evidence, authority, owner, and review boundary."
+      ],
+      "estimatedSeconds": 240,
+      "effort": 4,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-connector-acceptance",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "evidence-and-boundary",
+            "description": "Uses the cited procedure, names evidence or configuration details, and preserves the authority/limitation boundary.",
+            "weight": 1,
+            "expected": "Treat a Sentinel connector as accepted only after its expected table contains recent, queryable events from the intended source; a connector page showing enabled status alone does not prove usable telemetry."
+          }
+        ]
+      }
+    },
+    {
+      "id": "procedure-acquisition-sentinel-scheduled-rule-window-0",
+      "conceptIds": [
+        "sentinel-scheduled-rule-window"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-ANALYTICS",
+          "locator": "detect-threats-built-in#configure-scheduled-analytics-rules"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Procedure micro-fact 1/3",
+      "content": [
+        "A scheduled analytics rule has both an evaluation frequency and a lookup period."
+      ],
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "procedure-acquisition-sentinel-scheduled-rule-window-1",
+      "conceptIds": [
+        "sentinel-scheduled-rule-window"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-ANALYTICS",
+          "locator": "detect-threats-built-in#configure-scheduled-analytics-rules"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Procedure micro-fact 2/3",
+      "content": [
+        "The query time range must be compatible with the rule lookup period."
+      ],
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "procedure-acquisition-sentinel-scheduled-rule-window-2",
+      "conceptIds": [
+        "sentinel-scheduled-rule-window"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-ANALYTICS",
+          "locator": "detect-threats-built-in#configure-scheduled-analytics-rules"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Procedure micro-fact 3/3",
+      "content": [
+        "Suppression and incident grouping change alert volume; they do not prove that detection logic is correct."
+      ],
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "procedure-comprehension-sentinel-scheduled-rule-window-0",
+      "conceptIds": [
+        "sentinel-scheduled-rule-window"
+      ],
+      "architecture": "comprehension",
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-ANALYTICS",
+          "locator": "detect-threats-built-in#configure-scheduled-analytics-rules"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "explanation",
+      "prompt": "Changing frequency without considering lookup period can miss late-arriving records or repeatedly evaluate overlapping data; grouping can reduce duplicate incidents but can also hide distinct investigation context.",
+      "content": [
+        "Explain the cause-and-effect relationship, then compare with the source-linked procedure."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-scheduled-rule-window",
+            "dimension": "comprehension",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "evidence-and-boundary",
+            "description": "Uses the cited procedure, names evidence or configuration details, and preserves the authority/limitation boundary.",
+            "weight": 1,
+            "expected": "A scheduled Sentinel analytics rule evaluates a query on its configured frequency over a configured lookup period; query time bounds, evaluation frequency, suppression, and incident grouping must be reviewed together to avoid blind spots or duplicate incidents."
+          }
+        ]
+      }
+    },
+    {
+      "id": "procedure-consolidation-sentinel-scheduled-rule-window-0",
+      "conceptIds": [
+        "sentinel-scheduled-rule-window"
+      ],
+      "architecture": "consolidation",
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-ANALYTICS",
+          "locator": "detect-threats-built-in#configure-scheduled-analytics-rules"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "open_response",
+      "prompt": "Which four scheduled-rule settings must be reviewed with the query before declaring a detection operational?",
+      "content": [
+        "Answer from memory. Expected criteria remain hidden until you answer or reveal them."
+      ],
+      "estimatedSeconds": 60,
+      "effort": 2,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-scheduled-rule-window",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "evidence-and-boundary",
+            "description": "Uses the cited procedure, names evidence or configuration details, and preserves the authority/limitation boundary.",
+            "weight": 1,
+            "expected": "A scheduled Sentinel analytics rule evaluates a query on its configured frequency over a configured lookup period; query time bounds, evaluation frequency, suppression, and incident grouping must be reviewed together to avoid blind spots or duplicate incidents."
+          }
+        ]
+      }
+    },
+    {
+      "id": "procedure-application-sentinel-scheduled-rule-window-0",
+      "conceptIds": [
+        "sentinel-scheduled-rule-window"
+      ],
+      "architecture": "application",
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-ANALYTICS",
+          "locator": "detect-threats-built-in#configure-scheduled-analytics-rules"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "open_response",
+      "prompt": "A rule runs every five minutes, looks back one hour, and creates many similar incidents. What should be examined before raising a threshold or suppressing the rule?",
+      "content": [
+        "Use only synthetic evidence. State the decision, supporting evidence, and one boundary."
+      ],
+      "estimatedSeconds": 150,
+      "effort": 3,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-scheduled-rule-window",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "evidence-and-boundary",
+            "description": "Uses the cited procedure, names evidence or configuration details, and preserves the authority/limitation boundary.",
+            "weight": 1,
+            "expected": "A scheduled Sentinel analytics rule evaluates a query on its configured frequency over a configured lookup period; query time bounds, evaluation frequency, suppression, and incident grouping must be reviewed together to avoid blind spots or duplicate incidents."
+          }
+        ]
+      }
+    },
+    {
+      "id": "procedure-creation-sentinel-scheduled-rule-window-0",
+      "conceptIds": [
+        "sentinel-scheduled-rule-window"
+      ],
+      "architecture": "creation",
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-ANALYTICS",
+          "locator": "detect-threats-built-in#configure-scheduled-analytics-rules"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "design_challenge",
+      "prompt": "Write a peer-reviewable scheduled-rule design note: data table, query time window, frequency, lookup period, grouping/suppression choice, test evidence, and rollback owner.",
+      "content": [
+        "Build a synthetic artifact; include evidence, authority, owner, and review boundary."
+      ],
+      "estimatedSeconds": 240,
+      "effort": 4,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-scheduled-rule-window",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "evidence-and-boundary",
+            "description": "Uses the cited procedure, names evidence or configuration details, and preserves the authority/limitation boundary.",
+            "weight": 1,
+            "expected": "A scheduled Sentinel analytics rule evaluates a query on its configured frequency over a configured lookup period; query time bounds, evaluation frequency, suppression, and incident grouping must be reviewed together to avoid blind spots or duplicate incidents."
+          }
+        ]
+      }
+    },
+    {
+      "id": "procedure-acquisition-sentinel-automation-authority-0",
+      "conceptIds": [
+        "sentinel-automation-authority"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-AUTOMATION",
+          "locator": "automate-responses-with-playbooks#automation-rules-and-playbooks"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Procedure micro-fact 1/3",
+      "content": [
+        "Automation rules act on matching incidents; playbooks run response workflows."
+      ],
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "procedure-acquisition-sentinel-automation-authority-1",
+      "conceptIds": [
+        "sentinel-automation-authority"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-AUTOMATION",
+          "locator": "automate-responses-with-playbooks#automation-rules-and-playbooks"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Procedure micro-fact 2/3",
+      "content": [
+        "Tagging, assignment, and status changes are different from containment actions."
+      ],
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "procedure-acquisition-sentinel-automation-authority-2",
+      "conceptIds": [
+        "sentinel-automation-authority"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-AUTOMATION",
+          "locator": "automate-responses-with-playbooks#automation-rules-and-playbooks"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Procedure micro-fact 3/3",
+      "content": [
+        "A playbook that changes a system needs approved permissions, scope, and failure handling."
+      ],
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "procedure-comprehension-sentinel-automation-authority-0",
+      "conceptIds": [
+        "sentinel-automation-authority"
+      ],
+      "architecture": "comprehension",
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-AUTOMATION",
+          "locator": "automate-responses-with-playbooks#automation-rules-and-playbooks"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "explanation",
+      "prompt": "Routing and enrichment can often be automated safely, while disruptive actions require explicit authority because a false positive can affect a user, device, or workload.",
+      "content": [
+        "Explain the cause-and-effect relationship, then compare with the source-linked procedure."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-automation-authority",
+            "dimension": "comprehension",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "evidence-and-boundary",
+            "description": "Uses the cited procedure, names evidence or configuration details, and preserves the authority/limitation boundary.",
+            "weight": 1,
+            "expected": "In Microsoft Sentinel, automation rules can add tags, change status, assign owners, or trigger playbooks when incident conditions match; playbook actions that change systems require approved permissions, scope, and a safe failure path."
+          }
+        ]
+      }
+    },
+    {
+      "id": "procedure-consolidation-sentinel-automation-authority-0",
+      "conceptIds": [
+        "sentinel-automation-authority"
+      ],
+      "architecture": "consolidation",
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-AUTOMATION",
+          "locator": "automate-responses-with-playbooks#automation-rules-and-playbooks"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "open_response",
+      "prompt": "What is the operational difference between an automation rule and a playbook, and what boundary applies to containment?",
+      "content": [
+        "Answer from memory. Expected criteria remain hidden until you answer or reveal them."
+      ],
+      "estimatedSeconds": 60,
+      "effort": 2,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-automation-authority",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "evidence-and-boundary",
+            "description": "Uses the cited procedure, names evidence or configuration details, and preserves the authority/limitation boundary.",
+            "weight": 1,
+            "expected": "In Microsoft Sentinel, automation rules can add tags, change status, assign owners, or trigger playbooks when incident conditions match; playbook actions that change systems require approved permissions, scope, and a safe failure path."
+          }
+        ]
+      }
+    },
+    {
+      "id": "procedure-application-sentinel-automation-authority-0",
+      "conceptIds": [
+        "sentinel-automation-authority"
+      ],
+      "architecture": "application",
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-AUTOMATION",
+          "locator": "automate-responses-with-playbooks#automation-rules-and-playbooks"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "open_response",
+      "prompt": "A phishing incident should be tagged and assigned automatically, but account disablement needs approval. Which steps can be automated and what control should gate the disruptive action?",
+      "content": [
+        "Use only synthetic evidence. State the decision, supporting evidence, and one boundary."
+      ],
+      "estimatedSeconds": 150,
+      "effort": 3,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-automation-authority",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "evidence-and-boundary",
+            "description": "Uses the cited procedure, names evidence or configuration details, and preserves the authority/limitation boundary.",
+            "weight": 1,
+            "expected": "In Microsoft Sentinel, automation rules can add tags, change status, assign owners, or trigger playbooks when incident conditions match; playbook actions that change systems require approved permissions, scope, and a safe failure path."
+          }
+        ]
+      }
+    },
+    {
+      "id": "procedure-creation-sentinel-automation-authority-0",
+      "conceptIds": [
+        "sentinel-automation-authority"
+      ],
+      "architecture": "creation",
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-AUTOMATION",
+          "locator": "automate-responses-with-playbooks#automation-rules-and-playbooks"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "design_challenge",
+      "prompt": "Design an automation flow with incident condition, low-risk enrichment/routing, approval gate, action audit trail, failure behavior, and review date.",
+      "content": [
+        "Build a synthetic artifact; include evidence, authority, owner, and review boundary."
+      ],
+      "estimatedSeconds": 240,
+      "effort": 4,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-automation-authority",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "evidence-and-boundary",
+            "description": "Uses the cited procedure, names evidence or configuration details, and preserves the authority/limitation boundary.",
+            "weight": 1,
+            "expected": "In Microsoft Sentinel, automation rules can add tags, change status, assign owners, or trigger playbooks when incident conditions match; playbook actions that change systems require approved permissions, scope, and a safe failure path."
+          }
+        ]
+      }
+    },
+    {
+      "id": "procedure-acquisition-kql-filter-project-summarize-0",
+      "conceptIds": [
+        "kql-filter-project-summarize"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-KQL",
+          "locator": "write-queries#where-project-and-summarize"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Procedure micro-fact 1/3",
+      "content": [
+        "KQL where filters rows before later operators."
+      ],
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "procedure-acquisition-kql-filter-project-summarize-1",
+      "conceptIds": [
+        "kql-filter-project-summarize"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-KQL",
+          "locator": "write-queries#where-project-and-summarize"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Procedure micro-fact 2/3",
+      "content": [
+        "KQL project controls the columns returned to the analyst."
+      ],
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "procedure-acquisition-kql-filter-project-summarize-2",
+      "conceptIds": [
+        "kql-filter-project-summarize"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-KQL",
+          "locator": "write-queries#where-project-and-summarize"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Procedure micro-fact 3/3",
+      "content": [
+        "KQL summarize aggregates rows and must name the grouping expressions that preserve investigation context."
+      ],
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "procedure-comprehension-kql-filter-project-summarize-0",
+      "conceptIds": [
+        "kql-filter-project-summarize"
+      ],
+      "architecture": "comprehension",
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-KQL",
+          "locator": "write-queries#where-project-and-summarize"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "explanation",
+      "prompt": "Filtering early reduces irrelevant data; projecting late enough to retain investigation keys prevents an aggregate from becoming an untraceable number.",
+      "content": [
+        "Explain the cause-and-effect relationship, then compare with the source-linked procedure."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "kql-filter-project-summarize",
+            "dimension": "comprehension",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "evidence-and-boundary",
+            "description": "Uses the cited procedure, names evidence or configuration details, and preserves the authority/limitation boundary.",
+            "weight": 1,
+            "expected": "In KQL, where narrows rows, project selects or renames output columns, and summarize aggregates rows by specified expressions; apply time and high-selectivity filters before aggregation, then project only the fields needed to interpret results."
+          }
+        ]
+      }
+    },
+    {
+      "id": "procedure-consolidation-kql-filter-project-summarize-0",
+      "conceptIds": [
+        "kql-filter-project-summarize"
+      ],
+      "architecture": "consolidation",
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-KQL",
+          "locator": "write-queries#where-project-and-summarize"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "open_response",
+      "prompt": "For a sign-in hunt, what do where, project, and summarize each contribute?",
+      "content": [
+        "Answer from memory. Expected criteria remain hidden until you answer or reveal them."
+      ],
+      "estimatedSeconds": 60,
+      "effort": 2,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "kql-filter-project-summarize",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "evidence-and-boundary",
+            "description": "Uses the cited procedure, names evidence or configuration details, and preserves the authority/limitation boundary.",
+            "weight": 1,
+            "expected": "In KQL, where narrows rows, project selects or renames output columns, and summarize aggregates rows by specified expressions; apply time and high-selectivity filters before aggregation, then project only the fields needed to interpret results."
+          }
+        ]
+      }
+    },
+    {
+      "id": "procedure-application-kql-filter-project-summarize-0",
+      "conceptIds": [
+        "kql-filter-project-summarize"
+      ],
+      "architecture": "application",
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-KQL",
+          "locator": "write-queries#where-project-and-summarize"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "open_response",
+      "prompt": "You need failed sign-ins by account and country for the last day, with a count and enough fields to pivot. What operator order and grouping keys preserve the evidence trail?",
+      "content": [
+        "Use only synthetic evidence. State the decision, supporting evidence, and one boundary."
+      ],
+      "estimatedSeconds": 150,
+      "effort": 3,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "kql-filter-project-summarize",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "evidence-and-boundary",
+            "description": "Uses the cited procedure, names evidence or configuration details, and preserves the authority/limitation boundary.",
+            "weight": 1,
+            "expected": "In KQL, where narrows rows, project selects or renames output columns, and summarize aggregates rows by specified expressions; apply time and high-selectivity filters before aggregation, then project only the fields needed to interpret results."
+          }
+        ]
+      }
+    },
+    {
+      "id": "procedure-creation-kql-filter-project-summarize-0",
+      "conceptIds": [
+        "kql-filter-project-summarize"
+      ],
+      "architecture": "creation",
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-KQL",
+          "locator": "write-queries#where-project-and-summarize"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "design_challenge",
+      "prompt": "Draft a KQL hunt skeleton with an explicit time filter, relevant status filter, summarize grouping keys, projected pivot fields, and one stated limitation.",
+      "content": [
+        "Build a synthetic artifact; include evidence, authority, owner, and review boundary."
+      ],
+      "estimatedSeconds": 240,
+      "effort": 4,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "kql-filter-project-summarize",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "evidence-and-boundary",
+            "description": "Uses the cited procedure, names evidence or configuration details, and preserves the authority/limitation boundary.",
+            "weight": 1,
+            "expected": "In KQL, where narrows rows, project selects or renames output columns, and summarize aggregates rows by specified expressions; apply time and high-selectivity filters before aggregation, then project only the fields needed to interpret results."
+          }
+        ]
+      }
+    },
+    {
+      "id": "procedure-acquisition-xdr-incident-scope-entities-0",
+      "conceptIds": [
+        "xdr-incident-scope-entities"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-XDR-INCIDENTS",
+          "locator": "m365d-incidents-overview#investigate-an-incident"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Procedure micro-fact 1/3",
+      "content": [
+        "A Defender XDR incident groups related alerts and entities for investigation."
+      ],
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "procedure-acquisition-xdr-incident-scope-entities-1",
+      "conceptIds": [
+        "xdr-incident-scope-entities"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-XDR-INCIDENTS",
+          "locator": "m365d-incidents-overview#investigate-an-incident"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Procedure micro-fact 2/3",
+      "content": [
+        "Grouped alerts are leads, not automatic proof of one causal chain."
+      ],
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "procedure-acquisition-xdr-incident-scope-entities-2",
+      "conceptIds": [
+        "xdr-incident-scope-entities"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-XDR-INCIDENTS",
+          "locator": "m365d-incidents-overview#investigate-an-incident"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Procedure micro-fact 3/3",
+      "content": [
+        "Scope the affected identities, devices, mailboxes, and timeline before response."
+      ],
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "procedure-comprehension-xdr-incident-scope-entities-0",
+      "conceptIds": [
+        "xdr-incident-scope-entities"
+      ],
+      "architecture": "comprehension",
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-XDR-INCIDENTS",
+          "locator": "m365d-incidents-overview#investigate-an-incident"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "explanation",
+      "prompt": "Cross-product grouping accelerates pivots, but different alerts can reflect separate activity; entity and timeline review tests whether the proposed story fits the evidence.",
+      "content": [
+        "Explain the cause-and-effect relationship, then compare with the source-linked procedure."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "xdr-incident-scope-entities",
+            "dimension": "comprehension",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "evidence-and-boundary",
+            "description": "Uses the cited procedure, names evidence or configuration details, and preserves the authority/limitation boundary.",
+            "weight": 1,
+            "expected": "A Defender XDR incident can group related alerts and entities across products, but grouping is an investigation starting point: analysts must inspect alert evidence, affected identities/devices/mailboxes, timeline, and scope before concluding one causal story or taking response action."
+          }
+        ]
+      }
+    },
+    {
+      "id": "procedure-consolidation-xdr-incident-scope-entities-0",
+      "conceptIds": [
+        "xdr-incident-scope-entities"
+      ],
+      "architecture": "consolidation",
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-XDR-INCIDENTS",
+          "locator": "m365d-incidents-overview#investigate-an-incident"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "open_response",
+      "prompt": "What must be examined before a grouped XDR incident is treated as one confirmed attack path?",
+      "content": [
+        "Answer from memory. Expected criteria remain hidden until you answer or reveal them."
+      ],
+      "estimatedSeconds": 60,
+      "effort": 2,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "xdr-incident-scope-entities",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "evidence-and-boundary",
+            "description": "Uses the cited procedure, names evidence or configuration details, and preserves the authority/limitation boundary.",
+            "weight": 1,
+            "expected": "A Defender XDR incident can group related alerts and entities across products, but grouping is an investigation starting point: analysts must inspect alert evidence, affected identities/devices/mailboxes, timeline, and scope before concluding one causal story or taking response action."
+          }
+        ]
+      }
+    },
+    {
+      "id": "procedure-application-xdr-incident-scope-entities-0",
+      "conceptIds": [
+        "xdr-incident-scope-entities"
+      ],
+      "architecture": "application",
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-XDR-INCIDENTS",
+          "locator": "m365d-incidents-overview#investigate-an-incident"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "open_response",
+      "prompt": "An incident contains an email alert and a device alert for the same user but different times. How do you determine whether to contain one account, one device, both, or neither?",
+      "content": [
+        "Use only synthetic evidence. State the decision, supporting evidence, and one boundary."
+      ],
+      "estimatedSeconds": 150,
+      "effort": 3,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "xdr-incident-scope-entities",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "evidence-and-boundary",
+            "description": "Uses the cited procedure, names evidence or configuration details, and preserves the authority/limitation boundary.",
+            "weight": 1,
+            "expected": "A Defender XDR incident can group related alerts and entities across products, but grouping is an investigation starting point: analysts must inspect alert evidence, affected identities/devices/mailboxes, timeline, and scope before concluding one causal story or taking response action."
+          }
+        ]
+      }
+    },
+    {
+      "id": "procedure-creation-xdr-incident-scope-entities-0",
+      "conceptIds": [
+        "xdr-incident-scope-entities"
+      ],
+      "architecture": "creation",
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-XDR-INCIDENTS",
+          "locator": "m365d-incidents-overview#investigate-an-incident"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "design_challenge",
+      "prompt": "Create a concise incident-scope record listing alerts, entities, timeline evidence, competing explanations, authorized actions, and unresolved evidence.",
+      "content": [
+        "Build a synthetic artifact; include evidence, authority, owner, and review boundary."
+      ],
+      "estimatedSeconds": 240,
+      "effort": 4,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "xdr-incident-scope-entities",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "evidence-and-boundary",
+            "description": "Uses the cited procedure, names evidence or configuration details, and preserves the authority/limitation boundary.",
+            "weight": 1,
+            "expected": "A Defender XDR incident can group related alerts and entities across products, but grouping is an investigation starting point: analysts must inspect alert evidence, affected identities/devices/mailboxes, timeline, and scope before concluding one causal story or taking response action."
+          }
+        ]
+      }
     },
     {
       "id": "comprehension-ediscovery-scope-1",
@@ -27710,6 +29149,222 @@
       "feedback": ""
     },
     {
+      "id": "glance-sentinel-connector-acceptance-1",
+      "conceptIds": [
+        "sentinel-connector-acceptance"
+      ],
+      "architecture": "acquisition",
+      "format": "glance",
+      "prompt": "Official-source procedure depth · 1/2",
+      "content": [
+        "Treat a Sentinel connector as accepted only after its expected table contains recent, queryable events from the intended source"
+      ],
+      "options": [],
+      "estimatedSeconds": 2,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-CONNECTORS",
+          "locator": "connect-data-sources#validate-data-collection"
+        }
+      ],
+      "provenance": "source_grounded",
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "glance-sentinel-connector-acceptance-2",
+      "conceptIds": [
+        "sentinel-connector-acceptance"
+      ],
+      "architecture": "acquisition",
+      "format": "glance",
+      "prompt": "Official-source procedure depth · 2/2",
+      "content": [
+        "a connector page showing enabled status alone does not prove usable telemetry."
+      ],
+      "options": [],
+      "estimatedSeconds": 2,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-CONNECTORS",
+          "locator": "connect-data-sources#validate-data-collection"
+        }
+      ],
+      "provenance": "source_grounded",
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "glance-sentinel-scheduled-rule-window-1",
+      "conceptIds": [
+        "sentinel-scheduled-rule-window"
+      ],
+      "architecture": "acquisition",
+      "format": "glance",
+      "prompt": "Official-source procedure depth · 1/2",
+      "content": [
+        "A scheduled Sentinel analytics rule evaluates a query on its configured frequency over a configured lookup period"
+      ],
+      "options": [],
+      "estimatedSeconds": 2,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-ANALYTICS",
+          "locator": "detect-threats-built-in#configure-scheduled-analytics-rules"
+        }
+      ],
+      "provenance": "source_grounded",
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "glance-sentinel-scheduled-rule-window-2",
+      "conceptIds": [
+        "sentinel-scheduled-rule-window"
+      ],
+      "architecture": "acquisition",
+      "format": "glance",
+      "prompt": "Official-source procedure depth · 2/2",
+      "content": [
+        "query time bounds, evaluation frequency, suppression, and incident grouping must be reviewed together to avoid blind spots or duplicate incidents."
+      ],
+      "options": [],
+      "estimatedSeconds": 2,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-ANALYTICS",
+          "locator": "detect-threats-built-in#configure-scheduled-analytics-rules"
+        }
+      ],
+      "provenance": "source_grounded",
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "glance-sentinel-automation-authority-1",
+      "conceptIds": [
+        "sentinel-automation-authority"
+      ],
+      "architecture": "acquisition",
+      "format": "glance",
+      "prompt": "Official-source procedure depth · 1/2",
+      "content": [
+        "In Microsoft Sentinel, automation rules can add tags, change status, assign owners, or trigger playbooks when incident conditions match"
+      ],
+      "options": [],
+      "estimatedSeconds": 2,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-AUTOMATION",
+          "locator": "automate-responses-with-playbooks#automation-rules-and-playbooks"
+        }
+      ],
+      "provenance": "source_grounded",
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "glance-sentinel-automation-authority-2",
+      "conceptIds": [
+        "sentinel-automation-authority"
+      ],
+      "architecture": "acquisition",
+      "format": "glance",
+      "prompt": "Official-source procedure depth · 2/2",
+      "content": [
+        "playbook actions that change systems require approved permissions, scope, and a safe failure path."
+      ],
+      "options": [],
+      "estimatedSeconds": 2,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-AUTOMATION",
+          "locator": "automate-responses-with-playbooks#automation-rules-and-playbooks"
+        }
+      ],
+      "provenance": "source_grounded",
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "glance-kql-filter-project-summarize-1",
+      "conceptIds": [
+        "kql-filter-project-summarize"
+      ],
+      "architecture": "acquisition",
+      "format": "glance",
+      "prompt": "Official-source procedure depth · 1/2",
+      "content": [
+        "In KQL, where narrows rows, project selects or renames output columns, and summarize aggregates rows by specified expressions"
+      ],
+      "options": [],
+      "estimatedSeconds": 2,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-KQL",
+          "locator": "write-queries#where-project-and-summarize"
+        }
+      ],
+      "provenance": "source_grounded",
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "glance-kql-filter-project-summarize-2",
+      "conceptIds": [
+        "kql-filter-project-summarize"
+      ],
+      "architecture": "acquisition",
+      "format": "glance",
+      "prompt": "Official-source procedure depth · 2/2",
+      "content": [
+        "apply time and high-selectivity filters before aggregation, then project only the fields needed to interpret results."
+      ],
+      "options": [],
+      "estimatedSeconds": 2,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-KQL",
+          "locator": "write-queries#where-project-and-summarize"
+        }
+      ],
+      "provenance": "source_grounded",
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "glance-xdr-incident-scope-entities-1",
+      "conceptIds": [
+        "xdr-incident-scope-entities"
+      ],
+      "architecture": "acquisition",
+      "format": "glance",
+      "prompt": "Official-source procedure depth · 1/1",
+      "content": [
+        "A Defender XDR incident can group related alerts and entities across products, but grouping is an investigation starting point: analysts must inspect alert evidence, affected identities/devices/mailboxes, timeline, and scope before concluding one causal story or taking response action."
+      ],
+      "options": [],
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-XDR-INCIDENTS",
+          "locator": "m365d-incidents-overview#investigate-an-incident"
+        }
+      ],
+      "provenance": "source_grounded",
+      "assessment": null,
+      "feedback": ""
+    },
+    {
       "id": "glance-ediscovery-scope-1",
       "conceptIds": [
         "ediscovery-scope"
@@ -40648,6 +42303,886 @@
             "description": "Names the source-grounded fact and preserves its decision or evidence boundary.",
             "weight": 1,
             "expected": "Purview Audit searches require appropriate roles and a deliberately bounded time, workload, user, operation, and record-type scope; audit-record availability and retention limits affect conclusions."
+          }
+        ]
+      },
+      "feedback": "This is a concise scaffold. Reveal the source-linked criteria to compare your response; self-review is not verified mastery."
+    },
+    {
+      "id": "quick-comprehension-sentinel-connector-acceptance",
+      "conceptIds": [
+        "sentinel-connector-acceptance"
+      ],
+      "architecture": "comprehension",
+      "format": "explanation",
+      "prompt": "In one sentence, explain this distinction: Treat a Sentinel connector as accepted only after its expected table contains recent, queryable events from the intended source; a connector page showing enabled status alone does not prove usable telemetry.",
+      "content": [
+        "Name the capability, its purpose, and one limit."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-CONNECTORS",
+          "locator": "connect-data-sources#validate-data-collection"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-connector-acceptance",
+            "dimension": "comprehension",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-brief",
+            "description": "Names the source-grounded fact and preserves its decision or evidence boundary.",
+            "weight": 1,
+            "expected": "Treat a Sentinel connector as accepted only after its expected table contains recent, queryable events from the intended source; a connector page showing enabled status alone does not prove usable telemetry."
+          }
+        ]
+      },
+      "feedback": "This is a concise scaffold. Reveal the source-linked criteria to compare your response; self-review is not verified mastery."
+    },
+    {
+      "id": "quick-consolidation-sentinel-connector-acceptance",
+      "conceptIds": [
+        "sentinel-connector-acceptance"
+      ],
+      "architecture": "consolidation",
+      "format": "open_response",
+      "prompt": "From memory, state the key fact about sentinel connector acceptance.",
+      "content": [
+        "Then reveal the cited criteria to self-review."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-CONNECTORS",
+          "locator": "connect-data-sources#validate-data-collection"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-connector-acceptance",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-brief",
+            "description": "Names the source-grounded fact and preserves its decision or evidence boundary.",
+            "weight": 1,
+            "expected": "Treat a Sentinel connector as accepted only after its expected table contains recent, queryable events from the intended source; a connector page showing enabled status alone does not prove usable telemetry."
+          }
+        ]
+      },
+      "feedback": "This is a concise scaffold. Reveal the source-linked criteria to compare your response; self-review is not verified mastery."
+    },
+    {
+      "id": "quick-application-sentinel-connector-acceptance",
+      "conceptIds": [
+        "sentinel-connector-acceptance"
+      ],
+      "architecture": "application",
+      "format": "open_response",
+      "prompt": "Synthetic alert: which source-grounded fact about sentinel connector acceptance should constrain your next decision?",
+      "content": [
+        "State one evidence check before an authorized action."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-CONNECTORS",
+          "locator": "connect-data-sources#validate-data-collection"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-connector-acceptance",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-brief",
+            "description": "Names the source-grounded fact and preserves its decision or evidence boundary.",
+            "weight": 1,
+            "expected": "Treat a Sentinel connector as accepted only after its expected table contains recent, queryable events from the intended source; a connector page showing enabled status alone does not prove usable telemetry."
+          }
+        ]
+      },
+      "feedback": "This is a concise scaffold. Reveal the source-linked criteria to compare your response; self-review is not verified mastery."
+    },
+    {
+      "id": "quick-creation-sentinel-connector-acceptance",
+      "conceptIds": [
+        "sentinel-connector-acceptance"
+      ],
+      "architecture": "creation",
+      "format": "design_challenge",
+      "prompt": "Draft one reviewable line for a runbook that uses sentinel connector acceptance.",
+      "content": [
+        "Include the fact, an evidence source, and a boundary."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-CONNECTORS",
+          "locator": "connect-data-sources#validate-data-collection"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-connector-acceptance",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-brief",
+            "description": "Names the source-grounded fact and preserves its decision or evidence boundary.",
+            "weight": 1,
+            "expected": "Treat a Sentinel connector as accepted only after its expected table contains recent, queryable events from the intended source; a connector page showing enabled status alone does not prove usable telemetry."
+          }
+        ]
+      },
+      "feedback": "This is a concise scaffold. Reveal the source-linked criteria to compare your response; self-review is not verified mastery."
+    },
+    {
+      "id": "quick-comprehension-sentinel-scheduled-rule-window",
+      "conceptIds": [
+        "sentinel-scheduled-rule-window"
+      ],
+      "architecture": "comprehension",
+      "format": "explanation",
+      "prompt": "In one sentence, explain this distinction: A scheduled Sentinel analytics rule evaluates a query on its configured frequency over a configured lookup period; query time bounds, evaluation frequency, suppression, and incident grouping must be reviewed together to avoid blind spots or duplicate incidents.",
+      "content": [
+        "Name the capability, its purpose, and one limit."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-ANALYTICS",
+          "locator": "detect-threats-built-in#configure-scheduled-analytics-rules"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-scheduled-rule-window",
+            "dimension": "comprehension",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-brief",
+            "description": "Names the source-grounded fact and preserves its decision or evidence boundary.",
+            "weight": 1,
+            "expected": "A scheduled Sentinel analytics rule evaluates a query on its configured frequency over a configured lookup period; query time bounds, evaluation frequency, suppression, and incident grouping must be reviewed together to avoid blind spots or duplicate incidents."
+          }
+        ]
+      },
+      "feedback": "This is a concise scaffold. Reveal the source-linked criteria to compare your response; self-review is not verified mastery."
+    },
+    {
+      "id": "quick-consolidation-sentinel-scheduled-rule-window",
+      "conceptIds": [
+        "sentinel-scheduled-rule-window"
+      ],
+      "architecture": "consolidation",
+      "format": "open_response",
+      "prompt": "From memory, state the key fact about sentinel scheduled rule window.",
+      "content": [
+        "Then reveal the cited criteria to self-review."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-ANALYTICS",
+          "locator": "detect-threats-built-in#configure-scheduled-analytics-rules"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-scheduled-rule-window",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-brief",
+            "description": "Names the source-grounded fact and preserves its decision or evidence boundary.",
+            "weight": 1,
+            "expected": "A scheduled Sentinel analytics rule evaluates a query on its configured frequency over a configured lookup period; query time bounds, evaluation frequency, suppression, and incident grouping must be reviewed together to avoid blind spots or duplicate incidents."
+          }
+        ]
+      },
+      "feedback": "This is a concise scaffold. Reveal the source-linked criteria to compare your response; self-review is not verified mastery."
+    },
+    {
+      "id": "quick-application-sentinel-scheduled-rule-window",
+      "conceptIds": [
+        "sentinel-scheduled-rule-window"
+      ],
+      "architecture": "application",
+      "format": "open_response",
+      "prompt": "Synthetic alert: which source-grounded fact about sentinel scheduled rule window should constrain your next decision?",
+      "content": [
+        "State one evidence check before an authorized action."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-ANALYTICS",
+          "locator": "detect-threats-built-in#configure-scheduled-analytics-rules"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-scheduled-rule-window",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-brief",
+            "description": "Names the source-grounded fact and preserves its decision or evidence boundary.",
+            "weight": 1,
+            "expected": "A scheduled Sentinel analytics rule evaluates a query on its configured frequency over a configured lookup period; query time bounds, evaluation frequency, suppression, and incident grouping must be reviewed together to avoid blind spots or duplicate incidents."
+          }
+        ]
+      },
+      "feedback": "This is a concise scaffold. Reveal the source-linked criteria to compare your response; self-review is not verified mastery."
+    },
+    {
+      "id": "quick-creation-sentinel-scheduled-rule-window",
+      "conceptIds": [
+        "sentinel-scheduled-rule-window"
+      ],
+      "architecture": "creation",
+      "format": "design_challenge",
+      "prompt": "Draft one reviewable line for a runbook that uses sentinel scheduled rule window.",
+      "content": [
+        "Include the fact, an evidence source, and a boundary."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-ANALYTICS",
+          "locator": "detect-threats-built-in#configure-scheduled-analytics-rules"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-scheduled-rule-window",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-brief",
+            "description": "Names the source-grounded fact and preserves its decision or evidence boundary.",
+            "weight": 1,
+            "expected": "A scheduled Sentinel analytics rule evaluates a query on its configured frequency over a configured lookup period; query time bounds, evaluation frequency, suppression, and incident grouping must be reviewed together to avoid blind spots or duplicate incidents."
+          }
+        ]
+      },
+      "feedback": "This is a concise scaffold. Reveal the source-linked criteria to compare your response; self-review is not verified mastery."
+    },
+    {
+      "id": "quick-comprehension-sentinel-automation-authority",
+      "conceptIds": [
+        "sentinel-automation-authority"
+      ],
+      "architecture": "comprehension",
+      "format": "explanation",
+      "prompt": "In one sentence, explain this distinction: In Microsoft Sentinel, automation rules can add tags, change status, assign owners, or trigger playbooks when incident conditions match; playbook actions that change systems require approved permissions, scope, and a safe failure path.",
+      "content": [
+        "Name the capability, its purpose, and one limit."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-AUTOMATION",
+          "locator": "automate-responses-with-playbooks#automation-rules-and-playbooks"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-automation-authority",
+            "dimension": "comprehension",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-brief",
+            "description": "Names the source-grounded fact and preserves its decision or evidence boundary.",
+            "weight": 1,
+            "expected": "In Microsoft Sentinel, automation rules can add tags, change status, assign owners, or trigger playbooks when incident conditions match; playbook actions that change systems require approved permissions, scope, and a safe failure path."
+          }
+        ]
+      },
+      "feedback": "This is a concise scaffold. Reveal the source-linked criteria to compare your response; self-review is not verified mastery."
+    },
+    {
+      "id": "quick-consolidation-sentinel-automation-authority",
+      "conceptIds": [
+        "sentinel-automation-authority"
+      ],
+      "architecture": "consolidation",
+      "format": "open_response",
+      "prompt": "From memory, state the key fact about sentinel automation authority.",
+      "content": [
+        "Then reveal the cited criteria to self-review."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-AUTOMATION",
+          "locator": "automate-responses-with-playbooks#automation-rules-and-playbooks"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-automation-authority",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-brief",
+            "description": "Names the source-grounded fact and preserves its decision or evidence boundary.",
+            "weight": 1,
+            "expected": "In Microsoft Sentinel, automation rules can add tags, change status, assign owners, or trigger playbooks when incident conditions match; playbook actions that change systems require approved permissions, scope, and a safe failure path."
+          }
+        ]
+      },
+      "feedback": "This is a concise scaffold. Reveal the source-linked criteria to compare your response; self-review is not verified mastery."
+    },
+    {
+      "id": "quick-application-sentinel-automation-authority",
+      "conceptIds": [
+        "sentinel-automation-authority"
+      ],
+      "architecture": "application",
+      "format": "open_response",
+      "prompt": "Synthetic alert: which source-grounded fact about sentinel automation authority should constrain your next decision?",
+      "content": [
+        "State one evidence check before an authorized action."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-AUTOMATION",
+          "locator": "automate-responses-with-playbooks#automation-rules-and-playbooks"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-automation-authority",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-brief",
+            "description": "Names the source-grounded fact and preserves its decision or evidence boundary.",
+            "weight": 1,
+            "expected": "In Microsoft Sentinel, automation rules can add tags, change status, assign owners, or trigger playbooks when incident conditions match; playbook actions that change systems require approved permissions, scope, and a safe failure path."
+          }
+        ]
+      },
+      "feedback": "This is a concise scaffold. Reveal the source-linked criteria to compare your response; self-review is not verified mastery."
+    },
+    {
+      "id": "quick-creation-sentinel-automation-authority",
+      "conceptIds": [
+        "sentinel-automation-authority"
+      ],
+      "architecture": "creation",
+      "format": "design_challenge",
+      "prompt": "Draft one reviewable line for a runbook that uses sentinel automation authority.",
+      "content": [
+        "Include the fact, an evidence source, and a boundary."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-AUTOMATION",
+          "locator": "automate-responses-with-playbooks#automation-rules-and-playbooks"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-automation-authority",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-brief",
+            "description": "Names the source-grounded fact and preserves its decision or evidence boundary.",
+            "weight": 1,
+            "expected": "In Microsoft Sentinel, automation rules can add tags, change status, assign owners, or trigger playbooks when incident conditions match; playbook actions that change systems require approved permissions, scope, and a safe failure path."
+          }
+        ]
+      },
+      "feedback": "This is a concise scaffold. Reveal the source-linked criteria to compare your response; self-review is not verified mastery."
+    },
+    {
+      "id": "quick-comprehension-kql-filter-project-summarize",
+      "conceptIds": [
+        "kql-filter-project-summarize"
+      ],
+      "architecture": "comprehension",
+      "format": "explanation",
+      "prompt": "In one sentence, explain this distinction: In KQL, where narrows rows, project selects or renames output columns, and summarize aggregates rows by specified expressions; apply time and high-selectivity filters before aggregation, then project only the fields needed to interpret results.",
+      "content": [
+        "Name the capability, its purpose, and one limit."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-KQL",
+          "locator": "write-queries#where-project-and-summarize"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "kql-filter-project-summarize",
+            "dimension": "comprehension",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-brief",
+            "description": "Names the source-grounded fact and preserves its decision or evidence boundary.",
+            "weight": 1,
+            "expected": "In KQL, where narrows rows, project selects or renames output columns, and summarize aggregates rows by specified expressions; apply time and high-selectivity filters before aggregation, then project only the fields needed to interpret results."
+          }
+        ]
+      },
+      "feedback": "This is a concise scaffold. Reveal the source-linked criteria to compare your response; self-review is not verified mastery."
+    },
+    {
+      "id": "quick-consolidation-kql-filter-project-summarize",
+      "conceptIds": [
+        "kql-filter-project-summarize"
+      ],
+      "architecture": "consolidation",
+      "format": "open_response",
+      "prompt": "From memory, state the key fact about kql filter project summarize.",
+      "content": [
+        "Then reveal the cited criteria to self-review."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-KQL",
+          "locator": "write-queries#where-project-and-summarize"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "kql-filter-project-summarize",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-brief",
+            "description": "Names the source-grounded fact and preserves its decision or evidence boundary.",
+            "weight": 1,
+            "expected": "In KQL, where narrows rows, project selects or renames output columns, and summarize aggregates rows by specified expressions; apply time and high-selectivity filters before aggregation, then project only the fields needed to interpret results."
+          }
+        ]
+      },
+      "feedback": "This is a concise scaffold. Reveal the source-linked criteria to compare your response; self-review is not verified mastery."
+    },
+    {
+      "id": "quick-application-kql-filter-project-summarize",
+      "conceptIds": [
+        "kql-filter-project-summarize"
+      ],
+      "architecture": "application",
+      "format": "open_response",
+      "prompt": "Synthetic alert: which source-grounded fact about kql filter project summarize should constrain your next decision?",
+      "content": [
+        "State one evidence check before an authorized action."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-KQL",
+          "locator": "write-queries#where-project-and-summarize"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "kql-filter-project-summarize",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-brief",
+            "description": "Names the source-grounded fact and preserves its decision or evidence boundary.",
+            "weight": 1,
+            "expected": "In KQL, where narrows rows, project selects or renames output columns, and summarize aggregates rows by specified expressions; apply time and high-selectivity filters before aggregation, then project only the fields needed to interpret results."
+          }
+        ]
+      },
+      "feedback": "This is a concise scaffold. Reveal the source-linked criteria to compare your response; self-review is not verified mastery."
+    },
+    {
+      "id": "quick-creation-kql-filter-project-summarize",
+      "conceptIds": [
+        "kql-filter-project-summarize"
+      ],
+      "architecture": "creation",
+      "format": "design_challenge",
+      "prompt": "Draft one reviewable line for a runbook that uses kql filter project summarize.",
+      "content": [
+        "Include the fact, an evidence source, and a boundary."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-KQL",
+          "locator": "write-queries#where-project-and-summarize"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "kql-filter-project-summarize",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-brief",
+            "description": "Names the source-grounded fact and preserves its decision or evidence boundary.",
+            "weight": 1,
+            "expected": "In KQL, where narrows rows, project selects or renames output columns, and summarize aggregates rows by specified expressions; apply time and high-selectivity filters before aggregation, then project only the fields needed to interpret results."
+          }
+        ]
+      },
+      "feedback": "This is a concise scaffold. Reveal the source-linked criteria to compare your response; self-review is not verified mastery."
+    },
+    {
+      "id": "quick-comprehension-xdr-incident-scope-entities",
+      "conceptIds": [
+        "xdr-incident-scope-entities"
+      ],
+      "architecture": "comprehension",
+      "format": "explanation",
+      "prompt": "In one sentence, explain this distinction: A Defender XDR incident can group related alerts and entities across products, but grouping is an investigation starting point: analysts must inspect alert evidence, affected identities/devices/mailboxes, timeline, and scope before concluding one causal story or taking response action.",
+      "content": [
+        "Name the capability, its purpose, and one limit."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-XDR-INCIDENTS",
+          "locator": "m365d-incidents-overview#investigate-an-incident"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "xdr-incident-scope-entities",
+            "dimension": "comprehension",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-brief",
+            "description": "Names the source-grounded fact and preserves its decision or evidence boundary.",
+            "weight": 1,
+            "expected": "A Defender XDR incident can group related alerts and entities across products, but grouping is an investigation starting point: analysts must inspect alert evidence, affected identities/devices/mailboxes, timeline, and scope before concluding one causal story or taking response action."
+          }
+        ]
+      },
+      "feedback": "This is a concise scaffold. Reveal the source-linked criteria to compare your response; self-review is not verified mastery."
+    },
+    {
+      "id": "quick-consolidation-xdr-incident-scope-entities",
+      "conceptIds": [
+        "xdr-incident-scope-entities"
+      ],
+      "architecture": "consolidation",
+      "format": "open_response",
+      "prompt": "From memory, state the key fact about xdr incident scope entities.",
+      "content": [
+        "Then reveal the cited criteria to self-review."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-XDR-INCIDENTS",
+          "locator": "m365d-incidents-overview#investigate-an-incident"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "xdr-incident-scope-entities",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-brief",
+            "description": "Names the source-grounded fact and preserves its decision or evidence boundary.",
+            "weight": 1,
+            "expected": "A Defender XDR incident can group related alerts and entities across products, but grouping is an investigation starting point: analysts must inspect alert evidence, affected identities/devices/mailboxes, timeline, and scope before concluding one causal story or taking response action."
+          }
+        ]
+      },
+      "feedback": "This is a concise scaffold. Reveal the source-linked criteria to compare your response; self-review is not verified mastery."
+    },
+    {
+      "id": "quick-application-xdr-incident-scope-entities",
+      "conceptIds": [
+        "xdr-incident-scope-entities"
+      ],
+      "architecture": "application",
+      "format": "open_response",
+      "prompt": "Synthetic alert: which source-grounded fact about xdr incident scope entities should constrain your next decision?",
+      "content": [
+        "State one evidence check before an authorized action."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-XDR-INCIDENTS",
+          "locator": "m365d-incidents-overview#investigate-an-incident"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "xdr-incident-scope-entities",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-brief",
+            "description": "Names the source-grounded fact and preserves its decision or evidence boundary.",
+            "weight": 1,
+            "expected": "A Defender XDR incident can group related alerts and entities across products, but grouping is an investigation starting point: analysts must inspect alert evidence, affected identities/devices/mailboxes, timeline, and scope before concluding one causal story or taking response action."
+          }
+        ]
+      },
+      "feedback": "This is a concise scaffold. Reveal the source-linked criteria to compare your response; self-review is not verified mastery."
+    },
+    {
+      "id": "quick-creation-xdr-incident-scope-entities",
+      "conceptIds": [
+        "xdr-incident-scope-entities"
+      ],
+      "architecture": "creation",
+      "format": "design_challenge",
+      "prompt": "Draft one reviewable line for a runbook that uses xdr incident scope entities.",
+      "content": [
+        "Include the fact, an evidence source, and a boundary."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-XDR-INCIDENTS",
+          "locator": "m365d-incidents-overview#investigate-an-incident"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "xdr-incident-scope-entities",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-brief",
+            "description": "Names the source-grounded fact and preserves its decision or evidence boundary.",
+            "weight": 1,
+            "expected": "A Defender XDR incident can group related alerts and entities across products, but grouping is an investigation starting point: analysts must inspect alert evidence, affected identities/devices/mailboxes, timeline, and scope before concluding one causal story or taking response action."
           }
         ]
       },

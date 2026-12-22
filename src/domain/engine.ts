@@ -46,13 +46,28 @@ const reviewIntervalMs = (successfulAttempts: number) => {
   return 7 * 24 * 60 * 60 * 1000;
 };
 
+const REVIEW_FAILURE_COOLDOWN_MS = 15 * 60 * 1000;
+type ReviewStatus = 'not_due' | 'due' | 'cooldown';
+
+/** One source of truth for review eligibility. A failed or skipped review
+ * temporarily defers the same item; it never becomes retained or loops back
+ * immediately. */
+export function reviewStatusForActivity(state: LearnerState, activityId: string, now = new Date()): ReviewStatus {
+  const history = state.events.filter((event) => current(event) && event.activityId === activityId);
+  const successes = history.filter((event) => event.credit === 1 && (event.type === 'demonstrated' || event.type === 'retained'));
+  const latestSuccess = successes.at(-1);
+  if (!latestSuccess) return 'not_due';
+  const latestAttempt = history.at(-1);
+  const isFailureOrSkip = latestAttempt && (latestAttempt.type === 'skipped' || ((latestAttempt.type === 'demonstrated' || latestAttempt.type === 'retained') && latestAttempt.credit === 0));
+  if (isFailureOrSkip && now.getTime() - new Date(latestAttempt.timestamp).getTime() < REVIEW_FAILURE_COOLDOWN_MS) return 'cooldown';
+  return now.getTime() - new Date(latestSuccess.timestamp).getTime() >= reviewIntervalMs(successes.length) ? 'due' : 'not_due';
+}
+
 export function dueReviewActivityIds(pkg: LearningPackage, state: LearnerState, now = new Date()): Set<string> {
   const due = new Set<string>();
   for (const activity of pkg.activities) {
     if (activity.assessment?.method !== 'objective') continue;
-    const successes = state.events.filter((event) => current(event) && event.activityId === activity.id && event.credit === 1 && (event.type === 'demonstrated' || event.type === 'retained'));
-    const latest = successes.at(-1);
-    if (latest && now.getTime() - new Date(latest.timestamp).getTime() >= reviewIntervalMs(successes.length)) due.add(activity.id);
+    if (reviewStatusForActivity(state, activity.id, now) === 'due') due.add(activity.id);
   }
   return due;
 }
@@ -129,33 +144,31 @@ export function recordEvent(state: LearnerState, event: LearningEvent): LearnerS
 
 /** A correct objective response becomes retained evidence only after a day. */
 export function isRetainedAttempt(state: LearnerState, activityId: string, now = new Date()): boolean {
-  const prior = [...state.events].reverse().find((event) => current(event) && event.activityId === activityId && (event.type === 'demonstrated' || event.type === 'retained') && event.credit === 1);
-  return Boolean(prior && now.getTime() - new Date(prior.timestamp).getTime() >= 24 * 60 * 60 * 1000);
+  return reviewStatusForActivity(state, activityId, now) === 'due';
 }
 
-export function radar(pkg: LearningPackage, state: LearnerState) {
+export function evidenceProgress(pkg: LearningPackage, state: LearnerState) {
   return (Object.entries(DIMENSION_FOR_ARCHITECTURE) as [Architecture, string][]).map(([architecture, dimension]) => {
     const applicable = pkg.concepts.filter((concept) => concept.applicableModes.includes(architecture));
     const scoredFor = (conceptId: string) => [...state.events].reverse().find((event) => current(event) && (event.type === 'demonstrated' || event.type === 'retained') && event.dimension === dimension && event.conceptIds.includes(conceptId));
     const assessed = applicable.filter((concept) => Boolean(scoredFor(concept.id)));
     const weightedCredit = applicable.reduce((sum, concept) => sum + concept.weight * (scoredFor(concept.id)?.credit || 0), 0);
     const total = applicable.reduce((sum, concept) => sum + concept.weight, 0);
-    return { architecture, dimension, verifiedCoverage: total ? Math.round(100 * weightedCredit / total) : null, assessedCoverage: total ? Math.round(100 * assessed.reduce((sum, concept) => sum + concept.weight, 0) / total) : null, assessedCount: assessed.length, totalCount: applicable.length };
+    const exposed = applicable.filter((concept) => state.events.some((event) => current(event) && event.architecture === architecture && event.conceptIds.includes(concept.id) && learningEvent(event)));
+    const confident = applicable.filter((concept) => state.events.some((event) => current(event) && event.architecture === architecture && event.conceptIds.includes(concept.id) && event.type === 'declared' && (event.declaredLevel || 0) >= 3));
+    const retained = applicable.filter((concept) => (scoredFor(concept.id)?.type === 'retained') && scoredFor(concept.id)?.credit === 1);
+    const routeActivities = pkg.activities.filter((activity) => activity.architecture === architecture);
+    const completedUnits = routeActivities.filter((activity) => activityEncountered(state, activity.id));
+    const pct = (count: number) => total ? Math.round(100 * count / applicable.length) : 0;
+    return { architecture, dimension, verifiedCoverage: total ? Math.round(100 * weightedCredit / total) : null, assessedCoverage: total ? Math.round(100 * assessed.reduce((sum, concept) => sum + concept.weight, 0) / total) : null, assessedCount: assessed.length, totalCount: applicable.length,
+      exposure: pct(exposed.length), confidence: pct(confident.length), retained: pct(retained.length), unitExposure: routeActivities.length ? Math.round(100 * completedUnits.length / routeActivities.length) : 0, completedUnits: completedUnits.length, totalUnits: routeActivities.length };
   });
 }
 
+export const radar = evidenceProgress;
+
 export function personalRouteProgress(pkg: LearningPackage, state: LearnerState) {
-  return (Object.keys(DIMENSION_FOR_ARCHITECTURE) as Architecture[]).map((architecture) => {
-    const required = pkg.concepts.filter((concept) => concept.applicableModes.includes(architecture));
-    const conceptEvents = (conceptId: string, predicate: (event: LearningEvent) => boolean) => state.events.some((event) => current(event) && event.architecture === architecture && event.conceptIds.includes(conceptId) && predicate(event));
-    const pct = (predicate: (event: LearningEvent) => boolean) => required.length ? Math.round(required.filter((concept) => conceptEvents(concept.id, predicate)).length * 100 / required.length) : 0;
-    return { architecture, total: required.length,
-      exposure: pct((event) => event.type === 'exposure' || event.type === 'declared' || event.type === 'demonstrated' || event.type === 'retained'),
-      confidence: pct((event) => event.type === 'declared' && (event.declaredLevel || 0) >= 3),
-      verified: pct((event) => (event.type === 'demonstrated' || event.type === 'retained') && event.credit === 1),
-      retained: pct((event) => event.type === 'retained' && event.credit === 1),
-    };
-  });
+  return evidenceProgress(pkg, state).map((row) => ({ ...row, total: row.totalCount, verified: row.verifiedCoverage || 0 }));
 }
 
 export function coverageMatrix(pkg: LearningPackage) {
