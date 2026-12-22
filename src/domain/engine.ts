@@ -53,7 +53,12 @@ type ReviewStatus = 'not_due' | 'due' | 'cooldown';
  * temporarily defers the same item; it never becomes retained or loops back
  * immediately. */
 export function reviewStatusForActivity(state: LearnerState, activityId: string, now = new Date()): ReviewStatus {
-  const history = state.events.filter((event) => current(event) && event.activityId === activityId);
+  // Imported/offline events are not guaranteed to arrive in timestamp order.
+  // Sort before deriving either eligibility or retained credit so both use the
+  // same chronological schedule rather than append order.
+  const history = state.events
+    .filter((event) => current(event) && event.activityId === activityId)
+    .sort((left, right) => new Date(left.timestamp).getTime() - new Date(right.timestamp).getTime());
   const successes = history.filter((event) => event.credit === 1 && (event.type === 'demonstrated' || event.type === 'retained'));
   const latestSuccess = successes.at(-1);
   if (!latestSuccess) return 'not_due';
@@ -158,10 +163,16 @@ export function evidenceProgress(pkg: LearningPackage, state: LearnerState) {
     const confident = applicable.filter((concept) => state.events.some((event) => current(event) && event.architecture === architecture && event.conceptIds.includes(concept.id) && event.type === 'declared' && (event.declaredLevel || 0) >= 3));
     const retained = applicable.filter((concept) => (scoredFor(concept.id)?.type === 'retained') && scoredFor(concept.id)?.credit === 1);
     const routeActivities = pkg.activities.filter((activity) => activity.architecture === architecture);
-    const completedUnits = routeActivities.filter((activity) => activityEncountered(state, activity.id));
+    // Objective checks are optional validation opportunities. They contribute
+    // to assessed/verified evidence, but cannot make a self-directed route
+    // look incomplete after every instructional unit was encountered.
+    const requiredRouteActivities = routeActivities.filter((activity) => activity.assessment?.method !== 'objective');
+    const completedUnits = requiredRouteActivities.filter((activity) => activityEncountered(state, activity.id));
+    const optionalAssessments = routeActivities.filter((activity) => activity.assessment?.method === 'objective');
+    const completedOptionalAssessments = optionalAssessments.filter((activity) => activityEncountered(state, activity.id));
     const pct = (count: number) => total ? Math.round(100 * count / applicable.length) : 0;
     return { architecture, dimension, verifiedCoverage: total ? Math.round(100 * weightedCredit / total) : null, assessedCoverage: total ? Math.round(100 * assessed.reduce((sum, concept) => sum + concept.weight, 0) / total) : null, assessedCount: assessed.length, totalCount: applicable.length,
-      exposure: pct(exposed.length), confidence: pct(confident.length), retained: pct(retained.length), unitExposure: routeActivities.length ? Math.round(100 * completedUnits.length / routeActivities.length) : 0, completedUnits: completedUnits.length, totalUnits: routeActivities.length };
+      exposure: pct(exposed.length), confidence: pct(confident.length), retained: pct(retained.length), unitExposure: requiredRouteActivities.length ? Math.round(100 * completedUnits.length / requiredRouteActivities.length) : 0, completedUnits: completedUnits.length, totalUnits: requiredRouteActivities.length, optionalAssessmentsAvailable: optionalAssessments.length, optionalAssessmentsCompleted: completedOptionalAssessments.length };
   });
 }
 

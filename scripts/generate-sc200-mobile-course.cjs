@@ -238,7 +238,7 @@ const mobileCourse = {
   // Older broad batch acquisition cards are replaced by the canonical Glance
   // corpus above, but authored procedure cards carry details that an automatic
   // statement splitter cannot safely reconstruct.
-  activities: uniqueById([...baseActivities.filter((activity) => activity.architecture !== 'acquisition' || activity.id.startsWith('procedure-acquisition-')), ...microGlances, ...shortVariants, ...specialChecks]),
+  activities: uniqueById([...baseActivities.filter((activity) => activity.architecture !== 'acquisition' || activity.id.startsWith('procedure-acquisition-') || activity.id.startsWith('ops-auto-01-acquisition-')), ...microGlances, ...shortVariants, ...specialChecks]),
   coverage
 };
 

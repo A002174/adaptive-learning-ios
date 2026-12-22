@@ -1,0 +1,369 @@
+{
+  "objectiveId": "OPS-AUTO-01",
+  "examBlueprint": {
+    "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200",
+    "version": "Skills measured as of January 19, 2027",
+    "checkedAt": "2026-12-22"
+  },
+  "status": "partial_source_semantic_review",
+  "completedScope": [
+    "Defender XDR incident notification rules",
+    "Defender XDR alert notification rules",
+    "permissions and RBAC device-group boundaries",
+    "portal navigation",
+    "recipient testing",
+    "delivery troubleshooting",
+    "deletion/change boundary"
+  ],
+  "explicitGaps": [
+    "Notification configuration for actions",
+    "Notification configuration for threat intelligence",
+    "Objective-level cross-product scenario review"
+  ],
+  "atomicFacts": [
+    {
+      "id": "xdr-incident-notification-permission",
+      "statement": "Configuring Defender XDR incident email notifications requires Manage security settings permission; with basic permissions, Security Administrator or higher can configure them, while RBAC limits create, edit, delete, and receipt to device groups the user may manage.",
+      "source": {
+        "sourceId": "B-XDR-INCIDENT-NOTIFY",
+        "locator": "permissions"
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-01-acquisition-xdr-incident-notification-permission-0",
+            "ops-auto-01-acquisition-xdr-incident-notification-permission-1",
+            "ops-auto-01-acquisition-xdr-incident-notification-permission-2"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-01-comprehension-xdr-incident-notification-permission-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-01-consolidation-xdr-incident-notification-permission-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-01-application-xdr-incident-notification-permission-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-01-creation-xdr-incident-notification-permission-0"
+          ]
+        }
+      ],
+      "validation": "Application scenario is optional objective evidence; Glance exposure never requires it."
+    },
+    {
+      "id": "xdr-incident-notification-navigation",
+      "statement": "To create an incident notification rule, open Settings > Microsoft Defender XDR > Email notifications, use the Incidents tab, and select Add incident notification rule before completing Basics, Notification settings, Recipients, and Review rule.",
+      "source": {
+        "sourceId": "B-XDR-INCIDENT-NOTIFY",
+        "locator": "create-a-rule-for-email-notifications"
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-01-acquisition-xdr-incident-notification-navigation-0",
+            "ops-auto-01-acquisition-xdr-incident-notification-navigation-1",
+            "ops-auto-01-acquisition-xdr-incident-notification-navigation-2"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-01-comprehension-xdr-incident-notification-navigation-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-01-consolidation-xdr-incident-notification-navigation-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-01-application-xdr-incident-notification-navigation-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-01-creation-xdr-incident-notification-navigation-0"
+          ]
+        }
+      ],
+      "validation": "Application scenario is optional objective evidence; Glance exposure never requires it."
+    },
+    {
+      "id": "xdr-incident-notification-conditions",
+      "statement": "An incident notification rule can filter by alert severity, alert or detection source, and device-group scope. It can also send only one notification per incident and include the organization name or tenant-specific portal link.",
+      "source": {
+        "sourceId": "B-XDR-INCIDENT-NOTIFY",
+        "locator": "notification-settings"
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-01-acquisition-xdr-incident-notification-conditions-0",
+            "ops-auto-01-acquisition-xdr-incident-notification-conditions-1",
+            "ops-auto-01-acquisition-xdr-incident-notification-conditions-2"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-01-comprehension-xdr-incident-notification-conditions-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-01-consolidation-xdr-incident-notification-conditions-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-01-application-xdr-incident-notification-conditions-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-01-creation-xdr-incident-notification-conditions-0"
+          ]
+        }
+      ],
+      "validation": "Application scenario is optional objective evidence; Glance exposure never requires it."
+    },
+    {
+      "id": "xdr-incident-notification-recipients-test",
+      "statement": "Incident-rule recipients are added by email address, and Send test email verifies delivery before creation. New recipients receive notifications only after they are added to the rule.",
+      "source": {
+        "sourceId": "B-XDR-INCIDENT-NOTIFY",
+        "locator": "recipients"
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-01-acquisition-xdr-incident-notification-recipients-test-0",
+            "ops-auto-01-acquisition-xdr-incident-notification-recipients-test-1",
+            "ops-auto-01-acquisition-xdr-incident-notification-recipients-test-2"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-01-comprehension-xdr-incident-notification-recipients-test-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-01-consolidation-xdr-incident-notification-recipients-test-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-01-application-xdr-incident-notification-recipients-test-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-01-creation-xdr-incident-notification-recipients-test-0"
+          ]
+        }
+      ],
+      "validation": "Application scenario is optional objective evidence; Glance exposure never requires it."
+    },
+    {
+      "id": "xdr-alert-notification-navigation",
+      "statement": "Defender XDR alert email notifications use a separate configuration path: Settings > Endpoints > General > Email notifications. An alert rule specifies its name, optional organization and tenant-link details, device scope, alert severity, and recipients before it is saved.",
+      "source": {
+        "sourceId": "B-XDR-ALERT-NOTIFY",
+        "locator": "create-rules-for-alert-notifications"
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-01-acquisition-xdr-alert-notification-navigation-0",
+            "ops-auto-01-acquisition-xdr-alert-notification-navigation-1",
+            "ops-auto-01-acquisition-xdr-alert-notification-navigation-2"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-01-comprehension-xdr-alert-notification-navigation-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-01-consolidation-xdr-alert-notification-navigation-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-01-application-xdr-alert-notification-navigation-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-01-creation-xdr-alert-notification-navigation-0"
+          ]
+        }
+      ],
+      "validation": "Application scenario is optional objective evidence; Glance exposure never requires it."
+    },
+    {
+      "id": "xdr-alert-notification-device-scope",
+      "statement": "For Defender XDR alert notifications, only Global Administrator can manage rules configured for all device groups. With RBAC, users can create, edit, or delete only rules limited to their device-group management scope; device-group creation is supported in Defender for Endpoint Plan 1 and Plan 2.",
+      "source": {
+        "sourceId": "B-XDR-ALERT-NOTIFY",
+        "locator": "permissions-and-device-groups"
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-01-acquisition-xdr-alert-notification-device-scope-0",
+            "ops-auto-01-acquisition-xdr-alert-notification-device-scope-1",
+            "ops-auto-01-acquisition-xdr-alert-notification-device-scope-2"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-01-comprehension-xdr-alert-notification-device-scope-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-01-consolidation-xdr-alert-notification-device-scope-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-01-application-xdr-alert-notification-device-scope-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-01-creation-xdr-alert-notification-device-scope-0"
+          ]
+        }
+      ],
+      "validation": "Application scenario is optional objective evidence; Glance exposure never requires it."
+    },
+    {
+      "id": "xdr-notification-troubleshoot-delivery",
+      "statement": "When intended recipients do not receive Defender alert notifications, first check Junk Email, email-security filtering, and mail-application rules that might move or block the messages before changing detection or notification conditions.",
+      "source": {
+        "sourceId": "B-XDR-ALERT-NOTIFY",
+        "locator": "troubleshoot-email-notifications-for-alerts"
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-01-acquisition-xdr-notification-troubleshoot-delivery-0",
+            "ops-auto-01-acquisition-xdr-notification-troubleshoot-delivery-1",
+            "ops-auto-01-acquisition-xdr-notification-troubleshoot-delivery-2"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-01-comprehension-xdr-notification-troubleshoot-delivery-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-01-consolidation-xdr-notification-troubleshoot-delivery-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-01-application-xdr-notification-troubleshoot-delivery-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-01-creation-xdr-notification-troubleshoot-delivery-0"
+          ]
+        }
+      ],
+      "validation": "Application scenario is optional objective evidence; Glance exposure never requires it."
+    },
+    {
+      "id": "xdr-notification-deletion-boundary",
+      "statement": "Deleting a Defender XDR incident or alert notification rule is permanent. Future email from that rule stops, and recovery requires recreating the rule; use review and change controls rather than deleting a rule to diagnose ordinary delivery issues.",
+      "source": {
+        "sourceId": "B-XDR-INCIDENT-NOTIFY",
+        "locator": "delete-a-rule"
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-01-acquisition-xdr-notification-deletion-boundary-0",
+            "ops-auto-01-acquisition-xdr-notification-deletion-boundary-1",
+            "ops-auto-01-acquisition-xdr-notification-deletion-boundary-2"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-01-comprehension-xdr-notification-deletion-boundary-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-01-consolidation-xdr-notification-deletion-boundary-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-01-application-xdr-notification-deletion-boundary-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-01-creation-xdr-notification-deletion-boundary-0"
+          ]
+        }
+      ],
+      "validation": "Application scenario is optional objective evidence; Glance exposure never requires it."
+    }
+  ]
+}

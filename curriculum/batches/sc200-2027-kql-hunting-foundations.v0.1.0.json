@@ -2179,7 +2179,10 @@
       "conceptIds": [
         "kql-where",
         "kql-aggregate-render",
-        "hunt-query-interpretation"
+        "hunt-query-interpretation",
+        "kql-shape",
+        "kql-let",
+        "kql-extract-functions"
       ],
       "sourceRef": {
         "sourceId": "A01",
@@ -2195,7 +2198,10 @@
         "kql-pipeline",
         "kql-multitable",
         "hunt-table-selection",
-        "hunt-query-interpretation"
+        "hunt-query-interpretation",
+        "kql-shape",
+        "kql-let",
+        "kql-extract-functions"
       ],
       "sourceRef": {
         "sourceId": "A01",

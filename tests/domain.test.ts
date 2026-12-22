@@ -71,6 +71,8 @@ assert.equal(reviewStatusForActivity(failedDueReview, 'q-recognize-a', new Date(
 assert.equal(isRetainedAttempt(failedDueReview, 'q-recognize-a', new Date('2026-12-22T00:01:00.000Z')), false, 'a failed review cannot create premature retained credit');
 const skippedDueReview = recordEvent(delayedState, { id: 'skipped-due-review', activityId: 'q-recognize-a', conceptIds: ['a'], architecture: 'acquisition', type: 'skipped', timestamp: '2026-12-22T00:00:02.000Z' });
 assert.equal(reviewStatusForActivity(skippedDueReview, 'q-recognize-a', new Date('2026-12-22T00:01:00.000Z')), 'cooldown', 'a skipped review must not immediately loop back as due');
+const outOfOrderReview = recordEvent(recordEvent(freshState(), { id: 'later-failure-imported-first', activityId: 'q-recognize-a', conceptIds: ['a'], architecture: 'acquisition', type: 'demonstrated', credit: 0, dimension: 'recognition', timestamp: '2026-12-22T00:00:02.000Z' }), { id: 'earlier-success-imported-second', activityId: 'q-recognize-a', conceptIds: ['a'], architecture: 'acquisition', type: 'demonstrated', credit: 1, dimension: 'recognition', timestamp: '2026-12-20T00:00:00.000Z' });
+assert.equal(reviewStatusForActivity(outOfOrderReview, 'q-recognize-a', new Date('2026-12-22T00:01:00.000Z')), 'cooldown', 'review eligibility must use chronological event order after offline/imported history merges');
 
 const batchDirectory = path.join(process.cwd(), 'curriculum', 'batches');
 const batchFiles = fs.readdirSync(batchDirectory).filter((file) => file.endsWith('.json'));
@@ -195,6 +197,19 @@ unitState = recordEvent(unitState, { id: 'one-glance-unit', activityId: twoGlanc
 const unitProgress = personalRouteProgress(mobileCourse, unitState).find((row) => row.architecture === 'acquisition')!;
 assert.equal(unitProgress.exposure, 1, 'one concept can be encountered after its first unit');
 assert.ok(unitProgress.completedUnits < unitProgress.totalUnits, 'unit completion remains incomplete when a multi-card concept has only one encountered unit');
+let optionalAssessmentFreeState = freshState();
+optionalAssessmentFreeState.settings = { ...optionalAssessmentFreeState.settings, architecture: 'application', seconds: 900, effort: 5, validation: 'self_directed' };
+const requiredApplicationUnits = mobileCourse.activities.filter((activity) => activity.architecture === 'application' && activity.assessment?.method !== 'objective');
+for (let step = 0; step < requiredApplicationUnits.length; step += 1) {
+  const selection = chooseNext(mobileCourse, optionalAssessmentFreeState);
+  assert.ok(selection.activityId, 'a self-directed learner must keep receiving instructional application units');
+  const selected = mobileCourse.activities.find((activity) => activity.id === selection.activityId)!;
+  assert.notEqual(selected.assessment?.method, 'objective', 'self-directed route must not be forced into an optional assessment');
+  optionalAssessmentFreeState = recordEvent(optionalAssessmentFreeState, { id: `optional-free-${step}`, activityId: selected.id, conceptIds: selected.conceptIds, architecture: 'application', type: 'exposure', timestamp: new Date().toISOString() });
+}
+const optionalFreeProgress = personalRouteProgress(mobileCourse, optionalAssessmentFreeState).find((row) => row.architecture === 'application')!;
+assert.equal(optionalFreeProgress.completedUnits, optionalFreeProgress.totalUnits, 'optional objective checks cannot prevent self-directed unit completion');
+assert.ok(optionalFreeProgress.optionalAssessmentsAvailable > 0 && optionalFreeProgress.optionalAssessmentsCompleted === 0, 'optional checks remain separately visible when self-directed completion is complete');
 
 const coverageManifest = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'curriculum', 'sc200-2027-coverage-manifest.json'), 'utf8')) as {
   summary: { coveredRouteMappings: number; partialRouteMappings: number };
@@ -218,6 +233,19 @@ for (const item of operationalBatch.coverage) {
   for (const conceptId of item.conceptIds) {
     assert.ok(objective.requiredRoutes.every((route) => route.conceptIds.includes(conceptId) && route.activityIds.some((id) => id.includes(conceptId))), `${conceptId} must link every architecture route to ${item.id}`);
   }
+}
+const allBatchConcepts = new Set(batchFiles.flatMap((file) => (JSON.parse(fs.readFileSync(path.join(batchDirectory, file), 'utf8')) as LearningPackage).concepts.map((concept) => concept.id)));
+const manifestConcepts = new Set(coverageManifest.objectives.flatMap((objective) => objective.requiredRoutes.flatMap((route) => route.conceptIds)));
+assert.deepEqual([...allBatchConcepts].filter((conceptId) => !manifestConcepts.has(conceptId)), [], 'every source-batch concept must be traceable to at least one consolidated exam objective route');
+const notificationDossierPath = path.join(process.cwd(), 'curriculum', 'reviews', 'sc200-2027-OPS-AUTO-01-atomic-fact-dossier.v0.1.0.json');
+const notificationDossier = JSON.parse(fs.readFileSync(notificationDossierPath, 'utf8')) as { objectiveId: string; status: string; atomicFacts: { id: string; source: { sourceId: string }; activities: { architecture: string; activityIds: string[] }[] }[]; explicitGaps: string[] };
+assert.equal(notificationDossier.objectiveId, 'OPS-AUTO-01', 'first objective dossier must identify the exact exam objective');
+assert.equal(notificationDossier.status, 'partial_source_semantic_review', 'an objective dossier must not promote an incompletely reviewed objective');
+assert.ok(notificationDossier.explicitGaps.length > 0, 'objective dossier must disclose remaining source-semantic gaps');
+for (const fact of notificationDossier.atomicFacts) {
+  assert.ok(fact.source.sourceId, `${fact.id} needs a source locator`);
+  assert.equal(fact.activities.length, 5, `${fact.id} needs a route in every architecture`);
+  assert.ok(fact.activities.every((route) => route.activityIds.length > 0), `${fact.id} needs traceable route units`);
 }
 
 console.log('M1 domain acceptance checks passed.');
