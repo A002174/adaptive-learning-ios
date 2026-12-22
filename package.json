@@ -30,7 +30,7 @@
     "audit:synthetic-scenarios": "node scripts/audit-sc200-synthetic-scenarios.cjs",
     "audit:synthetic-scenario-quality": "node scripts/audit-sc200-synthetic-scenario-quality.cjs",
     "audit:sc200-import-readiness": "node scripts/audit-sc200-import-readiness.cjs",
-    "generate:sc200-mobile-course": "node scripts/generate-sc200-ops-auto-01-depth.cjs && node scripts/generate-sc200-ops-auto-02-06-depth.cjs && node scripts/correct-sc200-ops-auto-04-05.cjs && node scripts/link-official-procedure-depth.cjs && node scripts/link-official-procedure-depth.cjs sc200-2027-official-operational-depth.v0.1.0.json && node scripts/reconcile-sc200-objective-manifest.cjs && node scripts/promote-reviewed-objectives.cjs && node scripts/generate-sc200-mobile-course.cjs",
+    "generate:sc200-mobile-course": "node scripts/generate-sc200-ops-auto-01-depth.cjs && node scripts/generate-sc200-ops-auto-02-06-depth.cjs && node scripts/correct-sc200-ops-auto-04-05.cjs && node scripts/deepen-sc200-ops-auto-03-06.cjs && node scripts/link-official-procedure-depth.cjs && node scripts/link-official-procedure-depth.cjs sc200-2027-official-operational-depth.v0.1.0.json && node scripts/reconcile-sc200-objective-manifest.cjs && node scripts/promote-reviewed-objectives.cjs && node scripts/generate-sc200-mobile-course.cjs",
     "audit:sc200-mobile-course": "node scripts/audit-sc200-mobile-course.cjs",
     "generate:authorized-validation-plan": "node scripts/generate-sc200-authorized-validation-plan.cjs",
     "audit:authorized-validation-plan": "node scripts/audit-sc200-authorized-validation-plan.cjs",

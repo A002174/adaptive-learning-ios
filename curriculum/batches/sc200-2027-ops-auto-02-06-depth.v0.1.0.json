@@ -85,6 +85,22 @@
       "origin": "public",
       "revision": "checked 2026-12-22",
       "rightsNote": "Original paraphrases and synthetic cases."
+    },
+    {
+      "id": "B03-ADVANCED",
+      "title": "Configure advanced features in Defender for Endpoint",
+      "reference": "https://learn.microsoft.com/en-us/defender-endpoint/advanced-features",
+      "origin": "public",
+      "revision": "checked 2026-12-22",
+      "rightsNote": "Original paraphrases and synthetic cases."
+    },
+    {
+      "id": "B03-ASR",
+      "title": "Configure attack surface reduction rules and exclusions",
+      "reference": "https://learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-rules-configure",
+      "origin": "public",
+      "revision": "checked 2026-12-22",
+      "rightsNote": "Original paraphrases and synthetic cases."
     }
   ],
   "topics": [
@@ -715,6 +731,181 @@
         {
           "sourceId": "B-CUSTOM-RULES",
           "locator": "monitor-and-troubleshoot"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "advanced-feature-portal-change-control",
+      "revision": "0.2.0",
+      "statement": "Microsoft Defender for Endpoint advanced features are configured at Settings > Endpoints > Advanced features: select the feature, choose On or Off, and save preferences. Feature availability depends on the Microsoft security products and environment.",
+      "type": "procedure",
+      "topicIds": [
+        "ops-auto-03"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ADVANCED",
+          "locator": "enable-advanced-features"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "advanced-feature-scoped-correlation-effect",
+      "revision": "0.2.0",
+      "statement": "When scoped device group correlation is enabled, alerts that cross device groups are no longer treated as one incident. Local SOC teams can act on incidents for groups they can access, while a global SOC sees separate incidents by device group. The setting affects future correlations only, and Microsoft does not recommend it unless local-operations benefit outweighs the loss of organization-wide correlation.",
+      "type": "procedure",
+      "topicIds": [
+        "ops-auto-03"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ADVANCED",
+          "locator": "restrict-correlation-to-within-scoped-device-groups"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "advanced-feature-allow-block-prerequisites",
+      "revision": "0.2.0",
+      "statement": "Allow or block file settings require Microsoft Defender Antivirus to be the active antimalware solution and cloud-based protection to be enabled. Enable the feature at Settings > Endpoints > General > Advanced features > Allow or block file, choose On or Off, and save preferences; a blocked file cannot be read, written, or run on organizational devices.",
+      "type": "procedure",
+      "topicIds": [
+        "ops-auto-03"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ADVANCED",
+          "locator": "configure-allow-or-block-file-settings"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "advanced-feature-live-response-boundary",
+      "revision": "0.2.0",
+      "statement": "The Live response advanced feature enables appropriately permitted users to start sessions on devices; Live response for servers is a separate feature. Enabling unsigned script execution in Live response expands the ability to run unsigned scripts and therefore requires an explicit authorization boundary.",
+      "type": "procedure",
+      "topicIds": [
+        "ops-auto-03"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ADVANCED",
+          "locator": "enable-live-response"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "asr-intune-policy-procedure",
+      "revision": "0.2.0",
+      "statement": "Microsoft recommends an Intune endpoint security Attack surface reduction policy to deploy ASR rules. In Intune, go to Endpoint security > Attack surface reduction > Create policy, choose Windows and the Attack Surface Reduction Rules profile, configure rule modes and exclusions, then assign the policy to Microsoft Entra device groups; Defender for Endpoint management supports device objects, not user targeting.",
+      "type": "procedure",
+      "topicIds": [
+        "ops-auto-06"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ASR",
+          "locator": "configure-asr-rules-in-intune"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "asr-rule-mode-and-exclusion-procedure",
+      "revision": "0.2.0",
+      "statement": "ASR rules can be configured per rule as Off, Block, Audit, Not configured, or Warn. Microsoft recommends testing nonstandard rules in Audit before Block or Warn; after a rule mode is selected, Intune exposes per-rule exclusions, while ASR-only exclusions apply across all ASR rules. Exclusions must be tied to the relevant rule or global need rather than used as broad compatibility bypasses.",
+      "type": "procedure",
+      "topicIds": [
+        "ops-auto-06"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ASR",
+          "locator": "configure-asr-rules-and-exclusions"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "asr-management-conflict-remediation",
+      "revision": "0.2.0",
+      "statement": "Local Set-MpPreference has the lowest ASR precedence. Group Policy overwrites conflicting local settings; MDM wins over Group Policy only when MDMWinsOverGP is enabled through Policy CSP. Microsoft advises avoiding the same ASR rule in Group Policy and MDM. MDMWinsOverGP is configured through Policy CSP, for example with an Intune custom profile OMA-URI, not through Group Policy or a PowerShell cmdlet.",
+      "type": "procedure",
+      "topicIds": [
+        "ops-auto-06"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ASR",
+          "locator": "how-policy-conflicts-are-handled"
         }
       ],
       "provenance": "source_grounded",
@@ -7407,6 +7598,2022 @@
           }
         ]
       }
+    },
+    {
+      "id": "ops-auto-deepened-ops-auto-03-acquisition-advanced-feature-portal-change-control-0",
+      "conceptIds": [
+        "advanced-feature-portal-change-control"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ADVANCED",
+          "locator": "enable-advanced-features"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "OPS-AUTO-03 micro-fact 1/3",
+      "content": [
+        "Configure advanced features at Settings > Endpoints > Advanced features."
+      ],
+      "estimatedSeconds": 2,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "ops-auto-deepened-ops-auto-03-acquisition-advanced-feature-portal-change-control-1",
+      "conceptIds": [
+        "advanced-feature-portal-change-control"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ADVANCED",
+          "locator": "enable-advanced-features"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "OPS-AUTO-03 micro-fact 2/3",
+      "content": [
+        "Select the named feature, choose On or Off, then save preferences."
+      ],
+      "estimatedSeconds": 2,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "ops-auto-deepened-ops-auto-03-acquisition-advanced-feature-portal-change-control-2",
+      "conceptIds": [
+        "advanced-feature-portal-change-control"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ADVANCED",
+          "locator": "enable-advanced-features"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "OPS-AUTO-03 micro-fact 3/3",
+      "content": [
+        "Feature availability depends on the products and environment in use."
+      ],
+      "estimatedSeconds": 2,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "ops-auto-deepened-ops-auto-03-comprehension-advanced-feature-portal-change-control-0",
+      "conceptIds": [
+        "advanced-feature-portal-change-control"
+      ],
+      "architecture": "comprehension",
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ADVANCED",
+          "locator": "enable-advanced-features"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "explanation",
+      "prompt": "Treat an advanced-feature change as a named capability change: validate operational need and prerequisites, make the explicit portal change, then validate its effect.",
+      "content": [
+        "Microsoft Defender for Endpoint advanced features are configured at Settings > Endpoints > Advanced features: select the feature, choose On or Off, and save preferences. Feature availability depends on the Microsoft security products and environment."
+      ],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "advanced-feature-portal-change-control",
+            "dimension": "comprehension",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-procedure",
+            "description": "Preserves documented procedure, prerequisite, constraint, and operational boundary.",
+            "weight": 1,
+            "expected": "Microsoft Defender for Endpoint advanced features are configured at Settings > Endpoints > Advanced features: select the feature, choose On or Off, and save preferences. Feature availability depends on the Microsoft security products and environment."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ops-auto-deepened-ops-auto-03-consolidation-advanced-feature-portal-change-control-0",
+      "conceptIds": [
+        "advanced-feature-portal-change-control"
+      ],
+      "architecture": "consolidation",
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ADVANCED",
+          "locator": "enable-advanced-features"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "open_response",
+      "prompt": "What portal sequence enables or disables a Defender for Endpoint advanced feature?",
+      "content": [
+        "Retrieve the procedure, then reveal cited criteria if needed."
+      ],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "advanced-feature-portal-change-control",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-procedure",
+            "description": "Preserves documented procedure, prerequisite, constraint, and operational boundary.",
+            "weight": 1,
+            "expected": "Microsoft Defender for Endpoint advanced features are configured at Settings > Endpoints > Advanced features: select the feature, choose On or Off, and save preferences. Feature availability depends on the Microsoft security products and environment."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ops-auto-deepened-ops-auto-03-application-advanced-feature-portal-change-control-walkthrough",
+      "conceptIds": [
+        "advanced-feature-portal-change-control"
+      ],
+      "architecture": "application",
+      "format": "explanation",
+      "prompt": "Scenario walkthrough: An analyst cannot see an advanced feature in the portal. What should the change review do first?",
+      "content": [
+        "Recommended decision: Verify the feature prerequisites and product/environment availability before treating it as a portal failure.",
+        "Why: Microsoft Defender for Endpoint advanced features are configured at Settings > Endpoints > Advanced features: select the feature, choose On or Off, and save preferences. Feature availability depends on the Microsoft security products and environment."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ADVANCED",
+          "locator": "enable-advanced-features"
+        }
+      ],
+      "provenance": "source_grounded",
+      "assessment": null,
+      "feedback": "Instructional scenario exposure only; it is not verified application mastery."
+    },
+    {
+      "id": "ops-auto-deepened-ops-auto-03-application-advanced-feature-portal-change-control-0",
+      "conceptIds": [
+        "advanced-feature-portal-change-control"
+      ],
+      "architecture": "application",
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ADVANCED",
+          "locator": "enable-advanced-features"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [
+        {
+          "id": "a",
+          "text": "Verify the feature prerequisites and product/environment availability before treating it as a portal failure."
+        },
+        {
+          "id": "b",
+          "text": "Assume the feature is enabled automatically."
+        },
+        {
+          "id": "c",
+          "text": "Create an incident notification rule."
+        }
+      ],
+      "feedback": "Microsoft Defender for Endpoint advanced features are configured at Settings > Endpoints > Advanced features: select the feature, choose On or Off, and save preferences. Feature availability depends on the Microsoft security products and environment.",
+      "format": "scenario_choice",
+      "prompt": "An analyst cannot see an advanced feature in the portal. What should the change review do first?",
+      "content": [
+        "Choose the documented next action."
+      ],
+      "estimatedSeconds": 60,
+      "effort": 1,
+      "assessment": {
+        "method": "objective",
+        "targets": [
+          {
+            "conceptId": "advanced-feature-portal-change-control",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scenario-decision",
+            "description": "Selects the source-supported action.",
+            "weight": 1,
+            "expected": "Microsoft Defender for Endpoint advanced features are configured at Settings > Endpoints > Advanced features: select the feature, choose On or Off, and save preferences. Feature availability depends on the Microsoft security products and environment."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ops-auto-deepened-ops-auto-03-creation-advanced-feature-portal-change-control-0",
+      "conceptIds": [
+        "advanced-feature-portal-change-control"
+      ],
+      "architecture": "creation",
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ADVANCED",
+          "locator": "enable-advanced-features"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "design_challenge",
+      "prompt": "Write a feature-change record with feature name, prerequisite check, purpose, portal change, validation evidence, owner, and rollback decision.",
+      "content": [
+        "Build a synthetic artifact, then compare it with hidden source-grounded criteria."
+      ],
+      "estimatedSeconds": 60,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "advanced-feature-portal-change-control",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-procedure",
+            "description": "Preserves documented procedure, prerequisite, constraint, and operational boundary.",
+            "weight": 1,
+            "expected": "Microsoft Defender for Endpoint advanced features are configured at Settings > Endpoints > Advanced features: select the feature, choose On or Off, and save preferences. Feature availability depends on the Microsoft security products and environment."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ops-auto-deepened-ops-auto-03-acquisition-advanced-feature-scoped-correlation-effect-0",
+      "conceptIds": [
+        "advanced-feature-scoped-correlation-effect"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ADVANCED",
+          "locator": "restrict-correlation-to-within-scoped-device-groups"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "OPS-AUTO-03 micro-fact 1/3",
+      "content": [
+        "Scoped device group correlation splits future cross-group alerts into separate incidents."
+      ],
+      "estimatedSeconds": 2,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "ops-auto-deepened-ops-auto-03-acquisition-advanced-feature-scoped-correlation-effect-1",
+      "conceptIds": [
+        "advanced-feature-scoped-correlation-effect"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ADVANCED",
+          "locator": "restrict-correlation-to-within-scoped-device-groups"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "OPS-AUTO-03 micro-fact 2/3",
+      "content": [
+        "Local SOC teams can act on accessible group incidents; global SOC sees separate group incidents."
+      ],
+      "estimatedSeconds": 2,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "ops-auto-deepened-ops-auto-03-acquisition-advanced-feature-scoped-correlation-effect-2",
+      "conceptIds": [
+        "advanced-feature-scoped-correlation-effect"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ADVANCED",
+          "locator": "restrict-correlation-to-within-scoped-device-groups"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "OPS-AUTO-03 micro-fact 3/3",
+      "content": [
+        "The setting affects future correlations only and can reduce organization-wide correlation."
+      ],
+      "estimatedSeconds": 2,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "ops-auto-deepened-ops-auto-03-comprehension-advanced-feature-scoped-correlation-effect-0",
+      "conceptIds": [
+        "advanced-feature-scoped-correlation-effect"
+      ],
+      "architecture": "comprehension",
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ADVANCED",
+          "locator": "restrict-correlation-to-within-scoped-device-groups"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "explanation",
+      "prompt": "This is an operational-scope tradeoff, not a display preference. Evaluate investigation continuity before splitting related alerts.",
+      "content": [
+        "When scoped device group correlation is enabled, alerts that cross device groups are no longer treated as one incident. Local SOC teams can act on incidents for groups they can access, while a global SOC sees separate incidents by device group. The setting affects future correlations only, and Microsoft does not recommend it unless local-operations benefit outweighs the loss of organization-wide correlation."
+      ],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "advanced-feature-scoped-correlation-effect",
+            "dimension": "comprehension",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-procedure",
+            "description": "Preserves documented procedure, prerequisite, constraint, and operational boundary.",
+            "weight": 1,
+            "expected": "When scoped device group correlation is enabled, alerts that cross device groups are no longer treated as one incident. Local SOC teams can act on incidents for groups they can access, while a global SOC sees separate incidents by device group. The setting affects future correlations only, and Microsoft does not recommend it unless local-operations benefit outweighs the loss of organization-wide correlation."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ops-auto-deepened-ops-auto-03-consolidation-advanced-feature-scoped-correlation-effect-0",
+      "conceptIds": [
+        "advanced-feature-scoped-correlation-effect"
+      ],
+      "architecture": "consolidation",
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ADVANCED",
+          "locator": "restrict-correlation-to-within-scoped-device-groups"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "open_response",
+      "prompt": "What incident-correlation change and limitation follow from scoped device group correlation?",
+      "content": [
+        "Retrieve the procedure, then reveal cited criteria if needed."
+      ],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "advanced-feature-scoped-correlation-effect",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-procedure",
+            "description": "Preserves documented procedure, prerequisite, constraint, and operational boundary.",
+            "weight": 1,
+            "expected": "When scoped device group correlation is enabled, alerts that cross device groups are no longer treated as one incident. Local SOC teams can act on incidents for groups they can access, while a global SOC sees separate incidents by device group. The setting affects future correlations only, and Microsoft does not recommend it unless local-operations benefit outweighs the loss of organization-wide correlation."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ops-auto-deepened-ops-auto-03-application-advanced-feature-scoped-correlation-effect-walkthrough",
+      "conceptIds": [
+        "advanced-feature-scoped-correlation-effect"
+      ],
+      "architecture": "application",
+      "format": "explanation",
+      "prompt": "Scenario walkthrough: A local SOC wants incident ownership limited to its device group but an attack may traverse groups. Which decision is source-supported?",
+      "content": [
+        "Recommended decision: Weigh local action scope against lost cross-group correlation and remember the setting affects future correlations only.",
+        "Why: When scoped device group correlation is enabled, alerts that cross device groups are no longer treated as one incident. Local SOC teams can act on incidents for groups they can access, while a global SOC sees separate incidents by device group. The setting affects future correlations only, and Microsoft does not recommend it unless local-operations benefit outweighs the loss of organization-wide correlation."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ADVANCED",
+          "locator": "restrict-correlation-to-within-scoped-device-groups"
+        }
+      ],
+      "provenance": "source_grounded",
+      "assessment": null,
+      "feedback": "Instructional scenario exposure only; it is not verified application mastery."
+    },
+    {
+      "id": "ops-auto-deepened-ops-auto-03-application-advanced-feature-scoped-correlation-effect-0",
+      "conceptIds": [
+        "advanced-feature-scoped-correlation-effect"
+      ],
+      "architecture": "application",
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ADVANCED",
+          "locator": "restrict-correlation-to-within-scoped-device-groups"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [
+        {
+          "id": "a",
+          "text": "Weigh local action scope against lost cross-group correlation and remember the setting affects future correlations only."
+        },
+        {
+          "id": "b",
+          "text": "Enable it because it merges all group incidents."
+        },
+        {
+          "id": "c",
+          "text": "Use it to rewrite existing incident history."
+        }
+      ],
+      "feedback": "When scoped device group correlation is enabled, alerts that cross device groups are no longer treated as one incident. Local SOC teams can act on incidents for groups they can access, while a global SOC sees separate incidents by device group. The setting affects future correlations only, and Microsoft does not recommend it unless local-operations benefit outweighs the loss of organization-wide correlation.",
+      "format": "scenario_choice",
+      "prompt": "A local SOC wants incident ownership limited to its device group but an attack may traverse groups. Which decision is source-supported?",
+      "content": [
+        "Choose the documented next action."
+      ],
+      "estimatedSeconds": 60,
+      "effort": 1,
+      "assessment": {
+        "method": "objective",
+        "targets": [
+          {
+            "conceptId": "advanced-feature-scoped-correlation-effect",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scenario-decision",
+            "description": "Selects the source-supported action.",
+            "weight": 1,
+            "expected": "When scoped device group correlation is enabled, alerts that cross device groups are no longer treated as one incident. Local SOC teams can act on incidents for groups they can access, while a global SOC sees separate incidents by device group. The setting affects future correlations only, and Microsoft does not recommend it unless local-operations benefit outweighs the loss of organization-wide correlation."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ops-auto-deepened-ops-auto-03-creation-advanced-feature-scoped-correlation-effect-0",
+      "conceptIds": [
+        "advanced-feature-scoped-correlation-effect"
+      ],
+      "architecture": "creation",
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ADVANCED",
+          "locator": "restrict-correlation-to-within-scoped-device-groups"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "design_challenge",
+      "prompt": "Create a correlation-governance record naming local/global SOC roles, expected cross-group impact, approval, and validation.",
+      "content": [
+        "Build a synthetic artifact, then compare it with hidden source-grounded criteria."
+      ],
+      "estimatedSeconds": 60,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "advanced-feature-scoped-correlation-effect",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-procedure",
+            "description": "Preserves documented procedure, prerequisite, constraint, and operational boundary.",
+            "weight": 1,
+            "expected": "When scoped device group correlation is enabled, alerts that cross device groups are no longer treated as one incident. Local SOC teams can act on incidents for groups they can access, while a global SOC sees separate incidents by device group. The setting affects future correlations only, and Microsoft does not recommend it unless local-operations benefit outweighs the loss of organization-wide correlation."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ops-auto-deepened-ops-auto-03-acquisition-advanced-feature-allow-block-prerequisites-0",
+      "conceptIds": [
+        "advanced-feature-allow-block-prerequisites"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ADVANCED",
+          "locator": "configure-allow-or-block-file-settings"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "OPS-AUTO-03 micro-fact 1/3",
+      "content": [
+        "Allow or block file requires active Microsoft Defender Antivirus and cloud-based protection."
+      ],
+      "estimatedSeconds": 2,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "ops-auto-deepened-ops-auto-03-acquisition-advanced-feature-allow-block-prerequisites-1",
+      "conceptIds": [
+        "advanced-feature-allow-block-prerequisites"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ADVANCED",
+          "locator": "configure-allow-or-block-file-settings"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "OPS-AUTO-03 micro-fact 2/3",
+      "content": [
+        "Enable it at Settings > Endpoints > General > Advanced features > Allow or block file."
+      ],
+      "estimatedSeconds": 2,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "ops-auto-deepened-ops-auto-03-acquisition-advanced-feature-allow-block-prerequisites-2",
+      "conceptIds": [
+        "advanced-feature-allow-block-prerequisites"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ADVANCED",
+          "locator": "configure-allow-or-block-file-settings"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "OPS-AUTO-03 micro-fact 3/3",
+      "content": [
+        "A blocked file cannot be read, written, or run on organizational devices."
+      ],
+      "estimatedSeconds": 2,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "ops-auto-deepened-ops-auto-03-comprehension-advanced-feature-allow-block-prerequisites-0",
+      "conceptIds": [
+        "advanced-feature-allow-block-prerequisites"
+      ],
+      "architecture": "comprehension",
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ADVANCED",
+          "locator": "configure-allow-or-block-file-settings"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "explanation",
+      "prompt": "File blocking is an enforcement capability with control prerequisites; validate antivirus and cloud-protection state before interpreting a missing block as an indicator problem.",
+      "content": [
+        "Allow or block file settings require Microsoft Defender Antivirus to be the active antimalware solution and cloud-based protection to be enabled. Enable the feature at Settings > Endpoints > General > Advanced features > Allow or block file, choose On or Off, and save preferences; a blocked file cannot be read, written, or run on organizational devices."
+      ],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "advanced-feature-allow-block-prerequisites",
+            "dimension": "comprehension",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-procedure",
+            "description": "Preserves documented procedure, prerequisite, constraint, and operational boundary.",
+            "weight": 1,
+            "expected": "Allow or block file settings require Microsoft Defender Antivirus to be the active antimalware solution and cloud-based protection to be enabled. Enable the feature at Settings > Endpoints > General > Advanced features > Allow or block file, choose On or Off, and save preferences; a blocked file cannot be read, written, or run on organizational devices."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ops-auto-deepened-ops-auto-03-consolidation-advanced-feature-allow-block-prerequisites-0",
+      "conceptIds": [
+        "advanced-feature-allow-block-prerequisites"
+      ],
+      "architecture": "consolidation",
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ADVANCED",
+          "locator": "configure-allow-or-block-file-settings"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "open_response",
+      "prompt": "What prerequisites and portal path apply before blocking a file through Defender for Endpoint?",
+      "content": [
+        "Retrieve the procedure, then reveal cited criteria if needed."
+      ],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "advanced-feature-allow-block-prerequisites",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-procedure",
+            "description": "Preserves documented procedure, prerequisite, constraint, and operational boundary.",
+            "weight": 1,
+            "expected": "Allow or block file settings require Microsoft Defender Antivirus to be the active antimalware solution and cloud-based protection to be enabled. Enable the feature at Settings > Endpoints > General > Advanced features > Allow or block file, choose On or Off, and save preferences; a blocked file cannot be read, written, or run on organizational devices."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ops-auto-deepened-ops-auto-03-application-advanced-feature-allow-block-prerequisites-walkthrough",
+      "conceptIds": [
+        "advanced-feature-allow-block-prerequisites"
+      ],
+      "architecture": "application",
+      "format": "explanation",
+      "prompt": "Scenario walkthrough: A team cannot apply a file block in a tenant where another antimalware product is active. What should it validate?",
+      "content": [
+        "Recommended decision: That Microsoft Defender Antivirus is active and cloud-based protection is enabled before using Allow or block file.",
+        "Why: Allow or block file settings require Microsoft Defender Antivirus to be the active antimalware solution and cloud-based protection to be enabled. Enable the feature at Settings > Endpoints > General > Advanced features > Allow or block file, choose On or Off, and save preferences; a blocked file cannot be read, written, or run on organizational devices."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ADVANCED",
+          "locator": "configure-allow-or-block-file-settings"
+        }
+      ],
+      "provenance": "source_grounded",
+      "assessment": null,
+      "feedback": "Instructional scenario exposure only; it is not verified application mastery."
+    },
+    {
+      "id": "ops-auto-deepened-ops-auto-03-application-advanced-feature-allow-block-prerequisites-0",
+      "conceptIds": [
+        "advanced-feature-allow-block-prerequisites"
+      ],
+      "architecture": "application",
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ADVANCED",
+          "locator": "configure-allow-or-block-file-settings"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [
+        {
+          "id": "a",
+          "text": "That Microsoft Defender Antivirus is active and cloud-based protection is enabled before using Allow or block file."
+        },
+        {
+          "id": "b",
+          "text": "Only that the target user received an email."
+        },
+        {
+          "id": "c",
+          "text": "Whether an ASR exclusion exists."
+        }
+      ],
+      "feedback": "Allow or block file settings require Microsoft Defender Antivirus to be the active antimalware solution and cloud-based protection to be enabled. Enable the feature at Settings > Endpoints > General > Advanced features > Allow or block file, choose On or Off, and save preferences; a blocked file cannot be read, written, or run on organizational devices.",
+      "format": "scenario_choice",
+      "prompt": "A team cannot apply a file block in a tenant where another antimalware product is active. What should it validate?",
+      "content": [
+        "Choose the documented next action."
+      ],
+      "estimatedSeconds": 60,
+      "effort": 1,
+      "assessment": {
+        "method": "objective",
+        "targets": [
+          {
+            "conceptId": "advanced-feature-allow-block-prerequisites",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scenario-decision",
+            "description": "Selects the source-supported action.",
+            "weight": 1,
+            "expected": "Allow or block file settings require Microsoft Defender Antivirus to be the active antimalware solution and cloud-based protection to be enabled. Enable the feature at Settings > Endpoints > General > Advanced features > Allow or block file, choose On or Off, and save preferences; a blocked file cannot be read, written, or run on organizational devices."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ops-auto-deepened-ops-auto-03-creation-advanced-feature-allow-block-prerequisites-0",
+      "conceptIds": [
+        "advanced-feature-allow-block-prerequisites"
+      ],
+      "architecture": "creation",
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ADVANCED",
+          "locator": "configure-allow-or-block-file-settings"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "design_challenge",
+      "prompt": "Draft a file-block record with prerequisite evidence, file identity, intended action, test device, enforcement behavior, owner, and rollback.",
+      "content": [
+        "Build a synthetic artifact, then compare it with hidden source-grounded criteria."
+      ],
+      "estimatedSeconds": 60,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "advanced-feature-allow-block-prerequisites",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-procedure",
+            "description": "Preserves documented procedure, prerequisite, constraint, and operational boundary.",
+            "weight": 1,
+            "expected": "Allow or block file settings require Microsoft Defender Antivirus to be the active antimalware solution and cloud-based protection to be enabled. Enable the feature at Settings > Endpoints > General > Advanced features > Allow or block file, choose On or Off, and save preferences; a blocked file cannot be read, written, or run on organizational devices."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ops-auto-deepened-ops-auto-03-acquisition-advanced-feature-live-response-boundary-0",
+      "conceptIds": [
+        "advanced-feature-live-response-boundary"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ADVANCED",
+          "locator": "enable-live-response"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "OPS-AUTO-03 micro-fact 1/3",
+      "content": [
+        "Live response must be enabled before authorized users can start device sessions."
+      ],
+      "estimatedSeconds": 2,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "ops-auto-deepened-ops-auto-03-acquisition-advanced-feature-live-response-boundary-1",
+      "conceptIds": [
+        "advanced-feature-live-response-boundary"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ADVANCED",
+          "locator": "enable-live-response"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "OPS-AUTO-03 micro-fact 2/3",
+      "content": [
+        "Live response for servers is configured separately."
+      ],
+      "estimatedSeconds": 2,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "ops-auto-deepened-ops-auto-03-acquisition-advanced-feature-live-response-boundary-2",
+      "conceptIds": [
+        "advanced-feature-live-response-boundary"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ADVANCED",
+          "locator": "enable-live-response"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "OPS-AUTO-03 micro-fact 3/3",
+      "content": [
+        "Allowing unsigned scripts expands execution authority and needs explicit control."
+      ],
+      "estimatedSeconds": 2,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "ops-auto-deepened-ops-auto-03-comprehension-advanced-feature-live-response-boundary-0",
+      "conceptIds": [
+        "advanced-feature-live-response-boundary"
+      ],
+      "architecture": "comprehension",
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ADVANCED",
+          "locator": "enable-live-response"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "explanation",
+      "prompt": "Live response is not enabled merely by investigator intent. Separate device/server scope and treat unsigned-script execution as higher-risk operational authority.",
+      "content": [
+        "The Live response advanced feature enables appropriately permitted users to start sessions on devices; Live response for servers is a separate feature. Enabling unsigned script execution in Live response expands the ability to run unsigned scripts and therefore requires an explicit authorization boundary."
+      ],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "advanced-feature-live-response-boundary",
+            "dimension": "comprehension",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-procedure",
+            "description": "Preserves documented procedure, prerequisite, constraint, and operational boundary.",
+            "weight": 1,
+            "expected": "The Live response advanced feature enables appropriately permitted users to start sessions on devices; Live response for servers is a separate feature. Enabling unsigned script execution in Live response expands the ability to run unsigned scripts and therefore requires an explicit authorization boundary."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ops-auto-deepened-ops-auto-03-consolidation-advanced-feature-live-response-boundary-0",
+      "conceptIds": [
+        "advanced-feature-live-response-boundary"
+      ],
+      "architecture": "consolidation",
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ADVANCED",
+          "locator": "enable-live-response"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "open_response",
+      "prompt": "Which distinct advanced-feature decisions control Live response availability and script-execution scope?",
+      "content": [
+        "Retrieve the procedure, then reveal cited criteria if needed."
+      ],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "advanced-feature-live-response-boundary",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-procedure",
+            "description": "Preserves documented procedure, prerequisite, constraint, and operational boundary.",
+            "weight": 1,
+            "expected": "The Live response advanced feature enables appropriately permitted users to start sessions on devices; Live response for servers is a separate feature. Enabling unsigned script execution in Live response expands the ability to run unsigned scripts and therefore requires an explicit authorization boundary."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ops-auto-deepened-ops-auto-03-application-advanced-feature-live-response-boundary-walkthrough",
+      "conceptIds": [
+        "advanced-feature-live-response-boundary"
+      ],
+      "architecture": "application",
+      "format": "explanation",
+      "prompt": "Scenario walkthrough: An investigator can start Live response on endpoints but not servers and asks to run an unsigned script. What should the reviewer check?",
+      "content": [
+        "Recommended decision: Confirm the separate server setting, role authorization, and explicit unsigned-script execution decision.",
+        "Why: The Live response advanced feature enables appropriately permitted users to start sessions on devices; Live response for servers is a separate feature. Enabling unsigned script execution in Live response expands the ability to run unsigned scripts and therefore requires an explicit authorization boundary."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ADVANCED",
+          "locator": "enable-live-response"
+        }
+      ],
+      "provenance": "source_grounded",
+      "assessment": null,
+      "feedback": "Instructional scenario exposure only; it is not verified application mastery."
+    },
+    {
+      "id": "ops-auto-deepened-ops-auto-03-application-advanced-feature-live-response-boundary-0",
+      "conceptIds": [
+        "advanced-feature-live-response-boundary"
+      ],
+      "architecture": "application",
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ADVANCED",
+          "locator": "enable-live-response"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [
+        {
+          "id": "a",
+          "text": "Confirm the separate server setting, role authorization, and explicit unsigned-script execution decision."
+        },
+        {
+          "id": "b",
+          "text": "Assume endpoint enablement covers servers and scripts."
+        },
+        {
+          "id": "c",
+          "text": "Change an email notification rule."
+        }
+      ],
+      "feedback": "The Live response advanced feature enables appropriately permitted users to start sessions on devices; Live response for servers is a separate feature. Enabling unsigned script execution in Live response expands the ability to run unsigned scripts and therefore requires an explicit authorization boundary.",
+      "format": "scenario_choice",
+      "prompt": "An investigator can start Live response on endpoints but not servers and asks to run an unsigned script. What should the reviewer check?",
+      "content": [
+        "Choose the documented next action."
+      ],
+      "estimatedSeconds": 60,
+      "effort": 1,
+      "assessment": {
+        "method": "objective",
+        "targets": [
+          {
+            "conceptId": "advanced-feature-live-response-boundary",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scenario-decision",
+            "description": "Selects the source-supported action.",
+            "weight": 1,
+            "expected": "The Live response advanced feature enables appropriately permitted users to start sessions on devices; Live response for servers is a separate feature. Enabling unsigned script execution in Live response expands the ability to run unsigned scripts and therefore requires an explicit authorization boundary."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ops-auto-deepened-ops-auto-03-creation-advanced-feature-live-response-boundary-0",
+      "conceptIds": [
+        "advanced-feature-live-response-boundary"
+      ],
+      "architecture": "creation",
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ADVANCED",
+          "locator": "enable-live-response"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "design_challenge",
+      "prompt": "Design a Live response runbook with device/server feature state, role, script-signing requirement, approval, session evidence, and closure review.",
+      "content": [
+        "Build a synthetic artifact, then compare it with hidden source-grounded criteria."
+      ],
+      "estimatedSeconds": 60,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "advanced-feature-live-response-boundary",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-procedure",
+            "description": "Preserves documented procedure, prerequisite, constraint, and operational boundary.",
+            "weight": 1,
+            "expected": "The Live response advanced feature enables appropriately permitted users to start sessions on devices; Live response for servers is a separate feature. Enabling unsigned script execution in Live response expands the ability to run unsigned scripts and therefore requires an explicit authorization boundary."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ops-auto-deepened-ops-auto-06-acquisition-asr-intune-policy-procedure-0",
+      "conceptIds": [
+        "asr-intune-policy-procedure"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ASR",
+          "locator": "configure-asr-rules-in-intune"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "OPS-AUTO-06 micro-fact 1/3",
+      "content": [
+        "Use an Intune Endpoint security Attack surface reduction policy to deploy ASR rules."
+      ],
+      "estimatedSeconds": 2,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "ops-auto-deepened-ops-auto-06-acquisition-asr-intune-policy-procedure-1",
+      "conceptIds": [
+        "asr-intune-policy-procedure"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ASR",
+          "locator": "configure-asr-rules-in-intune"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "OPS-AUTO-06 micro-fact 2/3",
+      "content": [
+        "Choose Windows and the Attack Surface Reduction Rules profile, then configure modes and exclusions."
+      ],
+      "estimatedSeconds": 2,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "ops-auto-deepened-ops-auto-06-acquisition-asr-intune-policy-procedure-2",
+      "conceptIds": [
+        "asr-intune-policy-procedure"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ASR",
+          "locator": "configure-asr-rules-in-intune"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "OPS-AUTO-06 micro-fact 3/3",
+      "content": [
+        "Assign to Microsoft Entra device groups; Defender management supports device objects, not user targeting."
+      ],
+      "estimatedSeconds": 2,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "ops-auto-deepened-ops-auto-06-comprehension-asr-intune-policy-procedure-0",
+      "conceptIds": [
+        "asr-intune-policy-procedure"
+      ],
+      "architecture": "comprehension",
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ASR",
+          "locator": "configure-asr-rules-in-intune"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "explanation",
+      "prompt": "The deployment path connects rule modes and exclusions to a supported platform and device scope. A correct configuration cannot reach a target if it uses unsupported user targeting.",
+      "content": [
+        "Microsoft recommends an Intune endpoint security Attack surface reduction policy to deploy ASR rules. In Intune, go to Endpoint security > Attack surface reduction > Create policy, choose Windows and the Attack Surface Reduction Rules profile, configure rule modes and exclusions, then assign the policy to Microsoft Entra device groups; Defender for Endpoint management supports device objects, not user targeting."
+      ],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "asr-intune-policy-procedure",
+            "dimension": "comprehension",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-procedure",
+            "description": "Preserves documented procedure, prerequisite, constraint, and operational boundary.",
+            "weight": 1,
+            "expected": "Microsoft recommends an Intune endpoint security Attack surface reduction policy to deploy ASR rules. In Intune, go to Endpoint security > Attack surface reduction > Create policy, choose Windows and the Attack Surface Reduction Rules profile, configure rule modes and exclusions, then assign the policy to Microsoft Entra device groups; Defender for Endpoint management supports device objects, not user targeting."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ops-auto-deepened-ops-auto-06-consolidation-asr-intune-policy-procedure-0",
+      "conceptIds": [
+        "asr-intune-policy-procedure"
+      ],
+      "architecture": "consolidation",
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ASR",
+          "locator": "configure-asr-rules-in-intune"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "open_response",
+      "prompt": "What Intune policy path, profile, and assignment type configure ASR rules for Defender-managed devices?",
+      "content": [
+        "Retrieve the procedure, then reveal cited criteria if needed."
+      ],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "asr-intune-policy-procedure",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-procedure",
+            "description": "Preserves documented procedure, prerequisite, constraint, and operational boundary.",
+            "weight": 1,
+            "expected": "Microsoft recommends an Intune endpoint security Attack surface reduction policy to deploy ASR rules. In Intune, go to Endpoint security > Attack surface reduction > Create policy, choose Windows and the Attack Surface Reduction Rules profile, configure rule modes and exclusions, then assign the policy to Microsoft Entra device groups; Defender for Endpoint management supports device objects, not user targeting."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ops-auto-deepened-ops-auto-06-application-asr-intune-policy-procedure-walkthrough",
+      "conceptIds": [
+        "asr-intune-policy-procedure"
+      ],
+      "architecture": "application",
+      "format": "explanation",
+      "prompt": "Scenario walkthrough: An ASR policy is configured correctly but assigned to a user group for Defender-managed devices. What correction is required?",
+      "content": [
+        "Recommended decision: Assign it to a Microsoft Entra device group containing the target device objects.",
+        "Why: Microsoft recommends an Intune endpoint security Attack surface reduction policy to deploy ASR rules. In Intune, go to Endpoint security > Attack surface reduction > Create policy, choose Windows and the Attack Surface Reduction Rules profile, configure rule modes and exclusions, then assign the policy to Microsoft Entra device groups; Defender for Endpoint management supports device objects, not user targeting."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ASR",
+          "locator": "configure-asr-rules-in-intune"
+        }
+      ],
+      "provenance": "source_grounded",
+      "assessment": null,
+      "feedback": "Instructional scenario exposure only; it is not verified application mastery."
+    },
+    {
+      "id": "ops-auto-deepened-ops-auto-06-application-asr-intune-policy-procedure-0",
+      "conceptIds": [
+        "asr-intune-policy-procedure"
+      ],
+      "architecture": "application",
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ASR",
+          "locator": "configure-asr-rules-in-intune"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [
+        {
+          "id": "a",
+          "text": "Assign it to a Microsoft Entra device group containing the target device objects."
+        },
+        {
+          "id": "b",
+          "text": "Raise the policy severity."
+        },
+        {
+          "id": "c",
+          "text": "Add recipients to an incident email rule."
+        }
+      ],
+      "feedback": "Microsoft recommends an Intune endpoint security Attack surface reduction policy to deploy ASR rules. In Intune, go to Endpoint security > Attack surface reduction > Create policy, choose Windows and the Attack Surface Reduction Rules profile, configure rule modes and exclusions, then assign the policy to Microsoft Entra device groups; Defender for Endpoint management supports device objects, not user targeting.",
+      "format": "scenario_choice",
+      "prompt": "An ASR policy is configured correctly but assigned to a user group for Defender-managed devices. What correction is required?",
+      "content": [
+        "Choose the documented next action."
+      ],
+      "estimatedSeconds": 60,
+      "effort": 1,
+      "assessment": {
+        "method": "objective",
+        "targets": [
+          {
+            "conceptId": "asr-intune-policy-procedure",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scenario-decision",
+            "description": "Selects the source-supported action.",
+            "weight": 1,
+            "expected": "Microsoft recommends an Intune endpoint security Attack surface reduction policy to deploy ASR rules. In Intune, go to Endpoint security > Attack surface reduction > Create policy, choose Windows and the Attack Surface Reduction Rules profile, configure rule modes and exclusions, then assign the policy to Microsoft Entra device groups; Defender for Endpoint management supports device objects, not user targeting."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ops-auto-deepened-ops-auto-06-creation-asr-intune-policy-procedure-0",
+      "conceptIds": [
+        "asr-intune-policy-procedure"
+      ],
+      "architecture": "creation",
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ASR",
+          "locator": "configure-asr-rules-in-intune"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "design_challenge",
+      "prompt": "Produce an ASR policy plan with Windows/profile selection, rule IDs and modes, exclusions, device-group pilot, validation, and rollback owner.",
+      "content": [
+        "Build a synthetic artifact, then compare it with hidden source-grounded criteria."
+      ],
+      "estimatedSeconds": 60,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "asr-intune-policy-procedure",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-procedure",
+            "description": "Preserves documented procedure, prerequisite, constraint, and operational boundary.",
+            "weight": 1,
+            "expected": "Microsoft recommends an Intune endpoint security Attack surface reduction policy to deploy ASR rules. In Intune, go to Endpoint security > Attack surface reduction > Create policy, choose Windows and the Attack Surface Reduction Rules profile, configure rule modes and exclusions, then assign the policy to Microsoft Entra device groups; Defender for Endpoint management supports device objects, not user targeting."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ops-auto-deepened-ops-auto-06-acquisition-asr-rule-mode-and-exclusion-procedure-0",
+      "conceptIds": [
+        "asr-rule-mode-and-exclusion-procedure"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ASR",
+          "locator": "configure-asr-rules-and-exclusions"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "OPS-AUTO-06 micro-fact 1/3",
+      "content": [
+        "ASR per-rule modes include Off, Block, Audit, Not configured, and Warn."
+      ],
+      "estimatedSeconds": 2,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "ops-auto-deepened-ops-auto-06-acquisition-asr-rule-mode-and-exclusion-procedure-1",
+      "conceptIds": [
+        "asr-rule-mode-and-exclusion-procedure"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ASR",
+          "locator": "configure-asr-rules-and-exclusions"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "OPS-AUTO-06 micro-fact 2/3",
+      "content": [
+        "Test nonstandard rules in Audit before changing them to Block or Warn."
+      ],
+      "estimatedSeconds": 2,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "ops-auto-deepened-ops-auto-06-acquisition-asr-rule-mode-and-exclusion-procedure-2",
+      "conceptIds": [
+        "asr-rule-mode-and-exclusion-procedure"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ASR",
+          "locator": "configure-asr-rules-and-exclusions"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "OPS-AUTO-06 micro-fact 3/3",
+      "content": [
+        "Use per-rule exclusions for one rule and ASR-only exclusions for all ASR rules when justified."
+      ],
+      "estimatedSeconds": 2,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "ops-auto-deepened-ops-auto-06-comprehension-asr-rule-mode-and-exclusion-procedure-0",
+      "conceptIds": [
+        "asr-rule-mode-and-exclusion-procedure"
+      ],
+      "architecture": "comprehension",
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ASR",
+          "locator": "configure-asr-rules-and-exclusions"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "explanation",
+      "prompt": "Mode and exclusion scope are separate decisions. Audit evidence informs enforcement; narrow exclusions preserve more protection than global exceptions.",
+      "content": [
+        "ASR rules can be configured per rule as Off, Block, Audit, Not configured, or Warn. Microsoft recommends testing nonstandard rules in Audit before Block or Warn; after a rule mode is selected, Intune exposes per-rule exclusions, while ASR-only exclusions apply across all ASR rules. Exclusions must be tied to the relevant rule or global need rather than used as broad compatibility bypasses."
+      ],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "asr-rule-mode-and-exclusion-procedure",
+            "dimension": "comprehension",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-procedure",
+            "description": "Preserves documented procedure, prerequisite, constraint, and operational boundary.",
+            "weight": 1,
+            "expected": "ASR rules can be configured per rule as Off, Block, Audit, Not configured, or Warn. Microsoft recommends testing nonstandard rules in Audit before Block or Warn; after a rule mode is selected, Intune exposes per-rule exclusions, while ASR-only exclusions apply across all ASR rules. Exclusions must be tied to the relevant rule or global need rather than used as broad compatibility bypasses."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ops-auto-deepened-ops-auto-06-consolidation-asr-rule-mode-and-exclusion-procedure-0",
+      "conceptIds": [
+        "asr-rule-mode-and-exclusion-procedure"
+      ],
+      "architecture": "consolidation",
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ASR",
+          "locator": "configure-asr-rules-and-exclusions"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "open_response",
+      "prompt": "Which ASR modes are available, and how do per-rule exclusions differ from ASR-only exclusions?",
+      "content": [
+        "Retrieve the procedure, then reveal cited criteria if needed."
+      ],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "asr-rule-mode-and-exclusion-procedure",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-procedure",
+            "description": "Preserves documented procedure, prerequisite, constraint, and operational boundary.",
+            "weight": 1,
+            "expected": "ASR rules can be configured per rule as Off, Block, Audit, Not configured, or Warn. Microsoft recommends testing nonstandard rules in Audit before Block or Warn; after a rule mode is selected, Intune exposes per-rule exclusions, while ASR-only exclusions apply across all ASR rules. Exclusions must be tied to the relevant rule or global need rather than used as broad compatibility bypasses."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ops-auto-deepened-ops-auto-06-application-asr-rule-mode-and-exclusion-procedure-walkthrough",
+      "conceptIds": [
+        "asr-rule-mode-and-exclusion-procedure"
+      ],
+      "architecture": "application",
+      "format": "explanation",
+      "prompt": "Scenario walkthrough: A pilot finds one executable conflicts with a single ASR rule. Which exception design is most appropriate to evaluate?",
+      "content": [
+        "Recommended decision: A narrowly justified per-rule exclusion after audit evidence, rather than a broad global exemption.",
+        "Why: ASR rules can be configured per rule as Off, Block, Audit, Not configured, or Warn. Microsoft recommends testing nonstandard rules in Audit before Block or Warn; after a rule mode is selected, Intune exposes per-rule exclusions, while ASR-only exclusions apply across all ASR rules. Exclusions must be tied to the relevant rule or global need rather than used as broad compatibility bypasses."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ASR",
+          "locator": "configure-asr-rules-and-exclusions"
+        }
+      ],
+      "provenance": "source_grounded",
+      "assessment": null,
+      "feedback": "Instructional scenario exposure only; it is not verified application mastery."
+    },
+    {
+      "id": "ops-auto-deepened-ops-auto-06-application-asr-rule-mode-and-exclusion-procedure-0",
+      "conceptIds": [
+        "asr-rule-mode-and-exclusion-procedure"
+      ],
+      "architecture": "application",
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ASR",
+          "locator": "configure-asr-rules-and-exclusions"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [
+        {
+          "id": "a",
+          "text": "A narrowly justified per-rule exclusion after audit evidence, rather than a broad global exemption."
+        },
+        {
+          "id": "b",
+          "text": "An all-drive global exclusion with no expiry."
+        },
+        {
+          "id": "c",
+          "text": "An incident suppression rule."
+        }
+      ],
+      "feedback": "ASR rules can be configured per rule as Off, Block, Audit, Not configured, or Warn. Microsoft recommends testing nonstandard rules in Audit before Block or Warn; after a rule mode is selected, Intune exposes per-rule exclusions, while ASR-only exclusions apply across all ASR rules. Exclusions must be tied to the relevant rule or global need rather than used as broad compatibility bypasses.",
+      "format": "scenario_choice",
+      "prompt": "A pilot finds one executable conflicts with a single ASR rule. Which exception design is most appropriate to evaluate?",
+      "content": [
+        "Choose the documented next action."
+      ],
+      "estimatedSeconds": 60,
+      "effort": 1,
+      "assessment": {
+        "method": "objective",
+        "targets": [
+          {
+            "conceptId": "asr-rule-mode-and-exclusion-procedure",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scenario-decision",
+            "description": "Selects the source-supported action.",
+            "weight": 1,
+            "expected": "ASR rules can be configured per rule as Off, Block, Audit, Not configured, or Warn. Microsoft recommends testing nonstandard rules in Audit before Block or Warn; after a rule mode is selected, Intune exposes per-rule exclusions, while ASR-only exclusions apply across all ASR rules. Exclusions must be tied to the relevant rule or global need rather than used as broad compatibility bypasses."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ops-auto-deepened-ops-auto-06-creation-asr-rule-mode-and-exclusion-procedure-0",
+      "conceptIds": [
+        "asr-rule-mode-and-exclusion-procedure"
+      ],
+      "architecture": "creation",
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ASR",
+          "locator": "configure-asr-rules-and-exclusions"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "design_challenge",
+      "prompt": "Write an ASR exception record identifying the rule, mode, exact scope, audit evidence, business owner, compensating control, expiry, and revalidation date.",
+      "content": [
+        "Build a synthetic artifact, then compare it with hidden source-grounded criteria."
+      ],
+      "estimatedSeconds": 60,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "asr-rule-mode-and-exclusion-procedure",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-procedure",
+            "description": "Preserves documented procedure, prerequisite, constraint, and operational boundary.",
+            "weight": 1,
+            "expected": "ASR rules can be configured per rule as Off, Block, Audit, Not configured, or Warn. Microsoft recommends testing nonstandard rules in Audit before Block or Warn; after a rule mode is selected, Intune exposes per-rule exclusions, while ASR-only exclusions apply across all ASR rules. Exclusions must be tied to the relevant rule or global need rather than used as broad compatibility bypasses."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ops-auto-deepened-ops-auto-06-acquisition-asr-management-conflict-remediation-0",
+      "conceptIds": [
+        "asr-management-conflict-remediation"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ASR",
+          "locator": "how-policy-conflicts-are-handled"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "OPS-AUTO-06 micro-fact 1/3",
+      "content": [
+        "Local Set-MpPreference ASR settings have the lowest precedence."
+      ],
+      "estimatedSeconds": 2,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "ops-auto-deepened-ops-auto-06-acquisition-asr-management-conflict-remediation-1",
+      "conceptIds": [
+        "asr-management-conflict-remediation"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ASR",
+          "locator": "how-policy-conflicts-are-handled"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "OPS-AUTO-06 micro-fact 2/3",
+      "content": [
+        "Group Policy wins over MDM by default unless MDMWinsOverGP is enabled through Policy CSP."
+      ],
+      "estimatedSeconds": 2,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "ops-auto-deepened-ops-auto-06-acquisition-asr-management-conflict-remediation-2",
+      "conceptIds": [
+        "asr-management-conflict-remediation"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ASR",
+          "locator": "how-policy-conflicts-are-handled"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "OPS-AUTO-06 micro-fact 3/3",
+      "content": [
+        "MDMWinsOverGP is configured through Policy CSP, not Group Policy or PowerShell."
+      ],
+      "estimatedSeconds": 2,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "ops-auto-deepened-ops-auto-06-comprehension-asr-management-conflict-remediation-0",
+      "conceptIds": [
+        "asr-management-conflict-remediation"
+      ],
+      "architecture": "comprehension",
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ASR",
+          "locator": "how-policy-conflicts-are-handled"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "explanation",
+      "prompt": "A setting that reverts is often a policy-authority conflict. Inventory management channels and resolve the intended owner before reapplying a local command.",
+      "content": [
+        "Local Set-MpPreference has the lowest ASR precedence. Group Policy overwrites conflicting local settings; MDM wins over Group Policy only when MDMWinsOverGP is enabled through Policy CSP. Microsoft advises avoiding the same ASR rule in Group Policy and MDM. MDMWinsOverGP is configured through Policy CSP, for example with an Intune custom profile OMA-URI, not through Group Policy or a PowerShell cmdlet."
+      ],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "asr-management-conflict-remediation",
+            "dimension": "comprehension",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-procedure",
+            "description": "Preserves documented procedure, prerequisite, constraint, and operational boundary.",
+            "weight": 1,
+            "expected": "Local Set-MpPreference has the lowest ASR precedence. Group Policy overwrites conflicting local settings; MDM wins over Group Policy only when MDMWinsOverGP is enabled through Policy CSP. Microsoft advises avoiding the same ASR rule in Group Policy and MDM. MDMWinsOverGP is configured through Policy CSP, for example with an Intune custom profile OMA-URI, not through Group Policy or a PowerShell cmdlet."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ops-auto-deepened-ops-auto-06-consolidation-asr-management-conflict-remediation-0",
+      "conceptIds": [
+        "asr-management-conflict-remediation"
+      ],
+      "architecture": "consolidation",
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ASR",
+          "locator": "how-policy-conflicts-are-handled"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "open_response",
+      "prompt": "How do Group Policy, MDM, and MDMWinsOverGP affect an ASR setting conflict?",
+      "content": [
+        "Retrieve the procedure, then reveal cited criteria if needed."
+      ],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "asr-management-conflict-remediation",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-procedure",
+            "description": "Preserves documented procedure, prerequisite, constraint, and operational boundary.",
+            "weight": 1,
+            "expected": "Local Set-MpPreference has the lowest ASR precedence. Group Policy overwrites conflicting local settings; MDM wins over Group Policy only when MDMWinsOverGP is enabled through Policy CSP. Microsoft advises avoiding the same ASR rule in Group Policy and MDM. MDMWinsOverGP is configured through Policy CSP, for example with an Intune custom profile OMA-URI, not through Group Policy or a PowerShell cmdlet."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ops-auto-deepened-ops-auto-06-application-asr-management-conflict-remediation-walkthrough",
+      "conceptIds": [
+        "asr-management-conflict-remediation"
+      ],
+      "architecture": "application",
+      "format": "explanation",
+      "prompt": "Scenario walkthrough: An MDM ASR policy loses to a Group Policy setting and the organization must use MDM as authority. What is the supported boundary?",
+      "content": [
+        "Recommended decision: Resolve duplicate policy design and, where appropriate, configure MDMWinsOverGP through Policy CSP rather than Group Policy or PowerShell.",
+        "Why: Local Set-MpPreference has the lowest ASR precedence. Group Policy overwrites conflicting local settings; MDM wins over Group Policy only when MDMWinsOverGP is enabled through Policy CSP. Microsoft advises avoiding the same ASR rule in Group Policy and MDM. MDMWinsOverGP is configured through Policy CSP, for example with an Intune custom profile OMA-URI, not through Group Policy or a PowerShell cmdlet."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ASR",
+          "locator": "how-policy-conflicts-are-handled"
+        }
+      ],
+      "provenance": "source_grounded",
+      "assessment": null,
+      "feedback": "Instructional scenario exposure only; it is not verified application mastery."
+    },
+    {
+      "id": "ops-auto-deepened-ops-auto-06-application-asr-management-conflict-remediation-0",
+      "conceptIds": [
+        "asr-management-conflict-remediation"
+      ],
+      "architecture": "application",
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ASR",
+          "locator": "how-policy-conflicts-are-handled"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [
+        {
+          "id": "a",
+          "text": "Resolve duplicate policy design and, where appropriate, configure MDMWinsOverGP through Policy CSP rather than Group Policy or PowerShell."
+        },
+        {
+          "id": "b",
+          "text": "Keep both policies and repeatedly run Set-MpPreference."
+        },
+        {
+          "id": "c",
+          "text": "Disable every ASR rule."
+        }
+      ],
+      "feedback": "Local Set-MpPreference has the lowest ASR precedence. Group Policy overwrites conflicting local settings; MDM wins over Group Policy only when MDMWinsOverGP is enabled through Policy CSP. Microsoft advises avoiding the same ASR rule in Group Policy and MDM. MDMWinsOverGP is configured through Policy CSP, for example with an Intune custom profile OMA-URI, not through Group Policy or a PowerShell cmdlet.",
+      "format": "scenario_choice",
+      "prompt": "An MDM ASR policy loses to a Group Policy setting and the organization must use MDM as authority. What is the supported boundary?",
+      "content": [
+        "Choose the documented next action."
+      ],
+      "estimatedSeconds": 60,
+      "effort": 1,
+      "assessment": {
+        "method": "objective",
+        "targets": [
+          {
+            "conceptId": "asr-management-conflict-remediation",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scenario-decision",
+            "description": "Selects the source-supported action.",
+            "weight": 1,
+            "expected": "Local Set-MpPreference has the lowest ASR precedence. Group Policy overwrites conflicting local settings; MDM wins over Group Policy only when MDMWinsOverGP is enabled through Policy CSP. Microsoft advises avoiding the same ASR rule in Group Policy and MDM. MDMWinsOverGP is configured through Policy CSP, for example with an Intune custom profile OMA-URI, not through Group Policy or a PowerShell cmdlet."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ops-auto-deepened-ops-auto-06-creation-asr-management-conflict-remediation-0",
+      "conceptIds": [
+        "asr-management-conflict-remediation"
+      ],
+      "architecture": "creation",
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ASR",
+          "locator": "how-policy-conflicts-are-handled"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "design_challenge",
+      "prompt": "Create an ASR conflict worksheet identifying local, GPO, MDM, and Configuration Manager sources; authority; MDMWinsOverGP decision; pilot; and verification.",
+      "content": [
+        "Build a synthetic artifact, then compare it with hidden source-grounded criteria."
+      ],
+      "estimatedSeconds": 60,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "asr-management-conflict-remediation",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-procedure",
+            "description": "Preserves documented procedure, prerequisite, constraint, and operational boundary.",
+            "weight": 1,
+            "expected": "Local Set-MpPreference has the lowest ASR precedence. Group Policy overwrites conflicting local settings; MDM wins over Group Policy only when MDMWinsOverGP is enabled through Policy CSP. Microsoft advises avoiding the same ASR rule in Group Policy and MDM. MDMWinsOverGP is configured through Policy CSP, for example with an Intune custom profile OMA-URI, not through Group Policy or a PowerShell cmdlet."
+          }
+        ]
+      }
     }
   ],
   "coverage": [
@@ -7435,13 +9642,17 @@
         "advanced-feature-navigation",
         "scoped-correlation-boundary",
         "allow-block-prerequisites",
-        "advanced-feature-change-validation"
+        "advanced-feature-change-validation",
+        "advanced-feature-portal-change-control",
+        "advanced-feature-scoped-correlation-effect",
+        "advanced-feature-allow-block-prerequisites",
+        "advanced-feature-live-response-boundary"
       ],
       "sourceRef": {
         "sourceId": "A01",
         "locator": "OPS-AUTO-03"
       },
-      "notes": "Reviewed official-source in-app scope is represented in all five architectures. External practice remains optional."
+      "notes": "Expanded through current official Defender documentation; fact-level review, five instructional routes, and self-directed walkthroughs are required before promotion."
     },
     {
       "id": "OPS-AUTO-06",
@@ -7452,13 +9663,16 @@
         "asr-policy-precedence",
         "asr-audit-pilot-enforce",
         "asr-exclusion-boundary",
-        "asr-rule-reference-validation"
+        "asr-rule-reference-validation",
+        "asr-intune-policy-procedure",
+        "asr-rule-mode-and-exclusion-procedure",
+        "asr-management-conflict-remediation"
       ],
       "sourceRef": {
         "sourceId": "A01",
         "locator": "OPS-AUTO-06"
       },
-      "notes": "Reviewed official-source in-app scope is represented in all five architectures. External practice remains optional."
+      "notes": "Expanded through current official Defender documentation; fact-level review, five instructional routes, and self-directed walkthroughs are required before promotion."
     },
     {
       "id": "OPS-AUTO-04",

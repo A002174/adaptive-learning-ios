@@ -953,7 +953,11 @@
             "advanced-feature-navigation",
             "scoped-correlation-boundary",
             "allow-block-prerequisites",
-            "advanced-feature-change-validation"
+            "advanced-feature-change-validation",
+            "advanced-feature-portal-change-control",
+            "advanced-feature-scoped-correlation-effect",
+            "advanced-feature-allow-block-prerequisites",
+            "advanced-feature-live-response-boundary"
           ],
           "activityIds": [
             "acquisition-mde-advanced-feature-boundary-1",
@@ -965,7 +969,19 @@
             "ops-auto-depth-ops-auto-03-acquisition-allow-block-prerequisites-0",
             "ops-auto-depth-ops-auto-03-acquisition-allow-block-prerequisites-1",
             "ops-auto-depth-ops-auto-03-acquisition-advanced-feature-change-validation-0",
-            "ops-auto-depth-ops-auto-03-acquisition-advanced-feature-change-validation-1"
+            "ops-auto-depth-ops-auto-03-acquisition-advanced-feature-change-validation-1",
+            "ops-auto-deepened-ops-auto-03-acquisition-advanced-feature-portal-change-control-0",
+            "ops-auto-deepened-ops-auto-03-acquisition-advanced-feature-portal-change-control-1",
+            "ops-auto-deepened-ops-auto-03-acquisition-advanced-feature-portal-change-control-2",
+            "ops-auto-deepened-ops-auto-03-acquisition-advanced-feature-scoped-correlation-effect-0",
+            "ops-auto-deepened-ops-auto-03-acquisition-advanced-feature-scoped-correlation-effect-1",
+            "ops-auto-deepened-ops-auto-03-acquisition-advanced-feature-scoped-correlation-effect-2",
+            "ops-auto-deepened-ops-auto-03-acquisition-advanced-feature-allow-block-prerequisites-0",
+            "ops-auto-deepened-ops-auto-03-acquisition-advanced-feature-allow-block-prerequisites-1",
+            "ops-auto-deepened-ops-auto-03-acquisition-advanced-feature-allow-block-prerequisites-2",
+            "ops-auto-deepened-ops-auto-03-acquisition-advanced-feature-live-response-boundary-0",
+            "ops-auto-deepened-ops-auto-03-acquisition-advanced-feature-live-response-boundary-1",
+            "ops-auto-deepened-ops-auto-03-acquisition-advanced-feature-live-response-boundary-2"
           ],
           "assessmentTargetIds": [
             "acquisition-mde-advanced-feature-boundary-1",
@@ -977,7 +993,19 @@
             "ops-auto-depth-ops-auto-03-acquisition-allow-block-prerequisites-0",
             "ops-auto-depth-ops-auto-03-acquisition-allow-block-prerequisites-1",
             "ops-auto-depth-ops-auto-03-acquisition-advanced-feature-change-validation-0",
-            "ops-auto-depth-ops-auto-03-acquisition-advanced-feature-change-validation-1"
+            "ops-auto-depth-ops-auto-03-acquisition-advanced-feature-change-validation-1",
+            "ops-auto-deepened-ops-auto-03-acquisition-advanced-feature-portal-change-control-0",
+            "ops-auto-deepened-ops-auto-03-acquisition-advanced-feature-portal-change-control-1",
+            "ops-auto-deepened-ops-auto-03-acquisition-advanced-feature-portal-change-control-2",
+            "ops-auto-deepened-ops-auto-03-acquisition-advanced-feature-scoped-correlation-effect-0",
+            "ops-auto-deepened-ops-auto-03-acquisition-advanced-feature-scoped-correlation-effect-1",
+            "ops-auto-deepened-ops-auto-03-acquisition-advanced-feature-scoped-correlation-effect-2",
+            "ops-auto-deepened-ops-auto-03-acquisition-advanced-feature-allow-block-prerequisites-0",
+            "ops-auto-deepened-ops-auto-03-acquisition-advanced-feature-allow-block-prerequisites-1",
+            "ops-auto-deepened-ops-auto-03-acquisition-advanced-feature-allow-block-prerequisites-2",
+            "ops-auto-deepened-ops-auto-03-acquisition-advanced-feature-live-response-boundary-0",
+            "ops-auto-deepened-ops-auto-03-acquisition-advanced-feature-live-response-boundary-1",
+            "ops-auto-deepened-ops-auto-03-acquisition-advanced-feature-live-response-boundary-2"
           ],
           "sourceRefs": [
             {
@@ -999,6 +1027,22 @@
             {
               "sourceId": "B-ADVANCED",
               "locator": "allow-or-block-file"
+            },
+            {
+              "sourceId": "B03-ADVANCED",
+              "locator": "enable-advanced-features"
+            },
+            {
+              "sourceId": "B03-ADVANCED",
+              "locator": "restrict-correlation-to-within-scoped-device-groups"
+            },
+            {
+              "sourceId": "B03-ADVANCED",
+              "locator": "configure-allow-or-block-file-settings"
+            },
+            {
+              "sourceId": "B03-ADVANCED",
+              "locator": "enable-live-response"
             }
           ],
           "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
@@ -1011,21 +1055,33 @@
             "advanced-feature-navigation",
             "scoped-correlation-boundary",
             "allow-block-prerequisites",
-            "advanced-feature-change-validation"
+            "advanced-feature-change-validation",
+            "advanced-feature-portal-change-control",
+            "advanced-feature-scoped-correlation-effect",
+            "advanced-feature-allow-block-prerequisites",
+            "advanced-feature-live-response-boundary"
           ],
           "activityIds": [
             "comprehension-mde-advanced-feature-boundary-1",
             "ops-auto-depth-ops-auto-03-comprehension-advanced-feature-navigation-0",
             "ops-auto-depth-ops-auto-03-comprehension-scoped-correlation-boundary-0",
             "ops-auto-depth-ops-auto-03-comprehension-allow-block-prerequisites-0",
-            "ops-auto-depth-ops-auto-03-comprehension-advanced-feature-change-validation-0"
+            "ops-auto-depth-ops-auto-03-comprehension-advanced-feature-change-validation-0",
+            "ops-auto-deepened-ops-auto-03-comprehension-advanced-feature-portal-change-control-0",
+            "ops-auto-deepened-ops-auto-03-comprehension-advanced-feature-scoped-correlation-effect-0",
+            "ops-auto-deepened-ops-auto-03-comprehension-advanced-feature-allow-block-prerequisites-0",
+            "ops-auto-deepened-ops-auto-03-comprehension-advanced-feature-live-response-boundary-0"
           ],
           "assessmentTargetIds": [
             "comprehension-mde-advanced-feature-boundary-1",
             "ops-auto-depth-ops-auto-03-comprehension-advanced-feature-navigation-0",
             "ops-auto-depth-ops-auto-03-comprehension-scoped-correlation-boundary-0",
             "ops-auto-depth-ops-auto-03-comprehension-allow-block-prerequisites-0",
-            "ops-auto-depth-ops-auto-03-comprehension-advanced-feature-change-validation-0"
+            "ops-auto-depth-ops-auto-03-comprehension-advanced-feature-change-validation-0",
+            "ops-auto-deepened-ops-auto-03-comprehension-advanced-feature-portal-change-control-0",
+            "ops-auto-deepened-ops-auto-03-comprehension-advanced-feature-scoped-correlation-effect-0",
+            "ops-auto-deepened-ops-auto-03-comprehension-advanced-feature-allow-block-prerequisites-0",
+            "ops-auto-deepened-ops-auto-03-comprehension-advanced-feature-live-response-boundary-0"
           ],
           "sourceRefs": [
             {
@@ -1047,6 +1103,22 @@
             {
               "sourceId": "B-ADVANCED",
               "locator": "allow-or-block-file"
+            },
+            {
+              "sourceId": "B03-ADVANCED",
+              "locator": "enable-advanced-features"
+            },
+            {
+              "sourceId": "B03-ADVANCED",
+              "locator": "restrict-correlation-to-within-scoped-device-groups"
+            },
+            {
+              "sourceId": "B03-ADVANCED",
+              "locator": "configure-allow-or-block-file-settings"
+            },
+            {
+              "sourceId": "B03-ADVANCED",
+              "locator": "enable-live-response"
             }
           ],
           "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
@@ -1059,21 +1131,33 @@
             "advanced-feature-navigation",
             "scoped-correlation-boundary",
             "allow-block-prerequisites",
-            "advanced-feature-change-validation"
+            "advanced-feature-change-validation",
+            "advanced-feature-portal-change-control",
+            "advanced-feature-scoped-correlation-effect",
+            "advanced-feature-allow-block-prerequisites",
+            "advanced-feature-live-response-boundary"
           ],
           "activityIds": [
             "consolidation-mde-advanced-feature-boundary-1",
             "ops-auto-depth-ops-auto-03-consolidation-advanced-feature-navigation-0",
             "ops-auto-depth-ops-auto-03-consolidation-scoped-correlation-boundary-0",
             "ops-auto-depth-ops-auto-03-consolidation-allow-block-prerequisites-0",
-            "ops-auto-depth-ops-auto-03-consolidation-advanced-feature-change-validation-0"
+            "ops-auto-depth-ops-auto-03-consolidation-advanced-feature-change-validation-0",
+            "ops-auto-deepened-ops-auto-03-consolidation-advanced-feature-portal-change-control-0",
+            "ops-auto-deepened-ops-auto-03-consolidation-advanced-feature-scoped-correlation-effect-0",
+            "ops-auto-deepened-ops-auto-03-consolidation-advanced-feature-allow-block-prerequisites-0",
+            "ops-auto-deepened-ops-auto-03-consolidation-advanced-feature-live-response-boundary-0"
           ],
           "assessmentTargetIds": [
             "consolidation-mde-advanced-feature-boundary-1",
             "ops-auto-depth-ops-auto-03-consolidation-advanced-feature-navigation-0",
             "ops-auto-depth-ops-auto-03-consolidation-scoped-correlation-boundary-0",
             "ops-auto-depth-ops-auto-03-consolidation-allow-block-prerequisites-0",
-            "ops-auto-depth-ops-auto-03-consolidation-advanced-feature-change-validation-0"
+            "ops-auto-depth-ops-auto-03-consolidation-advanced-feature-change-validation-0",
+            "ops-auto-deepened-ops-auto-03-consolidation-advanced-feature-portal-change-control-0",
+            "ops-auto-deepened-ops-auto-03-consolidation-advanced-feature-scoped-correlation-effect-0",
+            "ops-auto-deepened-ops-auto-03-consolidation-advanced-feature-allow-block-prerequisites-0",
+            "ops-auto-deepened-ops-auto-03-consolidation-advanced-feature-live-response-boundary-0"
           ],
           "sourceRefs": [
             {
@@ -1095,6 +1179,22 @@
             {
               "sourceId": "B-ADVANCED",
               "locator": "allow-or-block-file"
+            },
+            {
+              "sourceId": "B03-ADVANCED",
+              "locator": "enable-advanced-features"
+            },
+            {
+              "sourceId": "B03-ADVANCED",
+              "locator": "restrict-correlation-to-within-scoped-device-groups"
+            },
+            {
+              "sourceId": "B03-ADVANCED",
+              "locator": "configure-allow-or-block-file-settings"
+            },
+            {
+              "sourceId": "B03-ADVANCED",
+              "locator": "enable-live-response"
             }
           ],
           "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
@@ -1107,7 +1207,11 @@
             "advanced-feature-navigation",
             "scoped-correlation-boundary",
             "allow-block-prerequisites",
-            "advanced-feature-change-validation"
+            "advanced-feature-change-validation",
+            "advanced-feature-portal-change-control",
+            "advanced-feature-scoped-correlation-effect",
+            "advanced-feature-allow-block-prerequisites",
+            "advanced-feature-live-response-boundary"
           ],
           "activityIds": [
             "application-mde-advanced-feature-boundary-1",
@@ -1118,7 +1222,15 @@
             "ops-auto-depth-ops-auto-03-application-allow-block-prerequisites-walkthrough",
             "ops-auto-depth-ops-auto-03-application-allow-block-prerequisites-0",
             "ops-auto-depth-ops-auto-03-application-advanced-feature-change-validation-walkthrough",
-            "ops-auto-depth-ops-auto-03-application-advanced-feature-change-validation-0"
+            "ops-auto-depth-ops-auto-03-application-advanced-feature-change-validation-0",
+            "ops-auto-deepened-ops-auto-03-application-advanced-feature-portal-change-control-walkthrough",
+            "ops-auto-deepened-ops-auto-03-application-advanced-feature-portal-change-control-0",
+            "ops-auto-deepened-ops-auto-03-application-advanced-feature-scoped-correlation-effect-walkthrough",
+            "ops-auto-deepened-ops-auto-03-application-advanced-feature-scoped-correlation-effect-0",
+            "ops-auto-deepened-ops-auto-03-application-advanced-feature-allow-block-prerequisites-walkthrough",
+            "ops-auto-deepened-ops-auto-03-application-advanced-feature-allow-block-prerequisites-0",
+            "ops-auto-deepened-ops-auto-03-application-advanced-feature-live-response-boundary-walkthrough",
+            "ops-auto-deepened-ops-auto-03-application-advanced-feature-live-response-boundary-0"
           ],
           "assessmentTargetIds": [
             "application-mde-advanced-feature-boundary-1",
@@ -1129,7 +1241,15 @@
             "ops-auto-depth-ops-auto-03-application-allow-block-prerequisites-walkthrough",
             "ops-auto-depth-ops-auto-03-application-allow-block-prerequisites-0",
             "ops-auto-depth-ops-auto-03-application-advanced-feature-change-validation-walkthrough",
-            "ops-auto-depth-ops-auto-03-application-advanced-feature-change-validation-0"
+            "ops-auto-depth-ops-auto-03-application-advanced-feature-change-validation-0",
+            "ops-auto-deepened-ops-auto-03-application-advanced-feature-portal-change-control-walkthrough",
+            "ops-auto-deepened-ops-auto-03-application-advanced-feature-portal-change-control-0",
+            "ops-auto-deepened-ops-auto-03-application-advanced-feature-scoped-correlation-effect-walkthrough",
+            "ops-auto-deepened-ops-auto-03-application-advanced-feature-scoped-correlation-effect-0",
+            "ops-auto-deepened-ops-auto-03-application-advanced-feature-allow-block-prerequisites-walkthrough",
+            "ops-auto-deepened-ops-auto-03-application-advanced-feature-allow-block-prerequisites-0",
+            "ops-auto-deepened-ops-auto-03-application-advanced-feature-live-response-boundary-walkthrough",
+            "ops-auto-deepened-ops-auto-03-application-advanced-feature-live-response-boundary-0"
           ],
           "sourceRefs": [
             {
@@ -1151,6 +1271,22 @@
             {
               "sourceId": "B-ADVANCED",
               "locator": "allow-or-block-file"
+            },
+            {
+              "sourceId": "B03-ADVANCED",
+              "locator": "enable-advanced-features"
+            },
+            {
+              "sourceId": "B03-ADVANCED",
+              "locator": "restrict-correlation-to-within-scoped-device-groups"
+            },
+            {
+              "sourceId": "B03-ADVANCED",
+              "locator": "configure-allow-or-block-file-settings"
+            },
+            {
+              "sourceId": "B03-ADVANCED",
+              "locator": "enable-live-response"
             }
           ],
           "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
@@ -1163,21 +1299,33 @@
             "advanced-feature-navigation",
             "scoped-correlation-boundary",
             "allow-block-prerequisites",
-            "advanced-feature-change-validation"
+            "advanced-feature-change-validation",
+            "advanced-feature-portal-change-control",
+            "advanced-feature-scoped-correlation-effect",
+            "advanced-feature-allow-block-prerequisites",
+            "advanced-feature-live-response-boundary"
           ],
           "activityIds": [
             "creation-mde-advanced-feature-boundary-1",
             "ops-auto-depth-ops-auto-03-creation-advanced-feature-navigation-0",
             "ops-auto-depth-ops-auto-03-creation-scoped-correlation-boundary-0",
             "ops-auto-depth-ops-auto-03-creation-allow-block-prerequisites-0",
-            "ops-auto-depth-ops-auto-03-creation-advanced-feature-change-validation-0"
+            "ops-auto-depth-ops-auto-03-creation-advanced-feature-change-validation-0",
+            "ops-auto-deepened-ops-auto-03-creation-advanced-feature-portal-change-control-0",
+            "ops-auto-deepened-ops-auto-03-creation-advanced-feature-scoped-correlation-effect-0",
+            "ops-auto-deepened-ops-auto-03-creation-advanced-feature-allow-block-prerequisites-0",
+            "ops-auto-deepened-ops-auto-03-creation-advanced-feature-live-response-boundary-0"
           ],
           "assessmentTargetIds": [
             "creation-mde-advanced-feature-boundary-1",
             "ops-auto-depth-ops-auto-03-creation-advanced-feature-navigation-0",
             "ops-auto-depth-ops-auto-03-creation-scoped-correlation-boundary-0",
             "ops-auto-depth-ops-auto-03-creation-allow-block-prerequisites-0",
-            "ops-auto-depth-ops-auto-03-creation-advanced-feature-change-validation-0"
+            "ops-auto-depth-ops-auto-03-creation-advanced-feature-change-validation-0",
+            "ops-auto-deepened-ops-auto-03-creation-advanced-feature-portal-change-control-0",
+            "ops-auto-deepened-ops-auto-03-creation-advanced-feature-scoped-correlation-effect-0",
+            "ops-auto-deepened-ops-auto-03-creation-advanced-feature-allow-block-prerequisites-0",
+            "ops-auto-deepened-ops-auto-03-creation-advanced-feature-live-response-boundary-0"
           ],
           "sourceRefs": [
             {
@@ -1199,6 +1347,22 @@
             {
               "sourceId": "B-ADVANCED",
               "locator": "allow-or-block-file"
+            },
+            {
+              "sourceId": "B03-ADVANCED",
+              "locator": "enable-advanced-features"
+            },
+            {
+              "sourceId": "B03-ADVANCED",
+              "locator": "restrict-correlation-to-within-scoped-device-groups"
+            },
+            {
+              "sourceId": "B03-ADVANCED",
+              "locator": "configure-allow-or-block-file-settings"
+            },
+            {
+              "sourceId": "B03-ADVANCED",
+              "locator": "enable-live-response"
             }
           ],
           "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
@@ -2141,7 +2305,10 @@
             "asr-policy-precedence",
             "asr-audit-pilot-enforce",
             "asr-exclusion-boundary",
-            "asr-rule-reference-validation"
+            "asr-rule-reference-validation",
+            "asr-intune-policy-procedure",
+            "asr-rule-mode-and-exclusion-procedure",
+            "asr-management-conflict-remediation"
           ],
           "activityIds": [
             "acquisition-mde-asr-policy-validation-1",
@@ -2159,7 +2326,16 @@
             "ops-auto-depth-ops-auto-06-acquisition-asr-exclusion-boundary-0",
             "ops-auto-depth-ops-auto-06-acquisition-asr-exclusion-boundary-1",
             "ops-auto-depth-ops-auto-06-acquisition-asr-rule-reference-validation-0",
-            "ops-auto-depth-ops-auto-06-acquisition-asr-rule-reference-validation-1"
+            "ops-auto-depth-ops-auto-06-acquisition-asr-rule-reference-validation-1",
+            "ops-auto-deepened-ops-auto-06-acquisition-asr-intune-policy-procedure-0",
+            "ops-auto-deepened-ops-auto-06-acquisition-asr-intune-policy-procedure-1",
+            "ops-auto-deepened-ops-auto-06-acquisition-asr-intune-policy-procedure-2",
+            "ops-auto-deepened-ops-auto-06-acquisition-asr-rule-mode-and-exclusion-procedure-0",
+            "ops-auto-deepened-ops-auto-06-acquisition-asr-rule-mode-and-exclusion-procedure-1",
+            "ops-auto-deepened-ops-auto-06-acquisition-asr-rule-mode-and-exclusion-procedure-2",
+            "ops-auto-deepened-ops-auto-06-acquisition-asr-management-conflict-remediation-0",
+            "ops-auto-deepened-ops-auto-06-acquisition-asr-management-conflict-remediation-1",
+            "ops-auto-deepened-ops-auto-06-acquisition-asr-management-conflict-remediation-2"
           ],
           "assessmentTargetIds": [
             "acquisition-mde-asr-policy-validation-1",
@@ -2177,7 +2353,16 @@
             "ops-auto-depth-ops-auto-06-acquisition-asr-exclusion-boundary-0",
             "ops-auto-depth-ops-auto-06-acquisition-asr-exclusion-boundary-1",
             "ops-auto-depth-ops-auto-06-acquisition-asr-rule-reference-validation-0",
-            "ops-auto-depth-ops-auto-06-acquisition-asr-rule-reference-validation-1"
+            "ops-auto-depth-ops-auto-06-acquisition-asr-rule-reference-validation-1",
+            "ops-auto-deepened-ops-auto-06-acquisition-asr-intune-policy-procedure-0",
+            "ops-auto-deepened-ops-auto-06-acquisition-asr-intune-policy-procedure-1",
+            "ops-auto-deepened-ops-auto-06-acquisition-asr-intune-policy-procedure-2",
+            "ops-auto-deepened-ops-auto-06-acquisition-asr-rule-mode-and-exclusion-procedure-0",
+            "ops-auto-deepened-ops-auto-06-acquisition-asr-rule-mode-and-exclusion-procedure-1",
+            "ops-auto-deepened-ops-auto-06-acquisition-asr-rule-mode-and-exclusion-procedure-2",
+            "ops-auto-deepened-ops-auto-06-acquisition-asr-management-conflict-remediation-0",
+            "ops-auto-deepened-ops-auto-06-acquisition-asr-management-conflict-remediation-1",
+            "ops-auto-deepened-ops-auto-06-acquisition-asr-management-conflict-remediation-2"
           ],
           "sourceRefs": [
             {
@@ -2211,6 +2396,18 @@
             {
               "sourceId": "B-ASR-REF",
               "locator": "rules-reference"
+            },
+            {
+              "sourceId": "B03-ASR",
+              "locator": "configure-asr-rules-in-intune"
+            },
+            {
+              "sourceId": "B03-ASR",
+              "locator": "configure-asr-rules-and-exclusions"
+            },
+            {
+              "sourceId": "B03-ASR",
+              "locator": "how-policy-conflicts-are-handled"
             }
           ],
           "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
@@ -2224,7 +2421,10 @@
             "asr-policy-precedence",
             "asr-audit-pilot-enforce",
             "asr-exclusion-boundary",
-            "asr-rule-reference-validation"
+            "asr-rule-reference-validation",
+            "asr-intune-policy-procedure",
+            "asr-rule-mode-and-exclusion-procedure",
+            "asr-management-conflict-remediation"
           ],
           "activityIds": [
             "comprehension-mde-asr-policy-validation-1",
@@ -2233,7 +2433,10 @@
             "ops-auto-depth-ops-auto-06-comprehension-asr-policy-precedence-0",
             "ops-auto-depth-ops-auto-06-comprehension-asr-audit-pilot-enforce-0",
             "ops-auto-depth-ops-auto-06-comprehension-asr-exclusion-boundary-0",
-            "ops-auto-depth-ops-auto-06-comprehension-asr-rule-reference-validation-0"
+            "ops-auto-depth-ops-auto-06-comprehension-asr-rule-reference-validation-0",
+            "ops-auto-deepened-ops-auto-06-comprehension-asr-intune-policy-procedure-0",
+            "ops-auto-deepened-ops-auto-06-comprehension-asr-rule-mode-and-exclusion-procedure-0",
+            "ops-auto-deepened-ops-auto-06-comprehension-asr-management-conflict-remediation-0"
           ],
           "assessmentTargetIds": [
             "comprehension-mde-asr-policy-validation-1",
@@ -2242,7 +2445,10 @@
             "ops-auto-depth-ops-auto-06-comprehension-asr-policy-precedence-0",
             "ops-auto-depth-ops-auto-06-comprehension-asr-audit-pilot-enforce-0",
             "ops-auto-depth-ops-auto-06-comprehension-asr-exclusion-boundary-0",
-            "ops-auto-depth-ops-auto-06-comprehension-asr-rule-reference-validation-0"
+            "ops-auto-depth-ops-auto-06-comprehension-asr-rule-reference-validation-0",
+            "ops-auto-deepened-ops-auto-06-comprehension-asr-intune-policy-procedure-0",
+            "ops-auto-deepened-ops-auto-06-comprehension-asr-rule-mode-and-exclusion-procedure-0",
+            "ops-auto-deepened-ops-auto-06-comprehension-asr-management-conflict-remediation-0"
           ],
           "sourceRefs": [
             {
@@ -2276,6 +2482,18 @@
             {
               "sourceId": "B-ASR-REF",
               "locator": "rules-reference"
+            },
+            {
+              "sourceId": "B03-ASR",
+              "locator": "configure-asr-rules-in-intune"
+            },
+            {
+              "sourceId": "B03-ASR",
+              "locator": "configure-asr-rules-and-exclusions"
+            },
+            {
+              "sourceId": "B03-ASR",
+              "locator": "how-policy-conflicts-are-handled"
             }
           ],
           "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
@@ -2289,7 +2507,10 @@
             "asr-policy-precedence",
             "asr-audit-pilot-enforce",
             "asr-exclusion-boundary",
-            "asr-rule-reference-validation"
+            "asr-rule-reference-validation",
+            "asr-intune-policy-procedure",
+            "asr-rule-mode-and-exclusion-procedure",
+            "asr-management-conflict-remediation"
           ],
           "activityIds": [
             "consolidation-mde-asr-policy-validation-1",
@@ -2298,7 +2519,10 @@
             "ops-auto-depth-ops-auto-06-consolidation-asr-policy-precedence-0",
             "ops-auto-depth-ops-auto-06-consolidation-asr-audit-pilot-enforce-0",
             "ops-auto-depth-ops-auto-06-consolidation-asr-exclusion-boundary-0",
-            "ops-auto-depth-ops-auto-06-consolidation-asr-rule-reference-validation-0"
+            "ops-auto-depth-ops-auto-06-consolidation-asr-rule-reference-validation-0",
+            "ops-auto-deepened-ops-auto-06-consolidation-asr-intune-policy-procedure-0",
+            "ops-auto-deepened-ops-auto-06-consolidation-asr-rule-mode-and-exclusion-procedure-0",
+            "ops-auto-deepened-ops-auto-06-consolidation-asr-management-conflict-remediation-0"
           ],
           "assessmentTargetIds": [
             "consolidation-mde-asr-policy-validation-1",
@@ -2307,7 +2531,10 @@
             "ops-auto-depth-ops-auto-06-consolidation-asr-policy-precedence-0",
             "ops-auto-depth-ops-auto-06-consolidation-asr-audit-pilot-enforce-0",
             "ops-auto-depth-ops-auto-06-consolidation-asr-exclusion-boundary-0",
-            "ops-auto-depth-ops-auto-06-consolidation-asr-rule-reference-validation-0"
+            "ops-auto-depth-ops-auto-06-consolidation-asr-rule-reference-validation-0",
+            "ops-auto-deepened-ops-auto-06-consolidation-asr-intune-policy-procedure-0",
+            "ops-auto-deepened-ops-auto-06-consolidation-asr-rule-mode-and-exclusion-procedure-0",
+            "ops-auto-deepened-ops-auto-06-consolidation-asr-management-conflict-remediation-0"
           ],
           "sourceRefs": [
             {
@@ -2341,6 +2568,18 @@
             {
               "sourceId": "B-ASR-REF",
               "locator": "rules-reference"
+            },
+            {
+              "sourceId": "B03-ASR",
+              "locator": "configure-asr-rules-in-intune"
+            },
+            {
+              "sourceId": "B03-ASR",
+              "locator": "configure-asr-rules-and-exclusions"
+            },
+            {
+              "sourceId": "B03-ASR",
+              "locator": "how-policy-conflicts-are-handled"
             }
           ],
           "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
@@ -2354,7 +2593,10 @@
             "asr-policy-precedence",
             "asr-audit-pilot-enforce",
             "asr-exclusion-boundary",
-            "asr-rule-reference-validation"
+            "asr-rule-reference-validation",
+            "asr-intune-policy-procedure",
+            "asr-rule-mode-and-exclusion-procedure",
+            "asr-management-conflict-remediation"
           ],
           "activityIds": [
             "application-mde-asr-policy-validation-1",
@@ -2368,7 +2610,13 @@
             "ops-auto-depth-ops-auto-06-application-asr-exclusion-boundary-walkthrough",
             "ops-auto-depth-ops-auto-06-application-asr-exclusion-boundary-0",
             "ops-auto-depth-ops-auto-06-application-asr-rule-reference-validation-walkthrough",
-            "ops-auto-depth-ops-auto-06-application-asr-rule-reference-validation-0"
+            "ops-auto-depth-ops-auto-06-application-asr-rule-reference-validation-0",
+            "ops-auto-deepened-ops-auto-06-application-asr-intune-policy-procedure-walkthrough",
+            "ops-auto-deepened-ops-auto-06-application-asr-intune-policy-procedure-0",
+            "ops-auto-deepened-ops-auto-06-application-asr-rule-mode-and-exclusion-procedure-walkthrough",
+            "ops-auto-deepened-ops-auto-06-application-asr-rule-mode-and-exclusion-procedure-0",
+            "ops-auto-deepened-ops-auto-06-application-asr-management-conflict-remediation-walkthrough",
+            "ops-auto-deepened-ops-auto-06-application-asr-management-conflict-remediation-0"
           ],
           "assessmentTargetIds": [
             "application-mde-asr-policy-validation-1",
@@ -2382,7 +2630,13 @@
             "ops-auto-depth-ops-auto-06-application-asr-exclusion-boundary-walkthrough",
             "ops-auto-depth-ops-auto-06-application-asr-exclusion-boundary-0",
             "ops-auto-depth-ops-auto-06-application-asr-rule-reference-validation-walkthrough",
-            "ops-auto-depth-ops-auto-06-application-asr-rule-reference-validation-0"
+            "ops-auto-depth-ops-auto-06-application-asr-rule-reference-validation-0",
+            "ops-auto-deepened-ops-auto-06-application-asr-intune-policy-procedure-walkthrough",
+            "ops-auto-deepened-ops-auto-06-application-asr-intune-policy-procedure-0",
+            "ops-auto-deepened-ops-auto-06-application-asr-rule-mode-and-exclusion-procedure-walkthrough",
+            "ops-auto-deepened-ops-auto-06-application-asr-rule-mode-and-exclusion-procedure-0",
+            "ops-auto-deepened-ops-auto-06-application-asr-management-conflict-remediation-walkthrough",
+            "ops-auto-deepened-ops-auto-06-application-asr-management-conflict-remediation-0"
           ],
           "sourceRefs": [
             {
@@ -2416,6 +2670,18 @@
             {
               "sourceId": "B-ASR-REF",
               "locator": "rules-reference"
+            },
+            {
+              "sourceId": "B03-ASR",
+              "locator": "configure-asr-rules-in-intune"
+            },
+            {
+              "sourceId": "B03-ASR",
+              "locator": "configure-asr-rules-and-exclusions"
+            },
+            {
+              "sourceId": "B03-ASR",
+              "locator": "how-policy-conflicts-are-handled"
             }
           ],
           "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
@@ -2429,7 +2695,10 @@
             "asr-policy-precedence",
             "asr-audit-pilot-enforce",
             "asr-exclusion-boundary",
-            "asr-rule-reference-validation"
+            "asr-rule-reference-validation",
+            "asr-intune-policy-procedure",
+            "asr-rule-mode-and-exclusion-procedure",
+            "asr-management-conflict-remediation"
           ],
           "activityIds": [
             "creation-mde-asr-policy-validation-1",
@@ -2438,7 +2707,10 @@
             "ops-auto-depth-ops-auto-06-creation-asr-policy-precedence-0",
             "ops-auto-depth-ops-auto-06-creation-asr-audit-pilot-enforce-0",
             "ops-auto-depth-ops-auto-06-creation-asr-exclusion-boundary-0",
-            "ops-auto-depth-ops-auto-06-creation-asr-rule-reference-validation-0"
+            "ops-auto-depth-ops-auto-06-creation-asr-rule-reference-validation-0",
+            "ops-auto-deepened-ops-auto-06-creation-asr-intune-policy-procedure-0",
+            "ops-auto-deepened-ops-auto-06-creation-asr-rule-mode-and-exclusion-procedure-0",
+            "ops-auto-deepened-ops-auto-06-creation-asr-management-conflict-remediation-0"
           ],
           "assessmentTargetIds": [
             "creation-mde-asr-policy-validation-1",
@@ -2447,7 +2719,10 @@
             "ops-auto-depth-ops-auto-06-creation-asr-policy-precedence-0",
             "ops-auto-depth-ops-auto-06-creation-asr-audit-pilot-enforce-0",
             "ops-auto-depth-ops-auto-06-creation-asr-exclusion-boundary-0",
-            "ops-auto-depth-ops-auto-06-creation-asr-rule-reference-validation-0"
+            "ops-auto-depth-ops-auto-06-creation-asr-rule-reference-validation-0",
+            "ops-auto-deepened-ops-auto-06-creation-asr-intune-policy-procedure-0",
+            "ops-auto-deepened-ops-auto-06-creation-asr-rule-mode-and-exclusion-procedure-0",
+            "ops-auto-deepened-ops-auto-06-creation-asr-management-conflict-remediation-0"
           ],
           "sourceRefs": [
             {
@@ -2481,6 +2756,18 @@
             {
               "sourceId": "B-ASR-REF",
               "locator": "rules-reference"
+            },
+            {
+              "sourceId": "B03-ASR",
+              "locator": "configure-asr-rules-in-intune"
+            },
+            {
+              "sourceId": "B03-ASR",
+              "locator": "configure-asr-rules-and-exclusions"
+            },
+            {
+              "sourceId": "B03-ASR",
+              "locator": "how-policy-conflicts-are-handled"
             }
           ],
           "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."

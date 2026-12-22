@@ -91,7 +91,22 @@ const glanceUnitsFor = (concept) => {
     });
   });
 };
-const microGlances = concepts.flatMap(glanceUnitsFor);
+const rawMicroGlances = concepts.flatMap(glanceUnitsFor);
+// A repeated sentence does not represent a second independent fact. Preserve
+// it only when its concept-specific context makes the distinction explicit.
+const glanceConcepts = new Map(concepts.map((concept) => [concept.id, concept]));
+const usedGlancePayloads = new Set();
+const microGlances = rawMicroGlances.map((activity) => {
+  const payload = activity.content.join('\n');
+  if (!usedGlancePayloads.has(payload)) {
+    usedGlancePayloads.add(payload);
+    return activity;
+  }
+  const concept = glanceConcepts.get(activity.conceptIds[0]);
+  const contextualized = `${concept?.id.replaceAll('-', ' ') || 'SC-200 context'}: ${payload.charAt(0).toLowerCase()}${payload.slice(1)}`;
+  usedGlancePayloads.add(contextualized);
+  return { ...activity, content: [contextualized] };
+});
 // Each architecture gets a concise, low-effort entry point.  These are not
 // auto-scored shortcuts: they teach the same source-linked concept with an
 // appropriate scaffold, while the fuller activity remains available for
@@ -228,7 +243,7 @@ const specialChecks = [
 const mobileCourse = {
   schemaVersion: '1.0',
   packageId: 'sc200-2027-mobile-course',
-  revision: '0.9.0',
+  revision: '0.10.0',
   title: 'SC-200 Security Operations Analyst — Mobile Course',
   description: 'Original, source-grounded mobile course covering the current SC-200 objectives through five independent learning routes. Optional external practice is not required for in-app curriculum completion.',
   syntheticDemo: false,
