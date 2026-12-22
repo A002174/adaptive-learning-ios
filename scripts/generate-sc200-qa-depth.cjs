@@ -7,7 +7,7 @@ const dimensions = { acquisition: 'recognition', comprehension: 'comprehension',
 const concepts = [
   ['sentinel-built-in-roles', 'Microsoft Sentinel Reader is for viewing Sentinel data; Microsoft Sentinel Responder adds incident management; Microsoft Sentinel Contributor can create and manage Sentinel content but should not be used as a substitute for least-privilege role assignment.', 'B-QA-ROLES', 'roles#built-in-azure-roles-for-microsoft-sentinel'],
   ['kql-leftouter-join', 'A KQL leftouter join returns every row from the left input and matching rows from the right input; unmatched right-side columns are null. Use it when sign-ins must remain visible even when no endpoint match exists.', 'B-QA-KQL-JOIN', 'join-leftouter'],
-  ['xdr-deviceprocessevents-time-scope', 'DeviceProcessEvents is an Advanced Hunting table for process-creation events. Use an explicit time filter such as TimeGenerated > ago(7d) before narrowing process or device evidence.', 'B-QA-XDR-SCHEMA', 'advanced-hunting-deviceprocessevents-table'],
+  ['xdr-deviceprocessevents-time-scope', 'DeviceProcessEvents is an Advanced Hunting table for process-creation events. Use its Timestamp column for an explicit time filter such as Timestamp > ago(7d) before narrowing process or device evidence.', 'B-QA-XDR-SCHEMA', 'advanced-hunting-deviceprocessevents-table'],
 ];
 const act = (concept, architecture) => {
   const [id, statement, sourceId, locator] = concept;

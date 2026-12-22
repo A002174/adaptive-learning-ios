@@ -101,7 +101,7 @@
     {
       "id": "xdr-deviceprocessevents-time-scope",
       "revision": "0.1.0",
-      "statement": "DeviceProcessEvents is an Advanced Hunting table for process-creation events. Use an explicit time filter such as TimeGenerated > ago(7d) before narrowing process or device evidence.",
+      "statement": "DeviceProcessEvents is an Advanced Hunting table for process-creation events. Use its Timestamp column for an explicit time filter such as Timestamp > ago(7d) before narrowing process or device evidence.",
       "type": "procedure",
       "topicIds": [
         "sc200-qa-depth"
@@ -530,11 +530,11 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "feedback": "DeviceProcessEvents is an Advanced Hunting table for process-creation events. Use an explicit time filter such as TimeGenerated > ago(7d) before narrowing process or device evidence.",
+      "feedback": "DeviceProcessEvents is an Advanced Hunting table for process-creation events. Use its Timestamp column for an explicit time filter such as Timestamp > ago(7d) before narrowing process or device evidence.",
       "format": "glance",
       "prompt": "Name the operational boundary for xdr deviceprocessevents time scope.",
       "content": [
-        "DeviceProcessEvents is an Advanced Hunting table for process-creation events. Use an explicit time filter such as TimeGenerated > ago(7d) before narrowing process or device evidence."
+        "DeviceProcessEvents is an Advanced Hunting table for process-creation events. Use its Timestamp column for an explicit time filter such as Timestamp > ago(7d) before narrowing process or device evidence."
       ],
       "estimatedSeconds": 12,
       "effort": 1,
@@ -554,9 +554,9 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "feedback": "DeviceProcessEvents is an Advanced Hunting table for process-creation events. Use an explicit time filter such as TimeGenerated > ago(7d) before narrowing process or device evidence.",
+      "feedback": "DeviceProcessEvents is an Advanced Hunting table for process-creation events. Use its Timestamp column for an explicit time filter such as Timestamp > ago(7d) before narrowing process or device evidence.",
       "format": "explanation",
-      "prompt": "DeviceProcessEvents is an Advanced Hunting table for process-creation events. Use an explicit time filter such as TimeGenerated > ago(7d) before narrowing process or device evidence.",
+      "prompt": "DeviceProcessEvents is an Advanced Hunting table for process-creation events. Use its Timestamp column for an explicit time filter such as Timestamp > ago(7d) before narrowing process or device evidence.",
       "content": [
         "Explain why this distinction prevents an over-privileged configuration or misleading investigation result."
       ],
@@ -579,7 +579,7 @@
             "id": "source-aligned",
             "description": "States the exact role, query behavior, or table/time-scope boundary.",
             "weight": 1,
-            "expected": "DeviceProcessEvents is an Advanced Hunting table for process-creation events. Use an explicit time filter such as TimeGenerated > ago(7d) before narrowing process or device evidence."
+            "expected": "DeviceProcessEvents is an Advanced Hunting table for process-creation events. Use its Timestamp column for an explicit time filter such as Timestamp > ago(7d) before narrowing process or device evidence."
           }
         ]
       }
@@ -598,7 +598,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "feedback": "DeviceProcessEvents is an Advanced Hunting table for process-creation events. Use an explicit time filter such as TimeGenerated > ago(7d) before narrowing process or device evidence.",
+      "feedback": "DeviceProcessEvents is an Advanced Hunting table for process-creation events. Use its Timestamp column for an explicit time filter such as Timestamp > ago(7d) before narrowing process or device evidence.",
       "format": "fill_blank",
       "prompt": "Which Advanced Hunting table contains process-creation events?",
       "content": [
@@ -637,7 +637,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "feedback": "DeviceProcessEvents is an Advanced Hunting table for process-creation events. Use an explicit time filter such as TimeGenerated > ago(7d) before narrowing process or device evidence.",
+      "feedback": "DeviceProcessEvents is an Advanced Hunting table for process-creation events. Use its Timestamp column for an explicit time filter such as Timestamp > ago(7d) before narrowing process or device evidence.",
       "format": "scenario_choice",
       "prompt": "You need process-creation evidence from the last seven days. Name the table and time-boundary.",
       "content": [
@@ -662,7 +662,7 @@
             "id": "source-aligned",
             "description": "States the exact role, query behavior, or table/time-scope boundary.",
             "weight": 1,
-            "expected": "DeviceProcessEvents is an Advanced Hunting table for process-creation events. Use an explicit time filter such as TimeGenerated > ago(7d) before narrowing process or device evidence."
+            "expected": "DeviceProcessEvents is an Advanced Hunting table for process-creation events. Use its Timestamp column for an explicit time filter such as Timestamp > ago(7d) before narrowing process or device evidence."
           }
         ]
       }
@@ -681,7 +681,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "feedback": "DeviceProcessEvents is an Advanced Hunting table for process-creation events. Use an explicit time filter such as TimeGenerated > ago(7d) before narrowing process or device evidence.",
+      "feedback": "DeviceProcessEvents is an Advanced Hunting table for process-creation events. Use its Timestamp column for an explicit time filter such as Timestamp > ago(7d) before narrowing process or device evidence.",
       "format": "design_challenge",
       "prompt": "Draft a peer-reviewable query or access-design note using xdr deviceprocessevents time scope.",
       "content": [
@@ -706,7 +706,7 @@
             "id": "source-aligned",
             "description": "States the exact role, query behavior, or table/time-scope boundary.",
             "weight": 1,
-            "expected": "DeviceProcessEvents is an Advanced Hunting table for process-creation events. Use an explicit time filter such as TimeGenerated > ago(7d) before narrowing process or device evidence."
+            "expected": "DeviceProcessEvents is an Advanced Hunting table for process-creation events. Use its Timestamp column for an explicit time filter such as Timestamp > ago(7d) before narrowing process or device evidence."
           }
         ]
       }

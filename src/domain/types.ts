@@ -1,6 +1,6 @@
 export type Architecture = 'acquisition' | 'comprehension' | 'consolidation' | 'application' | 'creation';
 export type Dimension = 'recognition' | 'comprehension' | 'recall' | 'application' | 'synthesis';
-export type LearningEventType = 'exposure' | 'declared' | 'demonstrated' | 'skipped';
+export type LearningEventType = 'exposure' | 'declared' | 'demonstrated' | 'retained' | 'skipped';
 
 export interface SourceRef { sourceId: string; locator: string }
 export interface Topic { id: string; title: string; parentId: string | null; weight: number }

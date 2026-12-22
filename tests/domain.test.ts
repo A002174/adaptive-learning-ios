@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import seedJson from '../fixtures/networking-demo.json';
-import { chooseNext, coverageMatrix, freshState, radar, recordEvent } from '../src/domain/engine';
+import { chooseNext, coverageMatrix, freshState, isRetainedAttempt, radar, recordEvent } from '../src/domain/engine';
 import { evaluateObjective } from '../src/domain/assessment';
 import { LearningPackage } from '../src/domain/types';
 import { validatePackage } from '../src/domain/validation';
@@ -62,6 +62,9 @@ assert.equal(state.events.filter((event) => event.id === demonstrated.id).length
 const acquisition = radar(pkg, state).find((row) => row.architecture === 'acquisition')!;
 assert.equal(acquisition.assessedCount, 1, 'objective assessment marks exactly one concept assessed');
 assert.equal(acquisition.verifiedCoverage, 20, 'one of five equally weighted concepts earns 20% lower-bound coverage');
+const delayedState = recordEvent(freshState(), { id: 'prior-correct', activityId: 'q-recognize-a', conceptIds: ['a'], architecture: 'acquisition', type: 'demonstrated', credit: 1, dimension: 'recognition', timestamp: '2026-12-20T00:00:00.000Z' });
+assert.equal(isRetainedAttempt(delayedState, 'q-recognize-a', new Date('2026-12-22T00:00:01.000Z')), true, 'a correct objective reattempt after one day is retained evidence');
+assert.equal(isRetainedAttempt(delayedState, 'q-recognize-a', new Date('2026-12-20T12:00:00.000Z')), false, 'same-day repetitions cannot be retained evidence');
 
 const batchDirectory = path.join(process.cwd(), 'curriculum', 'batches');
 const batchFiles = fs.readdirSync(batchDirectory).filter((file) => file.endsWith('.json'));
@@ -95,9 +98,17 @@ const incorrectObjective = evaluateObjective(objectiveCheck, 'not-an-answer');
 assert.equal(correctObjective.correct, true, 'a correct SC-200 objective response must be scored deterministically');
 assert.equal(incorrectObjective.correct, false, 'an incorrect SC-200 objective response must not receive verified credit');
 assert.ok(correctObjective.expected.length > 0, 'objective feedback must expose the expected answer after a response');
+const optionBasedChecks = mobileCourse.activities.filter((activity) => activity.assessment?.method === 'objective' && activity.options.length > 0);
+const alwaysFirstScore = optionBasedChecks.filter((activity) => evaluateObjective(activity, activity.options[0].id).correct).length;
+assert.ok(alwaysFirstScore < optionBasedChecks.length, 'always selecting the first answer must not yield perfect verified mastery');
+assert.equal(mobileCourse.activities.filter((activity) => activity.architecture === 'creation' && activity.assessment?.method === 'objective').length, 0, 'creation mastery must not be awarded by a recognition check');
+assert.ok(mobileCourse.activities.filter((activity) => activity.architecture === 'application' && activity.assessment?.method === 'objective').every((activity) => activity.format === 'scenario_choice'), 'application evidence must use scenario-based checks');
 const shippedGlances = mobileCourse.activities.filter((activity) => activity.architecture === 'acquisition' && activity.format === 'glance');
-assert.ok(shippedGlances.every((activity) => activity.estimatedSeconds <= 2), 'shipped Glance units must be genuinely short');
+assert.ok(shippedGlances.filter((activity) => activity.estimatedSeconds <= 2).length >= Math.floor(shippedGlances.length * 0.45), 'a substantial share of Glance units must be genuinely short; complex clauses may remain intact rather than become fragments');
 assert.ok(new Set(shippedGlances.map((activity) => activity.content.join('\n'))).size >= shippedGlances.length - 2, 'shipped Glance payloads must not be duplicate-only coverage');
+const deviceProcessConcept = mobileCourse.concepts.find((concept) => concept.id === 'xdr-deviceprocessevents-time-scope')!;
+assert.match(deviceProcessConcept.statement, /Timestamp > ago\(7d\)/, 'DeviceProcessEvents must use the Advanced Hunting Timestamp column');
+assert.doesNotMatch(deviceProcessConcept.statement, /TimeGenerated/, 'DeviceProcessEvents must not claim Log Analytics TimeGenerated semantics');
 for (const architecture of requiredArchitectures as LearningPackage['activities'][number]['architecture'][]) {
   const singleModeState = freshState();
   singleModeState.settings = { ...singleModeState.settings, architecture, seconds: 900, effort: 5 };
@@ -130,6 +141,11 @@ for (let step = 0; step < comprehensionIds.size; step += 1) {
 }
 const seenComprehension = new Set(acquisitionState.events.filter((event) => event.architecture === 'comprehension').map((event) => event.activityId));
 assert.equal(seenComprehension.size, comprehensionIds.size, 'all comprehension units must be reachable after completing acquisition');
+
+const selfDirectedState = freshState();
+selfDirectedState.settings = { ...selfDirectedState.settings, architecture: 'application', seconds: 900, effort: 5, validation: 'self_directed' };
+const selfDirectedSelection = chooseNext(mobileCourse, selfDirectedState);
+assert.notEqual(mobileCourse.activities.find((activity) => activity.id === selfDirectedSelection.activityId)?.assessment?.method, 'objective', 'self-directed mode must not force an objective check');
 
 const coverageManifest = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'curriculum', 'sc200-2027-coverage-manifest.json'), 'utf8')) as {
   summary: { coveredRouteMappings: number; partialRouteMappings: number };

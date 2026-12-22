@@ -53,40 +53,28 @@ const coverage = manifest.objectives.map((objective) => {
   };
 });
 
-const dimensions = {
-  acquisition: 'recognition',
-  comprehension: 'comprehension',
-  consolidation: 'recall',
-  application: 'application',
-  creation: 'synthesis',
-};
 const baseActivities = uniqueById(batches.flatMap((item) => item.activities || []));
 const concepts = uniqueById(batches.flatMap((item) => item.concepts || []));
+const topicsById = new Map(uniqueById(batches.flatMap((item) => item.topics || [])).map((topic) => [topic.id, topic.title]));
 // A Glance route is not a duplicate paragraph route. Source-grounded concept
 // statements are split into short, ordered reading units. The source-linked
 // statement remains intact across the sequence; no clause is discarded merely
 // to fit an arbitrary card count.
 const glanceUnitsFor = (concept) => {
   const clauses = concept.statement
-    .replace(/;\s*/g, '. ')
-    .replace(/\s+(but|rather than|before|after|while)\s+/gi, '. $1 ')
-    .split(/(?<=[.!?])\s+/)
-    .flatMap((sentence) => {
-      const words = sentence.trim().split(/\s+/).filter(Boolean);
-      const chunks = [];
-      while (words.length) chunks.push(words.splice(0, 10).join(' '));
-      return chunks;
-    })
+    .split(/;\s*|(?<=[.!?])\s+|,\s+(?=(?:but|rather than|before|after|while|therefore|however)\b)/i)
+    .map((clause) => clause.trim())
     .filter(Boolean);
+  const context = topicsById.get(concept.topicIds[0]) || concept.id.replace(/[-_]/g, ' ');
   return clauses.map((content, index) => ({
     id: `glance-${concept.id}-${index + 1}`,
     conceptIds: [concept.id],
     architecture: 'acquisition',
     format: 'glance',
-    prompt: `${concept.id.replace(/[-_]/g, ' ')} · ${index + 1}/${clauses.length}`,
+    prompt: `${context} · ${index + 1}/${clauses.length}`,
     content: [content],
     options: [],
-    estimatedSeconds: 2,
+    estimatedSeconds: content.split(/\s+/).length <= 14 ? 2 : content.split(/\s+/).length <= 28 ? 5 : 8,
     effort: 1,
     sourceRefs: concept.sourceRefs,
     provenance: 'source_grounded',
@@ -95,42 +83,58 @@ const glanceUnitsFor = (concept) => {
   }));
 };
 const microGlances = concepts.flatMap(glanceUnitsFor);
-// Objective checks are optional evidence opportunities. They never replace
-// exposure, self-report, or the longer route-specific instructional work.
-const checks = concepts.flatMap((concept, conceptIndex) => Object.keys(dimensions).map((architecture) => {
-  const distractors = concepts
-    .filter((candidate) => candidate.id !== concept.id)
-    .slice(conceptIndex % Math.max(1, concepts.length - 1), (conceptIndex % Math.max(1, concepts.length - 1)) + 3)
-    .map((candidate, index) => ({ id: `d${index + 1}`, text: candidate.statement }));
-  const options = [{ id: 'correct', text: concept.statement }, ...distractors];
-  return {
-    id: `check-${architecture}-${concept.id}`,
-    conceptIds: [concept.id],
-    architecture,
-    format: 'multiple_choice',
-    prompt: `Which statement best matches this SC-200 concept?`,
-    content: ['Use this optional check to verify recognition of the source-grounded concept after studying the route item.'],
-    options,
-    estimatedSeconds: architecture === 'acquisition' ? 8 : 45,
-    effort: architecture === 'acquisition' ? 1 : 2,
-    sourceRefs: concept.sourceRefs,
-    provenance: 'generated_supplement',
-    assessment: {
-      method: 'objective',
-      targets: [{ conceptId: concept.id, dimension: dimensions[architecture], weight: 1 }],
-      correctOptionIds: ['correct'],
-      acceptedAnswers: [],
-      correctOrder: [],
-      criteria: []
-    },
-    feedback: 'This check verifies only this concept statement. It does not prove hands-on operational skill or retention over time.'
-  };
-}));
+// Objective evidence is deliberately sparse until a concept has a genuine,
+// architecture-appropriate deterministic check. Do not turn a statement
+// recognition card into application or creation mastery.
+const specialChecks = [
+  {
+    id: 'check-application-sentinel-responder', conceptIds: ['sentinel-built-in-roles'], architecture: 'application', format: 'scenario_choice',
+    prompt: 'An analyst must update an existing Sentinel incident but must not create or modify analytics content. Which built-in role is the least-privilege fit?',
+    content: ['Apply the role boundary to this incident-management task.'],
+    options: [
+      { id: 'reader', text: 'Microsoft Sentinel Reader' },
+      { id: 'contributor', text: 'Microsoft Sentinel Contributor' },
+      { id: 'responder', text: 'Microsoft Sentinel Responder' },
+      { id: 'owner', text: 'Owner' }
+    ],
+    estimatedSeconds: 75, effort: 2, sourceRefs: [{ sourceId: 'B-QA-ROLES', locator: 'roles#built-in-azure-roles-for-microsoft-sentinel' }], provenance: 'generated_supplement',
+    assessment: { method: 'objective', targets: [{ conceptId: 'sentinel-built-in-roles', dimension: 'application', weight: 1 }], correctOptionIds: ['responder'], acceptedAnswers: [], correctOrder: [], criteria: [] },
+    feedback: 'Responder is the least-privilege incident-management role in this scenario. Validate workspace/resource scope separately.'
+  },
+  {
+    id: 'check-application-leftouter', conceptIds: ['kql-leftouter-join'], architecture: 'application', format: 'scenario_choice',
+    prompt: 'A hunt must retain every SigninLogs row and append endpoint context when present. Which join kind meets that requirement?',
+    content: ['Interpret the output requirement before choosing query syntax.'],
+    options: [
+      { id: 'leftouter', text: 'leftouter' },
+      { id: 'inner', text: 'inner' },
+      { id: 'rightouter', text: 'rightouter' },
+      { id: 'fullouter', text: 'fullouter' }
+    ],
+    estimatedSeconds: 75, effort: 2, sourceRefs: [{ sourceId: 'B-QA-KQL-JOIN', locator: 'join-leftouter' }], provenance: 'generated_supplement',
+    assessment: { method: 'objective', targets: [{ conceptId: 'kql-leftouter-join', dimension: 'application', weight: 1 }], correctOptionIds: ['leftouter'], acceptedAnswers: [], correctOrder: [], criteria: [] },
+    feedback: 'leftouter preserves left-side sign-ins and sets right-side fields to null when no endpoint match exists.'
+  },
+  {
+    id: 'check-application-deviceprocess', conceptIds: ['xdr-deviceprocessevents-time-scope'], architecture: 'application', format: 'scenario_choice',
+    prompt: 'Which query start correctly scopes Defender Advanced Hunting process events to the previous seven days?',
+    content: ['Choose the table and timestamp column used by the Advanced Hunting schema.'],
+    options: [
+      { id: 'wrong-loganalytics', text: 'DeviceProcessEvents | where TimeGenerated > ago(7d)' },
+      { id: 'wrong-table', text: 'SigninLogs | where Timestamp > ago(7d)' },
+      { id: 'wrong-window', text: 'DeviceProcessEvents | where Timestamp < ago(7d)' },
+      { id: 'correct', text: 'DeviceProcessEvents | where Timestamp > ago(7d)' }
+    ],
+    estimatedSeconds: 75, effort: 2, sourceRefs: [{ sourceId: 'B-QA-XDR-SCHEMA', locator: 'advanced-hunting-deviceprocessevents-table' }], provenance: 'generated_supplement',
+    assessment: { method: 'objective', targets: [{ conceptId: 'xdr-deviceprocessevents-time-scope', dimension: 'application', weight: 1 }], correctOptionIds: ['correct'], acceptedAnswers: [], correctOrder: [], criteria: [] },
+    feedback: 'Advanced Hunting tables use Timestamp. TimeGenerated is common in Log Analytics/Sentinel tables, but it is not the DeviceProcessEvents timestamp column.'
+  }
+];
 
 const mobileCourse = {
   schemaVersion: '1.0',
   packageId: 'sc200-2027-mobile-course',
-  revision: '0.2.0',
+  revision: '0.3.0',
   title: 'SC-200 Security Operations Analyst — Mobile Course',
   description: 'Original, source-grounded mobile course covering the current SC-200 objectives through five independent learning routes. Optional external practice is not required for in-app curriculum completion.',
   syntheticDemo: false,
@@ -138,7 +142,7 @@ const mobileCourse = {
   topics: uniqueById(batches.flatMap((item) => item.topics || [])),
   concepts,
   relationships: uniqueRelationships(batches.flatMap((item) => item.relationships || [])),
-  activities: uniqueById([...baseActivities.filter((activity) => activity.architecture !== 'acquisition'), ...microGlances, ...checks]),
+  activities: uniqueById([...baseActivities.filter((activity) => activity.architecture !== 'acquisition'), ...microGlances, ...specialChecks]),
   coverage
 };
 

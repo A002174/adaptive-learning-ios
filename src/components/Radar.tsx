@@ -1,5 +1,5 @@
 import { StyleSheet, Text, View } from 'react-native';
-import Svg, { Circle, Line, Polygon } from 'react-native-svg';
+import Svg, { Circle, Line, Polygon, Text as SvgText } from 'react-native-svg';
 
 export function Radar({ rows }: { rows: { architecture: string; verifiedCoverage: number | null; assessedCoverage: number | null; assessedCount: number; totalCount: number }[] }) {
   const size = 230; const center = size / 2; const radius = 78;
@@ -14,6 +14,7 @@ export function Radar({ rows }: { rows: { architecture: string; verifiedCoverage
       {rows.map((_, index) => <Line key={index} x1={center} y1={center} x2={point(index, 1).split(',')[0]} y2={point(index, 1).split(',')[1]} stroke="#334b6d" strokeWidth="1" />)}
       <Polygon points={polygon} fill="rgba(110,231,215,0.22)" stroke="#6ee7d7" strokeWidth="2" />
       <Circle cx={center} cy={center} r="3" fill="#6ee7d7" />
+      {rows.map((row, index) => { const [x, y] = point(index, 1.18).split(','); return <SvgText key={row.architecture} x={x} y={y} fill="#b8c7df" fontSize="10" fontWeight="700" textAnchor="middle">{row.architecture.slice(0, 4).toUpperCase()}</SvgText>; })}
     </Svg></View>
     {rows.map((row) => <View key={row.architecture} style={styles.row}><View><Text style={styles.label}>{row.architecture}</Text><Text style={styles.detail}>{row.assessedCount}/{row.totalCount} concepts assessed</Text></View><Text style={styles.value}>{row.verifiedCoverage === null ? 'Unassessed' : `${row.verifiedCoverage}%`}</Text></View>)}
     <Text style={styles.note}>Verified coverage is a lower bound. Exposure and self-reported knowledge are tracked separately.</Text>
