@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import seedJson from '../fixtures/networking-demo.json';
 import { chooseNext, coverageMatrix, freshState, radar, recordEvent } from '../src/domain/engine';
+import { evaluateObjective } from '../src/domain/assessment';
 import { LearningPackage } from '../src/domain/types';
 import { validatePackage } from '../src/domain/validation';
 
@@ -87,6 +88,13 @@ assert.equal(mobileReport.valid, true, 'mobile SC-200 course package must satisf
 assert.ok(coverageMatrix(mobileCourse).every((row) => row.missing.length === 0), 'each single learning architecture must cover the full in-app SC-200 concept set');
 assert.ok(mobileCourse.coverage.every((item) => item.status === 'partial'), 'mobile SC-200 course must preserve partial source-semantic status rather than claim complete coverage');
 assert.ok(mobileCourse.activities.some((activity) => activity.assessment?.method === 'objective'), 'SC-200 course must include deterministic optional objective checks');
+const objectiveCheck = mobileCourse.activities.find((activity) => activity.assessment?.method === 'objective')!;
+const knownCorrectAnswer = objectiveCheck.assessment!.correctOptionIds[0] || objectiveCheck.assessment!.acceptedAnswers[0];
+const correctObjective = evaluateObjective(objectiveCheck, knownCorrectAnswer);
+const incorrectObjective = evaluateObjective(objectiveCheck, 'not-an-answer');
+assert.equal(correctObjective.correct, true, 'a correct SC-200 objective response must be scored deterministically');
+assert.equal(incorrectObjective.correct, false, 'an incorrect SC-200 objective response must not receive verified credit');
+assert.ok(correctObjective.expected.length > 0, 'objective feedback must expose the expected answer after a response');
 const shippedGlances = mobileCourse.activities.filter((activity) => activity.architecture === 'acquisition' && activity.format === 'glance');
 assert.ok(shippedGlances.every((activity) => activity.estimatedSeconds <= 2), 'shipped Glance units must be genuinely short');
 assert.ok(new Set(shippedGlances.map((activity) => activity.content.join('\n'))).size >= shippedGlances.length - 2, 'shipped Glance payloads must not be duplicate-only coverage');

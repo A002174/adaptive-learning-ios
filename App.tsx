@@ -4,6 +4,7 @@ import { Alert, Pressable, SafeAreaView, ScrollView, StyleSheet, Text, TextInput
 import seedJson from './fixtures/networking-demo.json';
 import sc200Json from './curriculum/packages/sc200-2027-mobile-course.v0.1.0.json';
 import { chooseNext, coverageMatrix, freshState, radar, recordEvent } from './src/domain/engine';
+import { evaluateObjective } from './src/domain/assessment';
 import { loadLearner, loadPackage, saveLearner, savePackage } from './src/data/store';
 import { ARCHITECTURES, Architecture, Activity, LearnerState, LearningEvent, LearningPackage } from './src/domain/types';
 import { validatePackage } from './src/domain/validation';
@@ -72,11 +73,11 @@ export default function App() {
       setFeedback(`Recorded as exposure, not verified. ${assessmentGuidance(activity)}`);
       return;
     }
-    const normalized = value.trim().toLowerCase();
-    const correct = assessment.correctOptionIds.includes(value) || assessment.acceptedAnswers.some((expected) => expected.toLowerCase() === normalized);
+    const result = evaluateObjective(activity, value);
+    const correct = result.correct;
     const dimension = assessment.targets[0]?.dimension;
     finish('demonstrated', { credit: correct ? 1 : 0, dimension, answer: value });
-    setFeedback(`${correct ? 'Verified.' : `Not verified. ${assessmentGuidance(activity)}`} ${activity.feedback}`);
+    setFeedback(`${correct ? 'Verified.' : `Not verified. Expected answer: ${result.expected || assessmentGuidance(activity)}`} ${activity.feedback}`);
   };
   const declare = (level: number) => {
     if (!activity) return;
