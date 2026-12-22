@@ -4,9 +4,10 @@
   "packageId": "sc200-2027-mobile-course",
   "objectives": 54,
   "concepts": 119,
-  "activities": 714,
-  "inAppCurriculumComplete": true,
+  "activities": 1309,
+  "inAppRouteCoverageComplete": true,
+  "sourceSemanticObjectivesPartial": 54,
   "externalPracticeRequired": false,
   "errors": [],
-  "note": "External labs are optional practice verification and are not required for mobile curriculum completion."
+  "note": "This audit proves structural in-app route presence only. Objective source-semantic review remains separately tracked; external labs are optional practice verification."
 }

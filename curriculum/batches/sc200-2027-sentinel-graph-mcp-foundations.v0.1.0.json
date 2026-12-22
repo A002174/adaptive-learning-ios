@@ -200,7 +200,7 @@
         "targets": [
           {
             "conceptId": "sentinel-graph-relationship-evidence",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -245,7 +245,7 @@
         "targets": [
           {
             "conceptId": "sentinel-graph-relationship-evidence",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -289,7 +289,7 @@
         "targets": [
           {
             "conceptId": "sentinel-graph-relationship-evidence",
-            "dimension": "understanding",
+            "dimension": "comprehension",
             "weight": 1
           }
         ],
@@ -370,7 +370,7 @@
         }
       ],
       "provenance": "source_grounded",
-      "format": "scenario",
+      "format": "open_response",
       "options": [],
       "assessment": {
         "method": "rubric_self_review",
@@ -466,7 +466,7 @@
         "targets": [
           {
             "conceptId": "sentinel-graph-hypothesis-boundary",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -511,7 +511,7 @@
         "targets": [
           {
             "conceptId": "sentinel-graph-hypothesis-boundary",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -555,7 +555,7 @@
         "targets": [
           {
             "conceptId": "sentinel-graph-hypothesis-boundary",
-            "dimension": "understanding",
+            "dimension": "comprehension",
             "weight": 1
           }
         ],
@@ -636,7 +636,7 @@
         }
       ],
       "provenance": "source_grounded",
-      "format": "scenario",
+      "format": "open_response",
       "options": [],
       "assessment": {
         "method": "rubric_self_review",
@@ -732,7 +732,7 @@
         "targets": [
           {
             "conceptId": "sentinel-notebook-scope",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -777,7 +777,7 @@
         "targets": [
           {
             "conceptId": "sentinel-notebook-scope",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -821,7 +821,7 @@
         "targets": [
           {
             "conceptId": "sentinel-notebook-scope",
-            "dimension": "understanding",
+            "dimension": "comprehension",
             "weight": 1
           }
         ],
@@ -902,7 +902,7 @@
         }
       ],
       "provenance": "source_grounded",
-      "format": "scenario",
+      "format": "open_response",
       "options": [],
       "assessment": {
         "method": "rubric_self_review",
@@ -998,7 +998,7 @@
         "targets": [
           {
             "conceptId": "sentinel-mcp-tool-boundary",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -1043,7 +1043,7 @@
         "targets": [
           {
             "conceptId": "sentinel-mcp-tool-boundary",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -1087,7 +1087,7 @@
         "targets": [
           {
             "conceptId": "sentinel-mcp-tool-boundary",
-            "dimension": "understanding",
+            "dimension": "comprehension",
             "weight": 1
           }
         ],
@@ -1168,7 +1168,7 @@
         }
       ],
       "provenance": "source_grounded",
-      "format": "scenario",
+      "format": "open_response",
       "options": [],
       "assessment": {
         "method": "rubric_self_review",

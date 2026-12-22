@@ -231,7 +231,7 @@
         "targets": [
           {
             "conceptId": "mdo-air-investigation",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -275,7 +275,7 @@
         "targets": [
           {
             "conceptId": "mdo-air-investigation",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -319,7 +319,7 @@
         "targets": [
           {
             "conceptId": "mdo-air-investigation",
-            "dimension": "understanding",
+            "dimension": "comprehension",
             "weight": 1
           }
         ],
@@ -495,7 +495,7 @@
         "targets": [
           {
             "conceptId": "mdo-remediation-authority",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -539,7 +539,7 @@
         "targets": [
           {
             "conceptId": "mdo-remediation-authority",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -583,7 +583,7 @@
         "targets": [
           {
             "conceptId": "mdo-remediation-authority",
-            "dimension": "understanding",
+            "dimension": "comprehension",
             "weight": 1
           }
         ],
@@ -759,7 +759,7 @@
         "targets": [
           {
             "conceptId": "entra-risk-triage",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -803,7 +803,7 @@
         "targets": [
           {
             "conceptId": "entra-risk-triage",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -847,7 +847,7 @@
         "targets": [
           {
             "conceptId": "entra-risk-triage",
-            "dimension": "understanding",
+            "dimension": "comprehension",
             "weight": 1
           }
         ],
@@ -1023,7 +1023,7 @@
         "targets": [
           {
             "conceptId": "entra-risk-remediation",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -1067,7 +1067,7 @@
         "targets": [
           {
             "conceptId": "entra-risk-remediation",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -1111,7 +1111,7 @@
         "targets": [
           {
             "conceptId": "entra-risk-remediation",
-            "dimension": "understanding",
+            "dimension": "comprehension",
             "weight": 1
           }
         ],
@@ -1287,7 +1287,7 @@
         "targets": [
           {
             "conceptId": "purview-audit-scope",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -1331,7 +1331,7 @@
         "targets": [
           {
             "conceptId": "purview-audit-scope",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -1375,7 +1375,7 @@
         "targets": [
           {
             "conceptId": "purview-audit-scope",
-            "dimension": "understanding",
+            "dimension": "comprehension",
             "weight": 1
           }
         ],

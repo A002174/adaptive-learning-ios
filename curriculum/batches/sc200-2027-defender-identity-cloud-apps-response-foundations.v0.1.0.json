@@ -192,7 +192,7 @@
         "targets": [
           {
             "conceptId": "identity-alert-evidence",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -237,7 +237,7 @@
         "targets": [
           {
             "conceptId": "identity-alert-evidence",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -281,7 +281,7 @@
         "targets": [
           {
             "conceptId": "identity-alert-evidence",
-            "dimension": "understanding",
+            "dimension": "comprehension",
             "weight": 1
           }
         ],
@@ -362,7 +362,7 @@
         }
       ],
       "provenance": "source_grounded",
-      "format": "scenario",
+      "format": "open_response",
       "options": [],
       "assessment": {
         "method": "rubric_self_review",
@@ -458,7 +458,7 @@
         "targets": [
           {
             "conceptId": "identity-tuning-boundary",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -503,7 +503,7 @@
         "targets": [
           {
             "conceptId": "identity-tuning-boundary",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -547,7 +547,7 @@
         "targets": [
           {
             "conceptId": "identity-tuning-boundary",
-            "dimension": "understanding",
+            "dimension": "comprehension",
             "weight": 1
           }
         ],
@@ -628,7 +628,7 @@
         }
       ],
       "provenance": "source_grounded",
-      "format": "scenario",
+      "format": "open_response",
       "options": [],
       "assessment": {
         "method": "rubric_self_review",
@@ -724,7 +724,7 @@
         "targets": [
           {
             "conceptId": "saas-risk-context",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -769,7 +769,7 @@
         "targets": [
           {
             "conceptId": "saas-risk-context",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -813,7 +813,7 @@
         "targets": [
           {
             "conceptId": "saas-risk-context",
-            "dimension": "understanding",
+            "dimension": "comprehension",
             "weight": 1
           }
         ],
@@ -894,7 +894,7 @@
         }
       ],
       "provenance": "source_grounded",
-      "format": "scenario",
+      "format": "open_response",
       "options": [],
       "assessment": {
         "method": "rubric_self_review",
@@ -990,7 +990,7 @@
         "targets": [
           {
             "conceptId": "saas-response-boundary",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -1035,7 +1035,7 @@
         "targets": [
           {
             "conceptId": "saas-response-boundary",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -1079,7 +1079,7 @@
         "targets": [
           {
             "conceptId": "saas-response-boundary",
-            "dimension": "understanding",
+            "dimension": "comprehension",
             "weight": 1
           }
         ],
@@ -1160,7 +1160,7 @@
         }
       ],
       "provenance": "source_grounded",
-      "format": "scenario",
+      "format": "open_response",
       "options": [],
       "assessment": {
         "method": "rubric_self_review",

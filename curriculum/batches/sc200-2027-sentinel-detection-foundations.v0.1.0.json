@@ -223,7 +223,7 @@
         "targets": [
           {
             "conceptId": "detect-rule-types",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -267,7 +267,7 @@
         "targets": [
           {
             "conceptId": "detect-rule-types",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -311,7 +311,7 @@
         "targets": [
           {
             "conceptId": "detect-rule-types",
-            "dimension": "understanding",
+            "dimension": "comprehension",
             "weight": 1
           }
         ],
@@ -487,7 +487,7 @@
         "targets": [
           {
             "conceptId": "detect-query-threshold-entities",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -531,7 +531,7 @@
         "targets": [
           {
             "conceptId": "detect-query-threshold-entities",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -575,7 +575,7 @@
         "targets": [
           {
             "conceptId": "detect-query-threshold-entities",
-            "dimension": "understanding",
+            "dimension": "comprehension",
             "weight": 1
           }
         ],
@@ -751,7 +751,7 @@
         "targets": [
           {
             "conceptId": "detect-grouping-incidents",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -795,7 +795,7 @@
         "targets": [
           {
             "conceptId": "detect-grouping-incidents",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -839,7 +839,7 @@
         "targets": [
           {
             "conceptId": "detect-grouping-incidents",
-            "dimension": "understanding",
+            "dimension": "comprehension",
             "weight": 1
           }
         ],
@@ -1015,7 +1015,7 @@
         "targets": [
           {
             "conceptId": "detect-anomaly-interpretation",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -1059,7 +1059,7 @@
         "targets": [
           {
             "conceptId": "detect-anomaly-interpretation",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -1103,7 +1103,7 @@
         "targets": [
           {
             "conceptId": "detect-anomaly-interpretation",
-            "dimension": "understanding",
+            "dimension": "comprehension",
             "weight": 1
           }
         ],
@@ -1279,7 +1279,7 @@
         "targets": [
           {
             "conceptId": "detect-investigation-lifecycle",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -1323,7 +1323,7 @@
         "targets": [
           {
             "conceptId": "detect-investigation-lifecycle",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -1367,7 +1367,7 @@
         "targets": [
           {
             "conceptId": "detect-investigation-lifecycle",
-            "dimension": "understanding",
+            "dimension": "comprehension",
             "weight": 1
           }
         ],

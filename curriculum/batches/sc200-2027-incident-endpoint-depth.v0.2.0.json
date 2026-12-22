@@ -227,7 +227,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "glance_check",
+      "format": "glance",
       "prompt": "Alerts are signals.",
       "content": [
         "An alert is a detected suspicious or malicious signal; an incident correlates related alerts and evidence into a broader attack story. Correlation aids investigation but does not remove the need to validate scope."
@@ -239,7 +239,7 @@
         "targets": [
           {
             "conceptId": "xdr-alert-incident-boundary",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -271,7 +271,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "glance_check",
+      "format": "glance",
       "prompt": "Incidents are correlated attack stories.",
       "content": [
         "An alert is a detected suspicious or malicious signal; an incident correlates related alerts and evidence into a broader attack story. Correlation aids investigation but does not remove the need to validate scope."
@@ -283,7 +283,7 @@
         "targets": [
           {
             "conceptId": "xdr-alert-incident-boundary",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -315,7 +315,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "explanation_check",
+      "format": "explanation",
       "prompt": "An alert is a detected suspicious or malicious signal; an incident correlates related alerts and evidence into a broader attack story. Correlation aids investigation but does not remove the need to validate scope.",
       "content": [
         "Explain the evidence and authority boundary in your own words."
@@ -327,7 +327,7 @@
         "targets": [
           {
             "conceptId": "xdr-alert-incident-boundary",
-            "dimension": "understanding",
+            "dimension": "comprehension",
             "weight": 1
           }
         ],
@@ -403,7 +403,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "synthetic_scenario",
+      "format": "open_response",
       "prompt": "A multi-domain incident contains three related alerts. What evidence should still be checked before assuming all are one compromise?",
       "content": [
         "Use only synthetic evidence. State the decision, validation, and limit."
@@ -491,7 +491,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "glance_check",
+      "format": "glance",
       "prompt": "Priority guides order of review.",
       "content": [
         "Use incident priority as triage input alongside severity, asset criticality, threat context, and evidence—not as a substitute for analyst judgment or documented escalation criteria."
@@ -503,7 +503,7 @@
         "targets": [
           {
             "conceptId": "xdr-incident-prioritization-boundary",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -535,7 +535,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "glance_check",
+      "format": "glance",
       "prompt": "Priority does not prove impact or authorize containment.",
       "content": [
         "Use incident priority as triage input alongside severity, asset criticality, threat context, and evidence—not as a substitute for analyst judgment or documented escalation criteria."
@@ -547,7 +547,7 @@
         "targets": [
           {
             "conceptId": "xdr-incident-prioritization-boundary",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -579,7 +579,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "explanation_check",
+      "format": "explanation",
       "prompt": "Use incident priority as triage input alongside severity, asset criticality, threat context, and evidence—not as a substitute for analyst judgment or documented escalation criteria.",
       "content": [
         "Explain the evidence and authority boundary in your own words."
@@ -591,7 +591,7 @@
         "targets": [
           {
             "conceptId": "xdr-incident-prioritization-boundary",
-            "dimension": "understanding",
+            "dimension": "comprehension",
             "weight": 1
           }
         ],
@@ -667,7 +667,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "synthetic_scenario",
+      "format": "open_response",
       "prompt": "A lower-priority incident affects a critical system. How should triage reasoning be documented?",
       "content": [
         "Use only synthetic evidence. State the decision, validation, and limit."
@@ -755,7 +755,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "glance_check",
+      "format": "glance",
       "prompt": "Start with device and incident context.",
       "content": [
         "Investigate a device through overview context, timeline chronology, alerts/incidents, posture, and network exposure. A displayed “last seen” value may not capture all recent evidence, so validate against the relevant timeline or alerts."
@@ -767,7 +767,7 @@
         "targets": [
           {
             "conceptId": "endpoint-timeline-context",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -799,7 +799,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "glance_check",
+      "format": "glance",
       "prompt": "Validate timeline evidence; do not infer absence from one summary field.",
       "content": [
         "Investigate a device through overview context, timeline chronology, alerts/incidents, posture, and network exposure. A displayed “last seen” value may not capture all recent evidence, so validate against the relevant timeline or alerts."
@@ -811,7 +811,7 @@
         "targets": [
           {
             "conceptId": "endpoint-timeline-context",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -843,7 +843,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "explanation_check",
+      "format": "explanation",
       "prompt": "Investigate a device through overview context, timeline chronology, alerts/incidents, posture, and network exposure. A displayed “last seen” value may not capture all recent evidence, so validate against the relevant timeline or alerts.",
       "content": [
         "Explain the evidence and authority boundary in your own words."
@@ -855,7 +855,7 @@
         "targets": [
           {
             "conceptId": "endpoint-timeline-context",
-            "dimension": "understanding",
+            "dimension": "comprehension",
             "weight": 1
           }
         ],
@@ -931,7 +931,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "synthetic_scenario",
+      "format": "open_response",
       "prompt": "A device page says it was last seen yesterday, but an alert is newer. What is the next evidence source and why?",
       "content": [
         "Use only synthetic evidence. State the decision, validation, and limit."
@@ -1019,7 +1019,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "glance_check",
+      "format": "glance",
       "prompt": "Response capability is not universal.",
       "content": [
         "Endpoint response actions can disrupt business operations and vary by license, OS support, asset restrictions, and authorization. Select the least-disruptive action that addresses the evidenced risk and verify its result in the Action center."
@@ -1031,7 +1031,7 @@
         "targets": [
           {
             "conceptId": "endpoint-action-authority",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -1063,7 +1063,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "glance_check",
+      "format": "glance",
       "prompt": "Authorization, support, and business impact constrain action.",
       "content": [
         "Endpoint response actions can disrupt business operations and vary by license, OS support, asset restrictions, and authorization. Select the least-disruptive action that addresses the evidenced risk and verify its result in the Action center."
@@ -1075,7 +1075,7 @@
         "targets": [
           {
             "conceptId": "endpoint-action-authority",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -1107,7 +1107,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "explanation_check",
+      "format": "explanation",
       "prompt": "Endpoint response actions can disrupt business operations and vary by license, OS support, asset restrictions, and authorization. Select the least-disruptive action that addresses the evidenced risk and verify its result in the Action center.",
       "content": [
         "Explain the evidence and authority boundary in your own words."
@@ -1119,7 +1119,7 @@
         "targets": [
           {
             "conceptId": "endpoint-action-authority",
-            "dimension": "understanding",
+            "dimension": "comprehension",
             "weight": 1
           }
         ],
@@ -1195,7 +1195,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "synthetic_scenario",
+      "format": "open_response",
       "prompt": "A suspicious device is a high-value asset. What should be confirmed before attempting a disruptive action?",
       "content": [
         "Use only synthetic evidence. State the decision, validation, and limit."
@@ -1283,7 +1283,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "glance_check",
+      "format": "glance",
       "prompt": "Collect evidence to understand device state.",
       "content": [
         "An investigation package captures available device state for deeper analysis; it is evidence collection, not proof of compromise, and its collection/download must be documented and handled under approved procedure."
@@ -1295,7 +1295,7 @@
         "targets": [
           {
             "conceptId": "endpoint-investigation-package-purpose",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -1327,7 +1327,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "glance_check",
+      "format": "glance",
       "prompt": "Document purpose, chain of handling, and limits.",
       "content": [
         "An investigation package captures available device state for deeper analysis; it is evidence collection, not proof of compromise, and its collection/download must be documented and handled under approved procedure."
@@ -1339,7 +1339,7 @@
         "targets": [
           {
             "conceptId": "endpoint-investigation-package-purpose",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -1371,7 +1371,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "explanation_check",
+      "format": "explanation",
       "prompt": "An investigation package captures available device state for deeper analysis; it is evidence collection, not proof of compromise, and its collection/download must be documented and handled under approved procedure.",
       "content": [
         "Explain the evidence and authority boundary in your own words."
@@ -1383,7 +1383,7 @@
         "targets": [
           {
             "conceptId": "endpoint-investigation-package-purpose",
-            "dimension": "understanding",
+            "dimension": "comprehension",
             "weight": 1
           }
         ],
@@ -1459,7 +1459,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "synthetic_scenario",
+      "format": "open_response",
       "prompt": "A package contains suspicious files but no execution proof. What conclusion boundary is required?",
       "content": [
         "Use only synthetic evidence. State the decision, validation, and limit."

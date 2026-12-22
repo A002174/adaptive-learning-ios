@@ -21,6 +21,22 @@ const invalidActivitySource = structuredClone(pkg);
 invalidActivitySource.activities[0].sourceRefs = [{ sourceId: 'missing-source', locator: 'unavailable' }];
 assert.equal(validatePackage(invalidActivitySource).valid, false, 'dangling activity source references must reject import');
 
+const invalidRenderer = structuredClone(pkg);
+(invalidRenderer.activities[0] as unknown as { format: string }).format = 'invented_renderer';
+assert.equal(validatePackage(invalidRenderer).valid, false, 'unknown renderer aliases must fail the strict portable schema');
+
+const missingRelationships = structuredClone(pkg);
+delete (missingRelationships as Partial<LearningPackage>).relationships;
+assert.equal(validatePackage(missingRelationships).valid, false, 'missing relationships must reject cleanly instead of throwing');
+
+const emptyModes = structuredClone(pkg);
+emptyModes.concepts[0].applicableModes = [];
+assert.equal(validatePackage(emptyModes).valid, false, 'empty applicable modes must reject schema validation');
+
+const emptySourceRefs = structuredClone(pkg);
+emptySourceRefs.activities[0].sourceRefs = [];
+assert.equal(validatePackage(emptySourceRefs).valid, false, 'activities without source references must reject schema validation');
+
 const cyclic = structuredClone(pkg);
 cyclic.relationships.push({ from: 'a', to: 'dns', kind: 'prerequisite', strength: 1, explanation: 'Intentional test cycle' });
 assert.equal(validatePackage(cyclic).valid, false, 'prerequisite cycles must reject import');
@@ -69,7 +85,8 @@ const mobileCourse = JSON.parse(fs.readFileSync(mobileCoursePath, 'utf8')) as Le
 const mobileReport = validatePackage(mobileCourse);
 assert.equal(mobileReport.valid, true, 'mobile SC-200 course package must satisfy package validation: ' + mobileReport.errors.join('; '));
 assert.ok(coverageMatrix(mobileCourse).every((row) => row.missing.length === 0), 'each single learning architecture must cover the full in-app SC-200 concept set');
-assert.ok(mobileCourse.coverage.every((item) => item.status === 'mapped'), 'mobile SC-200 course coverage must represent complete in-app learning routes');
+assert.ok(mobileCourse.coverage.every((item) => item.status === 'partial'), 'mobile SC-200 course must preserve partial source-semantic status rather than claim complete coverage');
+assert.ok(mobileCourse.activities.some((activity) => activity.assessment?.method === 'objective'), 'SC-200 course must include deterministic optional objective checks');
 for (const architecture of requiredArchitectures as LearningPackage['activities'][number]['architecture'][]) {
   const singleModeState = freshState();
   singleModeState.settings = { ...singleModeState.settings, architecture, seconds: 900, effort: 5 };
@@ -78,6 +95,30 @@ for (const architecture of requiredArchitectures as LearningPackage['activities'
   assert.ok(selected, `${architecture} must provide a launchable activity in the consolidated mobile course`);
   assert.equal(selected?.architecture, architecture, `${architecture} must remain in the learner's selected architecture`);
 }
+
+// Regression for QA-02: finish a route, switch modes, and ensure newly
+// selected route units are scheduled rather than globally starved by exposure.
+let acquisitionState = freshState();
+acquisitionState.settings = { ...acquisitionState.settings, architecture: 'acquisition', seconds: 30, effort: 1 };
+const acquisitionIds = new Set(mobileCourse.activities.filter((activity) => activity.architecture === 'acquisition').map((activity) => activity.id));
+for (let step = 0; step < acquisitionIds.size; step += 1) {
+  const selection = chooseNext(mobileCourse, acquisitionState);
+  assert.ok(selection.activityId, 'an acquisition route unit must remain selectable until it is encountered');
+  const selected = mobileCourse.activities.find((activity) => activity.id === selection.activityId)!;
+  acquisitionState = recordEvent(acquisitionState, { id: `acquisition-${step}`, activityId: selected.id, conceptIds: selected.conceptIds, architecture: selected.architecture, type: 'exposure', timestamp: new Date().toISOString() });
+}
+const seenAcquisition = new Set(acquisitionState.events.filter((event) => event.architecture === 'acquisition').map((event) => event.activityId));
+assert.equal(seenAcquisition.size, acquisitionIds.size, 'every acquisition activity must eventually be scheduled, even with a short time preference');
+acquisitionState.settings = { ...acquisitionState.settings, architecture: 'comprehension', seconds: 30, effort: 1 };
+const comprehensionIds = new Set(mobileCourse.activities.filter((activity) => activity.architecture === 'comprehension').map((activity) => activity.id));
+for (let step = 0; step < comprehensionIds.size; step += 1) {
+  const selection = chooseNext(mobileCourse, acquisitionState);
+  assert.ok(selection.activityId, 'switching architecture must expose a new comprehension unit rather than cycle old activity IDs');
+  const selected = mobileCourse.activities.find((activity) => activity.id === selection.activityId)!;
+  acquisitionState = recordEvent(acquisitionState, { id: `comprehension-${step}`, activityId: selected.id, conceptIds: selected.conceptIds, architecture: selected.architecture, type: 'exposure', timestamp: new Date().toISOString() });
+}
+const seenComprehension = new Set(acquisitionState.events.filter((event) => event.architecture === 'comprehension').map((event) => event.activityId));
+assert.equal(seenComprehension.size, comprehensionIds.size, 'all comprehension units must be reachable after completing acquisition');
 
 const coverageManifest = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'curriculum', 'sc200-2027-coverage-manifest.json'), 'utf8')) as {
   summary: { coveredRouteMappings: number; partialRouteMappings: number };

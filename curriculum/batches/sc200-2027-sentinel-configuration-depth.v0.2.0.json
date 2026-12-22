@@ -251,7 +251,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "glance_check",
+      "format": "glance",
       "prompt": "Role follows task and scope.",
       "content": [
         "Select Sentinel access by the task and least privilege: viewing, incident management, content/rule changes, and playbook execution have distinct role boundaries."
@@ -263,7 +263,7 @@
         "targets": [
           {
             "conceptId": "sentinel-role-task-fit",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -295,7 +295,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "glance_check",
+      "format": "glance",
       "prompt": "Avoid Global Administrator for routine Sentinel work.",
       "content": [
         "Select Sentinel access by the task and least privilege: viewing, incident management, content/rule changes, and playbook execution have distinct role boundaries."
@@ -307,7 +307,7 @@
         "targets": [
           {
             "conceptId": "sentinel-role-task-fit",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -339,7 +339,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "explanation_check",
+      "format": "explanation",
       "prompt": "Select Sentinel access by the task and least privilege: viewing, incident management, content/rule changes, and playbook execution have distinct role boundaries.",
       "content": [
         "Explain the configuration choice, the validation evidence, and the authority boundary."
@@ -351,7 +351,7 @@
         "targets": [
           {
             "conceptId": "sentinel-role-task-fit",
-            "dimension": "understanding",
+            "dimension": "comprehension",
             "weight": 1
           }
         ],
@@ -427,7 +427,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "synthetic_scenario",
+      "format": "open_response",
       "prompt": "An analyst must manage incidents but not edit analytics rules. What capability boundary should guide the role choice?",
       "content": [
         "Use only synthetic evidence. State a safe choice, its validation, and one constraint."
@@ -515,7 +515,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "glance_check",
+      "format": "glance",
       "prompt": "Scope can affect related resources.",
       "content": [
         "Role scope matters: assigning at the resource group can cover related Sentinel resources, while narrower assignment can require separate management for dependent resources."
@@ -527,7 +527,7 @@
         "targets": [
           {
             "conceptId": "sentinel-rbac-scope",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -559,7 +559,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "glance_check",
+      "format": "glance",
       "prompt": "Record why the chosen scope is no broader than necessary.",
       "content": [
         "Role scope matters: assigning at the resource group can cover related Sentinel resources, while narrower assignment can require separate management for dependent resources."
@@ -571,7 +571,7 @@
         "targets": [
           {
             "conceptId": "sentinel-rbac-scope",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -603,7 +603,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "explanation_check",
+      "format": "explanation",
       "prompt": "Role scope matters: assigning at the resource group can cover related Sentinel resources, while narrower assignment can require separate management for dependent resources.",
       "content": [
         "Explain the configuration choice, the validation evidence, and the authority boundary."
@@ -615,7 +615,7 @@
         "targets": [
           {
             "conceptId": "sentinel-rbac-scope",
-            "dimension": "understanding",
+            "dimension": "comprehension",
             "weight": 1
           }
         ],
@@ -691,7 +691,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "synthetic_scenario",
+      "format": "open_response",
       "prompt": "A user can see the workspace but cannot perform an approved related task. What must be reviewed before escalating privileges?",
       "content": [
         "Use only synthetic evidence. State a safe choice, its validation, and one constraint."
@@ -779,7 +779,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "glance_check",
+      "format": "glance",
       "prompt": "Start with the evidence requirement.",
       "content": [
         "Choose a connector by the source requirement and expected telemetry. A connected state is not proof that the fields required by a detection are arriving and usable."
@@ -791,7 +791,7 @@
         "targets": [
           {
             "conceptId": "sentinel-connector-source-fit",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -823,7 +823,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "glance_check",
+      "format": "glance",
       "prompt": "Verify usable fields, not only connector status.",
       "content": [
         "Choose a connector by the source requirement and expected telemetry. A connected state is not proof that the fields required by a detection are arriving and usable."
@@ -835,7 +835,7 @@
         "targets": [
           {
             "conceptId": "sentinel-connector-source-fit",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -867,7 +867,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "explanation_check",
+      "format": "explanation",
       "prompt": "Choose a connector by the source requirement and expected telemetry. A connected state is not proof that the fields required by a detection are arriving and usable.",
       "content": [
         "Explain the configuration choice, the validation evidence, and the authority boundary."
@@ -879,7 +879,7 @@
         "targets": [
           {
             "conceptId": "sentinel-connector-source-fit",
-            "dimension": "understanding",
+            "dimension": "comprehension",
             "weight": 1
           }
         ],
@@ -955,7 +955,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "synthetic_scenario",
+      "format": "open_response",
       "prompt": "A connector shows connected, but a planned rule has no expected fields. What should be validated next?",
       "content": [
         "Use only synthetic evidence. State a safe choice, its validation, and one constraint."
@@ -1043,7 +1043,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "glance_check",
+      "format": "glance",
       "prompt": "Collection method is an operational dependency.",
       "content": [
         "Connector choice carries lifecycle constraints: use supported collection methods, document dependencies, and plan changes so legacy or unsupported ingestion paths do not silently break collection."
@@ -1055,7 +1055,7 @@
         "targets": [
           {
             "conceptId": "sentinel-connector-change-boundary",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -1087,7 +1087,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "glance_check",
+      "format": "glance",
       "prompt": "A migration plan needs validation before and after change.",
       "content": [
         "Connector choice carries lifecycle constraints: use supported collection methods, document dependencies, and plan changes so legacy or unsupported ingestion paths do not silently break collection."
@@ -1099,7 +1099,7 @@
         "targets": [
           {
             "conceptId": "sentinel-connector-change-boundary",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -1131,7 +1131,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "explanation_check",
+      "format": "explanation",
       "prompt": "Connector choice carries lifecycle constraints: use supported collection methods, document dependencies, and plan changes so legacy or unsupported ingestion paths do not silently break collection.",
       "content": [
         "Explain the configuration choice, the validation evidence, and the authority boundary."
@@ -1143,7 +1143,7 @@
         "targets": [
           {
             "conceptId": "sentinel-connector-change-boundary",
-            "dimension": "understanding",
+            "dimension": "comprehension",
             "weight": 1
           }
         ],
@@ -1219,7 +1219,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "synthetic_scenario",
+      "format": "open_response",
       "prompt": "A custom integration uses a retiring collection method. What safe planning steps precede any switch?",
       "content": [
         "Use only synthetic evidence. State a safe choice, its validation, and one constraint."
@@ -1307,7 +1307,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "glance_check",
+      "format": "glance",
       "prompt": "Table, analysis, output fields, then test.",
       "content": [
         "A scheduled analytics rule query must be designed and tested against the intended table(s), output fields, and `TimeGenerated` lookback behavior before the rule is configured."
@@ -1319,7 +1319,7 @@
         "targets": [
           {
             "conceptId": "sentinel-rule-query-contract",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -1351,7 +1351,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "glance_check",
+      "format": "glance",
       "prompt": "TimeGenerated anchors scheduled-rule lookback.",
       "content": [
         "A scheduled analytics rule query must be designed and tested against the intended table(s), output fields, and `TimeGenerated` lookback behavior before the rule is configured."
@@ -1363,7 +1363,7 @@
         "targets": [
           {
             "conceptId": "sentinel-rule-query-contract",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -1395,7 +1395,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "explanation_check",
+      "format": "explanation",
       "prompt": "A scheduled analytics rule query must be designed and tested against the intended table(s), output fields, and `TimeGenerated` lookback behavior before the rule is configured.",
       "content": [
         "Explain the configuration choice, the validation evidence, and the authority boundary."
@@ -1407,7 +1407,7 @@
         "targets": [
           {
             "conceptId": "sentinel-rule-query-contract",
-            "dimension": "understanding",
+            "dimension": "comprehension",
             "weight": 1
           }
         ],
@@ -1483,7 +1483,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "synthetic_scenario",
+      "format": "open_response",
       "prompt": "A query returns events but omits TimeGenerated. Why is that a rule-design problem?",
       "content": [
         "Use only synthetic evidence. State a safe choice, its validation, and one constraint."
@@ -1571,7 +1571,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "glance_check",
+      "format": "glance",
       "prompt": "Templates accelerate known scenarios.",
       "content": [
         "Use a relevant Content Hub/template rule when it fits the scenario, customize deliberately, and build from scratch only when the detection requirement is genuinely different and has been tested."
@@ -1583,7 +1583,7 @@
         "targets": [
           {
             "conceptId": "sentinel-rule-template-or-custom",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -1615,7 +1615,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "glance_check",
+      "format": "glance",
       "prompt": "Customization still needs evidence, owner, and tuning review.",
       "content": [
         "Use a relevant Content Hub/template rule when it fits the scenario, customize deliberately, and build from scratch only when the detection requirement is genuinely different and has been tested."
@@ -1627,7 +1627,7 @@
         "targets": [
           {
             "conceptId": "sentinel-rule-template-or-custom",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -1659,7 +1659,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "explanation_check",
+      "format": "explanation",
       "prompt": "Use a relevant Content Hub/template rule when it fits the scenario, customize deliberately, and build from scratch only when the detection requirement is genuinely different and has been tested.",
       "content": [
         "Explain the configuration choice, the validation evidence, and the authority boundary."
@@ -1671,7 +1671,7 @@
         "targets": [
           {
             "conceptId": "sentinel-rule-template-or-custom",
-            "dimension": "understanding",
+            "dimension": "comprehension",
             "weight": 1
           }
         ],
@@ -1747,7 +1747,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "synthetic_scenario",
+      "format": "open_response",
       "prompt": "A template nearly fits but has different entity mapping needs. What should be tested before enabling it?",
       "content": [
         "Use only synthetic evidence. State a safe choice, its validation, and one constraint."

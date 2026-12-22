@@ -184,7 +184,7 @@
         "targets": [
           {
             "conceptId": "copilot-assistive-boundary",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -229,7 +229,7 @@
         "targets": [
           {
             "conceptId": "copilot-assistive-boundary",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -273,7 +273,7 @@
         "targets": [
           {
             "conceptId": "copilot-assistive-boundary",
-            "dimension": "understanding",
+            "dimension": "comprehension",
             "weight": 1
           }
         ],
@@ -354,7 +354,7 @@
         }
       ],
       "provenance": "source_grounded",
-      "format": "scenario",
+      "format": "open_response",
       "options": [],
       "assessment": {
         "method": "rubric_self_review",
@@ -450,7 +450,7 @@
         "targets": [
           {
             "conceptId": "copilot-grounded-context",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -495,7 +495,7 @@
         "targets": [
           {
             "conceptId": "copilot-grounded-context",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -539,7 +539,7 @@
         "targets": [
           {
             "conceptId": "copilot-grounded-context",
-            "dimension": "understanding",
+            "dimension": "comprehension",
             "weight": 1
           }
         ],
@@ -620,7 +620,7 @@
         }
       ],
       "provenance": "source_grounded",
-      "format": "scenario",
+      "format": "open_response",
       "options": [],
       "assessment": {
         "method": "rubric_self_review",
@@ -716,7 +716,7 @@
         "targets": [
           {
             "conceptId": "copilot-embedded-investigation",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -761,7 +761,7 @@
         "targets": [
           {
             "conceptId": "copilot-embedded-investigation",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -805,7 +805,7 @@
         "targets": [
           {
             "conceptId": "copilot-embedded-investigation",
-            "dimension": "understanding",
+            "dimension": "comprehension",
             "weight": 1
           }
         ],
@@ -886,7 +886,7 @@
         }
       ],
       "provenance": "source_grounded",
-      "format": "scenario",
+      "format": "open_response",
       "options": [],
       "assessment": {
         "method": "rubric_self_review",
@@ -982,7 +982,7 @@
         "targets": [
           {
             "conceptId": "copilot-output-validation",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -1027,7 +1027,7 @@
         "targets": [
           {
             "conceptId": "copilot-output-validation",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -1071,7 +1071,7 @@
         "targets": [
           {
             "conceptId": "copilot-output-validation",
-            "dimension": "understanding",
+            "dimension": "comprehension",
             "weight": 1
           }
         ],
@@ -1152,7 +1152,7 @@
         }
       ],
       "provenance": "source_grounded",
-      "format": "scenario",
+      "format": "open_response",
       "options": [],
       "assessment": {
         "method": "rubric_self_review",

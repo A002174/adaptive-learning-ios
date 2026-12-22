@@ -39,28 +39,73 @@ const coverage = manifest.objectives.map((objective) => {
   const route = routeByObjective.get(objective.objectiveId);
   const conceptIds = [...new Set(route.requiredRoutes.flatMap((item) => item.conceptIds))];
   const sourceRef = route.requiredRoutes.flatMap((item) => item.sourceRefs)[0];
+  const sourceStates = route.requiredRoutes.map((item) => item.state);
+  const semanticStatus = sourceStates.every((state) => state === 'complete') ? 'mapped' : sourceStates.some((state) => state.includes('partial')) ? 'partial' : 'gap';
   return {
     id: objective.objectiveId,
     objective: objective.objective,
-    status: 'mapped',
+    status: semanticStatus,
     conceptIds,
     sourceRef,
-    notes: 'Complete in-app knowledge route across Glance, Understand, Recall, Apply, and Create. External lab or tenant practice is optional and tracked separately.'
+    notes: semanticStatus === 'mapped'
+      ? 'Source-semantic coverage review passed for the in-app routes. External lab or tenant practice remains optional.'
+      : 'In-app route activity is present, but source-semantic review remains partial. External lab or tenant practice is optional and tracked separately.'
   };
 });
+
+const dimensions = {
+  acquisition: 'recognition',
+  comprehension: 'comprehension',
+  consolidation: 'recall',
+  application: 'application',
+  creation: 'synthesis',
+};
+const baseActivities = uniqueById(batches.flatMap((item) => item.activities || []));
+const concepts = uniqueById(batches.flatMap((item) => item.concepts || []));
+// Objective checks are optional evidence opportunities. They never replace
+// exposure, self-report, or the longer route-specific instructional work.
+const checks = concepts.flatMap((concept, conceptIndex) => Object.keys(dimensions).map((architecture) => {
+  const distractors = concepts
+    .filter((candidate) => candidate.id !== concept.id)
+    .slice(conceptIndex % Math.max(1, concepts.length - 1), (conceptIndex % Math.max(1, concepts.length - 1)) + 3)
+    .map((candidate, index) => ({ id: `d${index + 1}`, text: candidate.statement }));
+  const options = [{ id: 'correct', text: concept.statement }, ...distractors];
+  return {
+    id: `check-${architecture}-${concept.id}`,
+    conceptIds: [concept.id],
+    architecture,
+    format: 'multiple_choice',
+    prompt: `Which statement best matches this SC-200 concept?`,
+    content: ['Use this optional check to verify recognition of the source-grounded concept after studying the route item.'],
+    options,
+    estimatedSeconds: architecture === 'acquisition' ? 8 : 45,
+    effort: architecture === 'acquisition' ? 1 : 2,
+    sourceRefs: concept.sourceRefs,
+    provenance: 'generated_supplement',
+    assessment: {
+      method: 'objective',
+      targets: [{ conceptId: concept.id, dimension: dimensions[architecture], weight: 1 }],
+      correctOptionIds: ['correct'],
+      acceptedAnswers: [],
+      correctOrder: [],
+      criteria: []
+    },
+    feedback: 'This check verifies only this concept statement. It does not prove hands-on operational skill or retention over time.'
+  };
+}));
 
 const mobileCourse = {
   schemaVersion: '1.0',
   packageId: 'sc200-2027-mobile-course',
-  revision: '0.1.0',
+  revision: '0.2.0',
   title: 'SC-200 Security Operations Analyst — Mobile Course',
   description: 'Original, source-grounded mobile course covering the current SC-200 objectives through five independent learning routes. Optional external practice is not required for in-app curriculum completion.',
   syntheticDemo: false,
   sources: uniqueById(batches.flatMap((item) => item.sources || [])),
   topics: uniqueById(batches.flatMap((item) => item.topics || [])),
-  concepts: uniqueById(batches.flatMap((item) => item.concepts || [])),
+  concepts,
   relationships: uniqueRelationships(batches.flatMap((item) => item.relationships || [])),
-  activities: uniqueById(batches.flatMap((item) => item.activities || [])),
+  activities: uniqueById([...baseActivities, ...checks]),
   coverage
 };
 

@@ -9,7 +9,17 @@ const read = <T>(key: string, fallback: T): T => {
   try { return row ? JSON.parse(row.value) as T : fallback; } catch { return fallback; }
 };
 const write = (key: string, value: unknown) => db.runSync('INSERT OR REPLACE INTO kv (key, value) VALUES (?, ?)', [key, JSON.stringify(value)]);
-export const loadPackage = () => read<LearningPackage | null>('package', null);
-export const savePackage = (value: LearningPackage) => write('package', value);
-export const loadLearner = () => read<LearnerState>('learner', freshState());
-export const saveLearner = (value: LearnerState) => write('learner', value);
+const activePackageKey = 'active-package-id';
+const packageKey = (packageId: string) => `package:${packageId}`;
+const learnerKey = (packageId: string) => `learner:${packageId}`;
+
+export const loadPackage = () => {
+  const packageId = read<string | null>(activePackageKey, null);
+  return packageId ? read<LearningPackage | null>(packageKey(packageId), null) : null;
+};
+export const savePackage = (value: LearningPackage) => {
+  write(packageKey(value.packageId), value);
+  write(activePackageKey, value.packageId);
+};
+export const loadLearner = (packageId: string) => read<LearnerState>(learnerKey(packageId), freshState());
+export const saveLearner = (packageId: string, value: LearnerState) => write(learnerKey(packageId), value);

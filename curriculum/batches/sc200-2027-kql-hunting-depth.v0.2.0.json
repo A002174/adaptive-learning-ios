@@ -347,7 +347,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "glance_check",
+      "format": "glance",
       "prompt": "Question: “Which executable started?”",
       "content": [
         "Choose a hunting table by the event evidence required, not by a table name you recognize. Process execution needs process-event fields; sign-in analysis needs identity-sign-in fields."
@@ -359,7 +359,7 @@
         "targets": [
           {
             "conceptId": "hunt-schema-event-fit",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -391,7 +391,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "glance_check",
+      "format": "glance",
       "prompt": "Evidence need: process-event fields, not an alert summary.",
       "content": [
         "Choose a hunting table by the event evidence required, not by a table name you recognize. Process execution needs process-event fields; sign-in analysis needs identity-sign-in fields."
@@ -403,7 +403,7 @@
         "targets": [
           {
             "conceptId": "hunt-schema-event-fit",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -435,7 +435,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "explanation_check",
+      "format": "explanation",
       "prompt": "Choose a hunting table by the event evidence required, not by a table name you recognize. Process execution needs process-event fields; sign-in analysis needs identity-sign-in fields.",
       "content": [
         "Explain the relationship between the evidence boundary and the analyst conclusion in your own words."
@@ -447,7 +447,7 @@
         "targets": [
           {
             "conceptId": "hunt-schema-event-fit",
-            "dimension": "understanding",
+            "dimension": "comprehension",
             "weight": 1
           }
         ],
@@ -523,7 +523,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "synthetic_scenario",
+      "format": "open_response",
       "prompt": "A query needs process command-line evidence. Explain the selection path before you write KQL.",
       "content": [
         "Use only the stated synthetic evidence. State the decision, evidence needed, and one limitation."
@@ -611,7 +611,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "glance_check",
+      "format": "glance",
       "prompt": "A join key needs meaning, type, and scope.",
       "content": [
         "Before correlating tables, identify the entity key, its type, its normalization requirements, and the time relationship; matching names alone can create false joins."
@@ -623,7 +623,7 @@
         "targets": [
           {
             "conceptId": "hunt-schema-entity-keys",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -655,7 +655,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "glance_check",
+      "format": "glance",
       "prompt": "Normalize only when the source values justify it.",
       "content": [
         "Before correlating tables, identify the entity key, its type, its normalization requirements, and the time relationship; matching names alone can create false joins."
@@ -667,7 +667,7 @@
         "targets": [
           {
             "conceptId": "hunt-schema-entity-keys",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -699,7 +699,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "explanation_check",
+      "format": "explanation",
       "prompt": "Before correlating tables, identify the entity key, its type, its normalization requirements, and the time relationship; matching names alone can create false joins.",
       "content": [
         "Explain the relationship between the evidence boundary and the analyst conclusion in your own words."
@@ -711,7 +711,7 @@
         "targets": [
           {
             "conceptId": "hunt-schema-entity-keys",
-            "dimension": "understanding",
+            "dimension": "comprehension",
             "weight": 1
           }
         ],
@@ -787,7 +787,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "synthetic_scenario",
+      "format": "open_response",
       "prompt": "A user alias occurs in identity and device data. What must be validated before a join?",
       "content": [
         "Use only the stated synthetic evidence. State the decision, evidence needed, and one limitation."
@@ -875,7 +875,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "glance_check",
+      "format": "glance",
       "prompt": "Schema documentation describes capability.",
       "content": [
         "A documented field is not proof that it is present, retained, or populated in the current hunting environment. Validate data availability and time range before drawing a negative conclusion."
@@ -887,7 +887,7 @@
         "targets": [
           {
             "conceptId": "hunt-schema-availability",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -919,7 +919,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "glance_check",
+      "format": "glance",
       "prompt": "Your available data determines what a hunt can establish.",
       "content": [
         "A documented field is not proof that it is present, retained, or populated in the current hunting environment. Validate data availability and time range before drawing a negative conclusion."
@@ -931,7 +931,7 @@
         "targets": [
           {
             "conceptId": "hunt-schema-availability",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -963,7 +963,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "explanation_check",
+      "format": "explanation",
       "prompt": "A documented field is not proof that it is present, retained, or populated in the current hunting environment. Validate data availability and time range before drawing a negative conclusion.",
       "content": [
         "Explain the relationship between the evidence boundary and the analyst conclusion in your own words."
@@ -975,7 +975,7 @@
         "targets": [
           {
             "conceptId": "hunt-schema-availability",
-            "dimension": "understanding",
+            "dimension": "comprehension",
             "weight": 1
           }
         ],
@@ -1051,7 +1051,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "synthetic_scenario",
+      "format": "open_response",
       "prompt": "A query returns no rows for a historical time range. State the checks required before closing the lead.",
       "content": [
         "Use only the stated synthetic evidence. State the decision, evidence needed, and one limitation."
@@ -1139,7 +1139,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "glance_check",
+      "format": "glance",
       "prompt": "Time range is part of the claim.",
       "content": [
         "A defensible hunting query scopes time and high-selectivity evidence early, then records those limits so another analyst can reproduce the result."
@@ -1151,7 +1151,7 @@
         "targets": [
           {
             "conceptId": "hunt-kql-time-and-filter",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -1183,7 +1183,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "glance_check",
+      "format": "glance",
       "prompt": "Filter early, but preserve the reason for every exclusion.",
       "content": [
         "A defensible hunting query scopes time and high-selectivity evidence early, then records those limits so another analyst can reproduce the result."
@@ -1195,7 +1195,7 @@
         "targets": [
           {
             "conceptId": "hunt-kql-time-and-filter",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -1227,7 +1227,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "explanation_check",
+      "format": "explanation",
       "prompt": "A defensible hunting query scopes time and high-selectivity evidence early, then records those limits so another analyst can reproduce the result.",
       "content": [
         "Explain the relationship between the evidence boundary and the analyst conclusion in your own words."
@@ -1239,7 +1239,7 @@
         "targets": [
           {
             "conceptId": "hunt-kql-time-and-filter",
-            "dimension": "understanding",
+            "dimension": "comprehension",
             "weight": 1
           }
         ],
@@ -1315,7 +1315,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "synthetic_scenario",
+      "format": "open_response",
       "prompt": "Given synthetic sign-ins over 30 days, you need the last 24 hours and failures only. State the filter order and why.",
       "content": [
         "Use only the stated synthetic evidence. State the decision, evidence needed, and one limitation."
@@ -1403,7 +1403,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "glance_check",
+      "format": "glance",
       "prompt": "An aggregate answers a counting question.",
       "content": [
         "Use summarize with explicit grouping keys and measures to compare observed behavior with a stated baseline; an aggregate spike is a lead that still needs row-level validation."
@@ -1415,7 +1415,7 @@
         "targets": [
           {
             "conceptId": "hunt-kql-aggregate-baseline",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -1447,7 +1447,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "glance_check",
+      "format": "glance",
       "prompt": "A spike requires underlying-row validation before attribution.",
       "content": [
         "Use summarize with explicit grouping keys and measures to compare observed behavior with a stated baseline; an aggregate spike is a lead that still needs row-level validation."
@@ -1459,7 +1459,7 @@
         "targets": [
           {
             "conceptId": "hunt-kql-aggregate-baseline",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -1491,7 +1491,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "explanation_check",
+      "format": "explanation",
       "prompt": "Use summarize with explicit grouping keys and measures to compare observed behavior with a stated baseline; an aggregate spike is a lead that still needs row-level validation.",
       "content": [
         "Explain the relationship between the evidence boundary and the analyst conclusion in your own words."
@@ -1503,7 +1503,7 @@
         "targets": [
           {
             "conceptId": "hunt-kql-aggregate-baseline",
-            "dimension": "understanding",
+            "dimension": "comprehension",
             "weight": 1
           }
         ],
@@ -1579,7 +1579,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "synthetic_scenario",
+      "format": "open_response",
       "prompt": "A user has 20 failed sign-ins in one hour. What aggregate can reveal it, and what follow-up evidence is required?",
       "content": [
         "Use only the stated synthetic evidence. State the decision, evidence needed, and one limitation."
@@ -1667,7 +1667,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "glance_check",
+      "format": "glance",
       "prompt": "Join kind determines which unmatched rows survive.",
       "content": [
         "A join is a correlation claim. Choose a join kind based on which unmatched evidence must remain visible, and constrain the time/key relationship to avoid accidental pairings."
@@ -1679,7 +1679,7 @@
         "targets": [
           {
             "conceptId": "hunt-kql-join-semantics",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -1711,7 +1711,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "glance_check",
+      "format": "glance",
       "prompt": "Correlate identity and endpoint events with keys plus time logic.",
       "content": [
         "A join is a correlation claim. Choose a join kind based on which unmatched evidence must remain visible, and constrain the time/key relationship to avoid accidental pairings."
@@ -1723,7 +1723,7 @@
         "targets": [
           {
             "conceptId": "hunt-kql-join-semantics",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -1755,7 +1755,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "explanation_check",
+      "format": "explanation",
       "prompt": "A join is a correlation claim. Choose a join kind based on which unmatched evidence must remain visible, and constrain the time/key relationship to avoid accidental pairings.",
       "content": [
         "Explain the relationship between the evidence boundary and the analyst conclusion in your own words."
@@ -1767,7 +1767,7 @@
         "targets": [
           {
             "conceptId": "hunt-kql-join-semantics",
-            "dimension": "understanding",
+            "dimension": "comprehension",
             "weight": 1
           }
         ],
@@ -1843,7 +1843,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "synthetic_scenario",
+      "format": "open_response",
       "prompt": "Keep every suspicious sign-in even if no endpoint event exists. What behavior must the correlation preserve?",
       "content": [
         "Use only the stated synthetic evidence. State the decision, evidence needed, and one limitation."
@@ -1931,7 +1931,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "glance_check",
+      "format": "glance",
       "prompt": "Write the hypothesis before the query.",
       "content": [
         "An advanced-hunting query should test a falsifiable hypothesis with a stated expected signal, source, time range, and result interpretation."
@@ -1943,7 +1943,7 @@
         "targets": [
           {
             "conceptId": "hunt-query-hypothesis",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -1975,7 +1975,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "glance_check",
+      "format": "glance",
       "prompt": "A result is a lead until context supports an interpretation.",
       "content": [
         "An advanced-hunting query should test a falsifiable hypothesis with a stated expected signal, source, time range, and result interpretation."
@@ -1987,7 +1987,7 @@
         "targets": [
           {
             "conceptId": "hunt-query-hypothesis",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -2019,7 +2019,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "explanation_check",
+      "format": "explanation",
       "prompt": "An advanced-hunting query should test a falsifiable hypothesis with a stated expected signal, source, time range, and result interpretation.",
       "content": [
         "Explain the relationship between the evidence boundary and the analyst conclusion in your own words."
@@ -2031,7 +2031,7 @@
         "targets": [
           {
             "conceptId": "hunt-query-hypothesis",
-            "dimension": "understanding",
+            "dimension": "comprehension",
             "weight": 1
           }
         ],
@@ -2107,7 +2107,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "synthetic_scenario",
+      "format": "open_response",
       "prompt": "Turn “find bad activity” into a testable synthetic hypothesis about unusual process execution.",
       "content": [
         "Use only the stated synthetic evidence. State the decision, evidence needed, and one limitation."
@@ -2195,7 +2195,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "glance_check",
+      "format": "glance",
       "prompt": "Test query behavior against known-shaped data.",
       "content": [
         "Validate a hunting query against representative synthetic or authorized data, inspect returned rows, and test plausible benign explanations before operationalizing a result."
@@ -2207,7 +2207,7 @@
         "targets": [
           {
             "conceptId": "hunt-query-validation",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -2239,7 +2239,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "glance_check",
+      "format": "glance",
       "prompt": "Record benign explanations and limitations with the result.",
       "content": [
         "Validate a hunting query against representative synthetic or authorized data, inspect returned rows, and test plausible benign explanations before operationalizing a result."
@@ -2251,7 +2251,7 @@
         "targets": [
           {
             "conceptId": "hunt-query-validation",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -2283,7 +2283,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "explanation_check",
+      "format": "explanation",
       "prompt": "Validate a hunting query against representative synthetic or authorized data, inspect returned rows, and test plausible benign explanations before operationalizing a result.",
       "content": [
         "Explain the relationship between the evidence boundary and the analyst conclusion in your own words."
@@ -2295,7 +2295,7 @@
         "targets": [
           {
             "conceptId": "hunt-query-validation",
-            "dimension": "understanding",
+            "dimension": "comprehension",
             "weight": 1
           }
         ],
@@ -2371,7 +2371,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "synthetic_scenario",
+      "format": "open_response",
       "prompt": "A query finds a signed admin tool running from an unusual path. What context separates a lead from a confirmed compromise?",
       "content": [
         "Use only the stated synthetic evidence. State the decision, evidence needed, and one limitation."
@@ -2459,7 +2459,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "glance_check",
+      "format": "glance",
       "prompt": "A saved query alone is not a reproducible investigation.",
       "content": [
         "A reproducible hunt records the question, query version, sources, time range, result count, interpretation, limitations, and follow-up so another analyst can rerun it."
@@ -2471,7 +2471,7 @@
         "targets": [
           {
             "conceptId": "hunt-query-reproducibility",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -2503,7 +2503,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "glance_check",
+      "format": "glance",
       "prompt": "Record query context and the interpretation boundary.",
       "content": [
         "A reproducible hunt records the question, query version, sources, time range, result count, interpretation, limitations, and follow-up so another analyst can rerun it."
@@ -2515,7 +2515,7 @@
         "targets": [
           {
             "conceptId": "hunt-query-reproducibility",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -2547,7 +2547,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "explanation_check",
+      "format": "explanation",
       "prompt": "A reproducible hunt records the question, query version, sources, time range, result count, interpretation, limitations, and follow-up so another analyst can rerun it.",
       "content": [
         "Explain the relationship between the evidence boundary and the analyst conclusion in your own words."
@@ -2559,7 +2559,7 @@
         "targets": [
           {
             "conceptId": "hunt-query-reproducibility",
-            "dimension": "understanding",
+            "dimension": "comprehension",
             "weight": 1
           }
         ],
@@ -2635,7 +2635,7 @@
       ],
       "provenance": "source_grounded",
       "options": [],
-      "format": "synthetic_scenario",
+      "format": "open_response",
       "prompt": "Another analyst receives only a result screenshot. What missing information prevents reliable reproduction?",
       "content": [
         "Use only the stated synthetic evidence. State the decision, evidence needed, and one limitation."

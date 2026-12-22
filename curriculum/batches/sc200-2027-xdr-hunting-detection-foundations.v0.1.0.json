@@ -280,7 +280,7 @@
         "targets": [
           {
             "conceptId": "xdr-custom-detection-lifecycle",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -325,7 +325,7 @@
         "targets": [
           {
             "conceptId": "xdr-custom-detection-lifecycle",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -369,7 +369,7 @@
         "targets": [
           {
             "conceptId": "xdr-custom-detection-lifecycle",
-            "dimension": "understanding",
+            "dimension": "comprehension",
             "weight": 1
           }
         ],
@@ -450,7 +450,7 @@
         }
       ],
       "provenance": "source_grounded",
-      "format": "scenario",
+      "format": "open_response",
       "options": [],
       "assessment": {
         "method": "rubric_self_review",
@@ -546,7 +546,7 @@
         "targets": [
           {
             "conceptId": "xdr-custom-detection-governance",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -591,7 +591,7 @@
         "targets": [
           {
             "conceptId": "xdr-custom-detection-governance",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -635,7 +635,7 @@
         "targets": [
           {
             "conceptId": "xdr-custom-detection-governance",
-            "dimension": "understanding",
+            "dimension": "comprehension",
             "weight": 1
           }
         ],
@@ -716,7 +716,7 @@
         }
       ],
       "provenance": "source_grounded",
-      "format": "scenario",
+      "format": "open_response",
       "options": [],
       "assessment": {
         "method": "rubric_self_review",
@@ -812,7 +812,7 @@
         "targets": [
           {
             "conceptId": "xdr-mitre-coverage-interpretation",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -857,7 +857,7 @@
         "targets": [
           {
             "conceptId": "xdr-mitre-coverage-interpretation",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -901,7 +901,7 @@
         "targets": [
           {
             "conceptId": "xdr-mitre-coverage-interpretation",
-            "dimension": "understanding",
+            "dimension": "comprehension",
             "weight": 1
           }
         ],
@@ -982,7 +982,7 @@
         }
       ],
       "provenance": "source_grounded",
-      "format": "scenario",
+      "format": "open_response",
       "options": [],
       "assessment": {
         "method": "rubric_self_review",
@@ -1078,7 +1078,7 @@
         "targets": [
           {
             "conceptId": "xdr-attack-disruption-review",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -1123,7 +1123,7 @@
         "targets": [
           {
             "conceptId": "xdr-attack-disruption-review",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -1167,7 +1167,7 @@
         "targets": [
           {
             "conceptId": "xdr-attack-disruption-review",
-            "dimension": "understanding",
+            "dimension": "comprehension",
             "weight": 1
           }
         ],
@@ -1248,7 +1248,7 @@
         }
       ],
       "provenance": "source_grounded",
-      "format": "scenario",
+      "format": "open_response",
       "options": [],
       "assessment": {
         "method": "rubric_self_review",
@@ -1344,7 +1344,7 @@
         "targets": [
           {
             "conceptId": "xdr-threat-intelligence-context",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -1389,7 +1389,7 @@
         "targets": [
           {
             "conceptId": "xdr-threat-intelligence-context",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -1433,7 +1433,7 @@
         "targets": [
           {
             "conceptId": "xdr-threat-intelligence-context",
-            "dimension": "understanding",
+            "dimension": "comprehension",
             "weight": 1
           }
         ],
@@ -1514,7 +1514,7 @@
         }
       ],
       "provenance": "source_grounded",
-      "format": "scenario",
+      "format": "open_response",
       "options": [],
       "assessment": {
         "method": "rubric_self_review",
@@ -1610,7 +1610,7 @@
         "targets": [
           {
             "conceptId": "xdr-hunting-graph-scope",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -1655,7 +1655,7 @@
         "targets": [
           {
             "conceptId": "xdr-hunting-graph-scope",
-            "dimension": "glance-check",
+            "dimension": "recognition",
             "weight": 1
           }
         ],
@@ -1699,7 +1699,7 @@
         "targets": [
           {
             "conceptId": "xdr-hunting-graph-scope",
-            "dimension": "understanding",
+            "dimension": "comprehension",
             "weight": 1
           }
         ],
@@ -1780,7 +1780,7 @@
         }
       ],
       "provenance": "source_grounded",
-      "format": "scenario",
+      "format": "open_response",
       "options": [],
       "assessment": {
         "method": "rubric_self_review",
