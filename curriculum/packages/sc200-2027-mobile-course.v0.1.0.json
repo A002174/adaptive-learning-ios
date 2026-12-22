@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "packageId": "sc200-2027-mobile-course",
-  "revision": "0.5.0",
+  "revision": "0.6.0",
   "title": "SC-200 Security Operations Analyst — Mobile Course",
   "description": "Original, source-grounded mobile course covering the current SC-200 objectives through five independent learning routes. Optional external practice is not required for in-app curriculum completion.",
   "syntheticDemo": false,
@@ -237,6 +237,86 @@
       "origin": "public",
       "revision": "retrieved 2026-12-22",
       "rightsNote": "Original paraphrases with official locators; no source-text mirror."
+    },
+    {
+      "id": "B-OPS-AMA",
+      "title": "Windows Security Events via AMA",
+      "reference": "https://learn.microsoft.com/en-us/azure/sentinel/connect-security-events-ama",
+      "origin": "public",
+      "revision": "current",
+      "rightsNote": "Original paraphrase with official locator."
+    },
+    {
+      "id": "B-OPS-SYSLOG",
+      "title": "Syslog and CEF via AMA",
+      "reference": "https://learn.microsoft.com/en-us/azure/sentinel/ama-connector-agent",
+      "origin": "public",
+      "revision": "current",
+      "rightsNote": "Original paraphrase with official locator."
+    },
+    {
+      "id": "B-OPS-TI",
+      "title": "Threat intelligence integration",
+      "reference": "https://learn.microsoft.com/en-us/azure/sentinel/ingest-threat-intelligence",
+      "origin": "public",
+      "revision": "current",
+      "rightsNote": "Original paraphrase with official locator."
+    },
+    {
+      "id": "B-OPS-CUSTOMTABLE",
+      "title": "Custom log table configuration",
+      "reference": "https://learn.microsoft.com/en-us/azure/sentinel/create-custom-log-table",
+      "origin": "public",
+      "revision": "current",
+      "rightsNote": "Original paraphrase with official locator."
+    },
+    {
+      "id": "B-OPS-ASR",
+      "title": "Attack surface reduction deployment",
+      "reference": "https://learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-rules-deployment",
+      "origin": "public",
+      "revision": "current",
+      "rightsNote": "Original paraphrase with official locator."
+    },
+    {
+      "id": "B-OPS-ENDPOINT",
+      "title": "Live response",
+      "reference": "https://learn.microsoft.com/en-us/defender-endpoint/live-response",
+      "origin": "public",
+      "revision": "current",
+      "rightsNote": "Original paraphrase with official locator."
+    },
+    {
+      "id": "B-OPS-ENTRA",
+      "title": "Risk remediation",
+      "reference": "https://learn.microsoft.com/en-us/entra/id-protection/howto-identity-protection-remediate-unblock",
+      "origin": "public",
+      "revision": "current",
+      "rightsNote": "Original paraphrase with official locator."
+    },
+    {
+      "id": "B-OPS-PURVIEW",
+      "title": "Audit search",
+      "reference": "https://learn.microsoft.com/en-us/purview/audit-search",
+      "origin": "public",
+      "revision": "current",
+      "rightsNote": "Original paraphrase with official locator."
+    },
+    {
+      "id": "B-OPS-DATALAKE",
+      "title": "Sentinel Data Lake KQL jobs",
+      "reference": "https://learn.microsoft.com/en-us/azure/sentinel/datalake-kql-jobs",
+      "origin": "public",
+      "revision": "current",
+      "rightsNote": "Original paraphrase with official locator."
+    },
+    {
+      "id": "B-OPS-NOTEBOOK",
+      "title": "Sentinel notebooks and MCP",
+      "reference": "https://learn.microsoft.com/en-us/azure/sentinel/notebooks-mcp-server",
+      "origin": "public",
+      "revision": "current",
+      "rightsNote": "Original paraphrase with official locator."
     },
     {
       "id": "B-PROC-CONNECTORS",
@@ -585,6 +665,12 @@
     {
       "id": "sc200-m365-identity-response",
       "title": "Microsoft 365 and identity response foundations",
+      "parentId": null,
+      "weight": 1
+    },
+    {
+      "id": "sc200-official-operational-depth",
+      "title": "Official operational procedure depth",
       "parentId": null,
       "weight": 1
     },
@@ -2188,6 +2274,231 @@
         {
           "sourceId": "B09-AUDIT",
           "locator": "audit-search#before-you-search-the-audit-log"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "ama-dcr-security-events",
+      "revision": "0.1.0",
+      "statement": "Configure Windows Security Events through AMA by associating the target machines with a data collection rule that selects the intended event stream; verify events arrive in the expected workspace table before relying on downstream detections.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-official-operational-depth"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-AMA",
+          "locator": "windows-security-events-via-ama"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "syslog-cef-ama-pipeline",
+      "revision": "0.1.0",
+      "statement": "Syslog and CEF collection through AMA requires the intended Linux/forwarder data path, an assigned collection rule, and verification of the destination tables and parsing outcome; network reachability alone does not prove normalized security events.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-official-operational-depth"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-SYSLOG",
+          "locator": "connect-syslog-cef-ama"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "threat-indicator-lifecycle",
+      "revision": "0.1.0",
+      "statement": "Threat indicators should include usable values, types, time bounds, source context, and confidence; expired or untrusted indicators should not be treated as current detection truth without review.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-official-operational-depth"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-TI",
+          "locator": "ingest-threat-indicators"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "custom-log-table-contract",
+      "revision": "0.1.0",
+      "statement": "A custom Sentinel log table needs a defined schema and ingestion contract so queries, analytics rules, and entity mappings use stable field names and types; validate representative records before building detections on it.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-official-operational-depth"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-CUSTOMTABLE",
+          "locator": "create-custom-log-table"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "mde-live-response-boundary",
+      "revision": "0.1.0",
+      "statement": "Live response and investigation-package collection are authorized endpoint actions: confirm device identity, incident scope, role/approval, and evidence-handling requirements before collecting or changing anything on a device.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-official-operational-depth"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-ENDPOINT",
+          "locator": "live-response"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "entra-risk-remediation-evidence",
+      "revision": "0.1.0",
+      "statement": "Entra risk investigation should correlate the risk signal with sign-in, user, device, and business context before remediation; risk remediation changes must be authorized and verified rather than inferred from geography alone.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-official-operational-depth"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-ENTRA",
+          "locator": "risk-remediation"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "purview-audit-search-scope",
+      "revision": "0.1.0",
+      "statement": "Purview Audit investigation depends on a defensible search scope: define time range, users or workloads, operations, and export/handling needs so results can be explained and reproduced.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-official-operational-depth"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-PURVIEW",
+          "locator": "audit-search"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "sentinel-data-lake-job-boundary",
+      "revision": "0.1.0",
+      "statement": "A Sentinel Data Lake KQL job is planned around the required data, query scope, cost/time considerations, and result handling; validate the job output before using it as evidence for a detection or incident conclusion.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-official-operational-depth"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-DATALAKE",
+          "locator": "data-lake-kql-jobs"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "sentinel-notebook-mcp-boundary",
+      "revision": "0.1.0",
+      "statement": "Sentinel notebooks and MCP-assisted workflows can accelerate analysis, but analysts must control data access, validate generated or transformed output against source records, and preserve reproducible query and evidence context.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-official-operational-depth"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-NOTEBOOK",
+          "locator": "notebooks-mcp-server"
         }
       ],
       "provenance": "source_grounded",
@@ -4180,6 +4491,69 @@
       "kind": "prerequisite",
       "strength": 0.8,
       "explanation": "The preceding concept provides necessary investigation context."
+    },
+    {
+      "from": "ama-dcr-security-events",
+      "to": "syslog-cef-ama-pipeline",
+      "kind": "related",
+      "strength": 0.5,
+      "explanation": "Operational procedures require evidence, scope, and validation boundaries."
+    },
+    {
+      "from": "syslog-cef-ama-pipeline",
+      "to": "threat-indicator-lifecycle",
+      "kind": "related",
+      "strength": 0.5,
+      "explanation": "Operational procedures require evidence, scope, and validation boundaries."
+    },
+    {
+      "from": "threat-indicator-lifecycle",
+      "to": "custom-log-table-contract",
+      "kind": "related",
+      "strength": 0.5,
+      "explanation": "Operational procedures require evidence, scope, and validation boundaries."
+    },
+    {
+      "from": "custom-log-table-contract",
+      "to": "mde-asr-policy-validation",
+      "kind": "related",
+      "strength": 0.5,
+      "explanation": "Operational procedures require evidence, scope, and validation boundaries."
+    },
+    {
+      "from": "mde-asr-policy-validation",
+      "to": "mde-live-response-boundary",
+      "kind": "related",
+      "strength": 0.5,
+      "explanation": "Operational procedures require evidence, scope, and validation boundaries."
+    },
+    {
+      "from": "mde-live-response-boundary",
+      "to": "entra-risk-remediation-evidence",
+      "kind": "related",
+      "strength": 0.5,
+      "explanation": "Operational procedures require evidence, scope, and validation boundaries."
+    },
+    {
+      "from": "entra-risk-remediation-evidence",
+      "to": "purview-audit-search-scope",
+      "kind": "related",
+      "strength": 0.5,
+      "explanation": "Operational procedures require evidence, scope, and validation boundaries."
+    },
+    {
+      "from": "purview-audit-search-scope",
+      "to": "sentinel-data-lake-job-boundary",
+      "kind": "related",
+      "strength": 0.5,
+      "explanation": "Operational procedures require evidence, scope, and validation boundaries."
+    },
+    {
+      "from": "sentinel-data-lake-job-boundary",
+      "to": "sentinel-notebook-mcp-boundary",
+      "kind": "related",
+      "strength": 0.5,
+      "explanation": "Operational procedures require evidence, scope, and validation boundaries."
     },
     {
       "from": "sentinel-connector-acceptance",
@@ -14874,6 +15248,2486 @@
         ]
       },
       "feedback": "This is a synthetic exercise, not a production-response instruction."
+    },
+    {
+      "id": "procedure-acquisition-ama-dcr-security-events-0",
+      "conceptIds": [
+        "ama-dcr-security-events"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-AMA",
+          "locator": "windows-security-events-via-ama"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Operational micro-fact 1/3",
+      "content": [
+        "AMA collection depends on an assigned data collection rule."
+      ],
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "procedure-acquisition-ama-dcr-security-events-1",
+      "conceptIds": [
+        "ama-dcr-security-events"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-AMA",
+          "locator": "windows-security-events-via-ama"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Operational micro-fact 2/3",
+      "content": [
+        "The DCR selects the intended event stream."
+      ],
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "procedure-acquisition-ama-dcr-security-events-2",
+      "conceptIds": [
+        "ama-dcr-security-events"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-AMA",
+          "locator": "windows-security-events-via-ama"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Operational micro-fact 3/3",
+      "content": [
+        "Verify expected events in the workspace table."
+      ],
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "procedure-comprehension-ama-dcr-security-events-0",
+      "conceptIds": [
+        "ama-dcr-security-events"
+      ],
+      "architecture": "comprehension",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-AMA",
+          "locator": "windows-security-events-via-ama"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "explanation",
+      "prompt": "Configure Windows Security Events through AMA by associating the target machines with a data collection rule that selects the intended event stream; verify events arrive in the expected workspace table before relying on downstream detections.",
+      "content": [
+        "Explain the operational dependency and why the validation boundary matters."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ama-dcr-security-events",
+            "dimension": "comprehension",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-evidence-boundary",
+            "description": "Uses the source-grounded procedure, names evidence/configuration details, and preserves an authority or validation limit.",
+            "weight": 1,
+            "expected": "Configure Windows Security Events through AMA by associating the target machines with a data collection rule that selects the intended event stream; verify events arrive in the expected workspace table before relying on downstream detections."
+          }
+        ]
+      }
+    },
+    {
+      "id": "procedure-consolidation-ama-dcr-security-events-0",
+      "conceptIds": [
+        "ama-dcr-security-events"
+      ],
+      "architecture": "consolidation",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-AMA",
+          "locator": "windows-security-events-via-ama"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "open_response",
+      "prompt": "Which configuration and evidence prove Windows security events are usable after AMA onboarding?",
+      "content": [
+        "Answer from memory, then reveal the source-linked criteria to self-review."
+      ],
+      "estimatedSeconds": 60,
+      "effort": 2,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ama-dcr-security-events",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-evidence-boundary",
+            "description": "Uses the source-grounded procedure, names evidence/configuration details, and preserves an authority or validation limit.",
+            "weight": 1,
+            "expected": "Configure Windows Security Events through AMA by associating the target machines with a data collection rule that selects the intended event stream; verify events arrive in the expected workspace table before relying on downstream detections."
+          }
+        ]
+      }
+    },
+    {
+      "id": "procedure-application-ama-dcr-security-events-0",
+      "conceptIds": [
+        "ama-dcr-security-events"
+      ],
+      "architecture": "application",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-AMA",
+          "locator": "windows-security-events-via-ama"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "open_response",
+      "prompt": "A host is onboarded but security events are absent. What should you validate before editing analytics rules?",
+      "content": [
+        "Use synthetic evidence. State the next safe step, required evidence, and a limit."
+      ],
+      "estimatedSeconds": 150,
+      "effort": 3,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ama-dcr-security-events",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-evidence-boundary",
+            "description": "Uses the source-grounded procedure, names evidence/configuration details, and preserves an authority or validation limit.",
+            "weight": 1,
+            "expected": "Configure Windows Security Events through AMA by associating the target machines with a data collection rule that selects the intended event stream; verify events arrive in the expected workspace table before relying on downstream detections."
+          }
+        ]
+      }
+    },
+    {
+      "id": "procedure-creation-ama-dcr-security-events-0",
+      "conceptIds": [
+        "ama-dcr-security-events"
+      ],
+      "architecture": "creation",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-AMA",
+          "locator": "windows-security-events-via-ama"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "design_challenge",
+      "prompt": "Write an onboarding verification record for a Windows Security Events DCR.",
+      "content": [
+        "Create a synthetic, peer-reviewable artifact with owner and review boundary."
+      ],
+      "estimatedSeconds": 240,
+      "effort": 4,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ama-dcr-security-events",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-evidence-boundary",
+            "description": "Uses the source-grounded procedure, names evidence/configuration details, and preserves an authority or validation limit.",
+            "weight": 1,
+            "expected": "Configure Windows Security Events through AMA by associating the target machines with a data collection rule that selects the intended event stream; verify events arrive in the expected workspace table before relying on downstream detections."
+          }
+        ]
+      }
+    },
+    {
+      "id": "procedure-acquisition-syslog-cef-ama-pipeline-0",
+      "conceptIds": [
+        "syslog-cef-ama-pipeline"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-SYSLOG",
+          "locator": "connect-syslog-cef-ama"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Operational micro-fact 1/3",
+      "content": [
+        "Syslog/CEF collection needs a defined forwarding path and collection rule."
+      ],
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "procedure-acquisition-syslog-cef-ama-pipeline-1",
+      "conceptIds": [
+        "syslog-cef-ama-pipeline"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-SYSLOG",
+          "locator": "connect-syslog-cef-ama"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Operational micro-fact 2/3",
+      "content": [
+        "Reachability is not proof of normalized events."
+      ],
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "procedure-acquisition-syslog-cef-ama-pipeline-2",
+      "conceptIds": [
+        "syslog-cef-ama-pipeline"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-SYSLOG",
+          "locator": "connect-syslog-cef-ama"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Operational micro-fact 3/3",
+      "content": [
+        "Validate destination tables and parsed fields."
+      ],
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "procedure-comprehension-syslog-cef-ama-pipeline-0",
+      "conceptIds": [
+        "syslog-cef-ama-pipeline"
+      ],
+      "architecture": "comprehension",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-SYSLOG",
+          "locator": "connect-syslog-cef-ama"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "explanation",
+      "prompt": "Syslog and CEF collection through AMA requires the intended Linux/forwarder data path, an assigned collection rule, and verification of the destination tables and parsing outcome; network reachability alone does not prove normalized security events.",
+      "content": [
+        "Explain the operational dependency and why the validation boundary matters."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "syslog-cef-ama-pipeline",
+            "dimension": "comprehension",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-evidence-boundary",
+            "description": "Uses the source-grounded procedure, names evidence/configuration details, and preserves an authority or validation limit.",
+            "weight": 1,
+            "expected": "Syslog and CEF collection through AMA requires the intended Linux/forwarder data path, an assigned collection rule, and verification of the destination tables and parsing outcome; network reachability alone does not prove normalized security events."
+          }
+        ]
+      }
+    },
+    {
+      "id": "procedure-consolidation-syslog-cef-ama-pipeline-0",
+      "conceptIds": [
+        "syslog-cef-ama-pipeline"
+      ],
+      "architecture": "consolidation",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-SYSLOG",
+          "locator": "connect-syslog-cef-ama"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "open_response",
+      "prompt": "What must be verified after configuring Syslog or CEF collection through AMA?",
+      "content": [
+        "Answer from memory, then reveal the source-linked criteria to self-review."
+      ],
+      "estimatedSeconds": 60,
+      "effort": 2,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "syslog-cef-ama-pipeline",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-evidence-boundary",
+            "description": "Uses the source-grounded procedure, names evidence/configuration details, and preserves an authority or validation limit.",
+            "weight": 1,
+            "expected": "Syslog and CEF collection through AMA requires the intended Linux/forwarder data path, an assigned collection rule, and verification of the destination tables and parsing outcome; network reachability alone does not prove normalized security events."
+          }
+        ]
+      }
+    },
+    {
+      "id": "procedure-application-syslog-cef-ama-pipeline-0",
+      "conceptIds": [
+        "syslog-cef-ama-pipeline"
+      ],
+      "architecture": "application",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-SYSLOG",
+          "locator": "connect-syslog-cef-ama"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "open_response",
+      "prompt": "The forwarder can reach Azure but CEF fields are empty. What layer should be investigated?",
+      "content": [
+        "Use synthetic evidence. State the next safe step, required evidence, and a limit."
+      ],
+      "estimatedSeconds": 150,
+      "effort": 3,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "syslog-cef-ama-pipeline",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-evidence-boundary",
+            "description": "Uses the source-grounded procedure, names evidence/configuration details, and preserves an authority or validation limit.",
+            "weight": 1,
+            "expected": "Syslog and CEF collection through AMA requires the intended Linux/forwarder data path, an assigned collection rule, and verification of the destination tables and parsing outcome; network reachability alone does not prove normalized security events."
+          }
+        ]
+      }
+    },
+    {
+      "id": "procedure-creation-syslog-cef-ama-pipeline-0",
+      "conceptIds": [
+        "syslog-cef-ama-pipeline"
+      ],
+      "architecture": "creation",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-SYSLOG",
+          "locator": "connect-syslog-cef-ama"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "design_challenge",
+      "prompt": "Draft a Syslog/CEF acceptance checklist.",
+      "content": [
+        "Create a synthetic, peer-reviewable artifact with owner and review boundary."
+      ],
+      "estimatedSeconds": 240,
+      "effort": 4,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "syslog-cef-ama-pipeline",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-evidence-boundary",
+            "description": "Uses the source-grounded procedure, names evidence/configuration details, and preserves an authority or validation limit.",
+            "weight": 1,
+            "expected": "Syslog and CEF collection through AMA requires the intended Linux/forwarder data path, an assigned collection rule, and verification of the destination tables and parsing outcome; network reachability alone does not prove normalized security events."
+          }
+        ]
+      }
+    },
+    {
+      "id": "procedure-acquisition-threat-indicator-lifecycle-0",
+      "conceptIds": [
+        "threat-indicator-lifecycle"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-TI",
+          "locator": "ingest-threat-indicators"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Operational micro-fact 1/3",
+      "content": [
+        "A threat indicator needs value, type, time bounds, and source context."
+      ],
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "procedure-acquisition-threat-indicator-lifecycle-1",
+      "conceptIds": [
+        "threat-indicator-lifecycle"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-TI",
+          "locator": "ingest-threat-indicators"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Operational micro-fact 2/3",
+      "content": [
+        "Confidence and expiry affect how an indicator is used."
+      ],
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "procedure-acquisition-threat-indicator-lifecycle-2",
+      "conceptIds": [
+        "threat-indicator-lifecycle"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-TI",
+          "locator": "ingest-threat-indicators"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Operational micro-fact 3/3",
+      "content": [
+        "An indicator is a lead, not proof of malicious activity."
+      ],
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "procedure-comprehension-threat-indicator-lifecycle-0",
+      "conceptIds": [
+        "threat-indicator-lifecycle"
+      ],
+      "architecture": "comprehension",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-TI",
+          "locator": "ingest-threat-indicators"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "explanation",
+      "prompt": "Threat indicators should include usable values, types, time bounds, source context, and confidence; expired or untrusted indicators should not be treated as current detection truth without review.",
+      "content": [
+        "Explain the operational dependency and why the validation boundary matters."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "threat-indicator-lifecycle",
+            "dimension": "comprehension",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-evidence-boundary",
+            "description": "Uses the source-grounded procedure, names evidence/configuration details, and preserves an authority or validation limit.",
+            "weight": 1,
+            "expected": "Threat indicators should include usable values, types, time bounds, source context, and confidence; expired or untrusted indicators should not be treated as current detection truth without review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "procedure-consolidation-threat-indicator-lifecycle-0",
+      "conceptIds": [
+        "threat-indicator-lifecycle"
+      ],
+      "architecture": "consolidation",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-TI",
+          "locator": "ingest-threat-indicators"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "open_response",
+      "prompt": "Which indicator attributes must an analyst inspect before using it for a detection or hunt?",
+      "content": [
+        "Answer from memory, then reveal the source-linked criteria to self-review."
+      ],
+      "estimatedSeconds": 60,
+      "effort": 2,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "threat-indicator-lifecycle",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-evidence-boundary",
+            "description": "Uses the source-grounded procedure, names evidence/configuration details, and preserves an authority or validation limit.",
+            "weight": 1,
+            "expected": "Threat indicators should include usable values, types, time bounds, source context, and confidence; expired or untrusted indicators should not be treated as current detection truth without review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "procedure-application-threat-indicator-lifecycle-0",
+      "conceptIds": [
+        "threat-indicator-lifecycle"
+      ],
+      "architecture": "application",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-TI",
+          "locator": "ingest-threat-indicators"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "open_response",
+      "prompt": "A feed contains expired low-confidence indicators. How should the rule design handle them?",
+      "content": [
+        "Use synthetic evidence. State the next safe step, required evidence, and a limit."
+      ],
+      "estimatedSeconds": 150,
+      "effort": 3,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "threat-indicator-lifecycle",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-evidence-boundary",
+            "description": "Uses the source-grounded procedure, names evidence/configuration details, and preserves an authority or validation limit.",
+            "weight": 1,
+            "expected": "Threat indicators should include usable values, types, time bounds, source context, and confidence; expired or untrusted indicators should not be treated as current detection truth without review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "procedure-creation-threat-indicator-lifecycle-0",
+      "conceptIds": [
+        "threat-indicator-lifecycle"
+      ],
+      "architecture": "creation",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-TI",
+          "locator": "ingest-threat-indicators"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "design_challenge",
+      "prompt": "Create an indicator intake and review record.",
+      "content": [
+        "Create a synthetic, peer-reviewable artifact with owner and review boundary."
+      ],
+      "estimatedSeconds": 240,
+      "effort": 4,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "threat-indicator-lifecycle",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-evidence-boundary",
+            "description": "Uses the source-grounded procedure, names evidence/configuration details, and preserves an authority or validation limit.",
+            "weight": 1,
+            "expected": "Threat indicators should include usable values, types, time bounds, source context, and confidence; expired or untrusted indicators should not be treated as current detection truth without review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "procedure-acquisition-custom-log-table-contract-0",
+      "conceptIds": [
+        "custom-log-table-contract"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-CUSTOMTABLE",
+          "locator": "create-custom-log-table"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Operational micro-fact 1/3",
+      "content": [
+        "A custom table begins with a stable schema and ingestion contract."
+      ],
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "procedure-acquisition-custom-log-table-contract-1",
+      "conceptIds": [
+        "custom-log-table-contract"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-CUSTOMTABLE",
+          "locator": "create-custom-log-table"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Operational micro-fact 2/3",
+      "content": [
+        "Field names and types affect every later query."
+      ],
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "procedure-acquisition-custom-log-table-contract-2",
+      "conceptIds": [
+        "custom-log-table-contract"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-CUSTOMTABLE",
+          "locator": "create-custom-log-table"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Operational micro-fact 3/3",
+      "content": [
+        "Test representative records before building detections."
+      ],
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "procedure-comprehension-custom-log-table-contract-0",
+      "conceptIds": [
+        "custom-log-table-contract"
+      ],
+      "architecture": "comprehension",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-CUSTOMTABLE",
+          "locator": "create-custom-log-table"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "explanation",
+      "prompt": "A custom Sentinel log table needs a defined schema and ingestion contract so queries, analytics rules, and entity mappings use stable field names and types; validate representative records before building detections on it.",
+      "content": [
+        "Explain the operational dependency and why the validation boundary matters."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "custom-log-table-contract",
+            "dimension": "comprehension",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-evidence-boundary",
+            "description": "Uses the source-grounded procedure, names evidence/configuration details, and preserves an authority or validation limit.",
+            "weight": 1,
+            "expected": "A custom Sentinel log table needs a defined schema and ingestion contract so queries, analytics rules, and entity mappings use stable field names and types; validate representative records before building detections on it."
+          }
+        ]
+      }
+    },
+    {
+      "id": "procedure-consolidation-custom-log-table-contract-0",
+      "conceptIds": [
+        "custom-log-table-contract"
+      ],
+      "architecture": "consolidation",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-CUSTOMTABLE",
+          "locator": "create-custom-log-table"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "open_response",
+      "prompt": "Why must a custom table schema be validated before an analytics rule depends on it?",
+      "content": [
+        "Answer from memory, then reveal the source-linked criteria to self-review."
+      ],
+      "estimatedSeconds": 60,
+      "effort": 2,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "custom-log-table-contract",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-evidence-boundary",
+            "description": "Uses the source-grounded procedure, names evidence/configuration details, and preserves an authority or validation limit.",
+            "weight": 1,
+            "expected": "A custom Sentinel log table needs a defined schema and ingestion contract so queries, analytics rules, and entity mappings use stable field names and types; validate representative records before building detections on it."
+          }
+        ]
+      }
+    },
+    {
+      "id": "procedure-application-custom-log-table-contract-0",
+      "conceptIds": [
+        "custom-log-table-contract"
+      ],
+      "architecture": "application",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-CUSTOMTABLE",
+          "locator": "create-custom-log-table"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "open_response",
+      "prompt": "A custom table ingests JSON but timestamps are strings. What should be resolved before detection development?",
+      "content": [
+        "Use synthetic evidence. State the next safe step, required evidence, and a limit."
+      ],
+      "estimatedSeconds": 150,
+      "effort": 3,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "custom-log-table-contract",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-evidence-boundary",
+            "description": "Uses the source-grounded procedure, names evidence/configuration details, and preserves an authority or validation limit.",
+            "weight": 1,
+            "expected": "A custom Sentinel log table needs a defined schema and ingestion contract so queries, analytics rules, and entity mappings use stable field names and types; validate representative records before building detections on it."
+          }
+        ]
+      }
+    },
+    {
+      "id": "procedure-creation-custom-log-table-contract-0",
+      "conceptIds": [
+        "custom-log-table-contract"
+      ],
+      "architecture": "creation",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-CUSTOMTABLE",
+          "locator": "create-custom-log-table"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "design_challenge",
+      "prompt": "Draft a custom-table contract with fields, types, source, and validation query.",
+      "content": [
+        "Create a synthetic, peer-reviewable artifact with owner and review boundary."
+      ],
+      "estimatedSeconds": 240,
+      "effort": 4,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "custom-log-table-contract",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-evidence-boundary",
+            "description": "Uses the source-grounded procedure, names evidence/configuration details, and preserves an authority or validation limit.",
+            "weight": 1,
+            "expected": "A custom Sentinel log table needs a defined schema and ingestion contract so queries, analytics rules, and entity mappings use stable field names and types; validate representative records before building detections on it."
+          }
+        ]
+      }
+    },
+    {
+      "id": "procedure-acquisition-mde-asr-policy-validation-0",
+      "conceptIds": [
+        "mde-asr-policy-validation"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-ASR",
+          "locator": "attack-surface-reduction-rules-deployment"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Operational micro-fact 1/3",
+      "content": [
+        "ASR rules are policy controls with rule-specific behavior."
+      ],
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "procedure-acquisition-mde-asr-policy-validation-1",
+      "conceptIds": [
+        "mde-asr-policy-validation"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-ASR",
+          "locator": "attack-surface-reduction-rules-deployment"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Operational micro-fact 2/3",
+      "content": [
+        "Audit and block are different deployment postures."
+      ],
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "procedure-acquisition-mde-asr-policy-validation-2",
+      "conceptIds": [
+        "mde-asr-policy-validation"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-ASR",
+          "locator": "attack-surface-reduction-rules-deployment"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Operational micro-fact 3/3",
+      "content": [
+        "Review exclusions, support, and impact before broad enforcement."
+      ],
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "procedure-comprehension-mde-asr-policy-validation-0",
+      "conceptIds": [
+        "mde-asr-policy-validation"
+      ],
+      "architecture": "comprehension",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-ASR",
+          "locator": "attack-surface-reduction-rules-deployment"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "explanation",
+      "prompt": "Defender for Endpoint attack surface reduction rules are policy controls with rule-specific behavior; evaluate audit versus block posture, exclusions, platform support, and operational impact before broad enforcement.",
+      "content": [
+        "Explain the operational dependency and why the validation boundary matters."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mde-asr-policy-validation",
+            "dimension": "comprehension",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-evidence-boundary",
+            "description": "Uses the source-grounded procedure, names evidence/configuration details, and preserves an authority or validation limit.",
+            "weight": 1,
+            "expected": "Defender for Endpoint attack surface reduction rules are policy controls with rule-specific behavior; evaluate audit versus block posture, exclusions, platform support, and operational impact before broad enforcement."
+          }
+        ]
+      }
+    },
+    {
+      "id": "procedure-consolidation-mde-asr-policy-validation-0",
+      "conceptIds": [
+        "mde-asr-policy-validation"
+      ],
+      "architecture": "consolidation",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-ASR",
+          "locator": "attack-surface-reduction-rules-deployment"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "open_response",
+      "prompt": "What must be assessed before changing an ASR rule from audit to block?",
+      "content": [
+        "Answer from memory, then reveal the source-linked criteria to self-review."
+      ],
+      "estimatedSeconds": 60,
+      "effort": 2,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mde-asr-policy-validation",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-evidence-boundary",
+            "description": "Uses the source-grounded procedure, names evidence/configuration details, and preserves an authority or validation limit.",
+            "weight": 1,
+            "expected": "Defender for Endpoint attack surface reduction rules are policy controls with rule-specific behavior; evaluate audit versus block posture, exclusions, platform support, and operational impact before broad enforcement."
+          }
+        ]
+      }
+    },
+    {
+      "id": "procedure-application-mde-asr-policy-validation-0",
+      "conceptIds": [
+        "mde-asr-policy-validation"
+      ],
+      "architecture": "application",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-ASR",
+          "locator": "attack-surface-reduction-rules-deployment"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "open_response",
+      "prompt": "An ASR rule reports many audit events. What evidence should guide a controlled block decision?",
+      "content": [
+        "Use synthetic evidence. State the next safe step, required evidence, and a limit."
+      ],
+      "estimatedSeconds": 150,
+      "effort": 3,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mde-asr-policy-validation",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-evidence-boundary",
+            "description": "Uses the source-grounded procedure, names evidence/configuration details, and preserves an authority or validation limit.",
+            "weight": 1,
+            "expected": "Defender for Endpoint attack surface reduction rules are policy controls with rule-specific behavior; evaluate audit versus block posture, exclusions, platform support, and operational impact before broad enforcement."
+          }
+        ]
+      }
+    },
+    {
+      "id": "procedure-creation-mde-asr-policy-validation-0",
+      "conceptIds": [
+        "mde-asr-policy-validation"
+      ],
+      "architecture": "creation",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-ASR",
+          "locator": "attack-surface-reduction-rules-deployment"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "design_challenge",
+      "prompt": "Write an ASR rollout plan with scope, audit evidence, exception review, and rollback.",
+      "content": [
+        "Create a synthetic, peer-reviewable artifact with owner and review boundary."
+      ],
+      "estimatedSeconds": 240,
+      "effort": 4,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mde-asr-policy-validation",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-evidence-boundary",
+            "description": "Uses the source-grounded procedure, names evidence/configuration details, and preserves an authority or validation limit.",
+            "weight": 1,
+            "expected": "Defender for Endpoint attack surface reduction rules are policy controls with rule-specific behavior; evaluate audit versus block posture, exclusions, platform support, and operational impact before broad enforcement."
+          }
+        ]
+      }
+    },
+    {
+      "id": "procedure-acquisition-mde-live-response-boundary-0",
+      "conceptIds": [
+        "mde-live-response-boundary"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-ENDPOINT",
+          "locator": "live-response"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Operational micro-fact 1/3",
+      "content": [
+        "Confirm device identity and incident scope before endpoint action."
+      ],
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "procedure-acquisition-mde-live-response-boundary-1",
+      "conceptIds": [
+        "mde-live-response-boundary"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-ENDPOINT",
+          "locator": "live-response"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Operational micro-fact 2/3",
+      "content": [
+        "Live response and package collection need authorized roles."
+      ],
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "procedure-acquisition-mde-live-response-boundary-2",
+      "conceptIds": [
+        "mde-live-response-boundary"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-ENDPOINT",
+          "locator": "live-response"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Operational micro-fact 3/3",
+      "content": [
+        "Evidence handling matters before collection or change."
+      ],
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "procedure-comprehension-mde-live-response-boundary-0",
+      "conceptIds": [
+        "mde-live-response-boundary"
+      ],
+      "architecture": "comprehension",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-ENDPOINT",
+          "locator": "live-response"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "explanation",
+      "prompt": "Live response and investigation-package collection are authorized endpoint actions: confirm device identity, incident scope, role/approval, and evidence-handling requirements before collecting or changing anything on a device.",
+      "content": [
+        "Explain the operational dependency and why the validation boundary matters."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mde-live-response-boundary",
+            "dimension": "comprehension",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-evidence-boundary",
+            "description": "Uses the source-grounded procedure, names evidence/configuration details, and preserves an authority or validation limit.",
+            "weight": 1,
+            "expected": "Live response and investigation-package collection are authorized endpoint actions: confirm device identity, incident scope, role/approval, and evidence-handling requirements before collecting or changing anything on a device."
+          }
+        ]
+      }
+    },
+    {
+      "id": "procedure-consolidation-mde-live-response-boundary-0",
+      "conceptIds": [
+        "mde-live-response-boundary"
+      ],
+      "architecture": "consolidation",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-ENDPOINT",
+          "locator": "live-response"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "open_response",
+      "prompt": "What checks must precede a live response or investigation-package action?",
+      "content": [
+        "Answer from memory, then reveal the source-linked criteria to self-review."
+      ],
+      "estimatedSeconds": 60,
+      "effort": 2,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mde-live-response-boundary",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-evidence-boundary",
+            "description": "Uses the source-grounded procedure, names evidence/configuration details, and preserves an authority or validation limit.",
+            "weight": 1,
+            "expected": "Live response and investigation-package collection are authorized endpoint actions: confirm device identity, incident scope, role/approval, and evidence-handling requirements before collecting or changing anything on a device."
+          }
+        ]
+      }
+    },
+    {
+      "id": "procedure-application-mde-live-response-boundary-0",
+      "conceptIds": [
+        "mde-live-response-boundary"
+      ],
+      "architecture": "application",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-ENDPOINT",
+          "locator": "live-response"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "open_response",
+      "prompt": "A device name resembles the suspect asset but identifiers conflict. What should happen before live response?",
+      "content": [
+        "Use synthetic evidence. State the next safe step, required evidence, and a limit."
+      ],
+      "estimatedSeconds": 150,
+      "effort": 3,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mde-live-response-boundary",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-evidence-boundary",
+            "description": "Uses the source-grounded procedure, names evidence/configuration details, and preserves an authority or validation limit.",
+            "weight": 1,
+            "expected": "Live response and investigation-package collection are authorized endpoint actions: confirm device identity, incident scope, role/approval, and evidence-handling requirements before collecting or changing anything on a device."
+          }
+        ]
+      }
+    },
+    {
+      "id": "procedure-creation-mde-live-response-boundary-0",
+      "conceptIds": [
+        "mde-live-response-boundary"
+      ],
+      "architecture": "creation",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-ENDPOINT",
+          "locator": "live-response"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "design_challenge",
+      "prompt": "Draft an endpoint-action authorization record.",
+      "content": [
+        "Create a synthetic, peer-reviewable artifact with owner and review boundary."
+      ],
+      "estimatedSeconds": 240,
+      "effort": 4,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mde-live-response-boundary",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-evidence-boundary",
+            "description": "Uses the source-grounded procedure, names evidence/configuration details, and preserves an authority or validation limit.",
+            "weight": 1,
+            "expected": "Live response and investigation-package collection are authorized endpoint actions: confirm device identity, incident scope, role/approval, and evidence-handling requirements before collecting or changing anything on a device."
+          }
+        ]
+      }
+    },
+    {
+      "id": "procedure-acquisition-entra-risk-remediation-evidence-0",
+      "conceptIds": [
+        "entra-risk-remediation-evidence"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-ENTRA",
+          "locator": "risk-remediation"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Operational micro-fact 1/3",
+      "content": [
+        "Entra risk is an investigation signal, not an automatic conclusion."
+      ],
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "procedure-acquisition-entra-risk-remediation-evidence-1",
+      "conceptIds": [
+        "entra-risk-remediation-evidence"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-ENTRA",
+          "locator": "risk-remediation"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Operational micro-fact 2/3",
+      "content": [
+        "Correlate sign-in, user, device, and business context."
+      ],
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "procedure-acquisition-entra-risk-remediation-evidence-2",
+      "conceptIds": [
+        "entra-risk-remediation-evidence"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-ENTRA",
+          "locator": "risk-remediation"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Operational micro-fact 3/3",
+      "content": [
+        "Authorize and verify remediation actions."
+      ],
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "procedure-comprehension-entra-risk-remediation-evidence-0",
+      "conceptIds": [
+        "entra-risk-remediation-evidence"
+      ],
+      "architecture": "comprehension",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-ENTRA",
+          "locator": "risk-remediation"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "explanation",
+      "prompt": "Entra risk investigation should correlate the risk signal with sign-in, user, device, and business context before remediation; risk remediation changes must be authorized and verified rather than inferred from geography alone.",
+      "content": [
+        "Explain the operational dependency and why the validation boundary matters."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "entra-risk-remediation-evidence",
+            "dimension": "comprehension",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-evidence-boundary",
+            "description": "Uses the source-grounded procedure, names evidence/configuration details, and preserves an authority or validation limit.",
+            "weight": 1,
+            "expected": "Entra risk investigation should correlate the risk signal with sign-in, user, device, and business context before remediation; risk remediation changes must be authorized and verified rather than inferred from geography alone."
+          }
+        ]
+      }
+    },
+    {
+      "id": "procedure-consolidation-entra-risk-remediation-evidence-0",
+      "conceptIds": [
+        "entra-risk-remediation-evidence"
+      ],
+      "architecture": "consolidation",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-ENTRA",
+          "locator": "risk-remediation"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "open_response",
+      "prompt": "What evidence should corroborate an Entra risk signal before remediation?",
+      "content": [
+        "Answer from memory, then reveal the source-linked criteria to self-review."
+      ],
+      "estimatedSeconds": 60,
+      "effort": 2,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "entra-risk-remediation-evidence",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-evidence-boundary",
+            "description": "Uses the source-grounded procedure, names evidence/configuration details, and preserves an authority or validation limit.",
+            "weight": 1,
+            "expected": "Entra risk investigation should correlate the risk signal with sign-in, user, device, and business context before remediation; risk remediation changes must be authorized and verified rather than inferred from geography alone."
+          }
+        ]
+      }
+    },
+    {
+      "id": "procedure-application-entra-risk-remediation-evidence-0",
+      "conceptIds": [
+        "entra-risk-remediation-evidence"
+      ],
+      "architecture": "application",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-ENTRA",
+          "locator": "risk-remediation"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "open_response",
+      "prompt": "A risky sign-in is from an unfamiliar country but the user reports approved VPN use. What investigation path is appropriate?",
+      "content": [
+        "Use synthetic evidence. State the next safe step, required evidence, and a limit."
+      ],
+      "estimatedSeconds": 150,
+      "effort": 3,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "entra-risk-remediation-evidence",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-evidence-boundary",
+            "description": "Uses the source-grounded procedure, names evidence/configuration details, and preserves an authority or validation limit.",
+            "weight": 1,
+            "expected": "Entra risk investigation should correlate the risk signal with sign-in, user, device, and business context before remediation; risk remediation changes must be authorized and verified rather than inferred from geography alone."
+          }
+        ]
+      }
+    },
+    {
+      "id": "procedure-creation-entra-risk-remediation-evidence-0",
+      "conceptIds": [
+        "entra-risk-remediation-evidence"
+      ],
+      "architecture": "creation",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-ENTRA",
+          "locator": "risk-remediation"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "design_challenge",
+      "prompt": "Create a risk-triage note with evidence, decision, authority, and follow-up.",
+      "content": [
+        "Create a synthetic, peer-reviewable artifact with owner and review boundary."
+      ],
+      "estimatedSeconds": 240,
+      "effort": 4,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "entra-risk-remediation-evidence",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-evidence-boundary",
+            "description": "Uses the source-grounded procedure, names evidence/configuration details, and preserves an authority or validation limit.",
+            "weight": 1,
+            "expected": "Entra risk investigation should correlate the risk signal with sign-in, user, device, and business context before remediation; risk remediation changes must be authorized and verified rather than inferred from geography alone."
+          }
+        ]
+      }
+    },
+    {
+      "id": "procedure-acquisition-purview-audit-search-scope-0",
+      "conceptIds": [
+        "purview-audit-search-scope"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-PURVIEW",
+          "locator": "audit-search"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Operational micro-fact 1/3",
+      "content": [
+        "Audit searches need defined time, actor/workload, and operation scope."
+      ],
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "procedure-acquisition-purview-audit-search-scope-1",
+      "conceptIds": [
+        "purview-audit-search-scope"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-PURVIEW",
+          "locator": "audit-search"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Operational micro-fact 2/3",
+      "content": [
+        "Search scope determines what evidence can support a conclusion."
+      ],
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "procedure-acquisition-purview-audit-search-scope-2",
+      "conceptIds": [
+        "purview-audit-search-scope"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-PURVIEW",
+          "locator": "audit-search"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Operational micro-fact 3/3",
+      "content": [
+        "Export and handling requirements should be set before collection."
+      ],
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "procedure-comprehension-purview-audit-search-scope-0",
+      "conceptIds": [
+        "purview-audit-search-scope"
+      ],
+      "architecture": "comprehension",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-PURVIEW",
+          "locator": "audit-search"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "explanation",
+      "prompt": "Purview Audit investigation depends on a defensible search scope: define time range, users or workloads, operations, and export/handling needs so results can be explained and reproduced.",
+      "content": [
+        "Explain the operational dependency and why the validation boundary matters."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "purview-audit-search-scope",
+            "dimension": "comprehension",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-evidence-boundary",
+            "description": "Uses the source-grounded procedure, names evidence/configuration details, and preserves an authority or validation limit.",
+            "weight": 1,
+            "expected": "Purview Audit investigation depends on a defensible search scope: define time range, users or workloads, operations, and export/handling needs so results can be explained and reproduced."
+          }
+        ]
+      }
+    },
+    {
+      "id": "procedure-consolidation-purview-audit-search-scope-0",
+      "conceptIds": [
+        "purview-audit-search-scope"
+      ],
+      "architecture": "consolidation",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-PURVIEW",
+          "locator": "audit-search"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "open_response",
+      "prompt": "Which search dimensions make a Purview Audit result reproducible?",
+      "content": [
+        "Answer from memory, then reveal the source-linked criteria to self-review."
+      ],
+      "estimatedSeconds": 60,
+      "effort": 2,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "purview-audit-search-scope",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-evidence-boundary",
+            "description": "Uses the source-grounded procedure, names evidence/configuration details, and preserves an authority or validation limit.",
+            "weight": 1,
+            "expected": "Purview Audit investigation depends on a defensible search scope: define time range, users or workloads, operations, and export/handling needs so results can be explained and reproduced."
+          }
+        ]
+      }
+    },
+    {
+      "id": "procedure-application-purview-audit-search-scope-0",
+      "conceptIds": [
+        "purview-audit-search-scope"
+      ],
+      "architecture": "application",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-PURVIEW",
+          "locator": "audit-search"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "open_response",
+      "prompt": "A broad audit query returns thousands of events. Which scope dimensions should be narrowed without destroying the question being investigated?",
+      "content": [
+        "Use synthetic evidence. State the next safe step, required evidence, and a limit."
+      ],
+      "estimatedSeconds": 150,
+      "effort": 3,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "purview-audit-search-scope",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-evidence-boundary",
+            "description": "Uses the source-grounded procedure, names evidence/configuration details, and preserves an authority or validation limit.",
+            "weight": 1,
+            "expected": "Purview Audit investigation depends on a defensible search scope: define time range, users or workloads, operations, and export/handling needs so results can be explained and reproduced."
+          }
+        ]
+      }
+    },
+    {
+      "id": "procedure-creation-purview-audit-search-scope-0",
+      "conceptIds": [
+        "purview-audit-search-scope"
+      ],
+      "architecture": "creation",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-PURVIEW",
+          "locator": "audit-search"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "design_challenge",
+      "prompt": "Draft a repeatable Purview Audit search record.",
+      "content": [
+        "Create a synthetic, peer-reviewable artifact with owner and review boundary."
+      ],
+      "estimatedSeconds": 240,
+      "effort": 4,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "purview-audit-search-scope",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-evidence-boundary",
+            "description": "Uses the source-grounded procedure, names evidence/configuration details, and preserves an authority or validation limit.",
+            "weight": 1,
+            "expected": "Purview Audit investigation depends on a defensible search scope: define time range, users or workloads, operations, and export/handling needs so results can be explained and reproduced."
+          }
+        ]
+      }
+    },
+    {
+      "id": "procedure-acquisition-sentinel-data-lake-job-boundary-0",
+      "conceptIds": [
+        "sentinel-data-lake-job-boundary"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-DATALAKE",
+          "locator": "data-lake-kql-jobs"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Operational micro-fact 1/3",
+      "content": [
+        "Plan a Data Lake job around data, scope, cost, and result handling."
+      ],
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "procedure-acquisition-sentinel-data-lake-job-boundary-1",
+      "conceptIds": [
+        "sentinel-data-lake-job-boundary"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-DATALAKE",
+          "locator": "data-lake-kql-jobs"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Operational micro-fact 2/3",
+      "content": [
+        "A job result needs validation before it becomes evidence."
+      ],
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "procedure-acquisition-sentinel-data-lake-job-boundary-2",
+      "conceptIds": [
+        "sentinel-data-lake-job-boundary"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-DATALAKE",
+          "locator": "data-lake-kql-jobs"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Operational micro-fact 3/3",
+      "content": [
+        "Large-scale query execution does not replace an investigation hypothesis."
+      ],
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "procedure-comprehension-sentinel-data-lake-job-boundary-0",
+      "conceptIds": [
+        "sentinel-data-lake-job-boundary"
+      ],
+      "architecture": "comprehension",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-DATALAKE",
+          "locator": "data-lake-kql-jobs"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "explanation",
+      "prompt": "A Sentinel Data Lake KQL job is planned around the required data, query scope, cost/time considerations, and result handling; validate the job output before using it as evidence for a detection or incident conclusion.",
+      "content": [
+        "Explain the operational dependency and why the validation boundary matters."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-data-lake-job-boundary",
+            "dimension": "comprehension",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-evidence-boundary",
+            "description": "Uses the source-grounded procedure, names evidence/configuration details, and preserves an authority or validation limit.",
+            "weight": 1,
+            "expected": "A Sentinel Data Lake KQL job is planned around the required data, query scope, cost/time considerations, and result handling; validate the job output before using it as evidence for a detection or incident conclusion."
+          }
+        ]
+      }
+    },
+    {
+      "id": "procedure-consolidation-sentinel-data-lake-job-boundary-0",
+      "conceptIds": [
+        "sentinel-data-lake-job-boundary"
+      ],
+      "architecture": "consolidation",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-DATALAKE",
+          "locator": "data-lake-kql-jobs"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "open_response",
+      "prompt": "What should be planned and validated for a Data Lake KQL job?",
+      "content": [
+        "Answer from memory, then reveal the source-linked criteria to self-review."
+      ],
+      "estimatedSeconds": 60,
+      "effort": 2,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-data-lake-job-boundary",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-evidence-boundary",
+            "description": "Uses the source-grounded procedure, names evidence/configuration details, and preserves an authority or validation limit.",
+            "weight": 1,
+            "expected": "A Sentinel Data Lake KQL job is planned around the required data, query scope, cost/time considerations, and result handling; validate the job output before using it as evidence for a detection or incident conclusion."
+          }
+        ]
+      }
+    },
+    {
+      "id": "procedure-application-sentinel-data-lake-job-boundary-0",
+      "conceptIds": [
+        "sentinel-data-lake-job-boundary"
+      ],
+      "architecture": "application",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-DATALAKE",
+          "locator": "data-lake-kql-jobs"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "open_response",
+      "prompt": "A broad job returns unusual rows after a long run. What makes the finding reproducible and safe to use?",
+      "content": [
+        "Use synthetic evidence. State the next safe step, required evidence, and a limit."
+      ],
+      "estimatedSeconds": 150,
+      "effort": 3,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-data-lake-job-boundary",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-evidence-boundary",
+            "description": "Uses the source-grounded procedure, names evidence/configuration details, and preserves an authority or validation limit.",
+            "weight": 1,
+            "expected": "A Sentinel Data Lake KQL job is planned around the required data, query scope, cost/time considerations, and result handling; validate the job output before using it as evidence for a detection or incident conclusion."
+          }
+        ]
+      }
+    },
+    {
+      "id": "procedure-creation-sentinel-data-lake-job-boundary-0",
+      "conceptIds": [
+        "sentinel-data-lake-job-boundary"
+      ],
+      "architecture": "creation",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-DATALAKE",
+          "locator": "data-lake-kql-jobs"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "design_challenge",
+      "prompt": "Create a KQL-job record with hypothesis, data scope, query, cost/time expectation, and validation.",
+      "content": [
+        "Create a synthetic, peer-reviewable artifact with owner and review boundary."
+      ],
+      "estimatedSeconds": 240,
+      "effort": 4,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-data-lake-job-boundary",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-evidence-boundary",
+            "description": "Uses the source-grounded procedure, names evidence/configuration details, and preserves an authority or validation limit.",
+            "weight": 1,
+            "expected": "A Sentinel Data Lake KQL job is planned around the required data, query scope, cost/time considerations, and result handling; validate the job output before using it as evidence for a detection or incident conclusion."
+          }
+        ]
+      }
+    },
+    {
+      "id": "procedure-acquisition-sentinel-notebook-mcp-boundary-0",
+      "conceptIds": [
+        "sentinel-notebook-mcp-boundary"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-NOTEBOOK",
+          "locator": "notebooks-mcp-server"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Operational micro-fact 1/3",
+      "content": [
+        "Notebook or MCP output is analysis support, not proof."
+      ],
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "procedure-acquisition-sentinel-notebook-mcp-boundary-1",
+      "conceptIds": [
+        "sentinel-notebook-mcp-boundary"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-NOTEBOOK",
+          "locator": "notebooks-mcp-server"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Operational micro-fact 2/3",
+      "content": [
+        "Control data access and preserve query/evidence context."
+      ],
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "procedure-acquisition-sentinel-notebook-mcp-boundary-2",
+      "conceptIds": [
+        "sentinel-notebook-mcp-boundary"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-NOTEBOOK",
+          "locator": "notebooks-mcp-server"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Operational micro-fact 3/3",
+      "content": [
+        "Validate output against source records before conclusions."
+      ],
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "procedure-comprehension-sentinel-notebook-mcp-boundary-0",
+      "conceptIds": [
+        "sentinel-notebook-mcp-boundary"
+      ],
+      "architecture": "comprehension",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-NOTEBOOK",
+          "locator": "notebooks-mcp-server"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "explanation",
+      "prompt": "Sentinel notebooks and MCP-assisted workflows can accelerate analysis, but analysts must control data access, validate generated or transformed output against source records, and preserve reproducible query and evidence context.",
+      "content": [
+        "Explain the operational dependency and why the validation boundary matters."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-notebook-mcp-boundary",
+            "dimension": "comprehension",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-evidence-boundary",
+            "description": "Uses the source-grounded procedure, names evidence/configuration details, and preserves an authority or validation limit.",
+            "weight": 1,
+            "expected": "Sentinel notebooks and MCP-assisted workflows can accelerate analysis, but analysts must control data access, validate generated or transformed output against source records, and preserve reproducible query and evidence context."
+          }
+        ]
+      }
+    },
+    {
+      "id": "procedure-consolidation-sentinel-notebook-mcp-boundary-0",
+      "conceptIds": [
+        "sentinel-notebook-mcp-boundary"
+      ],
+      "architecture": "consolidation",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-NOTEBOOK",
+          "locator": "notebooks-mcp-server"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "open_response",
+      "prompt": "What evidence boundary applies to notebook or MCP-assisted hunting output?",
+      "content": [
+        "Answer from memory, then reveal the source-linked criteria to self-review."
+      ],
+      "estimatedSeconds": 60,
+      "effort": 2,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-notebook-mcp-boundary",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-evidence-boundary",
+            "description": "Uses the source-grounded procedure, names evidence/configuration details, and preserves an authority or validation limit.",
+            "weight": 1,
+            "expected": "Sentinel notebooks and MCP-assisted workflows can accelerate analysis, but analysts must control data access, validate generated or transformed output against source records, and preserve reproducible query and evidence context."
+          }
+        ]
+      }
+    },
+    {
+      "id": "procedure-application-sentinel-notebook-mcp-boundary-0",
+      "conceptIds": [
+        "sentinel-notebook-mcp-boundary"
+      ],
+      "architecture": "application",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-NOTEBOOK",
+          "locator": "notebooks-mcp-server"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "open_response",
+      "prompt": "A notebook suggests a lateral-movement relationship. What must be checked before escalation?",
+      "content": [
+        "Use synthetic evidence. State the next safe step, required evidence, and a limit."
+      ],
+      "estimatedSeconds": 150,
+      "effort": 3,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-notebook-mcp-boundary",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-evidence-boundary",
+            "description": "Uses the source-grounded procedure, names evidence/configuration details, and preserves an authority or validation limit.",
+            "weight": 1,
+            "expected": "Sentinel notebooks and MCP-assisted workflows can accelerate analysis, but analysts must control data access, validate generated or transformed output against source records, and preserve reproducible query and evidence context."
+          }
+        ]
+      }
+    },
+    {
+      "id": "procedure-creation-sentinel-notebook-mcp-boundary-0",
+      "conceptIds": [
+        "sentinel-notebook-mcp-boundary"
+      ],
+      "architecture": "creation",
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-NOTEBOOK",
+          "locator": "notebooks-mcp-server"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "design_challenge",
+      "prompt": "Draft a reproducible notebook/MCP hunt record.",
+      "content": [
+        "Create a synthetic, peer-reviewable artifact with owner and review boundary."
+      ],
+      "estimatedSeconds": 240,
+      "effort": 4,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-notebook-mcp-boundary",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-evidence-boundary",
+            "description": "Uses the source-grounded procedure, names evidence/configuration details, and preserves an authority or validation limit.",
+            "weight": 1,
+            "expected": "Sentinel notebooks and MCP-assisted workflows can accelerate analysis, but analysts must control data access, validate generated or transformed output against source records, and preserve reproducible query and evidence context."
+          }
+        ]
+      }
     },
     {
       "id": "procedure-acquisition-sentinel-connector-acceptance-0",
@@ -29149,6 +32003,366 @@
       "feedback": ""
     },
     {
+      "id": "glance-ama-dcr-security-events-1",
+      "conceptIds": [
+        "ama-dcr-security-events"
+      ],
+      "architecture": "acquisition",
+      "format": "glance",
+      "prompt": "Official operational procedure depth · 1/2",
+      "content": [
+        "Configure Windows Security Events through AMA by associating the target machines with a data collection rule that selects the intended event stream"
+      ],
+      "options": [],
+      "estimatedSeconds": 5,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-AMA",
+          "locator": "windows-security-events-via-ama"
+        }
+      ],
+      "provenance": "source_grounded",
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "glance-ama-dcr-security-events-2",
+      "conceptIds": [
+        "ama-dcr-security-events"
+      ],
+      "architecture": "acquisition",
+      "format": "glance",
+      "prompt": "Official operational procedure depth · 2/2",
+      "content": [
+        "verify events arrive in the expected workspace table before relying on downstream detections."
+      ],
+      "options": [],
+      "estimatedSeconds": 2,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-AMA",
+          "locator": "windows-security-events-via-ama"
+        }
+      ],
+      "provenance": "source_grounded",
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "glance-syslog-cef-ama-pipeline-1",
+      "conceptIds": [
+        "syslog-cef-ama-pipeline"
+      ],
+      "architecture": "acquisition",
+      "format": "glance",
+      "prompt": "Official operational procedure depth · 1/2",
+      "content": [
+        "Syslog and CEF collection through AMA requires the intended Linux/forwarder data path, an assigned collection rule, and verification of the destination tables and parsing outcome"
+      ],
+      "options": [],
+      "estimatedSeconds": 5,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-SYSLOG",
+          "locator": "connect-syslog-cef-ama"
+        }
+      ],
+      "provenance": "source_grounded",
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "glance-syslog-cef-ama-pipeline-2",
+      "conceptIds": [
+        "syslog-cef-ama-pipeline"
+      ],
+      "architecture": "acquisition",
+      "format": "glance",
+      "prompt": "Official operational procedure depth · 2/2",
+      "content": [
+        "network reachability alone does not prove normalized security events."
+      ],
+      "options": [],
+      "estimatedSeconds": 2,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-SYSLOG",
+          "locator": "connect-syslog-cef-ama"
+        }
+      ],
+      "provenance": "source_grounded",
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "glance-threat-indicator-lifecycle-1",
+      "conceptIds": [
+        "threat-indicator-lifecycle"
+      ],
+      "architecture": "acquisition",
+      "format": "glance",
+      "prompt": "Official operational procedure depth · 1/2",
+      "content": [
+        "Threat indicators should include usable values, types, time bounds, source context, and confidence"
+      ],
+      "options": [],
+      "estimatedSeconds": 2,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-TI",
+          "locator": "ingest-threat-indicators"
+        }
+      ],
+      "provenance": "source_grounded",
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "glance-threat-indicator-lifecycle-2",
+      "conceptIds": [
+        "threat-indicator-lifecycle"
+      ],
+      "architecture": "acquisition",
+      "format": "glance",
+      "prompt": "Official operational procedure depth · 2/2",
+      "content": [
+        "expired or untrusted indicators should not be treated as current detection truth without review."
+      ],
+      "options": [],
+      "estimatedSeconds": 2,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-TI",
+          "locator": "ingest-threat-indicators"
+        }
+      ],
+      "provenance": "source_grounded",
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "glance-custom-log-table-contract-1",
+      "conceptIds": [
+        "custom-log-table-contract"
+      ],
+      "architecture": "acquisition",
+      "format": "glance",
+      "prompt": "Official operational procedure depth · 1/2",
+      "content": [
+        "A custom Sentinel log table needs a defined schema and ingestion contract so queries, analytics rules, and entity mappings use stable field names and types"
+      ],
+      "options": [],
+      "estimatedSeconds": 5,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-CUSTOMTABLE",
+          "locator": "create-custom-log-table"
+        }
+      ],
+      "provenance": "source_grounded",
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "glance-custom-log-table-contract-2",
+      "conceptIds": [
+        "custom-log-table-contract"
+      ],
+      "architecture": "acquisition",
+      "format": "glance",
+      "prompt": "Official operational procedure depth · 2/2",
+      "content": [
+        "validate representative records before building detections on it."
+      ],
+      "options": [],
+      "estimatedSeconds": 2,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-CUSTOMTABLE",
+          "locator": "create-custom-log-table"
+        }
+      ],
+      "provenance": "source_grounded",
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "glance-mde-live-response-boundary-1",
+      "conceptIds": [
+        "mde-live-response-boundary"
+      ],
+      "architecture": "acquisition",
+      "format": "glance",
+      "prompt": "Official operational procedure depth · 1/1",
+      "content": [
+        "Live response and investigation-package collection are authorized endpoint actions: confirm device identity, incident scope, role/approval, and evidence-handling requirements before collecting or changing anything on a device."
+      ],
+      "options": [],
+      "estimatedSeconds": 5,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-ENDPOINT",
+          "locator": "live-response"
+        }
+      ],
+      "provenance": "source_grounded",
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "glance-entra-risk-remediation-evidence-1",
+      "conceptIds": [
+        "entra-risk-remediation-evidence"
+      ],
+      "architecture": "acquisition",
+      "format": "glance",
+      "prompt": "Official operational procedure depth · 1/2",
+      "content": [
+        "Entra risk investigation should correlate the risk signal with sign-in, user, device, and business context before remediation"
+      ],
+      "options": [],
+      "estimatedSeconds": 2,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-ENTRA",
+          "locator": "risk-remediation"
+        }
+      ],
+      "provenance": "source_grounded",
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "glance-entra-risk-remediation-evidence-2",
+      "conceptIds": [
+        "entra-risk-remediation-evidence"
+      ],
+      "architecture": "acquisition",
+      "format": "glance",
+      "prompt": "Official operational procedure depth · 2/2",
+      "content": [
+        "risk remediation changes must be authorized and verified rather than inferred from geography alone."
+      ],
+      "options": [],
+      "estimatedSeconds": 2,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-ENTRA",
+          "locator": "risk-remediation"
+        }
+      ],
+      "provenance": "source_grounded",
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "glance-purview-audit-search-scope-1",
+      "conceptIds": [
+        "purview-audit-search-scope"
+      ],
+      "architecture": "acquisition",
+      "format": "glance",
+      "prompt": "Official operational procedure depth · 1/1",
+      "content": [
+        "Purview Audit investigation depends on a defensible search scope: define time range, users or workloads, operations, and export/handling needs so results can be explained and reproduced."
+      ],
+      "options": [],
+      "estimatedSeconds": 5,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-PURVIEW",
+          "locator": "audit-search"
+        }
+      ],
+      "provenance": "source_grounded",
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "glance-sentinel-data-lake-job-boundary-1",
+      "conceptIds": [
+        "sentinel-data-lake-job-boundary"
+      ],
+      "architecture": "acquisition",
+      "format": "glance",
+      "prompt": "Official operational procedure depth · 1/2",
+      "content": [
+        "A Sentinel Data Lake KQL job is planned around the required data, query scope, cost/time considerations, and result handling"
+      ],
+      "options": [],
+      "estimatedSeconds": 2,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-DATALAKE",
+          "locator": "data-lake-kql-jobs"
+        }
+      ],
+      "provenance": "source_grounded",
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "glance-sentinel-data-lake-job-boundary-2",
+      "conceptIds": [
+        "sentinel-data-lake-job-boundary"
+      ],
+      "architecture": "acquisition",
+      "format": "glance",
+      "prompt": "Official operational procedure depth · 2/2",
+      "content": [
+        "validate the job output before using it as evidence for a detection or incident conclusion."
+      ],
+      "options": [],
+      "estimatedSeconds": 2,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-DATALAKE",
+          "locator": "data-lake-kql-jobs"
+        }
+      ],
+      "provenance": "source_grounded",
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "glance-sentinel-notebook-mcp-boundary-1",
+      "conceptIds": [
+        "sentinel-notebook-mcp-boundary"
+      ],
+      "architecture": "acquisition",
+      "format": "glance",
+      "prompt": "Official operational procedure depth · 1/1",
+      "content": [
+        "Sentinel notebooks and MCP-assisted workflows can accelerate analysis, but analysts must control data access, validate generated or transformed output against source records, and preserve reproducible query and evidence context."
+      ],
+      "options": [],
+      "estimatedSeconds": 5,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-NOTEBOOK",
+          "locator": "notebooks-mcp-server"
+        }
+      ],
+      "provenance": "source_grounded",
+      "assessment": null,
+      "feedback": ""
+    },
+    {
       "id": "glance-sentinel-connector-acceptance-1",
       "conceptIds": [
         "sentinel-connector-acceptance"
@@ -42309,6 +45523,1590 @@
       "feedback": "This is a concise scaffold. Reveal the source-linked criteria to compare your response; self-review is not verified mastery."
     },
     {
+      "id": "quick-comprehension-ama-dcr-security-events",
+      "conceptIds": [
+        "ama-dcr-security-events"
+      ],
+      "architecture": "comprehension",
+      "format": "explanation",
+      "prompt": "In one sentence, explain this distinction: Configure Windows Security Events through AMA by associating the target machines with a data collection rule that selects the intended event stream; verify events arrive in the expected workspace table before relying on downstream detections.",
+      "content": [
+        "Name the capability, its purpose, and one limit."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-AMA",
+          "locator": "windows-security-events-via-ama"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ama-dcr-security-events",
+            "dimension": "comprehension",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-brief",
+            "description": "Names the source-grounded fact and preserves its decision or evidence boundary.",
+            "weight": 1,
+            "expected": "Configure Windows Security Events through AMA by associating the target machines with a data collection rule that selects the intended event stream; verify events arrive in the expected workspace table before relying on downstream detections."
+          }
+        ]
+      },
+      "feedback": "This is a concise scaffold. Reveal the source-linked criteria to compare your response; self-review is not verified mastery."
+    },
+    {
+      "id": "quick-consolidation-ama-dcr-security-events",
+      "conceptIds": [
+        "ama-dcr-security-events"
+      ],
+      "architecture": "consolidation",
+      "format": "open_response",
+      "prompt": "From memory, state the key fact about ama dcr security events.",
+      "content": [
+        "Then reveal the cited criteria to self-review."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-AMA",
+          "locator": "windows-security-events-via-ama"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ama-dcr-security-events",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-brief",
+            "description": "Names the source-grounded fact and preserves its decision or evidence boundary.",
+            "weight": 1,
+            "expected": "Configure Windows Security Events through AMA by associating the target machines with a data collection rule that selects the intended event stream; verify events arrive in the expected workspace table before relying on downstream detections."
+          }
+        ]
+      },
+      "feedback": "This is a concise scaffold. Reveal the source-linked criteria to compare your response; self-review is not verified mastery."
+    },
+    {
+      "id": "quick-application-ama-dcr-security-events",
+      "conceptIds": [
+        "ama-dcr-security-events"
+      ],
+      "architecture": "application",
+      "format": "open_response",
+      "prompt": "Synthetic alert: which source-grounded fact about ama dcr security events should constrain your next decision?",
+      "content": [
+        "State one evidence check before an authorized action."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-AMA",
+          "locator": "windows-security-events-via-ama"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ama-dcr-security-events",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-brief",
+            "description": "Names the source-grounded fact and preserves its decision or evidence boundary.",
+            "weight": 1,
+            "expected": "Configure Windows Security Events through AMA by associating the target machines with a data collection rule that selects the intended event stream; verify events arrive in the expected workspace table before relying on downstream detections."
+          }
+        ]
+      },
+      "feedback": "This is a concise scaffold. Reveal the source-linked criteria to compare your response; self-review is not verified mastery."
+    },
+    {
+      "id": "quick-creation-ama-dcr-security-events",
+      "conceptIds": [
+        "ama-dcr-security-events"
+      ],
+      "architecture": "creation",
+      "format": "design_challenge",
+      "prompt": "Draft one reviewable line for a runbook that uses ama dcr security events.",
+      "content": [
+        "Include the fact, an evidence source, and a boundary."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-AMA",
+          "locator": "windows-security-events-via-ama"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ama-dcr-security-events",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-brief",
+            "description": "Names the source-grounded fact and preserves its decision or evidence boundary.",
+            "weight": 1,
+            "expected": "Configure Windows Security Events through AMA by associating the target machines with a data collection rule that selects the intended event stream; verify events arrive in the expected workspace table before relying on downstream detections."
+          }
+        ]
+      },
+      "feedback": "This is a concise scaffold. Reveal the source-linked criteria to compare your response; self-review is not verified mastery."
+    },
+    {
+      "id": "quick-comprehension-syslog-cef-ama-pipeline",
+      "conceptIds": [
+        "syslog-cef-ama-pipeline"
+      ],
+      "architecture": "comprehension",
+      "format": "explanation",
+      "prompt": "In one sentence, explain this distinction: Syslog and CEF collection through AMA requires the intended Linux/forwarder data path, an assigned collection rule, and verification of the destination tables and parsing outcome; network reachability alone does not prove normalized security events.",
+      "content": [
+        "Name the capability, its purpose, and one limit."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-SYSLOG",
+          "locator": "connect-syslog-cef-ama"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "syslog-cef-ama-pipeline",
+            "dimension": "comprehension",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-brief",
+            "description": "Names the source-grounded fact and preserves its decision or evidence boundary.",
+            "weight": 1,
+            "expected": "Syslog and CEF collection through AMA requires the intended Linux/forwarder data path, an assigned collection rule, and verification of the destination tables and parsing outcome; network reachability alone does not prove normalized security events."
+          }
+        ]
+      },
+      "feedback": "This is a concise scaffold. Reveal the source-linked criteria to compare your response; self-review is not verified mastery."
+    },
+    {
+      "id": "quick-consolidation-syslog-cef-ama-pipeline",
+      "conceptIds": [
+        "syslog-cef-ama-pipeline"
+      ],
+      "architecture": "consolidation",
+      "format": "open_response",
+      "prompt": "From memory, state the key fact about syslog cef ama pipeline.",
+      "content": [
+        "Then reveal the cited criteria to self-review."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-SYSLOG",
+          "locator": "connect-syslog-cef-ama"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "syslog-cef-ama-pipeline",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-brief",
+            "description": "Names the source-grounded fact and preserves its decision or evidence boundary.",
+            "weight": 1,
+            "expected": "Syslog and CEF collection through AMA requires the intended Linux/forwarder data path, an assigned collection rule, and verification of the destination tables and parsing outcome; network reachability alone does not prove normalized security events."
+          }
+        ]
+      },
+      "feedback": "This is a concise scaffold. Reveal the source-linked criteria to compare your response; self-review is not verified mastery."
+    },
+    {
+      "id": "quick-application-syslog-cef-ama-pipeline",
+      "conceptIds": [
+        "syslog-cef-ama-pipeline"
+      ],
+      "architecture": "application",
+      "format": "open_response",
+      "prompt": "Synthetic alert: which source-grounded fact about syslog cef ama pipeline should constrain your next decision?",
+      "content": [
+        "State one evidence check before an authorized action."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-SYSLOG",
+          "locator": "connect-syslog-cef-ama"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "syslog-cef-ama-pipeline",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-brief",
+            "description": "Names the source-grounded fact and preserves its decision or evidence boundary.",
+            "weight": 1,
+            "expected": "Syslog and CEF collection through AMA requires the intended Linux/forwarder data path, an assigned collection rule, and verification of the destination tables and parsing outcome; network reachability alone does not prove normalized security events."
+          }
+        ]
+      },
+      "feedback": "This is a concise scaffold. Reveal the source-linked criteria to compare your response; self-review is not verified mastery."
+    },
+    {
+      "id": "quick-creation-syslog-cef-ama-pipeline",
+      "conceptIds": [
+        "syslog-cef-ama-pipeline"
+      ],
+      "architecture": "creation",
+      "format": "design_challenge",
+      "prompt": "Draft one reviewable line for a runbook that uses syslog cef ama pipeline.",
+      "content": [
+        "Include the fact, an evidence source, and a boundary."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-SYSLOG",
+          "locator": "connect-syslog-cef-ama"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "syslog-cef-ama-pipeline",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-brief",
+            "description": "Names the source-grounded fact and preserves its decision or evidence boundary.",
+            "weight": 1,
+            "expected": "Syslog and CEF collection through AMA requires the intended Linux/forwarder data path, an assigned collection rule, and verification of the destination tables and parsing outcome; network reachability alone does not prove normalized security events."
+          }
+        ]
+      },
+      "feedback": "This is a concise scaffold. Reveal the source-linked criteria to compare your response; self-review is not verified mastery."
+    },
+    {
+      "id": "quick-comprehension-threat-indicator-lifecycle",
+      "conceptIds": [
+        "threat-indicator-lifecycle"
+      ],
+      "architecture": "comprehension",
+      "format": "explanation",
+      "prompt": "In one sentence, explain this distinction: Threat indicators should include usable values, types, time bounds, source context, and confidence; expired or untrusted indicators should not be treated as current detection truth without review.",
+      "content": [
+        "Name the capability, its purpose, and one limit."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-TI",
+          "locator": "ingest-threat-indicators"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "threat-indicator-lifecycle",
+            "dimension": "comprehension",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-brief",
+            "description": "Names the source-grounded fact and preserves its decision or evidence boundary.",
+            "weight": 1,
+            "expected": "Threat indicators should include usable values, types, time bounds, source context, and confidence; expired or untrusted indicators should not be treated as current detection truth without review."
+          }
+        ]
+      },
+      "feedback": "This is a concise scaffold. Reveal the source-linked criteria to compare your response; self-review is not verified mastery."
+    },
+    {
+      "id": "quick-consolidation-threat-indicator-lifecycle",
+      "conceptIds": [
+        "threat-indicator-lifecycle"
+      ],
+      "architecture": "consolidation",
+      "format": "open_response",
+      "prompt": "From memory, state the key fact about threat indicator lifecycle.",
+      "content": [
+        "Then reveal the cited criteria to self-review."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-TI",
+          "locator": "ingest-threat-indicators"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "threat-indicator-lifecycle",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-brief",
+            "description": "Names the source-grounded fact and preserves its decision or evidence boundary.",
+            "weight": 1,
+            "expected": "Threat indicators should include usable values, types, time bounds, source context, and confidence; expired or untrusted indicators should not be treated as current detection truth without review."
+          }
+        ]
+      },
+      "feedback": "This is a concise scaffold. Reveal the source-linked criteria to compare your response; self-review is not verified mastery."
+    },
+    {
+      "id": "quick-application-threat-indicator-lifecycle",
+      "conceptIds": [
+        "threat-indicator-lifecycle"
+      ],
+      "architecture": "application",
+      "format": "open_response",
+      "prompt": "Synthetic alert: which source-grounded fact about threat indicator lifecycle should constrain your next decision?",
+      "content": [
+        "State one evidence check before an authorized action."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-TI",
+          "locator": "ingest-threat-indicators"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "threat-indicator-lifecycle",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-brief",
+            "description": "Names the source-grounded fact and preserves its decision or evidence boundary.",
+            "weight": 1,
+            "expected": "Threat indicators should include usable values, types, time bounds, source context, and confidence; expired or untrusted indicators should not be treated as current detection truth without review."
+          }
+        ]
+      },
+      "feedback": "This is a concise scaffold. Reveal the source-linked criteria to compare your response; self-review is not verified mastery."
+    },
+    {
+      "id": "quick-creation-threat-indicator-lifecycle",
+      "conceptIds": [
+        "threat-indicator-lifecycle"
+      ],
+      "architecture": "creation",
+      "format": "design_challenge",
+      "prompt": "Draft one reviewable line for a runbook that uses threat indicator lifecycle.",
+      "content": [
+        "Include the fact, an evidence source, and a boundary."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-TI",
+          "locator": "ingest-threat-indicators"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "threat-indicator-lifecycle",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-brief",
+            "description": "Names the source-grounded fact and preserves its decision or evidence boundary.",
+            "weight": 1,
+            "expected": "Threat indicators should include usable values, types, time bounds, source context, and confidence; expired or untrusted indicators should not be treated as current detection truth without review."
+          }
+        ]
+      },
+      "feedback": "This is a concise scaffold. Reveal the source-linked criteria to compare your response; self-review is not verified mastery."
+    },
+    {
+      "id": "quick-comprehension-custom-log-table-contract",
+      "conceptIds": [
+        "custom-log-table-contract"
+      ],
+      "architecture": "comprehension",
+      "format": "explanation",
+      "prompt": "In one sentence, explain this distinction: A custom Sentinel log table needs a defined schema and ingestion contract so queries, analytics rules, and entity mappings use stable field names and types; validate representative records before building detections on it.",
+      "content": [
+        "Name the capability, its purpose, and one limit."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-CUSTOMTABLE",
+          "locator": "create-custom-log-table"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "custom-log-table-contract",
+            "dimension": "comprehension",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-brief",
+            "description": "Names the source-grounded fact and preserves its decision or evidence boundary.",
+            "weight": 1,
+            "expected": "A custom Sentinel log table needs a defined schema and ingestion contract so queries, analytics rules, and entity mappings use stable field names and types; validate representative records before building detections on it."
+          }
+        ]
+      },
+      "feedback": "This is a concise scaffold. Reveal the source-linked criteria to compare your response; self-review is not verified mastery."
+    },
+    {
+      "id": "quick-consolidation-custom-log-table-contract",
+      "conceptIds": [
+        "custom-log-table-contract"
+      ],
+      "architecture": "consolidation",
+      "format": "open_response",
+      "prompt": "From memory, state the key fact about custom log table contract.",
+      "content": [
+        "Then reveal the cited criteria to self-review."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-CUSTOMTABLE",
+          "locator": "create-custom-log-table"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "custom-log-table-contract",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-brief",
+            "description": "Names the source-grounded fact and preserves its decision or evidence boundary.",
+            "weight": 1,
+            "expected": "A custom Sentinel log table needs a defined schema and ingestion contract so queries, analytics rules, and entity mappings use stable field names and types; validate representative records before building detections on it."
+          }
+        ]
+      },
+      "feedback": "This is a concise scaffold. Reveal the source-linked criteria to compare your response; self-review is not verified mastery."
+    },
+    {
+      "id": "quick-application-custom-log-table-contract",
+      "conceptIds": [
+        "custom-log-table-contract"
+      ],
+      "architecture": "application",
+      "format": "open_response",
+      "prompt": "Synthetic alert: which source-grounded fact about custom log table contract should constrain your next decision?",
+      "content": [
+        "State one evidence check before an authorized action."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-CUSTOMTABLE",
+          "locator": "create-custom-log-table"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "custom-log-table-contract",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-brief",
+            "description": "Names the source-grounded fact and preserves its decision or evidence boundary.",
+            "weight": 1,
+            "expected": "A custom Sentinel log table needs a defined schema and ingestion contract so queries, analytics rules, and entity mappings use stable field names and types; validate representative records before building detections on it."
+          }
+        ]
+      },
+      "feedback": "This is a concise scaffold. Reveal the source-linked criteria to compare your response; self-review is not verified mastery."
+    },
+    {
+      "id": "quick-creation-custom-log-table-contract",
+      "conceptIds": [
+        "custom-log-table-contract"
+      ],
+      "architecture": "creation",
+      "format": "design_challenge",
+      "prompt": "Draft one reviewable line for a runbook that uses custom log table contract.",
+      "content": [
+        "Include the fact, an evidence source, and a boundary."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-CUSTOMTABLE",
+          "locator": "create-custom-log-table"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "custom-log-table-contract",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-brief",
+            "description": "Names the source-grounded fact and preserves its decision or evidence boundary.",
+            "weight": 1,
+            "expected": "A custom Sentinel log table needs a defined schema and ingestion contract so queries, analytics rules, and entity mappings use stable field names and types; validate representative records before building detections on it."
+          }
+        ]
+      },
+      "feedback": "This is a concise scaffold. Reveal the source-linked criteria to compare your response; self-review is not verified mastery."
+    },
+    {
+      "id": "quick-comprehension-mde-live-response-boundary",
+      "conceptIds": [
+        "mde-live-response-boundary"
+      ],
+      "architecture": "comprehension",
+      "format": "explanation",
+      "prompt": "In one sentence, explain this distinction: Live response and investigation-package collection are authorized endpoint actions: confirm device identity, incident scope, role/approval, and evidence-handling requirements before collecting or changing anything on a device.",
+      "content": [
+        "Name the capability, its purpose, and one limit."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-ENDPOINT",
+          "locator": "live-response"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mde-live-response-boundary",
+            "dimension": "comprehension",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-brief",
+            "description": "Names the source-grounded fact and preserves its decision or evidence boundary.",
+            "weight": 1,
+            "expected": "Live response and investigation-package collection are authorized endpoint actions: confirm device identity, incident scope, role/approval, and evidence-handling requirements before collecting or changing anything on a device."
+          }
+        ]
+      },
+      "feedback": "This is a concise scaffold. Reveal the source-linked criteria to compare your response; self-review is not verified mastery."
+    },
+    {
+      "id": "quick-consolidation-mde-live-response-boundary",
+      "conceptIds": [
+        "mde-live-response-boundary"
+      ],
+      "architecture": "consolidation",
+      "format": "open_response",
+      "prompt": "From memory, state the key fact about mde live response boundary.",
+      "content": [
+        "Then reveal the cited criteria to self-review."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-ENDPOINT",
+          "locator": "live-response"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mde-live-response-boundary",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-brief",
+            "description": "Names the source-grounded fact and preserves its decision or evidence boundary.",
+            "weight": 1,
+            "expected": "Live response and investigation-package collection are authorized endpoint actions: confirm device identity, incident scope, role/approval, and evidence-handling requirements before collecting or changing anything on a device."
+          }
+        ]
+      },
+      "feedback": "This is a concise scaffold. Reveal the source-linked criteria to compare your response; self-review is not verified mastery."
+    },
+    {
+      "id": "quick-application-mde-live-response-boundary",
+      "conceptIds": [
+        "mde-live-response-boundary"
+      ],
+      "architecture": "application",
+      "format": "open_response",
+      "prompt": "Synthetic alert: which source-grounded fact about mde live response boundary should constrain your next decision?",
+      "content": [
+        "State one evidence check before an authorized action."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-ENDPOINT",
+          "locator": "live-response"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mde-live-response-boundary",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-brief",
+            "description": "Names the source-grounded fact and preserves its decision or evidence boundary.",
+            "weight": 1,
+            "expected": "Live response and investigation-package collection are authorized endpoint actions: confirm device identity, incident scope, role/approval, and evidence-handling requirements before collecting or changing anything on a device."
+          }
+        ]
+      },
+      "feedback": "This is a concise scaffold. Reveal the source-linked criteria to compare your response; self-review is not verified mastery."
+    },
+    {
+      "id": "quick-creation-mde-live-response-boundary",
+      "conceptIds": [
+        "mde-live-response-boundary"
+      ],
+      "architecture": "creation",
+      "format": "design_challenge",
+      "prompt": "Draft one reviewable line for a runbook that uses mde live response boundary.",
+      "content": [
+        "Include the fact, an evidence source, and a boundary."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-ENDPOINT",
+          "locator": "live-response"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mde-live-response-boundary",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-brief",
+            "description": "Names the source-grounded fact and preserves its decision or evidence boundary.",
+            "weight": 1,
+            "expected": "Live response and investigation-package collection are authorized endpoint actions: confirm device identity, incident scope, role/approval, and evidence-handling requirements before collecting or changing anything on a device."
+          }
+        ]
+      },
+      "feedback": "This is a concise scaffold. Reveal the source-linked criteria to compare your response; self-review is not verified mastery."
+    },
+    {
+      "id": "quick-comprehension-entra-risk-remediation-evidence",
+      "conceptIds": [
+        "entra-risk-remediation-evidence"
+      ],
+      "architecture": "comprehension",
+      "format": "explanation",
+      "prompt": "In one sentence, explain this distinction: Entra risk investigation should correlate the risk signal with sign-in, user, device, and business context before remediation; risk remediation changes must be authorized and verified rather than inferred from geography alone.",
+      "content": [
+        "Name the capability, its purpose, and one limit."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-ENTRA",
+          "locator": "risk-remediation"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "entra-risk-remediation-evidence",
+            "dimension": "comprehension",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-brief",
+            "description": "Names the source-grounded fact and preserves its decision or evidence boundary.",
+            "weight": 1,
+            "expected": "Entra risk investigation should correlate the risk signal with sign-in, user, device, and business context before remediation; risk remediation changes must be authorized and verified rather than inferred from geography alone."
+          }
+        ]
+      },
+      "feedback": "This is a concise scaffold. Reveal the source-linked criteria to compare your response; self-review is not verified mastery."
+    },
+    {
+      "id": "quick-consolidation-entra-risk-remediation-evidence",
+      "conceptIds": [
+        "entra-risk-remediation-evidence"
+      ],
+      "architecture": "consolidation",
+      "format": "open_response",
+      "prompt": "From memory, state the key fact about entra risk remediation evidence.",
+      "content": [
+        "Then reveal the cited criteria to self-review."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-ENTRA",
+          "locator": "risk-remediation"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "entra-risk-remediation-evidence",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-brief",
+            "description": "Names the source-grounded fact and preserves its decision or evidence boundary.",
+            "weight": 1,
+            "expected": "Entra risk investigation should correlate the risk signal with sign-in, user, device, and business context before remediation; risk remediation changes must be authorized and verified rather than inferred from geography alone."
+          }
+        ]
+      },
+      "feedback": "This is a concise scaffold. Reveal the source-linked criteria to compare your response; self-review is not verified mastery."
+    },
+    {
+      "id": "quick-application-entra-risk-remediation-evidence",
+      "conceptIds": [
+        "entra-risk-remediation-evidence"
+      ],
+      "architecture": "application",
+      "format": "open_response",
+      "prompt": "Synthetic alert: which source-grounded fact about entra risk remediation evidence should constrain your next decision?",
+      "content": [
+        "State one evidence check before an authorized action."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-ENTRA",
+          "locator": "risk-remediation"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "entra-risk-remediation-evidence",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-brief",
+            "description": "Names the source-grounded fact and preserves its decision or evidence boundary.",
+            "weight": 1,
+            "expected": "Entra risk investigation should correlate the risk signal with sign-in, user, device, and business context before remediation; risk remediation changes must be authorized and verified rather than inferred from geography alone."
+          }
+        ]
+      },
+      "feedback": "This is a concise scaffold. Reveal the source-linked criteria to compare your response; self-review is not verified mastery."
+    },
+    {
+      "id": "quick-creation-entra-risk-remediation-evidence",
+      "conceptIds": [
+        "entra-risk-remediation-evidence"
+      ],
+      "architecture": "creation",
+      "format": "design_challenge",
+      "prompt": "Draft one reviewable line for a runbook that uses entra risk remediation evidence.",
+      "content": [
+        "Include the fact, an evidence source, and a boundary."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-ENTRA",
+          "locator": "risk-remediation"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "entra-risk-remediation-evidence",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-brief",
+            "description": "Names the source-grounded fact and preserves its decision or evidence boundary.",
+            "weight": 1,
+            "expected": "Entra risk investigation should correlate the risk signal with sign-in, user, device, and business context before remediation; risk remediation changes must be authorized and verified rather than inferred from geography alone."
+          }
+        ]
+      },
+      "feedback": "This is a concise scaffold. Reveal the source-linked criteria to compare your response; self-review is not verified mastery."
+    },
+    {
+      "id": "quick-comprehension-purview-audit-search-scope",
+      "conceptIds": [
+        "purview-audit-search-scope"
+      ],
+      "architecture": "comprehension",
+      "format": "explanation",
+      "prompt": "In one sentence, explain this distinction: Purview Audit investigation depends on a defensible search scope: define time range, users or workloads, operations, and export/handling needs so results can be explained and reproduced.",
+      "content": [
+        "Name the capability, its purpose, and one limit."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-PURVIEW",
+          "locator": "audit-search"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "purview-audit-search-scope",
+            "dimension": "comprehension",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-brief",
+            "description": "Names the source-grounded fact and preserves its decision or evidence boundary.",
+            "weight": 1,
+            "expected": "Purview Audit investigation depends on a defensible search scope: define time range, users or workloads, operations, and export/handling needs so results can be explained and reproduced."
+          }
+        ]
+      },
+      "feedback": "This is a concise scaffold. Reveal the source-linked criteria to compare your response; self-review is not verified mastery."
+    },
+    {
+      "id": "quick-consolidation-purview-audit-search-scope",
+      "conceptIds": [
+        "purview-audit-search-scope"
+      ],
+      "architecture": "consolidation",
+      "format": "open_response",
+      "prompt": "From memory, state the key fact about purview audit search scope.",
+      "content": [
+        "Then reveal the cited criteria to self-review."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-PURVIEW",
+          "locator": "audit-search"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "purview-audit-search-scope",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-brief",
+            "description": "Names the source-grounded fact and preserves its decision or evidence boundary.",
+            "weight": 1,
+            "expected": "Purview Audit investigation depends on a defensible search scope: define time range, users or workloads, operations, and export/handling needs so results can be explained and reproduced."
+          }
+        ]
+      },
+      "feedback": "This is a concise scaffold. Reveal the source-linked criteria to compare your response; self-review is not verified mastery."
+    },
+    {
+      "id": "quick-application-purview-audit-search-scope",
+      "conceptIds": [
+        "purview-audit-search-scope"
+      ],
+      "architecture": "application",
+      "format": "open_response",
+      "prompt": "Synthetic alert: which source-grounded fact about purview audit search scope should constrain your next decision?",
+      "content": [
+        "State one evidence check before an authorized action."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-PURVIEW",
+          "locator": "audit-search"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "purview-audit-search-scope",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-brief",
+            "description": "Names the source-grounded fact and preserves its decision or evidence boundary.",
+            "weight": 1,
+            "expected": "Purview Audit investigation depends on a defensible search scope: define time range, users or workloads, operations, and export/handling needs so results can be explained and reproduced."
+          }
+        ]
+      },
+      "feedback": "This is a concise scaffold. Reveal the source-linked criteria to compare your response; self-review is not verified mastery."
+    },
+    {
+      "id": "quick-creation-purview-audit-search-scope",
+      "conceptIds": [
+        "purview-audit-search-scope"
+      ],
+      "architecture": "creation",
+      "format": "design_challenge",
+      "prompt": "Draft one reviewable line for a runbook that uses purview audit search scope.",
+      "content": [
+        "Include the fact, an evidence source, and a boundary."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-PURVIEW",
+          "locator": "audit-search"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "purview-audit-search-scope",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-brief",
+            "description": "Names the source-grounded fact and preserves its decision or evidence boundary.",
+            "weight": 1,
+            "expected": "Purview Audit investigation depends on a defensible search scope: define time range, users or workloads, operations, and export/handling needs so results can be explained and reproduced."
+          }
+        ]
+      },
+      "feedback": "This is a concise scaffold. Reveal the source-linked criteria to compare your response; self-review is not verified mastery."
+    },
+    {
+      "id": "quick-comprehension-sentinel-data-lake-job-boundary",
+      "conceptIds": [
+        "sentinel-data-lake-job-boundary"
+      ],
+      "architecture": "comprehension",
+      "format": "explanation",
+      "prompt": "In one sentence, explain this distinction: A Sentinel Data Lake KQL job is planned around the required data, query scope, cost/time considerations, and result handling; validate the job output before using it as evidence for a detection or incident conclusion.",
+      "content": [
+        "Name the capability, its purpose, and one limit."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-DATALAKE",
+          "locator": "data-lake-kql-jobs"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-data-lake-job-boundary",
+            "dimension": "comprehension",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-brief",
+            "description": "Names the source-grounded fact and preserves its decision or evidence boundary.",
+            "weight": 1,
+            "expected": "A Sentinel Data Lake KQL job is planned around the required data, query scope, cost/time considerations, and result handling; validate the job output before using it as evidence for a detection or incident conclusion."
+          }
+        ]
+      },
+      "feedback": "This is a concise scaffold. Reveal the source-linked criteria to compare your response; self-review is not verified mastery."
+    },
+    {
+      "id": "quick-consolidation-sentinel-data-lake-job-boundary",
+      "conceptIds": [
+        "sentinel-data-lake-job-boundary"
+      ],
+      "architecture": "consolidation",
+      "format": "open_response",
+      "prompt": "From memory, state the key fact about sentinel data lake job boundary.",
+      "content": [
+        "Then reveal the cited criteria to self-review."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-DATALAKE",
+          "locator": "data-lake-kql-jobs"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-data-lake-job-boundary",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-brief",
+            "description": "Names the source-grounded fact and preserves its decision or evidence boundary.",
+            "weight": 1,
+            "expected": "A Sentinel Data Lake KQL job is planned around the required data, query scope, cost/time considerations, and result handling; validate the job output before using it as evidence for a detection or incident conclusion."
+          }
+        ]
+      },
+      "feedback": "This is a concise scaffold. Reveal the source-linked criteria to compare your response; self-review is not verified mastery."
+    },
+    {
+      "id": "quick-application-sentinel-data-lake-job-boundary",
+      "conceptIds": [
+        "sentinel-data-lake-job-boundary"
+      ],
+      "architecture": "application",
+      "format": "open_response",
+      "prompt": "Synthetic alert: which source-grounded fact about sentinel data lake job boundary should constrain your next decision?",
+      "content": [
+        "State one evidence check before an authorized action."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-DATALAKE",
+          "locator": "data-lake-kql-jobs"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-data-lake-job-boundary",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-brief",
+            "description": "Names the source-grounded fact and preserves its decision or evidence boundary.",
+            "weight": 1,
+            "expected": "A Sentinel Data Lake KQL job is planned around the required data, query scope, cost/time considerations, and result handling; validate the job output before using it as evidence for a detection or incident conclusion."
+          }
+        ]
+      },
+      "feedback": "This is a concise scaffold. Reveal the source-linked criteria to compare your response; self-review is not verified mastery."
+    },
+    {
+      "id": "quick-creation-sentinel-data-lake-job-boundary",
+      "conceptIds": [
+        "sentinel-data-lake-job-boundary"
+      ],
+      "architecture": "creation",
+      "format": "design_challenge",
+      "prompt": "Draft one reviewable line for a runbook that uses sentinel data lake job boundary.",
+      "content": [
+        "Include the fact, an evidence source, and a boundary."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-DATALAKE",
+          "locator": "data-lake-kql-jobs"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-data-lake-job-boundary",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-brief",
+            "description": "Names the source-grounded fact and preserves its decision or evidence boundary.",
+            "weight": 1,
+            "expected": "A Sentinel Data Lake KQL job is planned around the required data, query scope, cost/time considerations, and result handling; validate the job output before using it as evidence for a detection or incident conclusion."
+          }
+        ]
+      },
+      "feedback": "This is a concise scaffold. Reveal the source-linked criteria to compare your response; self-review is not verified mastery."
+    },
+    {
+      "id": "quick-comprehension-sentinel-notebook-mcp-boundary",
+      "conceptIds": [
+        "sentinel-notebook-mcp-boundary"
+      ],
+      "architecture": "comprehension",
+      "format": "explanation",
+      "prompt": "In one sentence, explain this distinction: Sentinel notebooks and MCP-assisted workflows can accelerate analysis, but analysts must control data access, validate generated or transformed output against source records, and preserve reproducible query and evidence context.",
+      "content": [
+        "Name the capability, its purpose, and one limit."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-NOTEBOOK",
+          "locator": "notebooks-mcp-server"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-notebook-mcp-boundary",
+            "dimension": "comprehension",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-brief",
+            "description": "Names the source-grounded fact and preserves its decision or evidence boundary.",
+            "weight": 1,
+            "expected": "Sentinel notebooks and MCP-assisted workflows can accelerate analysis, but analysts must control data access, validate generated or transformed output against source records, and preserve reproducible query and evidence context."
+          }
+        ]
+      },
+      "feedback": "This is a concise scaffold. Reveal the source-linked criteria to compare your response; self-review is not verified mastery."
+    },
+    {
+      "id": "quick-consolidation-sentinel-notebook-mcp-boundary",
+      "conceptIds": [
+        "sentinel-notebook-mcp-boundary"
+      ],
+      "architecture": "consolidation",
+      "format": "open_response",
+      "prompt": "From memory, state the key fact about sentinel notebook mcp boundary.",
+      "content": [
+        "Then reveal the cited criteria to self-review."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-NOTEBOOK",
+          "locator": "notebooks-mcp-server"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-notebook-mcp-boundary",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-brief",
+            "description": "Names the source-grounded fact and preserves its decision or evidence boundary.",
+            "weight": 1,
+            "expected": "Sentinel notebooks and MCP-assisted workflows can accelerate analysis, but analysts must control data access, validate generated or transformed output against source records, and preserve reproducible query and evidence context."
+          }
+        ]
+      },
+      "feedback": "This is a concise scaffold. Reveal the source-linked criteria to compare your response; self-review is not verified mastery."
+    },
+    {
+      "id": "quick-application-sentinel-notebook-mcp-boundary",
+      "conceptIds": [
+        "sentinel-notebook-mcp-boundary"
+      ],
+      "architecture": "application",
+      "format": "open_response",
+      "prompt": "Synthetic alert: which source-grounded fact about sentinel notebook mcp boundary should constrain your next decision?",
+      "content": [
+        "State one evidence check before an authorized action."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-NOTEBOOK",
+          "locator": "notebooks-mcp-server"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-notebook-mcp-boundary",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-brief",
+            "description": "Names the source-grounded fact and preserves its decision or evidence boundary.",
+            "weight": 1,
+            "expected": "Sentinel notebooks and MCP-assisted workflows can accelerate analysis, but analysts must control data access, validate generated or transformed output against source records, and preserve reproducible query and evidence context."
+          }
+        ]
+      },
+      "feedback": "This is a concise scaffold. Reveal the source-linked criteria to compare your response; self-review is not verified mastery."
+    },
+    {
+      "id": "quick-creation-sentinel-notebook-mcp-boundary",
+      "conceptIds": [
+        "sentinel-notebook-mcp-boundary"
+      ],
+      "architecture": "creation",
+      "format": "design_challenge",
+      "prompt": "Draft one reviewable line for a runbook that uses sentinel notebook mcp boundary.",
+      "content": [
+        "Include the fact, an evidence source, and a boundary."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-OPS-NOTEBOOK",
+          "locator": "notebooks-mcp-server"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-notebook-mcp-boundary",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-brief",
+            "description": "Names the source-grounded fact and preserves its decision or evidence boundary.",
+            "weight": 1,
+            "expected": "Sentinel notebooks and MCP-assisted workflows can accelerate analysis, but analysts must control data access, validate generated or transformed output against source records, and preserve reproducible query and evidence context."
+          }
+        ]
+      },
+      "feedback": "This is a concise scaffold. Reveal the source-linked criteria to compare your response; self-review is not verified mastery."
+    },
+    {
       "id": "quick-comprehension-sentinel-connector-acceptance",
       "conceptIds": [
         "sentinel-connector-acceptance"
@@ -54091,6 +58889,286 @@
         "criteria": []
       },
       "feedback": "Advanced Hunting tables use Timestamp. TimeGenerated is common in Log Analytics/Sentinel tables, but it is not the DeviceProcessEvents timestamp column."
+    },
+    {
+      "id": "check-application-connector-acceptance",
+      "conceptIds": [
+        "sentinel-connector-acceptance"
+      ],
+      "architecture": "application",
+      "format": "scenario_choice",
+      "prompt": "A Sentinel connector shows Connected. Which additional result is required before accepting it as usable telemetry?",
+      "content": [
+        "Choose the evidence that validates collection, not merely configuration state."
+      ],
+      "options": [
+        {
+          "id": "dashboard",
+          "text": "The connector dashboard remains open without errors."
+        },
+        {
+          "id": "table-query",
+          "text": "The expected table returns recent events from the intended source."
+        },
+        {
+          "id": "tag",
+          "text": "The connector is tagged as production."
+        },
+        {
+          "id": "template",
+          "text": "An analytics template references the source category."
+        }
+      ],
+      "estimatedSeconds": 75,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-CONNECTORS",
+          "locator": "connect-data-sources#validate-data-collection"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "objective",
+        "targets": [
+          {
+            "conceptId": "sentinel-connector-acceptance",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [
+          "table-query"
+        ],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": []
+      },
+      "feedback": "Connector state alone is insufficient. Validate recent, queryable source events in the expected table."
+    },
+    {
+      "id": "check-application-rule-window",
+      "conceptIds": [
+        "sentinel-scheduled-rule-window"
+      ],
+      "architecture": "application",
+      "format": "scenario_choice",
+      "prompt": "A scheduled rule runs every five minutes but produces repeated incidents from overlapping data. What should be reviewed before changing the detection threshold?",
+      "content": [
+        "Choose the configuration relationship that explains duplicate evaluation."
+      ],
+      "options": [
+        {
+          "id": "severity",
+          "text": "Only the severity label."
+        },
+        {
+          "id": "frequency-window-grouping",
+          "text": "Query time range, lookup period, evaluation frequency, and grouping or suppression."
+        },
+        {
+          "id": "workspace-region",
+          "text": "Only the workspace region."
+        },
+        {
+          "id": "alert-title",
+          "text": "Only the alert title."
+        }
+      ],
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-ANALYTICS",
+          "locator": "detect-threats-built-in#configure-scheduled-analytics-rules"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "objective",
+        "targets": [
+          {
+            "conceptId": "sentinel-scheduled-rule-window",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [
+          "frequency-window-grouping"
+        ],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": []
+      },
+      "feedback": "Overlapping evaluation and grouping/suppression behavior should be understood before tuning a threshold."
+    },
+    {
+      "id": "check-application-automation-boundary",
+      "conceptIds": [
+        "sentinel-automation-authority"
+      ],
+      "architecture": "application",
+      "format": "scenario_choice",
+      "prompt": "A phishing incident should be tagged and assigned automatically, while account disablement requires approval. Which design preserves that boundary?",
+      "content": [
+        "Separate low-risk workflow actions from disruptive containment."
+      ],
+      "options": [
+        {
+          "id": "all-manual",
+          "text": "Disable every automation rule and require manual tagging."
+        },
+        {
+          "id": "all-auto",
+          "text": "Use one playbook to tag, assign, and disable any account without review."
+        },
+        {
+          "id": "route-gate",
+          "text": "Use automation for tagging/assignment and an approval gate before account disablement."
+        },
+        {
+          "id": "close",
+          "text": "Automatically close the incident after the tag is applied."
+        }
+      ],
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-AUTOMATION",
+          "locator": "automate-responses-with-playbooks#automation-rules-and-playbooks"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "objective",
+        "targets": [
+          {
+            "conceptId": "sentinel-automation-authority",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [
+          "route-gate"
+        ],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": []
+      },
+      "feedback": "Routing/enrichment can be automated while an approval boundary protects disruptive response actions."
+    },
+    {
+      "id": "check-application-kql-order",
+      "conceptIds": [
+        "kql-filter-project-summarize"
+      ],
+      "architecture": "application",
+      "format": "scenario_choice",
+      "prompt": "A sign-in hunt needs one-day failed sign-ins grouped by account and country, with a count and fields for pivots. Which workflow is sound?",
+      "content": [
+        "Select the operator sequence that preserves scope and investigation keys."
+      ],
+      "options": [
+        {
+          "id": "project-first",
+          "text": "Project away account/country, then summarize all rows."
+        },
+        {
+          "id": "filter-group-project",
+          "text": "Filter time and failure status, summarize by account and country, then project the result fields."
+        },
+        {
+          "id": "summarize-first",
+          "text": "Summarize the entire table, then filter individual event times."
+        },
+        {
+          "id": "no-time",
+          "text": "Search all available data with no time boundary."
+        }
+      ],
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-KQL",
+          "locator": "write-queries#where-project-and-summarize"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "objective",
+        "targets": [
+          {
+            "conceptId": "kql-filter-project-summarize",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [
+          "filter-group-project"
+        ],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": []
+      },
+      "feedback": "Constrain data first, group with investigation keys, then return the fields needed to interpret and pivot the result."
+    },
+    {
+      "id": "check-application-xdr-scope",
+      "conceptIds": [
+        "xdr-incident-scope-entities"
+      ],
+      "architecture": "application",
+      "format": "scenario_choice",
+      "prompt": "A Defender XDR incident groups an email alert and a device alert for one user at different times. What is the correct next step?",
+      "content": [
+        "Treat incident grouping as a lead, not a conclusion."
+      ],
+      "options": [
+        {
+          "id": "scope-first",
+          "text": "Inspect alert evidence, affected entities, and timeline before deciding whether the signals share a causal story."
+        },
+        {
+          "id": "assume-chain",
+          "text": "Assume the grouped alerts prove one attack chain and contain every related asset."
+        },
+        {
+          "id": "ignore-email",
+          "text": "Ignore the email alert because the incident also contains a device alert."
+        },
+        {
+          "id": "close",
+          "text": "Close the incident because the alerts occurred at different times."
+        }
+      ],
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B-PROC-XDR-INCIDENTS",
+          "locator": "m365d-incidents-overview#investigate-an-incident"
+        }
+      ],
+      "provenance": "generated_supplement",
+      "assessment": {
+        "method": "objective",
+        "targets": [
+          {
+            "conceptId": "xdr-incident-scope-entities",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [
+          "scope-first"
+        ],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": []
+      },
+      "feedback": "Grouping accelerates investigation; entity and timeline evidence determine whether alerts belong to one confirmed story."
     }
   ],
   "coverage": [
@@ -54219,7 +59297,8 @@
         "auto-rule-components",
         "auto-trigger-choice",
         "auto-order-state",
-        "auto-basic-vs-playbook"
+        "auto-basic-vs-playbook",
+        "sentinel-automation-authority"
       ],
       "sourceRef": {
         "sourceId": "A01",
@@ -54305,7 +59384,8 @@
         "sentinel-connector-change-boundary",
         "ingest-source-fit",
         "ingest-solution-bundle",
-        "ingest-access-prerequisites"
+        "ingest-access-prerequisites",
+        "sentinel-connector-acceptance"
       ],
       "sourceRef": {
         "sourceId": "A01",
@@ -54319,7 +59399,8 @@
       "status": "partial",
       "conceptIds": [
         "ingest-windows-ama-dcr",
-        "ingest-access-prerequisites"
+        "ingest-access-prerequisites",
+        "ama-dcr-security-events"
       ],
       "sourceRef": {
         "sourceId": "A01",
@@ -54347,7 +59428,8 @@
       "status": "partial",
       "conceptIds": [
         "ingest-syslog-cef-ama",
-        "ingest-source-fit"
+        "ingest-source-fit",
+        "syslog-cef-ama-pipeline"
       ],
       "sourceRef": {
         "sourceId": "A01",
@@ -54375,7 +59457,8 @@
       "status": "partial",
       "conceptIds": [
         "ingest-threat-intelligence",
-        "ingest-source-fit"
+        "ingest-source-fit",
+        "threat-indicator-lifecycle"
       ],
       "sourceRef": {
         "sourceId": "A01",
@@ -54389,7 +59472,8 @@
       "status": "partial",
       "conceptIds": [
         "ingest-custom-tables",
-        "ingest-source-fit"
+        "ingest-source-fit",
+        "custom-log-table-contract"
       ],
       "sourceRef": {
         "sourceId": "A01",
@@ -54432,7 +59516,8 @@
         "sentinel-rule-template-or-custom",
         "detect-rule-types",
         "detect-query-threshold-entities",
-        "detect-grouping-incidents"
+        "detect-grouping-incidents",
+        "sentinel-scheduled-rule-window"
       ],
       "sourceRef": {
         "sourceId": "A01",
@@ -54534,7 +59619,8 @@
         "entra-risk-corroboration",
         "entra-remediation-authority",
         "entra-risk-triage",
-        "entra-risk-remediation"
+        "entra-risk-remediation",
+        "entra-risk-remediation-evidence"
       ],
       "sourceRef": {
         "sourceId": "A01",
@@ -54599,7 +59685,8 @@
         "xdr-incident-alert-distinction",
         "xdr-evidence-scope",
         "xdr-cross-domain-correlation",
-        "xdr-alert-incident-boundary"
+        "xdr-alert-incident-boundary",
+        "xdr-incident-scope-entities"
       ],
       "sourceRef": {
         "sourceId": "A01",
@@ -54647,7 +59734,8 @@
         "endpoint-authorized-response",
         "endpoint-isolation-boundary",
         "endpoint-investigation-package",
-        "endpoint-action-authority"
+        "endpoint-action-authority",
+        "mde-live-response-boundary"
       ],
       "sourceRef": {
         "sourceId": "A01",
@@ -54690,7 +59778,8 @@
       "status": "partial",
       "conceptIds": [
         "purview-audit-search-contract",
-        "purview-audit-scope"
+        "purview-audit-scope",
+        "purview-audit-search-scope"
       ],
       "sourceRef": {
         "sourceId": "A01",
@@ -54842,7 +59931,9 @@
       "objective": "Create and manage Data Lake KQL jobs",
       "status": "partial",
       "conceptIds": [
-        "sentinel-kql-job-purpose"
+        "sentinel-kql-job-purpose",
+        "kql-filter-project-summarize",
+        "sentinel-data-lake-job-boundary"
       ],
       "sourceRef": {
         "sourceId": "A01",
@@ -54869,7 +59960,8 @@
       "status": "partial",
       "conceptIds": [
         "sentinel-notebook-scope",
-        "sentinel-mcp-tool-boundary"
+        "sentinel-mcp-tool-boundary",
+        "sentinel-notebook-mcp-boundary"
       ],
       "sourceRef": {
         "sourceId": "A01",

@@ -1516,15 +1516,15 @@
       "notes": "Adds official-source procedures, configuration details, scenarios, and bounded practice. Full objective review remains partial."
     },
     {
-      "id": "IR-XDR-01",
-      "objective": "Procedure-depth expansion for IR-XDR-01",
+      "id": "IR-XDR-09",
+      "objective": "Procedure-depth expansion for IR-XDR-09",
       "status": "partial",
       "conceptIds": [
         "xdr-incident-scope-entities"
       ],
       "sourceRef": {
         "sourceId": "A01",
-        "locator": "IR-XDR-01"
+        "locator": "IR-XDR-09"
       },
       "notes": "Adds official-source procedures, configuration details, scenarios, and bounded practice. Full objective review remains partial."
     }

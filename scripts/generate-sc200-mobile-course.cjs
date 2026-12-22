@@ -155,13 +155,78 @@ const specialChecks = [
     estimatedSeconds: 75, effort: 2, sourceRefs: [{ sourceId: 'B-QA-XDR-SCHEMA', locator: 'advanced-hunting-deviceprocessevents-table' }], provenance: 'generated_supplement',
     assessment: { method: 'objective', targets: [{ conceptId: 'xdr-deviceprocessevents-time-scope', dimension: 'application', weight: 1 }], correctOptionIds: ['correct'], acceptedAnswers: [], correctOrder: [], criteria: [] },
     feedback: 'Advanced Hunting tables use Timestamp. TimeGenerated is common in Log Analytics/Sentinel tables, but it is not the DeviceProcessEvents timestamp column.'
+  },
+  {
+    id: 'check-application-connector-acceptance', conceptIds: ['sentinel-connector-acceptance'], architecture: 'application', format: 'scenario_choice',
+    prompt: 'A Sentinel connector shows Connected. Which additional result is required before accepting it as usable telemetry?',
+    content: ['Choose the evidence that validates collection, not merely configuration state.'],
+    options: [
+      { id: 'dashboard', text: 'The connector dashboard remains open without errors.' },
+      { id: 'table-query', text: 'The expected table returns recent events from the intended source.' },
+      { id: 'tag', text: 'The connector is tagged as production.' },
+      { id: 'template', text: 'An analytics template references the source category.' }
+    ], estimatedSeconds: 75, effort: 2, sourceRefs: [{ sourceId: 'B-PROC-CONNECTORS', locator: 'connect-data-sources#validate-data-collection' }], provenance: 'generated_supplement',
+    assessment: { method: 'objective', targets: [{ conceptId: 'sentinel-connector-acceptance', dimension: 'application', weight: 1 }], correctOptionIds: ['table-query'], acceptedAnswers: [], correctOrder: [], criteria: [] },
+    feedback: 'Connector state alone is insufficient. Validate recent, queryable source events in the expected table.'
+  },
+  {
+    id: 'check-application-rule-window', conceptIds: ['sentinel-scheduled-rule-window'], architecture: 'application', format: 'scenario_choice',
+    prompt: 'A scheduled rule runs every five minutes but produces repeated incidents from overlapping data. What should be reviewed before changing the detection threshold?',
+    content: ['Choose the configuration relationship that explains duplicate evaluation.'],
+    options: [
+      { id: 'severity', text: 'Only the severity label.' },
+      { id: 'frequency-window-grouping', text: 'Query time range, lookup period, evaluation frequency, and grouping or suppression.' },
+      { id: 'workspace-region', text: 'Only the workspace region.' },
+      { id: 'alert-title', text: 'Only the alert title.' }
+    ], estimatedSeconds: 90, effort: 2, sourceRefs: [{ sourceId: 'B-PROC-ANALYTICS', locator: 'detect-threats-built-in#configure-scheduled-analytics-rules' }], provenance: 'generated_supplement',
+    assessment: { method: 'objective', targets: [{ conceptId: 'sentinel-scheduled-rule-window', dimension: 'application', weight: 1 }], correctOptionIds: ['frequency-window-grouping'], acceptedAnswers: [], correctOrder: [], criteria: [] },
+    feedback: 'Overlapping evaluation and grouping/suppression behavior should be understood before tuning a threshold.'
+  },
+  {
+    id: 'check-application-automation-boundary', conceptIds: ['sentinel-automation-authority'], architecture: 'application', format: 'scenario_choice',
+    prompt: 'A phishing incident should be tagged and assigned automatically, while account disablement requires approval. Which design preserves that boundary?',
+    content: ['Separate low-risk workflow actions from disruptive containment.'],
+    options: [
+      { id: 'all-manual', text: 'Disable every automation rule and require manual tagging.' },
+      { id: 'all-auto', text: 'Use one playbook to tag, assign, and disable any account without review.' },
+      { id: 'route-gate', text: 'Use automation for tagging/assignment and an approval gate before account disablement.' },
+      { id: 'close', text: 'Automatically close the incident after the tag is applied.' }
+    ], estimatedSeconds: 90, effort: 2, sourceRefs: [{ sourceId: 'B-PROC-AUTOMATION', locator: 'automate-responses-with-playbooks#automation-rules-and-playbooks' }], provenance: 'generated_supplement',
+    assessment: { method: 'objective', targets: [{ conceptId: 'sentinel-automation-authority', dimension: 'application', weight: 1 }], correctOptionIds: ['route-gate'], acceptedAnswers: [], correctOrder: [], criteria: [] },
+    feedback: 'Routing/enrichment can be automated while an approval boundary protects disruptive response actions.'
+  },
+  {
+    id: 'check-application-kql-order', conceptIds: ['kql-filter-project-summarize'], architecture: 'application', format: 'scenario_choice',
+    prompt: 'A sign-in hunt needs one-day failed sign-ins grouped by account and country, with a count and fields for pivots. Which workflow is sound?',
+    content: ['Select the operator sequence that preserves scope and investigation keys.'],
+    options: [
+      { id: 'project-first', text: 'Project away account/country, then summarize all rows.' },
+      { id: 'filter-group-project', text: 'Filter time and failure status, summarize by account and country, then project the result fields.' },
+      { id: 'summarize-first', text: 'Summarize the entire table, then filter individual event times.' },
+      { id: 'no-time', text: 'Search all available data with no time boundary.' }
+    ], estimatedSeconds: 90, effort: 2, sourceRefs: [{ sourceId: 'B-PROC-KQL', locator: 'write-queries#where-project-and-summarize' }], provenance: 'generated_supplement',
+    assessment: { method: 'objective', targets: [{ conceptId: 'kql-filter-project-summarize', dimension: 'application', weight: 1 }], correctOptionIds: ['filter-group-project'], acceptedAnswers: [], correctOrder: [], criteria: [] },
+    feedback: 'Constrain data first, group with investigation keys, then return the fields needed to interpret and pivot the result.'
+  },
+  {
+    id: 'check-application-xdr-scope', conceptIds: ['xdr-incident-scope-entities'], architecture: 'application', format: 'scenario_choice',
+    prompt: 'A Defender XDR incident groups an email alert and a device alert for one user at different times. What is the correct next step?',
+    content: ['Treat incident grouping as a lead, not a conclusion.'],
+    options: [
+      { id: 'scope-first', text: 'Inspect alert evidence, affected entities, and timeline before deciding whether the signals share a causal story.' },
+      { id: 'assume-chain', text: 'Assume the grouped alerts prove one attack chain and contain every related asset.' },
+      { id: 'ignore-email', text: 'Ignore the email alert because the incident also contains a device alert.' },
+      { id: 'close', text: 'Close the incident because the alerts occurred at different times.' }
+    ], estimatedSeconds: 90, effort: 2, sourceRefs: [{ sourceId: 'B-PROC-XDR-INCIDENTS', locator: 'm365d-incidents-overview#investigate-an-incident' }], provenance: 'generated_supplement',
+    assessment: { method: 'objective', targets: [{ conceptId: 'xdr-incident-scope-entities', dimension: 'application', weight: 1 }], correctOptionIds: ['scope-first'], acceptedAnswers: [], correctOrder: [], criteria: [] },
+    feedback: 'Grouping accelerates investigation; entity and timeline evidence determine whether alerts belong to one confirmed story.'
   }
 ];
 
 const mobileCourse = {
   schemaVersion: '1.0',
   packageId: 'sc200-2027-mobile-course',
-  revision: '0.5.0',
+  revision: '0.6.0',
   title: 'SC-200 Security Operations Analyst — Mobile Course',
   description: 'Original, source-grounded mobile course covering the current SC-200 objectives through five independent learning routes. Optional external practice is not required for in-app curriculum completion.',
   syntheticDemo: false,

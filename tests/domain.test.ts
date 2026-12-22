@@ -97,6 +97,9 @@ assert.equal(mobileReport.valid, true, 'mobile SC-200 course package must satisf
 assert.ok(coverageMatrix(mobileCourse).every((row) => row.missing.length === 0), 'each single learning architecture must cover the full in-app SC-200 concept set');
 assert.ok(mobileCourse.coverage.every((item) => item.status === 'partial'), 'mobile SC-200 course must preserve partial source-semantic status rather than claim complete coverage');
 assert.ok(mobileCourse.activities.some((activity) => activity.assessment?.method === 'objective'), 'SC-200 course must include deterministic optional objective checks');
+for (const id of ['check-application-connector-acceptance', 'check-application-rule-window', 'check-application-automation-boundary', 'check-application-kql-order', 'check-application-xdr-scope']) {
+  assert.equal(mobileCourse.activities.find((activity) => activity.id === id)?.assessment?.method, 'objective', `${id} must remain a deterministic source-grounded scenario assessment`);
+}
 const objectiveCheck = mobileCourse.activities.find((activity) => activity.assessment?.method === 'objective')!;
 const knownCorrectAnswer = objectiveCheck.assessment!.correctOptionIds[0] || objectiveCheck.assessment!.acceptedAnswers[0];
 const correctObjective = evaluateObjective(objectiveCheck, knownCorrectAnswer);
@@ -203,6 +206,17 @@ for (const objective of coverageManifest.objectives) {
   for (const route of objective.requiredRoutes.filter((candidate) => candidate.state === 'partial_source_grounded_decomposition')) {
     assert.ok(route.conceptIds.length > 0 && route.activityIds.length > 0, `${objective.objectiveId}/${route.architecture} partial route needs concepts and activities`);
     assert.ok(route.sourceRefs.length > 1, `${objective.objectiveId}/${route.architecture} partial route needs a non-objective source locator`);
+  }
+}
+for (const [objectiveId, conceptId] of [['OPS-INGEST-01', 'sentinel-connector-acceptance'], ['OPS-DETECT-03', 'sentinel-scheduled-rule-window'], ['OPS-AUTO-10', 'sentinel-automation-authority'], ['HUNT-SENTINEL-02', 'kql-filter-project-summarize'], ['IR-XDR-09', 'xdr-incident-scope-entities']] as const) {
+  const objective = coverageManifest.objectives.find((item) => item.objectiveId === objectiveId)!;
+  assert.ok(objective.requiredRoutes.every((route) => route.conceptIds.includes(conceptId) && route.activityIds.some((id) => id.includes(conceptId))), `${conceptId} must be linked to every architecture route for ${objectiveId} in the consolidated manifest`);
+}
+const operationalBatch = JSON.parse(fs.readFileSync(path.join(batchDirectory, 'sc200-2027-official-operational-depth.v0.1.0.json'), 'utf8')) as LearningPackage;
+for (const item of operationalBatch.coverage) {
+  const objective = coverageManifest.objectives.find((candidate) => candidate.objectiveId === item.id)!;
+  for (const conceptId of item.conceptIds) {
+    assert.ok(objective.requiredRoutes.every((route) => route.conceptIds.includes(conceptId) && route.activityIds.some((id) => id.includes(conceptId))), `${conceptId} must link every architecture route to ${item.id}`);
   }
 }
 

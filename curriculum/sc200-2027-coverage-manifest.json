@@ -575,19 +575,29 @@
           ],
           "activityIds": [
             "acquisition-mde-asr-policy-validation-1",
-            "acquisition-mde-asr-policy-validation-2"
+            "acquisition-mde-asr-policy-validation-2",
+            "procedure-acquisition-mde-asr-policy-validation-0",
+            "procedure-acquisition-mde-asr-policy-validation-1",
+            "procedure-acquisition-mde-asr-policy-validation-2"
           ],
           "assessmentTargetIds": [
             "acquisition-mde-asr-policy-validation-1",
-            "acquisition-mde-asr-policy-validation-2"
+            "acquisition-mde-asr-policy-validation-2",
+            "procedure-acquisition-mde-asr-policy-validation-0",
+            "procedure-acquisition-mde-asr-policy-validation-1",
+            "procedure-acquisition-mde-asr-policy-validation-2"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "OPS-AUTO-06"
+            },
+            {
+              "sourceId": "B-OPS-ASR",
+              "locator": "attack-surface-reduction-rules-deployment"
             }
           ],
-          "gap": "Partial source-grounded foundations only. Detailed product prerequisites, portal workflow, platform-specific constraints, and authorized hands-on validation remain."
+          "gap": "Partial source-grounded foundations only. Detailed product prerequisites, portal workflow, platform-specific constraints, and authorized hands-on validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "comprehension",
@@ -596,18 +606,24 @@
             "mde-asr-policy-validation"
           ],
           "activityIds": [
-            "comprehension-mde-asr-policy-validation-1"
+            "comprehension-mde-asr-policy-validation-1",
+            "procedure-comprehension-mde-asr-policy-validation-0"
           ],
           "assessmentTargetIds": [
-            "comprehension-mde-asr-policy-validation-1"
+            "comprehension-mde-asr-policy-validation-1",
+            "procedure-comprehension-mde-asr-policy-validation-0"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "OPS-AUTO-06"
+            },
+            {
+              "sourceId": "B-OPS-ASR",
+              "locator": "attack-surface-reduction-rules-deployment"
             }
           ],
-          "gap": "Partial source-grounded foundations only. Detailed product prerequisites, portal workflow, platform-specific constraints, and authorized hands-on validation remain."
+          "gap": "Partial source-grounded foundations only. Detailed product prerequisites, portal workflow, platform-specific constraints, and authorized hands-on validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "consolidation",
@@ -616,18 +632,24 @@
             "mde-asr-policy-validation"
           ],
           "activityIds": [
-            "consolidation-mde-asr-policy-validation-1"
+            "consolidation-mde-asr-policy-validation-1",
+            "procedure-consolidation-mde-asr-policy-validation-0"
           ],
           "assessmentTargetIds": [
-            "consolidation-mde-asr-policy-validation-1"
+            "consolidation-mde-asr-policy-validation-1",
+            "procedure-consolidation-mde-asr-policy-validation-0"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "OPS-AUTO-06"
+            },
+            {
+              "sourceId": "B-OPS-ASR",
+              "locator": "attack-surface-reduction-rules-deployment"
             }
           ],
-          "gap": "Partial source-grounded foundations only. Detailed product prerequisites, portal workflow, platform-specific constraints, and authorized hands-on validation remain."
+          "gap": "Partial source-grounded foundations only. Detailed product prerequisites, portal workflow, platform-specific constraints, and authorized hands-on validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "application",
@@ -636,18 +658,24 @@
             "mde-asr-policy-validation"
           ],
           "activityIds": [
-            "application-mde-asr-policy-validation-1"
+            "application-mde-asr-policy-validation-1",
+            "procedure-application-mde-asr-policy-validation-0"
           ],
           "assessmentTargetIds": [
-            "application-mde-asr-policy-validation-1"
+            "application-mde-asr-policy-validation-1",
+            "procedure-application-mde-asr-policy-validation-0"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "OPS-AUTO-06"
+            },
+            {
+              "sourceId": "B-OPS-ASR",
+              "locator": "attack-surface-reduction-rules-deployment"
             }
           ],
-          "gap": "Partial source-grounded foundations only. Detailed product prerequisites, portal workflow, platform-specific constraints, and authorized hands-on validation remain."
+          "gap": "Partial source-grounded foundations only. Detailed product prerequisites, portal workflow, platform-specific constraints, and authorized hands-on validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "creation",
@@ -656,18 +684,24 @@
             "mde-asr-policy-validation"
           ],
           "activityIds": [
-            "creation-mde-asr-policy-validation-1"
+            "creation-mde-asr-policy-validation-1",
+            "procedure-creation-mde-asr-policy-validation-0"
           ],
           "assessmentTargetIds": [
-            "creation-mde-asr-policy-validation-1"
+            "creation-mde-asr-policy-validation-1",
+            "procedure-creation-mde-asr-policy-validation-0"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "OPS-AUTO-06"
+            },
+            {
+              "sourceId": "B-OPS-ASR",
+              "locator": "attack-surface-reduction-rules-deployment"
             }
           ],
-          "gap": "Partial source-grounded foundations only. Detailed product prerequisites, portal workflow, platform-specific constraints, and authorized hands-on validation remain."
+          "gap": "Partial source-grounded foundations only. Detailed product prerequisites, portal workflow, platform-specific constraints, and authorized hands-on validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         }
       ]
     },
@@ -1014,7 +1048,8 @@
             "auto-rule-components",
             "auto-trigger-choice",
             "auto-order-state",
-            "auto-basic-vs-playbook"
+            "auto-basic-vs-playbook",
+            "sentinel-automation-authority"
           ],
           "activityIds": [
             "acquisition-auto-rule-components-1",
@@ -1024,7 +1059,10 @@
             "acquisition-auto-order-state-1",
             "acquisition-auto-order-state-2",
             "acquisition-auto-basic-vs-playbook-1",
-            "acquisition-auto-basic-vs-playbook-2"
+            "acquisition-auto-basic-vs-playbook-2",
+            "procedure-acquisition-sentinel-automation-authority-0",
+            "procedure-acquisition-sentinel-automation-authority-1",
+            "procedure-acquisition-sentinel-automation-authority-2"
           ],
           "assessmentTargetIds": [
             "acquisition-auto-rule-components-1",
@@ -1034,15 +1072,22 @@
             "acquisition-auto-order-state-1",
             "acquisition-auto-order-state-2",
             "acquisition-auto-basic-vs-playbook-1",
-            "acquisition-auto-basic-vs-playbook-2"
+            "acquisition-auto-basic-vs-playbook-2",
+            "procedure-acquisition-sentinel-automation-authority-0",
+            "procedure-acquisition-sentinel-automation-authority-1",
+            "procedure-acquisition-sentinel-automation-authority-2"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "OPS-AUTO-10"
+            },
+            {
+              "sourceId": "B-PROC-AUTOMATION",
+              "locator": "automate-responses-with-playbooks#automation-rules-and-playbooks"
             }
           ],
-          "gap": "Covers rule-design and safety foundations. Current portal-specific creation details, permissions, all condition variants, and authorized hands-on validation remain."
+          "gap": "Covers rule-design and safety foundations. Current portal-specific creation details, permissions, all condition variants, and authorized hands-on validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "comprehension",
@@ -1051,27 +1096,34 @@
             "auto-rule-components",
             "auto-trigger-choice",
             "auto-order-state",
-            "auto-basic-vs-playbook"
+            "auto-basic-vs-playbook",
+            "sentinel-automation-authority"
           ],
           "activityIds": [
             "comprehension-auto-rule-components-1",
             "comprehension-auto-trigger-choice-1",
             "comprehension-auto-order-state-1",
-            "comprehension-auto-basic-vs-playbook-1"
+            "comprehension-auto-basic-vs-playbook-1",
+            "procedure-comprehension-sentinel-automation-authority-0"
           ],
           "assessmentTargetIds": [
             "comprehension-auto-rule-components-1",
             "comprehension-auto-trigger-choice-1",
             "comprehension-auto-order-state-1",
-            "comprehension-auto-basic-vs-playbook-1"
+            "comprehension-auto-basic-vs-playbook-1",
+            "procedure-comprehension-sentinel-automation-authority-0"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "OPS-AUTO-10"
+            },
+            {
+              "sourceId": "B-PROC-AUTOMATION",
+              "locator": "automate-responses-with-playbooks#automation-rules-and-playbooks"
             }
           ],
-          "gap": "Covers rule-design and safety foundations. Current portal-specific creation details, permissions, all condition variants, and authorized hands-on validation remain."
+          "gap": "Covers rule-design and safety foundations. Current portal-specific creation details, permissions, all condition variants, and authorized hands-on validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "consolidation",
@@ -1080,27 +1132,34 @@
             "auto-rule-components",
             "auto-trigger-choice",
             "auto-order-state",
-            "auto-basic-vs-playbook"
+            "auto-basic-vs-playbook",
+            "sentinel-automation-authority"
           ],
           "activityIds": [
             "consolidation-auto-rule-components-1",
             "consolidation-auto-trigger-choice-1",
             "consolidation-auto-order-state-1",
-            "consolidation-auto-basic-vs-playbook-1"
+            "consolidation-auto-basic-vs-playbook-1",
+            "procedure-consolidation-sentinel-automation-authority-0"
           ],
           "assessmentTargetIds": [
             "consolidation-auto-rule-components-1",
             "consolidation-auto-trigger-choice-1",
             "consolidation-auto-order-state-1",
-            "consolidation-auto-basic-vs-playbook-1"
+            "consolidation-auto-basic-vs-playbook-1",
+            "procedure-consolidation-sentinel-automation-authority-0"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "OPS-AUTO-10"
+            },
+            {
+              "sourceId": "B-PROC-AUTOMATION",
+              "locator": "automate-responses-with-playbooks#automation-rules-and-playbooks"
             }
           ],
-          "gap": "Covers rule-design and safety foundations. Current portal-specific creation details, permissions, all condition variants, and authorized hands-on validation remain."
+          "gap": "Covers rule-design and safety foundations. Current portal-specific creation details, permissions, all condition variants, and authorized hands-on validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "application",
@@ -1109,27 +1168,34 @@
             "auto-rule-components",
             "auto-trigger-choice",
             "auto-order-state",
-            "auto-basic-vs-playbook"
+            "auto-basic-vs-playbook",
+            "sentinel-automation-authority"
           ],
           "activityIds": [
             "application-auto-rule-components-1",
             "application-auto-trigger-choice-1",
             "application-auto-order-state-1",
-            "application-auto-basic-vs-playbook-1"
+            "application-auto-basic-vs-playbook-1",
+            "procedure-application-sentinel-automation-authority-0"
           ],
           "assessmentTargetIds": [
             "application-auto-rule-components-1",
             "application-auto-trigger-choice-1",
             "application-auto-order-state-1",
-            "application-auto-basic-vs-playbook-1"
+            "application-auto-basic-vs-playbook-1",
+            "procedure-application-sentinel-automation-authority-0"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "OPS-AUTO-10"
+            },
+            {
+              "sourceId": "B-PROC-AUTOMATION",
+              "locator": "automate-responses-with-playbooks#automation-rules-and-playbooks"
             }
           ],
-          "gap": "Covers rule-design and safety foundations. Current portal-specific creation details, permissions, all condition variants, and authorized hands-on validation remain."
+          "gap": "Covers rule-design and safety foundations. Current portal-specific creation details, permissions, all condition variants, and authorized hands-on validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "creation",
@@ -1138,27 +1204,34 @@
             "auto-rule-components",
             "auto-trigger-choice",
             "auto-order-state",
-            "auto-basic-vs-playbook"
+            "auto-basic-vs-playbook",
+            "sentinel-automation-authority"
           ],
           "activityIds": [
             "creation-auto-rule-components-1",
             "creation-auto-trigger-choice-1",
             "creation-auto-order-state-1",
-            "creation-auto-basic-vs-playbook-1"
+            "creation-auto-basic-vs-playbook-1",
+            "procedure-creation-sentinel-automation-authority-0"
           ],
           "assessmentTargetIds": [
             "creation-auto-rule-components-1",
             "creation-auto-trigger-choice-1",
             "creation-auto-order-state-1",
-            "creation-auto-basic-vs-playbook-1"
+            "creation-auto-basic-vs-playbook-1",
+            "procedure-creation-sentinel-automation-authority-0"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "OPS-AUTO-10"
+            },
+            {
+              "sourceId": "B-PROC-AUTOMATION",
+              "locator": "automate-responses-with-playbooks#automation-rules-and-playbooks"
             }
           ],
-          "gap": "Covers rule-design and safety foundations. Current portal-specific creation details, permissions, all condition variants, and authorized hands-on validation remain."
+          "gap": "Covers rule-design and safety foundations. Current portal-specific creation details, permissions, all condition variants, and authorized hands-on validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         }
       ]
     },
@@ -1794,7 +1867,8 @@
             "sentinel-connector-change-boundary",
             "ingest-source-fit",
             "ingest-solution-bundle",
-            "ingest-access-prerequisites"
+            "ingest-access-prerequisites",
+            "sentinel-connector-acceptance"
           ],
           "activityIds": [
             "acquisition-sentinel-connector-source-fit-1",
@@ -1806,7 +1880,10 @@
             "acquisition-ingest-solution-bundle-1",
             "acquisition-ingest-solution-bundle-2",
             "acquisition-ingest-access-prerequisites-1",
-            "acquisition-ingest-access-prerequisites-2"
+            "acquisition-ingest-access-prerequisites-2",
+            "procedure-acquisition-sentinel-connector-acceptance-0",
+            "procedure-acquisition-sentinel-connector-acceptance-1",
+            "procedure-acquisition-sentinel-connector-acceptance-2"
           ],
           "assessmentTargetIds": [
             "acquisition-sentinel-connector-source-fit-1",
@@ -1818,15 +1895,22 @@
             "acquisition-ingest-solution-bundle-1",
             "acquisition-ingest-solution-bundle-2",
             "acquisition-ingest-access-prerequisites-1",
-            "acquisition-ingest-access-prerequisites-2"
+            "acquisition-ingest-access-prerequisites-2",
+            "procedure-acquisition-sentinel-connector-acceptance-0",
+            "procedure-acquisition-sentinel-connector-acceptance-1",
+            "procedure-acquisition-sentinel-connector-acceptance-2"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "OPS-INGEST-01"
+            },
+            {
+              "sourceId": "B-PROC-CONNECTORS",
+              "locator": "connect-data-sources#validate-data-collection"
             }
           ],
-          "gap": "Covers selection and prerequisite reasoning. Connector-specific source matrix and complete validation scenarios remain."
+          "gap": "Covers selection and prerequisite reasoning. Connector-specific source matrix and complete validation scenarios remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "comprehension",
@@ -1836,29 +1920,36 @@
             "sentinel-connector-change-boundary",
             "ingest-source-fit",
             "ingest-solution-bundle",
-            "ingest-access-prerequisites"
+            "ingest-access-prerequisites",
+            "sentinel-connector-acceptance"
           ],
           "activityIds": [
             "comprehension-sentinel-connector-source-fit-1",
             "comprehension-sentinel-connector-change-boundary-1",
             "comprehension-ingest-source-fit-1",
             "comprehension-ingest-solution-bundle-1",
-            "comprehension-ingest-access-prerequisites-1"
+            "comprehension-ingest-access-prerequisites-1",
+            "procedure-comprehension-sentinel-connector-acceptance-0"
           ],
           "assessmentTargetIds": [
             "comprehension-sentinel-connector-source-fit-1",
             "comprehension-sentinel-connector-change-boundary-1",
             "comprehension-ingest-source-fit-1",
             "comprehension-ingest-solution-bundle-1",
-            "comprehension-ingest-access-prerequisites-1"
+            "comprehension-ingest-access-prerequisites-1",
+            "procedure-comprehension-sentinel-connector-acceptance-0"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "OPS-INGEST-01"
+            },
+            {
+              "sourceId": "B-PROC-CONNECTORS",
+              "locator": "connect-data-sources#validate-data-collection"
             }
           ],
-          "gap": "Covers selection and prerequisite reasoning. Connector-specific source matrix and complete validation scenarios remain."
+          "gap": "Covers selection and prerequisite reasoning. Connector-specific source matrix and complete validation scenarios remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "consolidation",
@@ -1868,29 +1959,36 @@
             "sentinel-connector-change-boundary",
             "ingest-source-fit",
             "ingest-solution-bundle",
-            "ingest-access-prerequisites"
+            "ingest-access-prerequisites",
+            "sentinel-connector-acceptance"
           ],
           "activityIds": [
             "consolidation-sentinel-connector-source-fit-1",
             "consolidation-sentinel-connector-change-boundary-1",
             "consolidation-ingest-source-fit-1",
             "consolidation-ingest-solution-bundle-1",
-            "consolidation-ingest-access-prerequisites-1"
+            "consolidation-ingest-access-prerequisites-1",
+            "procedure-consolidation-sentinel-connector-acceptance-0"
           ],
           "assessmentTargetIds": [
             "consolidation-sentinel-connector-source-fit-1",
             "consolidation-sentinel-connector-change-boundary-1",
             "consolidation-ingest-source-fit-1",
             "consolidation-ingest-solution-bundle-1",
-            "consolidation-ingest-access-prerequisites-1"
+            "consolidation-ingest-access-prerequisites-1",
+            "procedure-consolidation-sentinel-connector-acceptance-0"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "OPS-INGEST-01"
+            },
+            {
+              "sourceId": "B-PROC-CONNECTORS",
+              "locator": "connect-data-sources#validate-data-collection"
             }
           ],
-          "gap": "Covers selection and prerequisite reasoning. Connector-specific source matrix and complete validation scenarios remain."
+          "gap": "Covers selection and prerequisite reasoning. Connector-specific source matrix and complete validation scenarios remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "application",
@@ -1900,29 +1998,36 @@
             "sentinel-connector-change-boundary",
             "ingest-source-fit",
             "ingest-solution-bundle",
-            "ingest-access-prerequisites"
+            "ingest-access-prerequisites",
+            "sentinel-connector-acceptance"
           ],
           "activityIds": [
             "application-sentinel-connector-source-fit-1",
             "application-sentinel-connector-change-boundary-1",
             "application-ingest-source-fit-1",
             "application-ingest-solution-bundle-1",
-            "application-ingest-access-prerequisites-1"
+            "application-ingest-access-prerequisites-1",
+            "procedure-application-sentinel-connector-acceptance-0"
           ],
           "assessmentTargetIds": [
             "application-sentinel-connector-source-fit-1",
             "application-sentinel-connector-change-boundary-1",
             "application-ingest-source-fit-1",
             "application-ingest-solution-bundle-1",
-            "application-ingest-access-prerequisites-1"
+            "application-ingest-access-prerequisites-1",
+            "procedure-application-sentinel-connector-acceptance-0"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "OPS-INGEST-01"
+            },
+            {
+              "sourceId": "B-PROC-CONNECTORS",
+              "locator": "connect-data-sources#validate-data-collection"
             }
           ],
-          "gap": "Covers selection and prerequisite reasoning. Connector-specific source matrix and complete validation scenarios remain."
+          "gap": "Covers selection and prerequisite reasoning. Connector-specific source matrix and complete validation scenarios remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "creation",
@@ -1932,29 +2037,36 @@
             "sentinel-connector-change-boundary",
             "ingest-source-fit",
             "ingest-solution-bundle",
-            "ingest-access-prerequisites"
+            "ingest-access-prerequisites",
+            "sentinel-connector-acceptance"
           ],
           "activityIds": [
             "creation-sentinel-connector-source-fit-1",
             "creation-sentinel-connector-change-boundary-1",
             "creation-ingest-source-fit-1",
             "creation-ingest-solution-bundle-1",
-            "creation-ingest-access-prerequisites-1"
+            "creation-ingest-access-prerequisites-1",
+            "procedure-creation-sentinel-connector-acceptance-0"
           ],
           "assessmentTargetIds": [
             "creation-sentinel-connector-source-fit-1",
             "creation-sentinel-connector-change-boundary-1",
             "creation-ingest-source-fit-1",
             "creation-ingest-solution-bundle-1",
-            "creation-ingest-access-prerequisites-1"
+            "creation-ingest-access-prerequisites-1",
+            "procedure-creation-sentinel-connector-acceptance-0"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "OPS-INGEST-01"
+            },
+            {
+              "sourceId": "B-PROC-CONNECTORS",
+              "locator": "connect-data-sources#validate-data-collection"
             }
           ],
-          "gap": "Covers selection and prerequisite reasoning. Connector-specific source matrix and complete validation scenarios remain."
+          "gap": "Covers selection and prerequisite reasoning. Connector-specific source matrix and complete validation scenarios remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         }
       ]
     },
@@ -1969,119 +2081,158 @@
           "state": "partial_source_grounded_batch",
           "conceptIds": [
             "ingest-windows-ama-dcr",
-            "ingest-access-prerequisites"
+            "ingest-access-prerequisites",
+            "ama-dcr-security-events"
           ],
           "activityIds": [
             "acquisition-ingest-access-prerequisites-1",
             "acquisition-ingest-access-prerequisites-2",
             "acquisition-ingest-windows-ama-dcr-1",
-            "acquisition-ingest-windows-ama-dcr-2"
+            "acquisition-ingest-windows-ama-dcr-2",
+            "procedure-acquisition-ama-dcr-security-events-0",
+            "procedure-acquisition-ama-dcr-security-events-1",
+            "procedure-acquisition-ama-dcr-security-events-2"
           ],
           "assessmentTargetIds": [
             "acquisition-ingest-access-prerequisites-1",
             "acquisition-ingest-access-prerequisites-2",
             "acquisition-ingest-windows-ama-dcr-1",
-            "acquisition-ingest-windows-ama-dcr-2"
+            "acquisition-ingest-windows-ama-dcr-2",
+            "procedure-acquisition-ama-dcr-security-events-0",
+            "procedure-acquisition-ama-dcr-security-events-1",
+            "procedure-acquisition-ama-dcr-security-events-2"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "OPS-INGEST-02"
+            },
+            {
+              "sourceId": "B-OPS-AMA",
+              "locator": "windows-security-events-via-ama"
             }
           ],
-          "gap": "Covers the AMA/DCR control model. Exact stream choices, permissions, and executable lab validation remain."
+          "gap": "Covers the AMA/DCR control model. Exact stream choices, permissions, and executable lab validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "comprehension",
           "state": "partial_source_grounded_batch",
           "conceptIds": [
             "ingest-windows-ama-dcr",
-            "ingest-access-prerequisites"
+            "ingest-access-prerequisites",
+            "ama-dcr-security-events"
           ],
           "activityIds": [
             "comprehension-ingest-access-prerequisites-1",
-            "comprehension-ingest-windows-ama-dcr-1"
+            "comprehension-ingest-windows-ama-dcr-1",
+            "procedure-comprehension-ama-dcr-security-events-0"
           ],
           "assessmentTargetIds": [
             "comprehension-ingest-access-prerequisites-1",
-            "comprehension-ingest-windows-ama-dcr-1"
+            "comprehension-ingest-windows-ama-dcr-1",
+            "procedure-comprehension-ama-dcr-security-events-0"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "OPS-INGEST-02"
+            },
+            {
+              "sourceId": "B-OPS-AMA",
+              "locator": "windows-security-events-via-ama"
             }
           ],
-          "gap": "Covers the AMA/DCR control model. Exact stream choices, permissions, and executable lab validation remain."
+          "gap": "Covers the AMA/DCR control model. Exact stream choices, permissions, and executable lab validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "consolidation",
           "state": "partial_source_grounded_batch",
           "conceptIds": [
             "ingest-windows-ama-dcr",
-            "ingest-access-prerequisites"
+            "ingest-access-prerequisites",
+            "ama-dcr-security-events"
           ],
           "activityIds": [
             "consolidation-ingest-access-prerequisites-1",
-            "consolidation-ingest-windows-ama-dcr-1"
+            "consolidation-ingest-windows-ama-dcr-1",
+            "procedure-consolidation-ama-dcr-security-events-0"
           ],
           "assessmentTargetIds": [
             "consolidation-ingest-access-prerequisites-1",
-            "consolidation-ingest-windows-ama-dcr-1"
+            "consolidation-ingest-windows-ama-dcr-1",
+            "procedure-consolidation-ama-dcr-security-events-0"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "OPS-INGEST-02"
+            },
+            {
+              "sourceId": "B-OPS-AMA",
+              "locator": "windows-security-events-via-ama"
             }
           ],
-          "gap": "Covers the AMA/DCR control model. Exact stream choices, permissions, and executable lab validation remain."
+          "gap": "Covers the AMA/DCR control model. Exact stream choices, permissions, and executable lab validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "application",
           "state": "partial_source_grounded_batch",
           "conceptIds": [
             "ingest-windows-ama-dcr",
-            "ingest-access-prerequisites"
+            "ingest-access-prerequisites",
+            "ama-dcr-security-events"
           ],
           "activityIds": [
             "application-ingest-access-prerequisites-1",
-            "application-ingest-windows-ama-dcr-1"
+            "application-ingest-windows-ama-dcr-1",
+            "procedure-application-ama-dcr-security-events-0"
           ],
           "assessmentTargetIds": [
             "application-ingest-access-prerequisites-1",
-            "application-ingest-windows-ama-dcr-1"
+            "application-ingest-windows-ama-dcr-1",
+            "procedure-application-ama-dcr-security-events-0"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "OPS-INGEST-02"
+            },
+            {
+              "sourceId": "B-OPS-AMA",
+              "locator": "windows-security-events-via-ama"
             }
           ],
-          "gap": "Covers the AMA/DCR control model. Exact stream choices, permissions, and executable lab validation remain."
+          "gap": "Covers the AMA/DCR control model. Exact stream choices, permissions, and executable lab validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "creation",
           "state": "partial_source_grounded_batch",
           "conceptIds": [
             "ingest-windows-ama-dcr",
-            "ingest-access-prerequisites"
+            "ingest-access-prerequisites",
+            "ama-dcr-security-events"
           ],
           "activityIds": [
             "creation-ingest-access-prerequisites-1",
-            "creation-ingest-windows-ama-dcr-1"
+            "creation-ingest-windows-ama-dcr-1",
+            "procedure-creation-ama-dcr-security-events-0"
           ],
           "assessmentTargetIds": [
             "creation-ingest-access-prerequisites-1",
-            "creation-ingest-windows-ama-dcr-1"
+            "creation-ingest-windows-ama-dcr-1",
+            "procedure-creation-ama-dcr-security-events-0"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "OPS-INGEST-02"
+            },
+            {
+              "sourceId": "B-OPS-AMA",
+              "locator": "windows-security-events-via-ama"
             }
           ],
-          "gap": "Covers the AMA/DCR control model. Exact stream choices, permissions, and executable lab validation remain."
+          "gap": "Covers the AMA/DCR control model. Exact stream choices, permissions, and executable lab validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         }
       ]
     },
@@ -2223,119 +2374,158 @@
           "state": "partial_source_grounded_batch",
           "conceptIds": [
             "ingest-syslog-cef-ama",
-            "ingest-source-fit"
+            "ingest-source-fit",
+            "syslog-cef-ama-pipeline"
           ],
           "activityIds": [
             "acquisition-ingest-source-fit-1",
             "acquisition-ingest-source-fit-2",
             "acquisition-ingest-syslog-cef-ama-1",
-            "acquisition-ingest-syslog-cef-ama-2"
+            "acquisition-ingest-syslog-cef-ama-2",
+            "procedure-acquisition-syslog-cef-ama-pipeline-0",
+            "procedure-acquisition-syslog-cef-ama-pipeline-1",
+            "procedure-acquisition-syslog-cef-ama-pipeline-2"
           ],
           "assessmentTargetIds": [
             "acquisition-ingest-source-fit-1",
             "acquisition-ingest-source-fit-2",
             "acquisition-ingest-syslog-cef-ama-1",
-            "acquisition-ingest-syslog-cef-ama-2"
+            "acquisition-ingest-syslog-cef-ama-2",
+            "procedure-acquisition-syslog-cef-ama-pipeline-0",
+            "procedure-acquisition-syslog-cef-ama-pipeline-1",
+            "procedure-acquisition-syslog-cef-ama-pipeline-2"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "OPS-INGEST-04"
+            },
+            {
+              "sourceId": "B-OPS-SYSLOG",
+              "locator": "connect-syslog-cef-ama"
             }
           ],
-          "gap": "Covers collection-path and field-validation reasoning. Device-specific configurations and lab proof remain."
+          "gap": "Covers collection-path and field-validation reasoning. Device-specific configurations and lab proof remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "comprehension",
           "state": "partial_source_grounded_batch",
           "conceptIds": [
             "ingest-syslog-cef-ama",
-            "ingest-source-fit"
+            "ingest-source-fit",
+            "syslog-cef-ama-pipeline"
           ],
           "activityIds": [
             "comprehension-ingest-source-fit-1",
-            "comprehension-ingest-syslog-cef-ama-1"
+            "comprehension-ingest-syslog-cef-ama-1",
+            "procedure-comprehension-syslog-cef-ama-pipeline-0"
           ],
           "assessmentTargetIds": [
             "comprehension-ingest-source-fit-1",
-            "comprehension-ingest-syslog-cef-ama-1"
+            "comprehension-ingest-syslog-cef-ama-1",
+            "procedure-comprehension-syslog-cef-ama-pipeline-0"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "OPS-INGEST-04"
+            },
+            {
+              "sourceId": "B-OPS-SYSLOG",
+              "locator": "connect-syslog-cef-ama"
             }
           ],
-          "gap": "Covers collection-path and field-validation reasoning. Device-specific configurations and lab proof remain."
+          "gap": "Covers collection-path and field-validation reasoning. Device-specific configurations and lab proof remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "consolidation",
           "state": "partial_source_grounded_batch",
           "conceptIds": [
             "ingest-syslog-cef-ama",
-            "ingest-source-fit"
+            "ingest-source-fit",
+            "syslog-cef-ama-pipeline"
           ],
           "activityIds": [
             "consolidation-ingest-source-fit-1",
-            "consolidation-ingest-syslog-cef-ama-1"
+            "consolidation-ingest-syslog-cef-ama-1",
+            "procedure-consolidation-syslog-cef-ama-pipeline-0"
           ],
           "assessmentTargetIds": [
             "consolidation-ingest-source-fit-1",
-            "consolidation-ingest-syslog-cef-ama-1"
+            "consolidation-ingest-syslog-cef-ama-1",
+            "procedure-consolidation-syslog-cef-ama-pipeline-0"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "OPS-INGEST-04"
+            },
+            {
+              "sourceId": "B-OPS-SYSLOG",
+              "locator": "connect-syslog-cef-ama"
             }
           ],
-          "gap": "Covers collection-path and field-validation reasoning. Device-specific configurations and lab proof remain."
+          "gap": "Covers collection-path and field-validation reasoning. Device-specific configurations and lab proof remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "application",
           "state": "partial_source_grounded_batch",
           "conceptIds": [
             "ingest-syslog-cef-ama",
-            "ingest-source-fit"
+            "ingest-source-fit",
+            "syslog-cef-ama-pipeline"
           ],
           "activityIds": [
             "application-ingest-source-fit-1",
-            "application-ingest-syslog-cef-ama-1"
+            "application-ingest-syslog-cef-ama-1",
+            "procedure-application-syslog-cef-ama-pipeline-0"
           ],
           "assessmentTargetIds": [
             "application-ingest-source-fit-1",
-            "application-ingest-syslog-cef-ama-1"
+            "application-ingest-syslog-cef-ama-1",
+            "procedure-application-syslog-cef-ama-pipeline-0"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "OPS-INGEST-04"
+            },
+            {
+              "sourceId": "B-OPS-SYSLOG",
+              "locator": "connect-syslog-cef-ama"
             }
           ],
-          "gap": "Covers collection-path and field-validation reasoning. Device-specific configurations and lab proof remain."
+          "gap": "Covers collection-path and field-validation reasoning. Device-specific configurations and lab proof remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "creation",
           "state": "partial_source_grounded_batch",
           "conceptIds": [
             "ingest-syslog-cef-ama",
-            "ingest-source-fit"
+            "ingest-source-fit",
+            "syslog-cef-ama-pipeline"
           ],
           "activityIds": [
             "creation-ingest-source-fit-1",
-            "creation-ingest-syslog-cef-ama-1"
+            "creation-ingest-syslog-cef-ama-1",
+            "procedure-creation-syslog-cef-ama-pipeline-0"
           ],
           "assessmentTargetIds": [
             "creation-ingest-source-fit-1",
-            "creation-ingest-syslog-cef-ama-1"
+            "creation-ingest-syslog-cef-ama-1",
+            "procedure-creation-syslog-cef-ama-pipeline-0"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "OPS-INGEST-04"
+            },
+            {
+              "sourceId": "B-OPS-SYSLOG",
+              "locator": "connect-syslog-cef-ama"
             }
           ],
-          "gap": "Covers collection-path and field-validation reasoning. Device-specific configurations and lab proof remain."
+          "gap": "Covers collection-path and field-validation reasoning. Device-specific configurations and lab proof remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         }
       ]
     },
@@ -2477,119 +2667,158 @@
           "state": "partial_source_grounded_batch",
           "conceptIds": [
             "ingest-threat-intelligence",
-            "ingest-source-fit"
+            "ingest-source-fit",
+            "threat-indicator-lifecycle"
           ],
           "activityIds": [
             "acquisition-ingest-source-fit-1",
             "acquisition-ingest-source-fit-2",
             "acquisition-ingest-threat-intelligence-1",
-            "acquisition-ingest-threat-intelligence-2"
+            "acquisition-ingest-threat-intelligence-2",
+            "procedure-acquisition-threat-indicator-lifecycle-0",
+            "procedure-acquisition-threat-indicator-lifecycle-1",
+            "procedure-acquisition-threat-indicator-lifecycle-2"
           ],
           "assessmentTargetIds": [
             "acquisition-ingest-source-fit-1",
             "acquisition-ingest-source-fit-2",
             "acquisition-ingest-threat-intelligence-1",
-            "acquisition-ingest-threat-intelligence-2"
+            "acquisition-ingest-threat-intelligence-2",
+            "procedure-acquisition-threat-indicator-lifecycle-0",
+            "procedure-acquisition-threat-indicator-lifecycle-1",
+            "procedure-acquisition-threat-indicator-lifecycle-2"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "OPS-INGEST-06"
+            },
+            {
+              "sourceId": "B-OPS-TI",
+              "locator": "ingest-threat-indicators"
             }
           ],
-          "gap": "Covers platform flow, permissions, freshness, and operational quality. Connector-specific lifecycle details remain."
+          "gap": "Covers platform flow, permissions, freshness, and operational quality. Connector-specific lifecycle details remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "comprehension",
           "state": "partial_source_grounded_batch",
           "conceptIds": [
             "ingest-threat-intelligence",
-            "ingest-source-fit"
+            "ingest-source-fit",
+            "threat-indicator-lifecycle"
           ],
           "activityIds": [
             "comprehension-ingest-source-fit-1",
-            "comprehension-ingest-threat-intelligence-1"
+            "comprehension-ingest-threat-intelligence-1",
+            "procedure-comprehension-threat-indicator-lifecycle-0"
           ],
           "assessmentTargetIds": [
             "comprehension-ingest-source-fit-1",
-            "comprehension-ingest-threat-intelligence-1"
+            "comprehension-ingest-threat-intelligence-1",
+            "procedure-comprehension-threat-indicator-lifecycle-0"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "OPS-INGEST-06"
+            },
+            {
+              "sourceId": "B-OPS-TI",
+              "locator": "ingest-threat-indicators"
             }
           ],
-          "gap": "Covers platform flow, permissions, freshness, and operational quality. Connector-specific lifecycle details remain."
+          "gap": "Covers platform flow, permissions, freshness, and operational quality. Connector-specific lifecycle details remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "consolidation",
           "state": "partial_source_grounded_batch",
           "conceptIds": [
             "ingest-threat-intelligence",
-            "ingest-source-fit"
+            "ingest-source-fit",
+            "threat-indicator-lifecycle"
           ],
           "activityIds": [
             "consolidation-ingest-source-fit-1",
-            "consolidation-ingest-threat-intelligence-1"
+            "consolidation-ingest-threat-intelligence-1",
+            "procedure-consolidation-threat-indicator-lifecycle-0"
           ],
           "assessmentTargetIds": [
             "consolidation-ingest-source-fit-1",
-            "consolidation-ingest-threat-intelligence-1"
+            "consolidation-ingest-threat-intelligence-1",
+            "procedure-consolidation-threat-indicator-lifecycle-0"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "OPS-INGEST-06"
+            },
+            {
+              "sourceId": "B-OPS-TI",
+              "locator": "ingest-threat-indicators"
             }
           ],
-          "gap": "Covers platform flow, permissions, freshness, and operational quality. Connector-specific lifecycle details remain."
+          "gap": "Covers platform flow, permissions, freshness, and operational quality. Connector-specific lifecycle details remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "application",
           "state": "partial_source_grounded_batch",
           "conceptIds": [
             "ingest-threat-intelligence",
-            "ingest-source-fit"
+            "ingest-source-fit",
+            "threat-indicator-lifecycle"
           ],
           "activityIds": [
             "application-ingest-source-fit-1",
-            "application-ingest-threat-intelligence-1"
+            "application-ingest-threat-intelligence-1",
+            "procedure-application-threat-indicator-lifecycle-0"
           ],
           "assessmentTargetIds": [
             "application-ingest-source-fit-1",
-            "application-ingest-threat-intelligence-1"
+            "application-ingest-threat-intelligence-1",
+            "procedure-application-threat-indicator-lifecycle-0"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "OPS-INGEST-06"
+            },
+            {
+              "sourceId": "B-OPS-TI",
+              "locator": "ingest-threat-indicators"
             }
           ],
-          "gap": "Covers platform flow, permissions, freshness, and operational quality. Connector-specific lifecycle details remain."
+          "gap": "Covers platform flow, permissions, freshness, and operational quality. Connector-specific lifecycle details remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "creation",
           "state": "partial_source_grounded_batch",
           "conceptIds": [
             "ingest-threat-intelligence",
-            "ingest-source-fit"
+            "ingest-source-fit",
+            "threat-indicator-lifecycle"
           ],
           "activityIds": [
             "creation-ingest-source-fit-1",
-            "creation-ingest-threat-intelligence-1"
+            "creation-ingest-threat-intelligence-1",
+            "procedure-creation-threat-indicator-lifecycle-0"
           ],
           "assessmentTargetIds": [
             "creation-ingest-source-fit-1",
-            "creation-ingest-threat-intelligence-1"
+            "creation-ingest-threat-intelligence-1",
+            "procedure-creation-threat-indicator-lifecycle-0"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "OPS-INGEST-06"
+            },
+            {
+              "sourceId": "B-OPS-TI",
+              "locator": "ingest-threat-indicators"
             }
           ],
-          "gap": "Covers platform flow, permissions, freshness, and operational quality. Connector-specific lifecycle details remain."
+          "gap": "Covers platform flow, permissions, freshness, and operational quality. Connector-specific lifecycle details remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         }
       ]
     },
@@ -2604,119 +2833,158 @@
           "state": "partial_source_grounded_batch",
           "conceptIds": [
             "ingest-custom-tables",
-            "ingest-source-fit"
+            "ingest-source-fit",
+            "custom-log-table-contract"
           ],
           "activityIds": [
             "acquisition-ingest-source-fit-1",
             "acquisition-ingest-source-fit-2",
             "acquisition-ingest-custom-tables-1",
-            "acquisition-ingest-custom-tables-2"
+            "acquisition-ingest-custom-tables-2",
+            "procedure-acquisition-custom-log-table-contract-0",
+            "procedure-acquisition-custom-log-table-contract-1",
+            "procedure-acquisition-custom-log-table-contract-2"
           ],
           "assessmentTargetIds": [
             "acquisition-ingest-source-fit-1",
             "acquisition-ingest-source-fit-2",
             "acquisition-ingest-custom-tables-1",
-            "acquisition-ingest-custom-tables-2"
+            "acquisition-ingest-custom-tables-2",
+            "procedure-acquisition-custom-log-table-contract-0",
+            "procedure-acquisition-custom-log-table-contract-1",
+            "procedure-acquisition-custom-log-table-contract-2"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "OPS-INGEST-07"
+            },
+            {
+              "sourceId": "B-OPS-CUSTOMTABLE",
+              "locator": "create-custom-log-table"
             }
           ],
-          "gap": "Covers schema-design and validation decisions. Custom table implementation and lab validation remain."
+          "gap": "Covers schema-design and validation decisions. Custom table implementation and lab validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "comprehension",
           "state": "partial_source_grounded_batch",
           "conceptIds": [
             "ingest-custom-tables",
-            "ingest-source-fit"
+            "ingest-source-fit",
+            "custom-log-table-contract"
           ],
           "activityIds": [
             "comprehension-ingest-source-fit-1",
-            "comprehension-ingest-custom-tables-1"
+            "comprehension-ingest-custom-tables-1",
+            "procedure-comprehension-custom-log-table-contract-0"
           ],
           "assessmentTargetIds": [
             "comprehension-ingest-source-fit-1",
-            "comprehension-ingest-custom-tables-1"
+            "comprehension-ingest-custom-tables-1",
+            "procedure-comprehension-custom-log-table-contract-0"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "OPS-INGEST-07"
+            },
+            {
+              "sourceId": "B-OPS-CUSTOMTABLE",
+              "locator": "create-custom-log-table"
             }
           ],
-          "gap": "Covers schema-design and validation decisions. Custom table implementation and lab validation remain."
+          "gap": "Covers schema-design and validation decisions. Custom table implementation and lab validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "consolidation",
           "state": "partial_source_grounded_batch",
           "conceptIds": [
             "ingest-custom-tables",
-            "ingest-source-fit"
+            "ingest-source-fit",
+            "custom-log-table-contract"
           ],
           "activityIds": [
             "consolidation-ingest-source-fit-1",
-            "consolidation-ingest-custom-tables-1"
+            "consolidation-ingest-custom-tables-1",
+            "procedure-consolidation-custom-log-table-contract-0"
           ],
           "assessmentTargetIds": [
             "consolidation-ingest-source-fit-1",
-            "consolidation-ingest-custom-tables-1"
+            "consolidation-ingest-custom-tables-1",
+            "procedure-consolidation-custom-log-table-contract-0"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "OPS-INGEST-07"
+            },
+            {
+              "sourceId": "B-OPS-CUSTOMTABLE",
+              "locator": "create-custom-log-table"
             }
           ],
-          "gap": "Covers schema-design and validation decisions. Custom table implementation and lab validation remain."
+          "gap": "Covers schema-design and validation decisions. Custom table implementation and lab validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "application",
           "state": "partial_source_grounded_batch",
           "conceptIds": [
             "ingest-custom-tables",
-            "ingest-source-fit"
+            "ingest-source-fit",
+            "custom-log-table-contract"
           ],
           "activityIds": [
             "application-ingest-source-fit-1",
-            "application-ingest-custom-tables-1"
+            "application-ingest-custom-tables-1",
+            "procedure-application-custom-log-table-contract-0"
           ],
           "assessmentTargetIds": [
             "application-ingest-source-fit-1",
-            "application-ingest-custom-tables-1"
+            "application-ingest-custom-tables-1",
+            "procedure-application-custom-log-table-contract-0"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "OPS-INGEST-07"
+            },
+            {
+              "sourceId": "B-OPS-CUSTOMTABLE",
+              "locator": "create-custom-log-table"
             }
           ],
-          "gap": "Covers schema-design and validation decisions. Custom table implementation and lab validation remain."
+          "gap": "Covers schema-design and validation decisions. Custom table implementation and lab validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "creation",
           "state": "partial_source_grounded_batch",
           "conceptIds": [
             "ingest-custom-tables",
-            "ingest-source-fit"
+            "ingest-source-fit",
+            "custom-log-table-contract"
           ],
           "activityIds": [
             "creation-ingest-source-fit-1",
-            "creation-ingest-custom-tables-1"
+            "creation-ingest-custom-tables-1",
+            "procedure-creation-custom-log-table-contract-0"
           ],
           "assessmentTargetIds": [
             "creation-ingest-source-fit-1",
-            "creation-ingest-custom-tables-1"
+            "creation-ingest-custom-tables-1",
+            "procedure-creation-custom-log-table-contract-0"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "OPS-INGEST-07"
+            },
+            {
+              "sourceId": "B-OPS-CUSTOMTABLE",
+              "locator": "create-custom-log-table"
             }
           ],
-          "gap": "Covers schema-design and validation decisions. Custom table implementation and lab validation remain."
+          "gap": "Covers schema-design and validation decisions. Custom table implementation and lab validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         }
       ]
     },
@@ -2954,7 +3222,8 @@
             "sentinel-rule-template-or-custom",
             "detect-rule-types",
             "detect-query-threshold-entities",
-            "detect-grouping-incidents"
+            "detect-grouping-incidents",
+            "sentinel-scheduled-rule-window"
           ],
           "activityIds": [
             "acquisition-sentinel-rule-query-contract-1",
@@ -2966,7 +3235,10 @@
             "acquisition-detect-query-threshold-entities-1",
             "acquisition-detect-query-threshold-entities-2",
             "acquisition-detect-grouping-incidents-1",
-            "acquisition-detect-grouping-incidents-2"
+            "acquisition-detect-grouping-incidents-2",
+            "procedure-acquisition-sentinel-scheduled-rule-window-0",
+            "procedure-acquisition-sentinel-scheduled-rule-window-1",
+            "procedure-acquisition-sentinel-scheduled-rule-window-2"
           ],
           "assessmentTargetIds": [
             "acquisition-sentinel-rule-query-contract-1",
@@ -2978,15 +3250,22 @@
             "acquisition-detect-query-threshold-entities-1",
             "acquisition-detect-query-threshold-entities-2",
             "acquisition-detect-grouping-incidents-1",
-            "acquisition-detect-grouping-incidents-2"
+            "acquisition-detect-grouping-incidents-2",
+            "procedure-acquisition-sentinel-scheduled-rule-window-0",
+            "procedure-acquisition-sentinel-scheduled-rule-window-1",
+            "procedure-acquisition-sentinel-scheduled-rule-window-2"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "OPS-DETECT-03"
+            },
+            {
+              "sourceId": "B-PROC-ANALYTICS",
+              "locator": "detect-threats-built-in#configure-scheduled-analytics-rules"
             }
           ],
-          "gap": "Covers rule selection and scheduled-rule design foundations. Type-specific procedures, permissions, and executable validation remain."
+          "gap": "Covers rule selection and scheduled-rule design foundations. Type-specific procedures, permissions, and executable validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "comprehension",
@@ -2996,29 +3275,36 @@
             "sentinel-rule-template-or-custom",
             "detect-rule-types",
             "detect-query-threshold-entities",
-            "detect-grouping-incidents"
+            "detect-grouping-incidents",
+            "sentinel-scheduled-rule-window"
           ],
           "activityIds": [
             "comprehension-sentinel-rule-query-contract-1",
             "comprehension-sentinel-rule-template-or-custom-1",
             "comprehension-detect-rule-types-1",
             "comprehension-detect-query-threshold-entities-1",
-            "comprehension-detect-grouping-incidents-1"
+            "comprehension-detect-grouping-incidents-1",
+            "procedure-comprehension-sentinel-scheduled-rule-window-0"
           ],
           "assessmentTargetIds": [
             "comprehension-sentinel-rule-query-contract-1",
             "comprehension-sentinel-rule-template-or-custom-1",
             "comprehension-detect-rule-types-1",
             "comprehension-detect-query-threshold-entities-1",
-            "comprehension-detect-grouping-incidents-1"
+            "comprehension-detect-grouping-incidents-1",
+            "procedure-comprehension-sentinel-scheduled-rule-window-0"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "OPS-DETECT-03"
+            },
+            {
+              "sourceId": "B-PROC-ANALYTICS",
+              "locator": "detect-threats-built-in#configure-scheduled-analytics-rules"
             }
           ],
-          "gap": "Covers rule selection and scheduled-rule design foundations. Type-specific procedures, permissions, and executable validation remain."
+          "gap": "Covers rule selection and scheduled-rule design foundations. Type-specific procedures, permissions, and executable validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "consolidation",
@@ -3028,29 +3314,36 @@
             "sentinel-rule-template-or-custom",
             "detect-rule-types",
             "detect-query-threshold-entities",
-            "detect-grouping-incidents"
+            "detect-grouping-incidents",
+            "sentinel-scheduled-rule-window"
           ],
           "activityIds": [
             "consolidation-sentinel-rule-query-contract-1",
             "consolidation-sentinel-rule-template-or-custom-1",
             "consolidation-detect-rule-types-1",
             "consolidation-detect-query-threshold-entities-1",
-            "consolidation-detect-grouping-incidents-1"
+            "consolidation-detect-grouping-incidents-1",
+            "procedure-consolidation-sentinel-scheduled-rule-window-0"
           ],
           "assessmentTargetIds": [
             "consolidation-sentinel-rule-query-contract-1",
             "consolidation-sentinel-rule-template-or-custom-1",
             "consolidation-detect-rule-types-1",
             "consolidation-detect-query-threshold-entities-1",
-            "consolidation-detect-grouping-incidents-1"
+            "consolidation-detect-grouping-incidents-1",
+            "procedure-consolidation-sentinel-scheduled-rule-window-0"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "OPS-DETECT-03"
+            },
+            {
+              "sourceId": "B-PROC-ANALYTICS",
+              "locator": "detect-threats-built-in#configure-scheduled-analytics-rules"
             }
           ],
-          "gap": "Covers rule selection and scheduled-rule design foundations. Type-specific procedures, permissions, and executable validation remain."
+          "gap": "Covers rule selection and scheduled-rule design foundations. Type-specific procedures, permissions, and executable validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "application",
@@ -3060,29 +3353,36 @@
             "sentinel-rule-template-or-custom",
             "detect-rule-types",
             "detect-query-threshold-entities",
-            "detect-grouping-incidents"
+            "detect-grouping-incidents",
+            "sentinel-scheduled-rule-window"
           ],
           "activityIds": [
             "application-sentinel-rule-query-contract-1",
             "application-sentinel-rule-template-or-custom-1",
             "application-detect-rule-types-1",
             "application-detect-query-threshold-entities-1",
-            "application-detect-grouping-incidents-1"
+            "application-detect-grouping-incidents-1",
+            "procedure-application-sentinel-scheduled-rule-window-0"
           ],
           "assessmentTargetIds": [
             "application-sentinel-rule-query-contract-1",
             "application-sentinel-rule-template-or-custom-1",
             "application-detect-rule-types-1",
             "application-detect-query-threshold-entities-1",
-            "application-detect-grouping-incidents-1"
+            "application-detect-grouping-incidents-1",
+            "procedure-application-sentinel-scheduled-rule-window-0"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "OPS-DETECT-03"
+            },
+            {
+              "sourceId": "B-PROC-ANALYTICS",
+              "locator": "detect-threats-built-in#configure-scheduled-analytics-rules"
             }
           ],
-          "gap": "Covers rule selection and scheduled-rule design foundations. Type-specific procedures, permissions, and executable validation remain."
+          "gap": "Covers rule selection and scheduled-rule design foundations. Type-specific procedures, permissions, and executable validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "creation",
@@ -3092,29 +3392,36 @@
             "sentinel-rule-template-or-custom",
             "detect-rule-types",
             "detect-query-threshold-entities",
-            "detect-grouping-incidents"
+            "detect-grouping-incidents",
+            "sentinel-scheduled-rule-window"
           ],
           "activityIds": [
             "creation-sentinel-rule-query-contract-1",
             "creation-sentinel-rule-template-or-custom-1",
             "creation-detect-rule-types-1",
             "creation-detect-query-threshold-entities-1",
-            "creation-detect-grouping-incidents-1"
+            "creation-detect-grouping-incidents-1",
+            "procedure-creation-sentinel-scheduled-rule-window-0"
           ],
           "assessmentTargetIds": [
             "creation-sentinel-rule-query-contract-1",
             "creation-sentinel-rule-template-or-custom-1",
             "creation-detect-rule-types-1",
             "creation-detect-query-threshold-entities-1",
-            "creation-detect-grouping-incidents-1"
+            "creation-detect-grouping-incidents-1",
+            "procedure-creation-sentinel-scheduled-rule-window-0"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "OPS-DETECT-03"
+            },
+            {
+              "sourceId": "B-PROC-ANALYTICS",
+              "locator": "detect-threats-built-in#configure-scheduled-analytics-rules"
             }
           ],
-          "gap": "Covers rule selection and scheduled-rule design foundations. Type-specific procedures, permissions, and executable validation remain."
+          "gap": "Covers rule selection and scheduled-rule design foundations. Type-specific procedures, permissions, and executable validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         }
       ]
     },
@@ -3384,9 +3691,13 @@
             {
               "sourceId": "A01",
               "locator": "IR-XDR-01"
+            },
+            {
+              "sourceId": "B-PROC-XDR-INCIDENTS",
+              "locator": "m365d-incidents-overview#investigate-an-incident"
             }
           ],
-          "gap": "Covers AIR investigation and authorization foundations. Threat-specific remediation, automatic attack disruption, and authorized hands-on validation remain."
+          "gap": "Covers AIR investigation and authorization foundations. Threat-specific remediation, automatic attack disruption, and authorized hands-on validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "comprehension",
@@ -3407,9 +3718,13 @@
             {
               "sourceId": "A01",
               "locator": "IR-XDR-01"
+            },
+            {
+              "sourceId": "B-PROC-XDR-INCIDENTS",
+              "locator": "m365d-incidents-overview#investigate-an-incident"
             }
           ],
-          "gap": "Covers AIR investigation and authorization foundations. Threat-specific remediation, automatic attack disruption, and authorized hands-on validation remain."
+          "gap": "Covers AIR investigation and authorization foundations. Threat-specific remediation, automatic attack disruption, and authorized hands-on validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "consolidation",
@@ -3430,9 +3745,13 @@
             {
               "sourceId": "A01",
               "locator": "IR-XDR-01"
+            },
+            {
+              "sourceId": "B-PROC-XDR-INCIDENTS",
+              "locator": "m365d-incidents-overview#investigate-an-incident"
             }
           ],
-          "gap": "Covers AIR investigation and authorization foundations. Threat-specific remediation, automatic attack disruption, and authorized hands-on validation remain."
+          "gap": "Covers AIR investigation and authorization foundations. Threat-specific remediation, automatic attack disruption, and authorized hands-on validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "application",
@@ -3453,9 +3772,13 @@
             {
               "sourceId": "A01",
               "locator": "IR-XDR-01"
+            },
+            {
+              "sourceId": "B-PROC-XDR-INCIDENTS",
+              "locator": "m365d-incidents-overview#investigate-an-incident"
             }
           ],
-          "gap": "Covers AIR investigation and authorization foundations. Threat-specific remediation, automatic attack disruption, and authorized hands-on validation remain."
+          "gap": "Covers AIR investigation and authorization foundations. Threat-specific remediation, automatic attack disruption, and authorized hands-on validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "creation",
@@ -3476,9 +3799,13 @@
             {
               "sourceId": "A01",
               "locator": "IR-XDR-01"
+            },
+            {
+              "sourceId": "B-PROC-XDR-INCIDENTS",
+              "locator": "m365d-incidents-overview#investigate-an-incident"
             }
           ],
-          "gap": "Covers AIR investigation and authorization foundations. Threat-specific remediation, automatic attack disruption, and authorized hands-on validation remain."
+          "gap": "Covers AIR investigation and authorization foundations. Threat-specific remediation, automatic attack disruption, and authorized hands-on validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         }
       ]
     },
@@ -3927,7 +4254,8 @@
             "entra-risk-corroboration",
             "entra-remediation-authority",
             "entra-risk-triage",
-            "entra-risk-remediation"
+            "entra-risk-remediation",
+            "entra-risk-remediation-evidence"
           ],
           "activityIds": [
             "acquisition-entra-risk-corroboration-1",
@@ -3937,7 +4265,10 @@
             "acquisition-entra-risk-triage-1",
             "acquisition-entra-risk-triage-2",
             "acquisition-entra-risk-remediation-1",
-            "acquisition-entra-risk-remediation-2"
+            "acquisition-entra-risk-remediation-2",
+            "procedure-acquisition-entra-risk-remediation-evidence-0",
+            "procedure-acquisition-entra-risk-remediation-evidence-1",
+            "procedure-acquisition-entra-risk-remediation-evidence-2"
           ],
           "assessmentTargetIds": [
             "acquisition-entra-risk-corroboration-1",
@@ -3947,15 +4278,22 @@
             "acquisition-entra-risk-triage-1",
             "acquisition-entra-risk-triage-2",
             "acquisition-entra-risk-remediation-1",
-            "acquisition-entra-risk-remediation-2"
+            "acquisition-entra-risk-remediation-2",
+            "procedure-acquisition-entra-risk-remediation-evidence-0",
+            "procedure-acquisition-entra-risk-remediation-evidence-1",
+            "procedure-acquisition-entra-risk-remediation-evidence-2"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "IR-XDR-05"
+            },
+            {
+              "sourceId": "B-OPS-ENTRA",
+              "locator": "risk-remediation"
             }
           ],
-          "gap": "Covers risk triage and remediation foundations. Detection-specific response and authorized validation remain."
+          "gap": "Covers risk triage and remediation foundations. Detection-specific response and authorized validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "comprehension",
@@ -3964,27 +4302,34 @@
             "entra-risk-corroboration",
             "entra-remediation-authority",
             "entra-risk-triage",
-            "entra-risk-remediation"
+            "entra-risk-remediation",
+            "entra-risk-remediation-evidence"
           ],
           "activityIds": [
             "comprehension-entra-risk-corroboration-1",
             "comprehension-entra-remediation-authority-1",
             "comprehension-entra-risk-triage-1",
-            "comprehension-entra-risk-remediation-1"
+            "comprehension-entra-risk-remediation-1",
+            "procedure-comprehension-entra-risk-remediation-evidence-0"
           ],
           "assessmentTargetIds": [
             "comprehension-entra-risk-corroboration-1",
             "comprehension-entra-remediation-authority-1",
             "comprehension-entra-risk-triage-1",
-            "comprehension-entra-risk-remediation-1"
+            "comprehension-entra-risk-remediation-1",
+            "procedure-comprehension-entra-risk-remediation-evidence-0"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "IR-XDR-05"
+            },
+            {
+              "sourceId": "B-OPS-ENTRA",
+              "locator": "risk-remediation"
             }
           ],
-          "gap": "Covers risk triage and remediation foundations. Detection-specific response and authorized validation remain."
+          "gap": "Covers risk triage and remediation foundations. Detection-specific response and authorized validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "consolidation",
@@ -3993,27 +4338,34 @@
             "entra-risk-corroboration",
             "entra-remediation-authority",
             "entra-risk-triage",
-            "entra-risk-remediation"
+            "entra-risk-remediation",
+            "entra-risk-remediation-evidence"
           ],
           "activityIds": [
             "consolidation-entra-risk-corroboration-1",
             "consolidation-entra-remediation-authority-1",
             "consolidation-entra-risk-triage-1",
-            "consolidation-entra-risk-remediation-1"
+            "consolidation-entra-risk-remediation-1",
+            "procedure-consolidation-entra-risk-remediation-evidence-0"
           ],
           "assessmentTargetIds": [
             "consolidation-entra-risk-corroboration-1",
             "consolidation-entra-remediation-authority-1",
             "consolidation-entra-risk-triage-1",
-            "consolidation-entra-risk-remediation-1"
+            "consolidation-entra-risk-remediation-1",
+            "procedure-consolidation-entra-risk-remediation-evidence-0"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "IR-XDR-05"
+            },
+            {
+              "sourceId": "B-OPS-ENTRA",
+              "locator": "risk-remediation"
             }
           ],
-          "gap": "Covers risk triage and remediation foundations. Detection-specific response and authorized validation remain."
+          "gap": "Covers risk triage and remediation foundations. Detection-specific response and authorized validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "application",
@@ -4022,27 +4374,34 @@
             "entra-risk-corroboration",
             "entra-remediation-authority",
             "entra-risk-triage",
-            "entra-risk-remediation"
+            "entra-risk-remediation",
+            "entra-risk-remediation-evidence"
           ],
           "activityIds": [
             "application-entra-risk-corroboration-1",
             "application-entra-remediation-authority-1",
             "application-entra-risk-triage-1",
-            "application-entra-risk-remediation-1"
+            "application-entra-risk-remediation-1",
+            "procedure-application-entra-risk-remediation-evidence-0"
           ],
           "assessmentTargetIds": [
             "application-entra-risk-corroboration-1",
             "application-entra-remediation-authority-1",
             "application-entra-risk-triage-1",
-            "application-entra-risk-remediation-1"
+            "application-entra-risk-remediation-1",
+            "procedure-application-entra-risk-remediation-evidence-0"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "IR-XDR-05"
+            },
+            {
+              "sourceId": "B-OPS-ENTRA",
+              "locator": "risk-remediation"
             }
           ],
-          "gap": "Covers risk triage and remediation foundations. Detection-specific response and authorized validation remain."
+          "gap": "Covers risk triage and remediation foundations. Detection-specific response and authorized validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "creation",
@@ -4051,27 +4410,34 @@
             "entra-risk-corroboration",
             "entra-remediation-authority",
             "entra-risk-triage",
-            "entra-risk-remediation"
+            "entra-risk-remediation",
+            "entra-risk-remediation-evidence"
           ],
           "activityIds": [
             "creation-entra-risk-corroboration-1",
             "creation-entra-remediation-authority-1",
             "creation-entra-risk-triage-1",
-            "creation-entra-risk-remediation-1"
+            "creation-entra-risk-remediation-1",
+            "procedure-creation-entra-risk-remediation-evidence-0"
           ],
           "assessmentTargetIds": [
             "creation-entra-risk-corroboration-1",
             "creation-entra-remediation-authority-1",
             "creation-entra-risk-triage-1",
-            "creation-entra-risk-remediation-1"
+            "creation-entra-risk-remediation-1",
+            "procedure-creation-entra-risk-remediation-evidence-0"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "IR-XDR-05"
+            },
+            {
+              "sourceId": "B-OPS-ENTRA",
+              "locator": "risk-remediation"
             }
           ],
-          "gap": "Covers risk triage and remediation foundations. Detection-specific response and authorized validation remain."
+          "gap": "Covers risk triage and remediation foundations. Detection-specific response and authorized validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         }
       ]
     },
@@ -4573,7 +4939,8 @@
             "xdr-incident-alert-distinction",
             "xdr-evidence-scope",
             "xdr-cross-domain-correlation",
-            "xdr-alert-incident-boundary"
+            "xdr-alert-incident-boundary",
+            "xdr-incident-scope-entities"
           ],
           "activityIds": [
             "acquisition-xdr-incident-alert-distinction-1",
@@ -4583,19 +4950,29 @@
             "acquisition-xdr-cross-domain-correlation-1",
             "acquisition-xdr-cross-domain-correlation-2",
             "acquisition-xdr-alert-incident-boundary-1",
-            "acquisition-xdr-alert-incident-boundary-2"
+            "acquisition-xdr-alert-incident-boundary-2",
+            "procedure-acquisition-xdr-incident-scope-entities-0",
+            "procedure-acquisition-xdr-incident-scope-entities-1",
+            "procedure-acquisition-xdr-incident-scope-entities-2"
           ],
           "assessmentTargetIds": [
             "acquisition-xdr-alert-incident-boundary-1",
-            "acquisition-xdr-alert-incident-boundary-2"
+            "acquisition-xdr-alert-incident-boundary-2",
+            "procedure-acquisition-xdr-incident-scope-entities-0",
+            "procedure-acquisition-xdr-incident-scope-entities-1",
+            "procedure-acquisition-xdr-incident-scope-entities-2"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "IR-XDR-09"
+            },
+            {
+              "sourceId": "B-PROC-XDR-INCIDENTS",
+              "locator": "m365d-incidents-overview#investigate-an-incident"
             }
           ],
-          "gap": "Adds incident/device evidence, authority, and closure decision boundaries with architecture-specific checks. Product-specific permissions, all response variants, and authorized hands-on validation remain."
+          "gap": "Adds incident/device evidence, authority, and closure decision boundaries with architecture-specific checks. Product-specific permissions, all response variants, and authorized hands-on validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "comprehension",
@@ -4604,24 +4981,31 @@
             "xdr-incident-alert-distinction",
             "xdr-evidence-scope",
             "xdr-cross-domain-correlation",
-            "xdr-alert-incident-boundary"
+            "xdr-alert-incident-boundary",
+            "xdr-incident-scope-entities"
           ],
           "activityIds": [
             "comprehension-xdr-incident-alert-distinction-1",
             "comprehension-xdr-evidence-scope-1",
             "comprehension-xdr-cross-domain-correlation-1",
-            "comprehension-xdr-alert-incident-boundary-1"
+            "comprehension-xdr-alert-incident-boundary-1",
+            "procedure-comprehension-xdr-incident-scope-entities-0"
           ],
           "assessmentTargetIds": [
-            "comprehension-xdr-alert-incident-boundary-1"
+            "comprehension-xdr-alert-incident-boundary-1",
+            "procedure-comprehension-xdr-incident-scope-entities-0"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "IR-XDR-09"
+            },
+            {
+              "sourceId": "B-PROC-XDR-INCIDENTS",
+              "locator": "m365d-incidents-overview#investigate-an-incident"
             }
           ],
-          "gap": "Adds incident/device evidence, authority, and closure decision boundaries with architecture-specific checks. Product-specific permissions, all response variants, and authorized hands-on validation remain."
+          "gap": "Adds incident/device evidence, authority, and closure decision boundaries with architecture-specific checks. Product-specific permissions, all response variants, and authorized hands-on validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "consolidation",
@@ -4630,27 +5014,34 @@
             "xdr-incident-alert-distinction",
             "xdr-evidence-scope",
             "xdr-cross-domain-correlation",
-            "xdr-alert-incident-boundary"
+            "xdr-alert-incident-boundary",
+            "xdr-incident-scope-entities"
           ],
           "activityIds": [
             "consolidation-xdr-incident-alert-distinction-1",
             "consolidation-xdr-evidence-scope-1",
             "consolidation-xdr-cross-domain-correlation-1",
-            "consolidation-xdr-alert-incident-boundary-1"
+            "consolidation-xdr-alert-incident-boundary-1",
+            "procedure-consolidation-xdr-incident-scope-entities-0"
           ],
           "assessmentTargetIds": [
             "consolidation-xdr-incident-alert-distinction-1",
             "consolidation-xdr-evidence-scope-1",
             "consolidation-xdr-cross-domain-correlation-1",
-            "consolidation-xdr-alert-incident-boundary-1"
+            "consolidation-xdr-alert-incident-boundary-1",
+            "procedure-consolidation-xdr-incident-scope-entities-0"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "IR-XDR-09"
+            },
+            {
+              "sourceId": "B-PROC-XDR-INCIDENTS",
+              "locator": "m365d-incidents-overview#investigate-an-incident"
             }
           ],
-          "gap": "Adds incident/device evidence, authority, and closure decision boundaries with architecture-specific checks. Product-specific permissions, all response variants, and authorized hands-on validation remain."
+          "gap": "Adds incident/device evidence, authority, and closure decision boundaries with architecture-specific checks. Product-specific permissions, all response variants, and authorized hands-on validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "application",
@@ -4659,27 +5050,34 @@
             "xdr-incident-alert-distinction",
             "xdr-evidence-scope",
             "xdr-cross-domain-correlation",
-            "xdr-alert-incident-boundary"
+            "xdr-alert-incident-boundary",
+            "xdr-incident-scope-entities"
           ],
           "activityIds": [
             "application-xdr-incident-alert-distinction-1",
             "application-xdr-evidence-scope-1",
             "application-xdr-cross-domain-correlation-1",
-            "application-xdr-alert-incident-boundary-1"
+            "application-xdr-alert-incident-boundary-1",
+            "procedure-application-xdr-incident-scope-entities-0"
           ],
           "assessmentTargetIds": [
             "application-xdr-incident-alert-distinction-1",
             "application-xdr-evidence-scope-1",
             "application-xdr-cross-domain-correlation-1",
-            "application-xdr-alert-incident-boundary-1"
+            "application-xdr-alert-incident-boundary-1",
+            "procedure-application-xdr-incident-scope-entities-0"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "IR-XDR-09"
+            },
+            {
+              "sourceId": "B-PROC-XDR-INCIDENTS",
+              "locator": "m365d-incidents-overview#investigate-an-incident"
             }
           ],
-          "gap": "Adds incident/device evidence, authority, and closure decision boundaries with architecture-specific checks. Product-specific permissions, all response variants, and authorized hands-on validation remain."
+          "gap": "Adds incident/device evidence, authority, and closure decision boundaries with architecture-specific checks. Product-specific permissions, all response variants, and authorized hands-on validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "creation",
@@ -4688,27 +5086,34 @@
             "xdr-incident-alert-distinction",
             "xdr-evidence-scope",
             "xdr-cross-domain-correlation",
-            "xdr-alert-incident-boundary"
+            "xdr-alert-incident-boundary",
+            "xdr-incident-scope-entities"
           ],
           "activityIds": [
             "creation-xdr-incident-alert-distinction-1",
             "creation-xdr-evidence-scope-1",
             "creation-xdr-cross-domain-correlation-1",
-            "creation-xdr-alert-incident-boundary-1"
+            "creation-xdr-alert-incident-boundary-1",
+            "procedure-creation-xdr-incident-scope-entities-0"
           ],
           "assessmentTargetIds": [
             "creation-xdr-incident-alert-distinction-1",
             "creation-xdr-evidence-scope-1",
             "creation-xdr-cross-domain-correlation-1",
-            "creation-xdr-alert-incident-boundary-1"
+            "creation-xdr-alert-incident-boundary-1",
+            "procedure-creation-xdr-incident-scope-entities-0"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "IR-XDR-09"
+            },
+            {
+              "sourceId": "B-PROC-XDR-INCIDENTS",
+              "locator": "m365d-incidents-overview#investigate-an-incident"
             }
           ],
-          "gap": "Adds incident/device evidence, authority, and closure decision boundaries with architecture-specific checks. Product-specific permissions, all response variants, and authorized hands-on validation remain."
+          "gap": "Adds incident/device evidence, authority, and closure decision boundaries with architecture-specific checks. Product-specific permissions, all response variants, and authorized hands-on validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         }
       ]
     },
@@ -5029,7 +5434,8 @@
             "endpoint-authorized-response",
             "endpoint-isolation-boundary",
             "endpoint-investigation-package",
-            "endpoint-action-authority"
+            "endpoint-action-authority",
+            "mde-live-response-boundary"
           ],
           "activityIds": [
             "acquisition-endpoint-authorized-response-1",
@@ -5039,19 +5445,29 @@
             "acquisition-endpoint-investigation-package-1",
             "acquisition-endpoint-investigation-package-2",
             "acquisition-endpoint-action-authority-1",
-            "acquisition-endpoint-action-authority-2"
+            "acquisition-endpoint-action-authority-2",
+            "procedure-acquisition-mde-live-response-boundary-0",
+            "procedure-acquisition-mde-live-response-boundary-1",
+            "procedure-acquisition-mde-live-response-boundary-2"
           ],
           "assessmentTargetIds": [
             "acquisition-endpoint-action-authority-1",
-            "acquisition-endpoint-action-authority-2"
+            "acquisition-endpoint-action-authority-2",
+            "procedure-acquisition-mde-live-response-boundary-0",
+            "procedure-acquisition-mde-live-response-boundary-1",
+            "procedure-acquisition-mde-live-response-boundary-2"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "IR-ENDPOINT-02"
+            },
+            {
+              "sourceId": "B-OPS-ENDPOINT",
+              "locator": "live-response"
             }
           ],
-          "gap": "Adds incident/device evidence, authority, and closure decision boundaries with architecture-specific checks. Product-specific permissions, all response variants, and authorized hands-on validation remain."
+          "gap": "Adds incident/device evidence, authority, and closure decision boundaries with architecture-specific checks. Product-specific permissions, all response variants, and authorized hands-on validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "comprehension",
@@ -5060,24 +5476,31 @@
             "endpoint-authorized-response",
             "endpoint-isolation-boundary",
             "endpoint-investigation-package",
-            "endpoint-action-authority"
+            "endpoint-action-authority",
+            "mde-live-response-boundary"
           ],
           "activityIds": [
             "comprehension-endpoint-authorized-response-1",
             "comprehension-endpoint-isolation-boundary-1",
             "comprehension-endpoint-investigation-package-1",
-            "comprehension-endpoint-action-authority-1"
+            "comprehension-endpoint-action-authority-1",
+            "procedure-comprehension-mde-live-response-boundary-0"
           ],
           "assessmentTargetIds": [
-            "comprehension-endpoint-action-authority-1"
+            "comprehension-endpoint-action-authority-1",
+            "procedure-comprehension-mde-live-response-boundary-0"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "IR-ENDPOINT-02"
+            },
+            {
+              "sourceId": "B-OPS-ENDPOINT",
+              "locator": "live-response"
             }
           ],
-          "gap": "Adds incident/device evidence, authority, and closure decision boundaries with architecture-specific checks. Product-specific permissions, all response variants, and authorized hands-on validation remain."
+          "gap": "Adds incident/device evidence, authority, and closure decision boundaries with architecture-specific checks. Product-specific permissions, all response variants, and authorized hands-on validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "consolidation",
@@ -5086,27 +5509,34 @@
             "endpoint-authorized-response",
             "endpoint-isolation-boundary",
             "endpoint-investigation-package",
-            "endpoint-action-authority"
+            "endpoint-action-authority",
+            "mde-live-response-boundary"
           ],
           "activityIds": [
             "consolidation-endpoint-authorized-response-1",
             "consolidation-endpoint-isolation-boundary-1",
             "consolidation-endpoint-investigation-package-1",
-            "consolidation-endpoint-action-authority-1"
+            "consolidation-endpoint-action-authority-1",
+            "procedure-consolidation-mde-live-response-boundary-0"
           ],
           "assessmentTargetIds": [
             "consolidation-endpoint-authorized-response-1",
             "consolidation-endpoint-isolation-boundary-1",
             "consolidation-endpoint-investigation-package-1",
-            "consolidation-endpoint-action-authority-1"
+            "consolidation-endpoint-action-authority-1",
+            "procedure-consolidation-mde-live-response-boundary-0"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "IR-ENDPOINT-02"
+            },
+            {
+              "sourceId": "B-OPS-ENDPOINT",
+              "locator": "live-response"
             }
           ],
-          "gap": "Adds incident/device evidence, authority, and closure decision boundaries with architecture-specific checks. Product-specific permissions, all response variants, and authorized hands-on validation remain."
+          "gap": "Adds incident/device evidence, authority, and closure decision boundaries with architecture-specific checks. Product-specific permissions, all response variants, and authorized hands-on validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "application",
@@ -5115,27 +5545,34 @@
             "endpoint-authorized-response",
             "endpoint-isolation-boundary",
             "endpoint-investigation-package",
-            "endpoint-action-authority"
+            "endpoint-action-authority",
+            "mde-live-response-boundary"
           ],
           "activityIds": [
             "application-endpoint-authorized-response-1",
             "application-endpoint-isolation-boundary-1",
             "application-endpoint-investigation-package-1",
-            "application-endpoint-action-authority-1"
+            "application-endpoint-action-authority-1",
+            "procedure-application-mde-live-response-boundary-0"
           ],
           "assessmentTargetIds": [
             "application-endpoint-authorized-response-1",
             "application-endpoint-isolation-boundary-1",
             "application-endpoint-investigation-package-1",
-            "application-endpoint-action-authority-1"
+            "application-endpoint-action-authority-1",
+            "procedure-application-mde-live-response-boundary-0"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "IR-ENDPOINT-02"
+            },
+            {
+              "sourceId": "B-OPS-ENDPOINT",
+              "locator": "live-response"
             }
           ],
-          "gap": "Adds incident/device evidence, authority, and closure decision boundaries with architecture-specific checks. Product-specific permissions, all response variants, and authorized hands-on validation remain."
+          "gap": "Adds incident/device evidence, authority, and closure decision boundaries with architecture-specific checks. Product-specific permissions, all response variants, and authorized hands-on validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "creation",
@@ -5144,27 +5581,34 @@
             "endpoint-authorized-response",
             "endpoint-isolation-boundary",
             "endpoint-investigation-package",
-            "endpoint-action-authority"
+            "endpoint-action-authority",
+            "mde-live-response-boundary"
           ],
           "activityIds": [
             "creation-endpoint-authorized-response-1",
             "creation-endpoint-isolation-boundary-1",
             "creation-endpoint-investigation-package-1",
-            "creation-endpoint-action-authority-1"
+            "creation-endpoint-action-authority-1",
+            "procedure-creation-mde-live-response-boundary-0"
           ],
           "assessmentTargetIds": [
             "creation-endpoint-authorized-response-1",
             "creation-endpoint-isolation-boundary-1",
             "creation-endpoint-investigation-package-1",
-            "creation-endpoint-action-authority-1"
+            "creation-endpoint-action-authority-1",
+            "procedure-creation-mde-live-response-boundary-0"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "IR-ENDPOINT-02"
+            },
+            {
+              "sourceId": "B-OPS-ENDPOINT",
+              "locator": "live-response"
             }
           ],
-          "gap": "Adds incident/device evidence, authority, and closure decision boundaries with architecture-specific checks. Product-specific permissions, all response variants, and authorized hands-on validation remain."
+          "gap": "Adds incident/device evidence, authority, and closure decision boundaries with architecture-specific checks. Product-specific permissions, all response variants, and authorized hands-on validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         }
       ]
     },
@@ -5441,119 +5885,158 @@
           "state": "partial_source_grounded_batch",
           "conceptIds": [
             "purview-audit-search-contract",
-            "purview-audit-scope"
+            "purview-audit-scope",
+            "purview-audit-search-scope"
           ],
           "activityIds": [
             "acquisition-purview-audit-search-contract-1",
             "acquisition-purview-audit-search-contract-2",
             "acquisition-purview-audit-scope-1",
-            "acquisition-purview-audit-scope-2"
+            "acquisition-purview-audit-scope-2",
+            "procedure-acquisition-purview-audit-search-scope-0",
+            "procedure-acquisition-purview-audit-search-scope-1",
+            "procedure-acquisition-purview-audit-search-scope-2"
           ],
           "assessmentTargetIds": [
             "acquisition-purview-audit-search-contract-1",
             "acquisition-purview-audit-search-contract-2",
             "acquisition-purview-audit-scope-1",
-            "acquisition-purview-audit-scope-2"
+            "acquisition-purview-audit-scope-2",
+            "procedure-acquisition-purview-audit-search-scope-0",
+            "procedure-acquisition-purview-audit-search-scope-1",
+            "procedure-acquisition-purview-audit-search-scope-2"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "IR-M365-01"
+            },
+            {
+              "sourceId": "B-OPS-PURVIEW",
+              "locator": "audit-search"
             }
           ],
-          "gap": "Covers auditable search-scope and limitation foundations. Product-specific query practice and authorized validation remain."
+          "gap": "Covers auditable search-scope and limitation foundations. Product-specific query practice and authorized validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "comprehension",
           "state": "partial_source_grounded_batch",
           "conceptIds": [
             "purview-audit-search-contract",
-            "purview-audit-scope"
+            "purview-audit-scope",
+            "purview-audit-search-scope"
           ],
           "activityIds": [
             "comprehension-purview-audit-search-contract-1",
-            "comprehension-purview-audit-scope-1"
+            "comprehension-purview-audit-scope-1",
+            "procedure-comprehension-purview-audit-search-scope-0"
           ],
           "assessmentTargetIds": [
             "comprehension-purview-audit-search-contract-1",
-            "comprehension-purview-audit-scope-1"
+            "comprehension-purview-audit-scope-1",
+            "procedure-comprehension-purview-audit-search-scope-0"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "IR-M365-01"
+            },
+            {
+              "sourceId": "B-OPS-PURVIEW",
+              "locator": "audit-search"
             }
           ],
-          "gap": "Covers auditable search-scope and limitation foundations. Product-specific query practice and authorized validation remain."
+          "gap": "Covers auditable search-scope and limitation foundations. Product-specific query practice and authorized validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "consolidation",
           "state": "partial_source_grounded_batch",
           "conceptIds": [
             "purview-audit-search-contract",
-            "purview-audit-scope"
+            "purview-audit-scope",
+            "purview-audit-search-scope"
           ],
           "activityIds": [
             "consolidation-purview-audit-search-contract-1",
-            "consolidation-purview-audit-scope-1"
+            "consolidation-purview-audit-scope-1",
+            "procedure-consolidation-purview-audit-search-scope-0"
           ],
           "assessmentTargetIds": [
             "consolidation-purview-audit-search-contract-1",
-            "consolidation-purview-audit-scope-1"
+            "consolidation-purview-audit-scope-1",
+            "procedure-consolidation-purview-audit-search-scope-0"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "IR-M365-01"
+            },
+            {
+              "sourceId": "B-OPS-PURVIEW",
+              "locator": "audit-search"
             }
           ],
-          "gap": "Covers auditable search-scope and limitation foundations. Product-specific query practice and authorized validation remain."
+          "gap": "Covers auditable search-scope and limitation foundations. Product-specific query practice and authorized validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "application",
           "state": "partial_source_grounded_batch",
           "conceptIds": [
             "purview-audit-search-contract",
-            "purview-audit-scope"
+            "purview-audit-scope",
+            "purview-audit-search-scope"
           ],
           "activityIds": [
             "application-purview-audit-search-contract-1",
-            "application-purview-audit-scope-1"
+            "application-purview-audit-scope-1",
+            "procedure-application-purview-audit-search-scope-0"
           ],
           "assessmentTargetIds": [
             "application-purview-audit-search-contract-1",
-            "application-purview-audit-scope-1"
+            "application-purview-audit-scope-1",
+            "procedure-application-purview-audit-search-scope-0"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "IR-M365-01"
+            },
+            {
+              "sourceId": "B-OPS-PURVIEW",
+              "locator": "audit-search"
             }
           ],
-          "gap": "Covers auditable search-scope and limitation foundations. Product-specific query practice and authorized validation remain."
+          "gap": "Covers auditable search-scope and limitation foundations. Product-specific query practice and authorized validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "creation",
           "state": "partial_source_grounded_batch",
           "conceptIds": [
             "purview-audit-search-contract",
-            "purview-audit-scope"
+            "purview-audit-scope",
+            "purview-audit-search-scope"
           ],
           "activityIds": [
             "creation-purview-audit-search-contract-1",
-            "creation-purview-audit-scope-1"
+            "creation-purview-audit-scope-1",
+            "procedure-creation-purview-audit-search-scope-0"
           ],
           "assessmentTargetIds": [
             "creation-purview-audit-search-contract-1",
-            "creation-purview-audit-scope-1"
+            "creation-purview-audit-scope-1",
+            "procedure-creation-purview-audit-search-scope-0"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "IR-M365-01"
+            },
+            {
+              "sourceId": "B-OPS-PURVIEW",
+              "locator": "audit-search"
             }
           ],
-          "gap": "Covers auditable search-scope and limitation foundations. Product-specific query practice and authorized validation remain."
+          "gap": "Covers auditable search-scope and limitation foundations. Product-specific query practice and authorized validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         }
       ]
     },
@@ -6904,103 +7387,181 @@
           "architecture": "acquisition",
           "state": "partial_source_grounded_batch",
           "conceptIds": [
-            "sentinel-kql-job-purpose"
+            "sentinel-kql-job-purpose",
+            "kql-filter-project-summarize",
+            "sentinel-data-lake-job-boundary"
           ],
           "activityIds": [
             "acquisition-sentinel-kql-job-purpose-1",
-            "acquisition-sentinel-kql-job-purpose-2"
+            "acquisition-sentinel-kql-job-purpose-2",
+            "procedure-acquisition-kql-filter-project-summarize-0",
+            "procedure-acquisition-kql-filter-project-summarize-1",
+            "procedure-acquisition-kql-filter-project-summarize-2",
+            "procedure-acquisition-sentinel-data-lake-job-boundary-0",
+            "procedure-acquisition-sentinel-data-lake-job-boundary-1",
+            "procedure-acquisition-sentinel-data-lake-job-boundary-2"
           ],
           "assessmentTargetIds": [
             "acquisition-sentinel-kql-job-purpose-1",
-            "acquisition-sentinel-kql-job-purpose-2"
+            "acquisition-sentinel-kql-job-purpose-2",
+            "procedure-acquisition-kql-filter-project-summarize-0",
+            "procedure-acquisition-kql-filter-project-summarize-1",
+            "procedure-acquisition-kql-filter-project-summarize-2",
+            "procedure-acquisition-sentinel-data-lake-job-boundary-0",
+            "procedure-acquisition-sentinel-data-lake-job-boundary-1",
+            "procedure-acquisition-sentinel-data-lake-job-boundary-2"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "HUNT-SENTINEL-02"
+            },
+            {
+              "sourceId": "B-PROC-KQL",
+              "locator": "write-queries#where-project-and-summarize"
+            },
+            {
+              "sourceId": "B-OPS-DATALAKE",
+              "locator": "data-lake-kql-jobs"
             }
           ],
-          "gap": "Source-grounded foundations only. Product-specific procedure, complete semantic scope, and authorized hands-on validation remain."
+          "gap": "Source-grounded foundations only. Product-specific procedure, complete semantic scope, and authorized hands-on validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "comprehension",
           "state": "partial_source_grounded_batch",
           "conceptIds": [
-            "sentinel-kql-job-purpose"
+            "sentinel-kql-job-purpose",
+            "kql-filter-project-summarize",
+            "sentinel-data-lake-job-boundary"
           ],
           "activityIds": [
-            "comprehension-sentinel-kql-job-purpose-1"
+            "comprehension-sentinel-kql-job-purpose-1",
+            "procedure-comprehension-kql-filter-project-summarize-0",
+            "procedure-comprehension-sentinel-data-lake-job-boundary-0"
           ],
           "assessmentTargetIds": [
-            "comprehension-sentinel-kql-job-purpose-1"
+            "comprehension-sentinel-kql-job-purpose-1",
+            "procedure-comprehension-kql-filter-project-summarize-0",
+            "procedure-comprehension-sentinel-data-lake-job-boundary-0"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "HUNT-SENTINEL-02"
+            },
+            {
+              "sourceId": "B-PROC-KQL",
+              "locator": "write-queries#where-project-and-summarize"
+            },
+            {
+              "sourceId": "B-OPS-DATALAKE",
+              "locator": "data-lake-kql-jobs"
             }
           ],
-          "gap": "Source-grounded foundations only. Product-specific procedure, complete semantic scope, and authorized hands-on validation remain."
+          "gap": "Source-grounded foundations only. Product-specific procedure, complete semantic scope, and authorized hands-on validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "consolidation",
           "state": "partial_source_grounded_batch",
           "conceptIds": [
-            "sentinel-kql-job-purpose"
+            "sentinel-kql-job-purpose",
+            "kql-filter-project-summarize",
+            "sentinel-data-lake-job-boundary"
           ],
           "activityIds": [
-            "consolidation-sentinel-kql-job-purpose-1"
+            "consolidation-sentinel-kql-job-purpose-1",
+            "procedure-consolidation-kql-filter-project-summarize-0",
+            "procedure-consolidation-sentinel-data-lake-job-boundary-0"
           ],
           "assessmentTargetIds": [
-            "consolidation-sentinel-kql-job-purpose-1"
+            "consolidation-sentinel-kql-job-purpose-1",
+            "procedure-consolidation-kql-filter-project-summarize-0",
+            "procedure-consolidation-sentinel-data-lake-job-boundary-0"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "HUNT-SENTINEL-02"
+            },
+            {
+              "sourceId": "B-PROC-KQL",
+              "locator": "write-queries#where-project-and-summarize"
+            },
+            {
+              "sourceId": "B-OPS-DATALAKE",
+              "locator": "data-lake-kql-jobs"
             }
           ],
-          "gap": "Source-grounded foundations only. Product-specific procedure, complete semantic scope, and authorized hands-on validation remain."
+          "gap": "Source-grounded foundations only. Product-specific procedure, complete semantic scope, and authorized hands-on validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "application",
           "state": "partial_source_grounded_batch",
           "conceptIds": [
-            "sentinel-kql-job-purpose"
+            "sentinel-kql-job-purpose",
+            "kql-filter-project-summarize",
+            "sentinel-data-lake-job-boundary"
           ],
           "activityIds": [
-            "application-sentinel-kql-job-purpose-1"
+            "application-sentinel-kql-job-purpose-1",
+            "procedure-application-kql-filter-project-summarize-0",
+            "procedure-application-sentinel-data-lake-job-boundary-0"
           ],
           "assessmentTargetIds": [
-            "application-sentinel-kql-job-purpose-1"
+            "application-sentinel-kql-job-purpose-1",
+            "procedure-application-kql-filter-project-summarize-0",
+            "procedure-application-sentinel-data-lake-job-boundary-0"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "HUNT-SENTINEL-02"
+            },
+            {
+              "sourceId": "B-PROC-KQL",
+              "locator": "write-queries#where-project-and-summarize"
+            },
+            {
+              "sourceId": "B-OPS-DATALAKE",
+              "locator": "data-lake-kql-jobs"
             }
           ],
-          "gap": "Source-grounded foundations only. Product-specific procedure, complete semantic scope, and authorized hands-on validation remain."
+          "gap": "Source-grounded foundations only. Product-specific procedure, complete semantic scope, and authorized hands-on validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "creation",
           "state": "partial_source_grounded_batch",
           "conceptIds": [
-            "sentinel-kql-job-purpose"
+            "sentinel-kql-job-purpose",
+            "kql-filter-project-summarize",
+            "sentinel-data-lake-job-boundary"
           ],
           "activityIds": [
-            "creation-sentinel-kql-job-purpose-1"
+            "creation-sentinel-kql-job-purpose-1",
+            "procedure-creation-kql-filter-project-summarize-0",
+            "procedure-creation-sentinel-data-lake-job-boundary-0"
           ],
           "assessmentTargetIds": [
-            "creation-sentinel-kql-job-purpose-1"
+            "creation-sentinel-kql-job-purpose-1",
+            "procedure-creation-kql-filter-project-summarize-0",
+            "procedure-creation-sentinel-data-lake-job-boundary-0"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "HUNT-SENTINEL-02"
+            },
+            {
+              "sourceId": "B-PROC-KQL",
+              "locator": "write-queries#where-project-and-summarize"
+            },
+            {
+              "sourceId": "B-OPS-DATALAKE",
+              "locator": "data-lake-kql-jobs"
             }
           ],
-          "gap": "Source-grounded foundations only. Product-specific procedure, complete semantic scope, and authorized hands-on validation remain."
+          "gap": "Source-grounded foundations only. Product-specific procedure, complete semantic scope, and authorized hands-on validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         }
       ]
     },
@@ -7125,119 +7686,158 @@
           "state": "partial_source_grounded_batch",
           "conceptIds": [
             "sentinel-notebook-scope",
-            "sentinel-mcp-tool-boundary"
+            "sentinel-mcp-tool-boundary",
+            "sentinel-notebook-mcp-boundary"
           ],
           "activityIds": [
             "acquisition-sentinel-notebook-scope-1",
             "acquisition-sentinel-notebook-scope-2",
             "acquisition-sentinel-mcp-tool-boundary-1",
-            "acquisition-sentinel-mcp-tool-boundary-2"
+            "acquisition-sentinel-mcp-tool-boundary-2",
+            "procedure-acquisition-sentinel-notebook-mcp-boundary-0",
+            "procedure-acquisition-sentinel-notebook-mcp-boundary-1",
+            "procedure-acquisition-sentinel-notebook-mcp-boundary-2"
           ],
           "assessmentTargetIds": [
             "acquisition-sentinel-notebook-scope-1",
             "acquisition-sentinel-notebook-scope-2",
             "acquisition-sentinel-mcp-tool-boundary-1",
-            "acquisition-sentinel-mcp-tool-boundary-2"
+            "acquisition-sentinel-mcp-tool-boundary-2",
+            "procedure-acquisition-sentinel-notebook-mcp-boundary-0",
+            "procedure-acquisition-sentinel-notebook-mcp-boundary-1",
+            "procedure-acquisition-sentinel-notebook-mcp-boundary-2"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "HUNT-SENTINEL-04"
+            },
+            {
+              "sourceId": "B-OPS-NOTEBOOK",
+              "locator": "notebooks-mcp-server"
             }
           ],
-          "gap": "Partial source-grounded foundations only; notebook setup, MCP tool configuration, pricing/availability, and authorized hands-on validation remain."
+          "gap": "Partial source-grounded foundations only; notebook setup, MCP tool configuration, pricing/availability, and authorized hands-on validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "comprehension",
           "state": "partial_source_grounded_batch",
           "conceptIds": [
             "sentinel-notebook-scope",
-            "sentinel-mcp-tool-boundary"
+            "sentinel-mcp-tool-boundary",
+            "sentinel-notebook-mcp-boundary"
           ],
           "activityIds": [
             "comprehension-sentinel-notebook-scope-1",
-            "comprehension-sentinel-mcp-tool-boundary-1"
+            "comprehension-sentinel-mcp-tool-boundary-1",
+            "procedure-comprehension-sentinel-notebook-mcp-boundary-0"
           ],
           "assessmentTargetIds": [
             "comprehension-sentinel-notebook-scope-1",
-            "comprehension-sentinel-mcp-tool-boundary-1"
+            "comprehension-sentinel-mcp-tool-boundary-1",
+            "procedure-comprehension-sentinel-notebook-mcp-boundary-0"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "HUNT-SENTINEL-04"
+            },
+            {
+              "sourceId": "B-OPS-NOTEBOOK",
+              "locator": "notebooks-mcp-server"
             }
           ],
-          "gap": "Partial source-grounded foundations only; notebook setup, MCP tool configuration, pricing/availability, and authorized hands-on validation remain."
+          "gap": "Partial source-grounded foundations only; notebook setup, MCP tool configuration, pricing/availability, and authorized hands-on validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "consolidation",
           "state": "partial_source_grounded_batch",
           "conceptIds": [
             "sentinel-notebook-scope",
-            "sentinel-mcp-tool-boundary"
+            "sentinel-mcp-tool-boundary",
+            "sentinel-notebook-mcp-boundary"
           ],
           "activityIds": [
             "consolidation-sentinel-notebook-scope-1",
-            "consolidation-sentinel-mcp-tool-boundary-1"
+            "consolidation-sentinel-mcp-tool-boundary-1",
+            "procedure-consolidation-sentinel-notebook-mcp-boundary-0"
           ],
           "assessmentTargetIds": [
             "consolidation-sentinel-notebook-scope-1",
-            "consolidation-sentinel-mcp-tool-boundary-1"
+            "consolidation-sentinel-mcp-tool-boundary-1",
+            "procedure-consolidation-sentinel-notebook-mcp-boundary-0"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "HUNT-SENTINEL-04"
+            },
+            {
+              "sourceId": "B-OPS-NOTEBOOK",
+              "locator": "notebooks-mcp-server"
             }
           ],
-          "gap": "Partial source-grounded foundations only; notebook setup, MCP tool configuration, pricing/availability, and authorized hands-on validation remain."
+          "gap": "Partial source-grounded foundations only; notebook setup, MCP tool configuration, pricing/availability, and authorized hands-on validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "application",
           "state": "partial_source_grounded_batch",
           "conceptIds": [
             "sentinel-notebook-scope",
-            "sentinel-mcp-tool-boundary"
+            "sentinel-mcp-tool-boundary",
+            "sentinel-notebook-mcp-boundary"
           ],
           "activityIds": [
             "application-sentinel-notebook-scope-1",
-            "application-sentinel-mcp-tool-boundary-1"
+            "application-sentinel-mcp-tool-boundary-1",
+            "procedure-application-sentinel-notebook-mcp-boundary-0"
           ],
           "assessmentTargetIds": [
             "application-sentinel-notebook-scope-1",
-            "application-sentinel-mcp-tool-boundary-1"
+            "application-sentinel-mcp-tool-boundary-1",
+            "procedure-application-sentinel-notebook-mcp-boundary-0"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "HUNT-SENTINEL-04"
+            },
+            {
+              "sourceId": "B-OPS-NOTEBOOK",
+              "locator": "notebooks-mcp-server"
             }
           ],
-          "gap": "Partial source-grounded foundations only; notebook setup, MCP tool configuration, pricing/availability, and authorized hands-on validation remain."
+          "gap": "Partial source-grounded foundations only; notebook setup, MCP tool configuration, pricing/availability, and authorized hands-on validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         },
         {
           "architecture": "creation",
           "state": "partial_source_grounded_batch",
           "conceptIds": [
             "sentinel-notebook-scope",
-            "sentinel-mcp-tool-boundary"
+            "sentinel-mcp-tool-boundary",
+            "sentinel-notebook-mcp-boundary"
           ],
           "activityIds": [
             "creation-sentinel-notebook-scope-1",
-            "creation-sentinel-mcp-tool-boundary-1"
+            "creation-sentinel-mcp-tool-boundary-1",
+            "procedure-creation-sentinel-notebook-mcp-boundary-0"
           ],
           "assessmentTargetIds": [
             "creation-sentinel-notebook-scope-1",
-            "creation-sentinel-mcp-tool-boundary-1"
+            "creation-sentinel-mcp-tool-boundary-1",
+            "procedure-creation-sentinel-notebook-mcp-boundary-0"
           ],
           "sourceRefs": [
             {
               "sourceId": "A01",
               "locator": "HUNT-SENTINEL-04"
+            },
+            {
+              "sourceId": "B-OPS-NOTEBOOK",
+              "locator": "notebooks-mcp-server"
             }
           ],
-          "gap": "Partial source-grounded foundations only; notebook setup, MCP tool configuration, pricing/availability, and authorized hands-on validation remain."
+          "gap": "Partial source-grounded foundations only; notebook setup, MCP tool configuration, pricing/availability, and authorized hands-on validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review."
         }
       ]
     }

@@ -44,7 +44,7 @@ const rows = [
     create: 'Draft a KQL hunt skeleton with an explicit time filter, relevant status filter, summarize grouping keys, projected pivot fields, and one stated limitation.'
   },
   {
-    id: 'xdr-incident-scope-entities', objective: 'IR-XDR-01', sourceId: 'B-PROC-XDR-INCIDENTS', locator: 'm365d-incidents-overview#investigate-an-incident',
+    id: 'xdr-incident-scope-entities', objective: 'IR-XDR-09', sourceId: 'B-PROC-XDR-INCIDENTS', locator: 'm365d-incidents-overview#investigate-an-incident',
     statement: 'A Defender XDR incident can group related alerts and entities across products, but grouping is an investigation starting point: analysts must inspect alert evidence, affected identities/devices/mailboxes, timeline, and scope before concluding one causal story or taking response action.',
     glances: ['A Defender XDR incident groups related alerts and entities for investigation.', 'Grouped alerts are leads, not automatic proof of one causal chain.', 'Scope the affected identities, devices, mailboxes, and timeline before response.'],
     understand: 'Cross-product grouping accelerates pivots, but different alerts can reflect separate activity; entity and timeline review tests whether the proposed story fits the evidence.',
