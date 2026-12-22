@@ -1,0 +1,81 @@
+{
+  "manifestVersion": "1.0",
+  "curriculumRevision": "SC200-2027-01",
+  "sourceId": "A03",
+  "retrievedAt": "2026-12-22",
+  "purpose": "Exact Microsoft Learn unit locators retrieved for the KQL course slice. This is a source inventory and semantic-review input, not a mirror of course content or an objective-completion claim.",
+  "modules": [
+    {
+      "slug": "construct-kusto-query-language-statements",
+      "title": "Construct KQL statements for Microsoft Sentinel",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/construct-kusto-query-language-statements/",
+      "updatedAt": "2026-10-28",
+      "objectivesSupported": ["HUNT-XDR-01", "HUNT-XDR-02", "HUNT-XDR-03"],
+      "units": [
+        ["1-introduction", "Introduction"],
+        ["2-understand-kusto-query-language-statement-structure", "Understand the Kusto Query Language statement structure"],
+        ["3-use-search-operator", "Use the search operator"],
+        ["4-use-where-operator", "Use the where operator"],
+        ["5-use-let-statement", "Use the let statement"],
+        ["6-use-extend-operator", "Use the extend operator"],
+        ["7-use-order-by-operator", "Use the order by operator"],
+        ["8-use-project-operators", "Use the project operators"],
+        ["9-knowledge-check", "Module assessment"],
+        ["10-summary-resources", "Summary and resources"]
+      ]
+    },
+    {
+      "slug": "analyze-results-kusto-query-language",
+      "title": "Analyze query results using KQL",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/analyze-results-kusto-query-language/",
+      "updatedAt": "2026-10-28",
+      "objectivesSupported": ["HUNT-XDR-02", "HUNT-XDR-03"],
+      "units": [
+        ["1-introduction", "Introduction"],
+        ["2-use-summarize-operator", "Use the summarize operator"],
+        ["3-use-summarize-operator-to-filter-results", "Use the summarize operator to filter results"],
+        ["4-use-summarize-operator-to-prepare-data", "Use the summarize operator to prepare data"],
+        ["5-use-render-operator-to-create-visualizations", "Use the render operator to create visualizations"],
+        ["6-knowledge-check", "Module assessment"],
+        ["7-summary-resources", "Summary and resources"]
+      ]
+    },
+    {
+      "slug": "build-multi-table-statements-kusto-query-language",
+      "title": "Build multi-table statements using KQL",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/build-multi-table-statements-kusto-query-language/",
+      "updatedAt": "2026-10-28",
+      "objectivesSupported": ["HUNT-XDR-01", "HUNT-XDR-02", "HUNT-XDR-03"],
+      "units": [
+        ["1-introduction", "Introduction"],
+        ["2-use-union-operator", "Use the union operator"],
+        ["3-use-join-operator", "Use the join operator"],
+        ["4-knowledge-check", "Module assessment"],
+        ["5-summary-resources", "Summary and resources"]
+      ]
+    },
+    {
+      "slug": "work-with-data-kusto-query-language",
+      "title": "Work with data in Microsoft Sentinel using Kusto Query Language",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/work-with-data-kusto-query-language/",
+      "updatedAt": "2026-10-28",
+      "objectivesSupported": ["HUNT-XDR-01", "HUNT-XDR-02", "HUNT-XDR-03"],
+      "units": [
+        ["1-introduction", "Introduction"],
+        ["2-extract-data-from-unstructured-string-fields", "Extract data from unstructured string fields"],
+        ["3-extract-data-from-structured-string-data", "Extract data from structured string data"],
+        ["4-integrate-external-data", "Integrate external data"],
+        ["5-create-parsers-functions", "Create parsers with functions"],
+        ["6-knowledge-check", "Module assessment"],
+        ["7-summary-resources", "Summary and resources"]
+      ]
+    }
+  ],
+  "unitUrlRule": "Append each unit slug to the module reference, followed by a trailing slash.",
+  "semanticReviewStatus": "partial_source_inventory_only",
+  "remainingGaps": [
+    "Review the substance of each relevant unit against the associated objective before asserting semantic coverage.",
+    "Validate product-specific table/schema and portal constraints against current Defender and Sentinel documentation.",
+    "Perform only authorized synthetic or lab-based query validation."
+  ]
+}

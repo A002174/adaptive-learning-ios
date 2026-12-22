@@ -1,0 +1,1572 @@
+{
+  "schemaVersion": "1.0",
+  "packageId": "sc200-2027-m365-identity-response-foundations",
+  "revision": "0.1.0",
+  "title": "SC-200 Microsoft 365 and identity response foundations — batch 8",
+  "description": "Original, source-grounded Microsoft 365 and identity incident-response foundations. It does not claim complete coverage of mapped objectives.",
+  "syntheticDemo": false,
+  "sources": [
+    {
+      "id": "A01",
+      "title": "SC-200 study guide",
+      "reference": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200",
+      "origin": "public",
+      "revision": "Skills measured as of January 19, 2027",
+      "rightsNote": "Objective locators only; this package contains original paraphrases."
+    },
+    {
+      "id": "B07-O365",
+      "title": "Automated investigation and response in Defender for Office 365",
+      "reference": "https://learn.microsoft.com/en-us/defender-office-365/air-about",
+      "origin": "public",
+      "revision": "retrieved 2026-12-22",
+      "rightsNote": "Original paraphrases with official locators; no source-text mirror."
+    },
+    {
+      "id": "B08-ENTRA",
+      "title": "Investigate risk with Microsoft Entra ID Protection",
+      "reference": "https://learn.microsoft.com/en-us/entra/id-protection/howto-identity-protection-investigate-risk",
+      "origin": "public",
+      "revision": "retrieved 2026-12-22",
+      "rightsNote": "Original paraphrases with official locators; no source-text mirror."
+    },
+    {
+      "id": "B09-AUDIT",
+      "title": "Search the audit log in Microsoft Purview",
+      "reference": "https://learn.microsoft.com/en-us/purview/audit-search",
+      "origin": "public",
+      "revision": "retrieved 2026-12-22",
+      "rightsNote": "Original paraphrases with official locators; no source-text mirror."
+    }
+  ],
+  "topics": [
+    {
+      "id": "sc200-m365-identity-response",
+      "title": "Microsoft 365 and identity response foundations",
+      "parentId": null,
+      "weight": 1
+    }
+  ],
+  "concepts": [
+    {
+      "id": "mdo-air-investigation",
+      "revision": "0.1.0",
+      "statement": "Defender for Office 365 automated investigation and response analyzes qualifying email-related evidence, produces findings and recommended actions, and requires analysts to review results and applicable actions.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-m365-identity-response"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B07-O365",
+          "locator": "air-about#the-overall-flow-of-air"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "mdo-remediation-authority",
+      "revision": "0.1.0",
+      "statement": "Office 365 automated investigation and remediation capabilities depend on plan, licensing, and role permissions; response authority must be confirmed before attempting or approving an action.",
+      "type": "conditional",
+      "topicIds": [
+        "sc200-m365-identity-response"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B07-O365",
+          "locator": "air-about#required-permissions-and-licensing-for-air"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "entra-risk-triage",
+      "revision": "0.1.0",
+      "statement": "Entra ID Protection investigation begins by reviewing risky users, sign-ins, and detections, then comparing related sign-in activity and other security evidence to determine whether risk is plausible and how broad it may be.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-m365-identity-response"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B08-ENTRA",
+          "locator": "howto-identity-protection-investigate-risk#initial-triage"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "entra-risk-remediation",
+      "revision": "0.1.0",
+      "statement": "Identity-risk remediation can include self-remediation or administrator actions such as password reset, MFA re-registration, user blocking, and session revocation; the action must follow the investigation result and be verified.",
+      "type": "conditional",
+      "topicIds": [
+        "sc200-m365-identity-response"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B08-ENTRA",
+          "locator": "howto-identity-protection-investigate-risk#investigation-and-risk-remediation-framework"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "purview-audit-scope",
+      "revision": "0.1.0",
+      "statement": "Purview Audit searches require appropriate roles and a deliberately bounded time, workload, user, operation, and record-type scope; audit-record availability and retention limits affect conclusions.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-m365-identity-response"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B09-AUDIT",
+          "locator": "audit-search#before-you-search-the-audit-log"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    }
+  ],
+  "relationships": [
+    {
+      "from": "mdo-air-investigation",
+      "to": "mdo-remediation-authority",
+      "kind": "prerequisite",
+      "strength": 0.8,
+      "explanation": "The preceding concept provides necessary investigation context."
+    },
+    {
+      "from": "mdo-remediation-authority",
+      "to": "entra-risk-triage",
+      "kind": "prerequisite",
+      "strength": 0.8,
+      "explanation": "The preceding concept provides necessary investigation context."
+    },
+    {
+      "from": "entra-risk-triage",
+      "to": "entra-risk-remediation",
+      "kind": "prerequisite",
+      "strength": 0.8,
+      "explanation": "The preceding concept provides necessary investigation context."
+    },
+    {
+      "from": "entra-risk-remediation",
+      "to": "purview-audit-scope",
+      "kind": "prerequisite",
+      "strength": 0.8,
+      "explanation": "The preceding concept provides necessary investigation context."
+    }
+  ],
+  "activities": [
+    {
+      "id": "acquisition-mdo-air-investigation-1",
+      "conceptIds": [
+        "mdo-air-investigation"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B07-O365",
+          "locator": "air-about#the-overall-flow-of-air"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "AIR expands investigation evidence around a qualifying alert.",
+      "content": [
+        "Defender for Office 365 automated investigation and response analyzes qualifying email-related evidence, produces findings and recommended actions, and requires analysts to review results and applicable actions."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mdo-air-investigation",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and limitation.",
+            "weight": 1,
+            "expected": "Defender for Office 365 automated investigation and response analyzes qualifying email-related evidence, produces findings and recommended actions, and requires analysts to review results and applicable actions."
+          }
+        ]
+      },
+      "feedback": "Defender for Office 365 automated investigation and response analyzes qualifying email-related evidence, produces findings and recommended actions, and requires analysts to review results and applicable actions."
+    },
+    {
+      "id": "acquisition-mdo-air-investigation-2",
+      "conceptIds": [
+        "mdo-air-investigation"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B07-O365",
+          "locator": "air-about#the-overall-flow-of-air"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Recommended remediation still requires analyst review where approval is required.",
+      "content": [
+        "Defender for Office 365 automated investigation and response analyzes qualifying email-related evidence, produces findings and recommended actions, and requires analysts to review results and applicable actions."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mdo-air-investigation",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and limitation.",
+            "weight": 1,
+            "expected": "Defender for Office 365 automated investigation and response analyzes qualifying email-related evidence, produces findings and recommended actions, and requires analysts to review results and applicable actions."
+          }
+        ]
+      },
+      "feedback": "Defender for Office 365 automated investigation and response analyzes qualifying email-related evidence, produces findings and recommended actions, and requires analysts to review results and applicable actions."
+    },
+    {
+      "id": "comprehension-mdo-air-investigation-1",
+      "conceptIds": [
+        "mdo-air-investigation"
+      ],
+      "architecture": "comprehension",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B07-O365",
+          "locator": "air-about#the-overall-flow-of-air"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "prompt": "Defender for Office 365 automated investigation and response analyzes qualifying email-related evidence, produces findings and recommended actions, and requires analysts to review results and applicable actions.",
+      "content": [
+        "Explain the stated investigation or response boundary in your own words."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mdo-air-investigation",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and limitation.",
+            "weight": 1,
+            "expected": "Defender for Office 365 automated investigation and response analyzes qualifying email-related evidence, produces findings and recommended actions, and requires analysts to review results and applicable actions."
+          }
+        ]
+      },
+      "feedback": "Defender for Office 365 automated investigation and response analyzes qualifying email-related evidence, produces findings and recommended actions, and requires analysts to review results and applicable actions."
+    },
+    {
+      "id": "consolidation-mdo-air-investigation-1",
+      "conceptIds": [
+        "mdo-air-investigation"
+      ],
+      "architecture": "consolidation",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B07-O365",
+          "locator": "air-about#the-overall-flow-of-air"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "Why must an analyst review AIR findings before treating an incident as resolved?",
+      "content": [
+        "Answer from memory, then compare with the cited concept."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mdo-air-investigation",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and limitation.",
+            "weight": 1,
+            "expected": "Defender for Office 365 automated investigation and response analyzes qualifying email-related evidence, produces findings and recommended actions, and requires analysts to review results and applicable actions."
+          }
+        ]
+      },
+      "feedback": "Defender for Office 365 automated investigation and response analyzes qualifying email-related evidence, produces findings and recommended actions, and requires analysts to review results and applicable actions."
+    },
+    {
+      "id": "application-mdo-air-investigation-1",
+      "conceptIds": [
+        "mdo-air-investigation"
+      ],
+      "architecture": "application",
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B07-O365",
+          "locator": "air-about#the-overall-flow-of-air"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "An AIR investigation recommends remediation after a suspicious mailbox alert. What should the analyst validate before approval?",
+      "content": [
+        "State a decision, evidence required, and one boundary or uncertainty."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mdo-air-investigation",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and limitation.",
+            "weight": 1,
+            "expected": "Defender for Office 365 automated investigation and response analyzes qualifying email-related evidence, produces findings and recommended actions, and requires analysts to review results and applicable actions."
+          }
+        ]
+      },
+      "feedback": "Keep conclusions and actions proportionate to the available evidence and authority."
+    },
+    {
+      "id": "creation-mdo-air-investigation-1",
+      "conceptIds": [
+        "mdo-air-investigation"
+      ],
+      "architecture": "creation",
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B07-O365",
+          "locator": "air-about#the-overall-flow-of-air"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "prompt": "Create a synthetic AIR review record with alert, findings, recommended action, approval state, and evidence gap.",
+      "content": [
+        "Produce a concise synthetic artifact with evidence, approval, and review boundaries."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mdo-air-investigation",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and limitation.",
+            "weight": 1,
+            "expected": "Defender for Office 365 automated investigation and response analyzes qualifying email-related evidence, produces findings and recommended actions, and requires analysts to review results and applicable actions."
+          }
+        ]
+      },
+      "feedback": "This is a synthetic exercise, not a production-response instruction."
+    },
+    {
+      "id": "acquisition-mdo-remediation-authority-1",
+      "conceptIds": [
+        "mdo-remediation-authority"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B07-O365",
+          "locator": "air-about#required-permissions-and-licensing-for-air"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Capability and permission are separate checks.",
+      "content": [
+        "Office 365 automated investigation and remediation capabilities depend on plan, licensing, and role permissions; response authority must be confirmed before attempting or approving an action."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mdo-remediation-authority",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and limitation.",
+            "weight": 1,
+            "expected": "Office 365 automated investigation and remediation capabilities depend on plan, licensing, and role permissions; response authority must be confirmed before attempting or approving an action."
+          }
+        ]
+      },
+      "feedback": "Office 365 automated investigation and remediation capabilities depend on plan, licensing, and role permissions; response authority must be confirmed before attempting or approving an action."
+    },
+    {
+      "id": "acquisition-mdo-remediation-authority-2",
+      "conceptIds": [
+        "mdo-remediation-authority"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B07-O365",
+          "locator": "air-about#required-permissions-and-licensing-for-air"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "An action is not authorized merely because a user can view the incident.",
+      "content": [
+        "Office 365 automated investigation and remediation capabilities depend on plan, licensing, and role permissions; response authority must be confirmed before attempting or approving an action."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mdo-remediation-authority",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and limitation.",
+            "weight": 1,
+            "expected": "Office 365 automated investigation and remediation capabilities depend on plan, licensing, and role permissions; response authority must be confirmed before attempting or approving an action."
+          }
+        ]
+      },
+      "feedback": "Office 365 automated investigation and remediation capabilities depend on plan, licensing, and role permissions; response authority must be confirmed before attempting or approving an action."
+    },
+    {
+      "id": "comprehension-mdo-remediation-authority-1",
+      "conceptIds": [
+        "mdo-remediation-authority"
+      ],
+      "architecture": "comprehension",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B07-O365",
+          "locator": "air-about#required-permissions-and-licensing-for-air"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "prompt": "Office 365 automated investigation and remediation capabilities depend on plan, licensing, and role permissions; response authority must be confirmed before attempting or approving an action.",
+      "content": [
+        "Explain the stated investigation or response boundary in your own words."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mdo-remediation-authority",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and limitation.",
+            "weight": 1,
+            "expected": "Office 365 automated investigation and remediation capabilities depend on plan, licensing, and role permissions; response authority must be confirmed before attempting or approving an action."
+          }
+        ]
+      },
+      "feedback": "Office 365 automated investigation and remediation capabilities depend on plan, licensing, and role permissions; response authority must be confirmed before attempting or approving an action."
+    },
+    {
+      "id": "consolidation-mdo-remediation-authority-1",
+      "conceptIds": [
+        "mdo-remediation-authority"
+      ],
+      "architecture": "consolidation",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B07-O365",
+          "locator": "air-about#required-permissions-and-licensing-for-air"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "What must be verified before approving automated email remediation?",
+      "content": [
+        "Answer from memory, then compare with the cited concept."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mdo-remediation-authority",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and limitation.",
+            "weight": 1,
+            "expected": "Office 365 automated investigation and remediation capabilities depend on plan, licensing, and role permissions; response authority must be confirmed before attempting or approving an action."
+          }
+        ]
+      },
+      "feedback": "Office 365 automated investigation and remediation capabilities depend on plan, licensing, and role permissions; response authority must be confirmed before attempting or approving an action."
+    },
+    {
+      "id": "application-mdo-remediation-authority-1",
+      "conceptIds": [
+        "mdo-remediation-authority"
+      ],
+      "architecture": "application",
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B07-O365",
+          "locator": "air-about#required-permissions-and-licensing-for-air"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "A responder can see AIR results but cannot approve an action. Which capability and authority conditions should be checked?",
+      "content": [
+        "State a decision, evidence required, and one boundary or uncertainty."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mdo-remediation-authority",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and limitation.",
+            "weight": 1,
+            "expected": "Office 365 automated investigation and remediation capabilities depend on plan, licensing, and role permissions; response authority must be confirmed before attempting or approving an action."
+          }
+        ]
+      },
+      "feedback": "Keep conclusions and actions proportionate to the available evidence and authority."
+    },
+    {
+      "id": "creation-mdo-remediation-authority-1",
+      "conceptIds": [
+        "mdo-remediation-authority"
+      ],
+      "architecture": "creation",
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B07-O365",
+          "locator": "air-about#required-permissions-and-licensing-for-air"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "prompt": "Draft a synthetic email-remediation authorization checklist with role, license, scope, and approval evidence.",
+      "content": [
+        "Produce a concise synthetic artifact with evidence, approval, and review boundaries."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mdo-remediation-authority",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and limitation.",
+            "weight": 1,
+            "expected": "Office 365 automated investigation and remediation capabilities depend on plan, licensing, and role permissions; response authority must be confirmed before attempting or approving an action."
+          }
+        ]
+      },
+      "feedback": "This is a synthetic exercise, not a production-response instruction."
+    },
+    {
+      "id": "acquisition-entra-risk-triage-1",
+      "conceptIds": [
+        "entra-risk-triage"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B08-ENTRA",
+          "locator": "howto-identity-protection-investigate-risk#initial-triage"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Investigate risky users, sign-ins, and detections together.",
+      "content": [
+        "Entra ID Protection investigation begins by reviewing risky users, sign-ins, and detections, then comparing related sign-in activity and other security evidence to determine whether risk is plausible and how broad it may be."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "entra-risk-triage",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and limitation.",
+            "weight": 1,
+            "expected": "Entra ID Protection investigation begins by reviewing risky users, sign-ins, and detections, then comparing related sign-in activity and other security evidence to determine whether risk is plausible and how broad it may be."
+          }
+        ]
+      },
+      "feedback": "Entra ID Protection investigation begins by reviewing risky users, sign-ins, and detections, then comparing related sign-in activity and other security evidence to determine whether risk is plausible and how broad it may be."
+    },
+    {
+      "id": "acquisition-entra-risk-triage-2",
+      "conceptIds": [
+        "entra-risk-triage"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B08-ENTRA",
+          "locator": "howto-identity-protection-investigate-risk#initial-triage"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Compare characteristics such as application, device, location, IP, and user agent.",
+      "content": [
+        "Entra ID Protection investigation begins by reviewing risky users, sign-ins, and detections, then comparing related sign-in activity and other security evidence to determine whether risk is plausible and how broad it may be."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "entra-risk-triage",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and limitation.",
+            "weight": 1,
+            "expected": "Entra ID Protection investigation begins by reviewing risky users, sign-ins, and detections, then comparing related sign-in activity and other security evidence to determine whether risk is plausible and how broad it may be."
+          }
+        ]
+      },
+      "feedback": "Entra ID Protection investigation begins by reviewing risky users, sign-ins, and detections, then comparing related sign-in activity and other security evidence to determine whether risk is plausible and how broad it may be."
+    },
+    {
+      "id": "comprehension-entra-risk-triage-1",
+      "conceptIds": [
+        "entra-risk-triage"
+      ],
+      "architecture": "comprehension",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B08-ENTRA",
+          "locator": "howto-identity-protection-investigate-risk#initial-triage"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "prompt": "Entra ID Protection investigation begins by reviewing risky users, sign-ins, and detections, then comparing related sign-in activity and other security evidence to determine whether risk is plausible and how broad it may be.",
+      "content": [
+        "Explain the stated investigation or response boundary in your own words."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "entra-risk-triage",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and limitation.",
+            "weight": 1,
+            "expected": "Entra ID Protection investigation begins by reviewing risky users, sign-ins, and detections, then comparing related sign-in activity and other security evidence to determine whether risk is plausible and how broad it may be."
+          }
+        ]
+      },
+      "feedback": "Entra ID Protection investigation begins by reviewing risky users, sign-ins, and detections, then comparing related sign-in activity and other security evidence to determine whether risk is plausible and how broad it may be."
+    },
+    {
+      "id": "consolidation-entra-risk-triage-1",
+      "conceptIds": [
+        "entra-risk-triage"
+      ],
+      "architecture": "consolidation",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B08-ENTRA",
+          "locator": "howto-identity-protection-investigate-risk#initial-triage"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "Which evidence characteristics make an identity-risk finding more or less credible?",
+      "content": [
+        "Answer from memory, then compare with the cited concept."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "entra-risk-triage",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and limitation.",
+            "weight": 1,
+            "expected": "Entra ID Protection investigation begins by reviewing risky users, sign-ins, and detections, then comparing related sign-in activity and other security evidence to determine whether risk is plausible and how broad it may be."
+          }
+        ]
+      },
+      "feedback": "Entra ID Protection investigation begins by reviewing risky users, sign-ins, and detections, then comparing related sign-in activity and other security evidence to determine whether risk is plausible and how broad it may be."
+    },
+    {
+      "id": "application-entra-risk-triage-1",
+      "conceptIds": [
+        "entra-risk-triage"
+      ],
+      "architecture": "application",
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B08-ENTRA",
+          "locator": "howto-identity-protection-investigate-risk#initial-triage"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "A risky sign-in occurs from a new location. What additional identity and cross-tool evidence should guide triage?",
+      "content": [
+        "State a decision, evidence required, and one boundary or uncertainty."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "entra-risk-triage",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and limitation.",
+            "weight": 1,
+            "expected": "Entra ID Protection investigation begins by reviewing risky users, sign-ins, and detections, then comparing related sign-in activity and other security evidence to determine whether risk is plausible and how broad it may be."
+          }
+        ]
+      },
+      "feedback": "Keep conclusions and actions proportionate to the available evidence and authority."
+    },
+    {
+      "id": "creation-entra-risk-triage-1",
+      "conceptIds": [
+        "entra-risk-triage"
+      ],
+      "architecture": "creation",
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B08-ENTRA",
+          "locator": "howto-identity-protection-investigate-risk#initial-triage"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "prompt": "Create a synthetic identity-risk triage sheet with user, sign-in, device, location, corroboration, and confidence.",
+      "content": [
+        "Produce a concise synthetic artifact with evidence, approval, and review boundaries."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "entra-risk-triage",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and limitation.",
+            "weight": 1,
+            "expected": "Entra ID Protection investigation begins by reviewing risky users, sign-ins, and detections, then comparing related sign-in activity and other security evidence to determine whether risk is plausible and how broad it may be."
+          }
+        ]
+      },
+      "feedback": "This is a synthetic exercise, not a production-response instruction."
+    },
+    {
+      "id": "acquisition-entra-risk-remediation-1",
+      "conceptIds": [
+        "entra-risk-remediation"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B08-ENTRA",
+          "locator": "howto-identity-protection-investigate-risk#investigation-and-risk-remediation-framework"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Containment choices depend on the investigated risk and attacker capability.",
+      "content": [
+        "Identity-risk remediation can include self-remediation or administrator actions such as password reset, MFA re-registration, user blocking, and session revocation; the action must follow the investigation result and be verified."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "entra-risk-remediation",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and limitation.",
+            "weight": 1,
+            "expected": "Identity-risk remediation can include self-remediation or administrator actions such as password reset, MFA re-registration, user blocking, and session revocation; the action must follow the investigation result and be verified."
+          }
+        ]
+      },
+      "feedback": "Identity-risk remediation can include self-remediation or administrator actions such as password reset, MFA re-registration, user blocking, and session revocation; the action must follow the investigation result and be verified."
+    },
+    {
+      "id": "acquisition-entra-risk-remediation-2",
+      "conceptIds": [
+        "entra-risk-remediation"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B08-ENTRA",
+          "locator": "howto-identity-protection-investigate-risk#investigation-and-risk-remediation-framework"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "A completed action is not proof that all related risk is resolved.",
+      "content": [
+        "Identity-risk remediation can include self-remediation or administrator actions such as password reset, MFA re-registration, user blocking, and session revocation; the action must follow the investigation result and be verified."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "entra-risk-remediation",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and limitation.",
+            "weight": 1,
+            "expected": "Identity-risk remediation can include self-remediation or administrator actions such as password reset, MFA re-registration, user blocking, and session revocation; the action must follow the investigation result and be verified."
+          }
+        ]
+      },
+      "feedback": "Identity-risk remediation can include self-remediation or administrator actions such as password reset, MFA re-registration, user blocking, and session revocation; the action must follow the investigation result and be verified."
+    },
+    {
+      "id": "comprehension-entra-risk-remediation-1",
+      "conceptIds": [
+        "entra-risk-remediation"
+      ],
+      "architecture": "comprehension",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B08-ENTRA",
+          "locator": "howto-identity-protection-investigate-risk#investigation-and-risk-remediation-framework"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "prompt": "Identity-risk remediation can include self-remediation or administrator actions such as password reset, MFA re-registration, user blocking, and session revocation; the action must follow the investigation result and be verified.",
+      "content": [
+        "Explain the stated investigation or response boundary in your own words."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "entra-risk-remediation",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and limitation.",
+            "weight": 1,
+            "expected": "Identity-risk remediation can include self-remediation or administrator actions such as password reset, MFA re-registration, user blocking, and session revocation; the action must follow the investigation result and be verified."
+          }
+        ]
+      },
+      "feedback": "Identity-risk remediation can include self-remediation or administrator actions such as password reset, MFA re-registration, user blocking, and session revocation; the action must follow the investigation result and be verified."
+    },
+    {
+      "id": "consolidation-entra-risk-remediation-1",
+      "conceptIds": [
+        "entra-risk-remediation"
+      ],
+      "architecture": "consolidation",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B08-ENTRA",
+          "locator": "howto-identity-protection-investigate-risk#investigation-and-risk-remediation-framework"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "Why should remediation outcome be verified separately from action execution?",
+      "content": [
+        "Answer from memory, then compare with the cited concept."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "entra-risk-remediation",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and limitation.",
+            "weight": 1,
+            "expected": "Identity-risk remediation can include self-remediation or administrator actions such as password reset, MFA re-registration, user blocking, and session revocation; the action must follow the investigation result and be verified."
+          }
+        ]
+      },
+      "feedback": "Identity-risk remediation can include self-remediation or administrator actions such as password reset, MFA re-registration, user blocking, and session revocation; the action must follow the investigation result and be verified."
+    },
+    {
+      "id": "application-entra-risk-remediation-1",
+      "conceptIds": [
+        "entra-risk-remediation"
+      ],
+      "architecture": "application",
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B08-ENTRA",
+          "locator": "howto-identity-protection-investigate-risk#investigation-and-risk-remediation-framework"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "Evidence indicates active account compromise and an attacker may control MFA. What containment factors should drive the next authorized action?",
+      "content": [
+        "State a decision, evidence required, and one boundary or uncertainty."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "entra-risk-remediation",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and limitation.",
+            "weight": 1,
+            "expected": "Identity-risk remediation can include self-remediation or administrator actions such as password reset, MFA re-registration, user blocking, and session revocation; the action must follow the investigation result and be verified."
+          }
+        ]
+      },
+      "feedback": "Keep conclusions and actions proportionate to the available evidence and authority."
+    },
+    {
+      "id": "creation-entra-risk-remediation-1",
+      "conceptIds": [
+        "entra-risk-remediation"
+      ],
+      "architecture": "creation",
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B08-ENTRA",
+          "locator": "howto-identity-protection-investigate-risk#investigation-and-risk-remediation-framework"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "prompt": "Design a synthetic identity-remediation plan with trigger, action, validation, residual risk, and escalation boundary.",
+      "content": [
+        "Produce a concise synthetic artifact with evidence, approval, and review boundaries."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "entra-risk-remediation",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and limitation.",
+            "weight": 1,
+            "expected": "Identity-risk remediation can include self-remediation or administrator actions such as password reset, MFA re-registration, user blocking, and session revocation; the action must follow the investigation result and be verified."
+          }
+        ]
+      },
+      "feedback": "This is a synthetic exercise, not a production-response instruction."
+    },
+    {
+      "id": "acquisition-purview-audit-scope-1",
+      "conceptIds": [
+        "purview-audit-scope"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B09-AUDIT",
+          "locator": "audit-search#before-you-search-the-audit-log"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "A precise search scope improves the defensibility of audit evidence.",
+      "content": [
+        "Purview Audit searches require appropriate roles and a deliberately bounded time, workload, user, operation, and record-type scope; audit-record availability and retention limits affect conclusions."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "purview-audit-scope",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and limitation.",
+            "weight": 1,
+            "expected": "Purview Audit searches require appropriate roles and a deliberately bounded time, workload, user, operation, and record-type scope; audit-record availability and retention limits affect conclusions."
+          }
+        ]
+      },
+      "feedback": "Purview Audit searches require appropriate roles and a deliberately bounded time, workload, user, operation, and record-type scope; audit-record availability and retention limits affect conclusions."
+    },
+    {
+      "id": "acquisition-purview-audit-scope-2",
+      "conceptIds": [
+        "purview-audit-scope"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B09-AUDIT",
+          "locator": "audit-search#before-you-search-the-audit-log"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Absence of a result must be interpreted against retention and availability limits.",
+      "content": [
+        "Purview Audit searches require appropriate roles and a deliberately bounded time, workload, user, operation, and record-type scope; audit-record availability and retention limits affect conclusions."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "purview-audit-scope",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and limitation.",
+            "weight": 1,
+            "expected": "Purview Audit searches require appropriate roles and a deliberately bounded time, workload, user, operation, and record-type scope; audit-record availability and retention limits affect conclusions."
+          }
+        ]
+      },
+      "feedback": "Purview Audit searches require appropriate roles and a deliberately bounded time, workload, user, operation, and record-type scope; audit-record availability and retention limits affect conclusions."
+    },
+    {
+      "id": "comprehension-purview-audit-scope-1",
+      "conceptIds": [
+        "purview-audit-scope"
+      ],
+      "architecture": "comprehension",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B09-AUDIT",
+          "locator": "audit-search#before-you-search-the-audit-log"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "prompt": "Purview Audit searches require appropriate roles and a deliberately bounded time, workload, user, operation, and record-type scope; audit-record availability and retention limits affect conclusions.",
+      "content": [
+        "Explain the stated investigation or response boundary in your own words."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "purview-audit-scope",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and limitation.",
+            "weight": 1,
+            "expected": "Purview Audit searches require appropriate roles and a deliberately bounded time, workload, user, operation, and record-type scope; audit-record availability and retention limits affect conclusions."
+          }
+        ]
+      },
+      "feedback": "Purview Audit searches require appropriate roles and a deliberately bounded time, workload, user, operation, and record-type scope; audit-record availability and retention limits affect conclusions."
+    },
+    {
+      "id": "consolidation-purview-audit-scope-1",
+      "conceptIds": [
+        "purview-audit-scope"
+      ],
+      "architecture": "consolidation",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B09-AUDIT",
+          "locator": "audit-search#before-you-search-the-audit-log"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "What limitations must be recorded when an audit search returns no matching result?",
+      "content": [
+        "Answer from memory, then compare with the cited concept."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "purview-audit-scope",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and limitation.",
+            "weight": 1,
+            "expected": "Purview Audit searches require appropriate roles and a deliberately bounded time, workload, user, operation, and record-type scope; audit-record availability and retention limits affect conclusions."
+          }
+        ]
+      },
+      "feedback": "Purview Audit searches require appropriate roles and a deliberately bounded time, workload, user, operation, and record-type scope; audit-record availability and retention limits affect conclusions."
+    },
+    {
+      "id": "application-purview-audit-scope-1",
+      "conceptIds": [
+        "purview-audit-scope"
+      ],
+      "architecture": "application",
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B09-AUDIT",
+          "locator": "audit-search#before-you-search-the-audit-log"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "A search for suspicious file activity returns nothing. Which scope and data-availability checks are needed before excluding the activity?",
+      "content": [
+        "State a decision, evidence required, and one boundary or uncertainty."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "purview-audit-scope",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and limitation.",
+            "weight": 1,
+            "expected": "Purview Audit searches require appropriate roles and a deliberately bounded time, workload, user, operation, and record-type scope; audit-record availability and retention limits affect conclusions."
+          }
+        ]
+      },
+      "feedback": "Keep conclusions and actions proportionate to the available evidence and authority."
+    },
+    {
+      "id": "creation-purview-audit-scope-1",
+      "conceptIds": [
+        "purview-audit-scope"
+      ],
+      "architecture": "creation",
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B09-AUDIT",
+          "locator": "audit-search#before-you-search-the-audit-log"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "prompt": "Create a synthetic audit-search plan with question, time range, workloads, operations, limitations, and review criteria.",
+      "content": [
+        "Produce a concise synthetic artifact with evidence, approval, and review boundaries."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "purview-audit-scope",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and limitation.",
+            "weight": 1,
+            "expected": "Purview Audit searches require appropriate roles and a deliberately bounded time, workload, user, operation, and record-type scope; audit-record availability and retention limits affect conclusions."
+          }
+        ]
+      },
+      "feedback": "This is a synthetic exercise, not a production-response instruction."
+    }
+  ],
+  "coverage": [
+    {
+      "id": "IR-XDR-01",
+      "objective": "Investigate and remediate Defender for Office 365 threats, including automatic attack disruption",
+      "status": "partial",
+      "conceptIds": [
+        "mdo-air-investigation",
+        "mdo-remediation-authority"
+      ],
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "IR-XDR-01"
+      },
+      "notes": "Covers AIR investigation and authorization foundations. Threat-specific remediation, automatic attack disruption, and authorized hands-on validation remain."
+    },
+    {
+      "id": "IR-XDR-05",
+      "objective": "Investigate and remediate compromised Entra identities",
+      "status": "partial",
+      "conceptIds": [
+        "entra-risk-triage",
+        "entra-risk-remediation"
+      ],
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "IR-XDR-05"
+      },
+      "notes": "Covers risk triage and remediation foundations. Detection-specific response and authorized validation remain."
+    },
+    {
+      "id": "IR-M365-01",
+      "objective": "Investigate threats with Purview Audit",
+      "status": "partial",
+      "conceptIds": [
+        "purview-audit-scope"
+      ],
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "IR-M365-01"
+      },
+      "notes": "Covers auditable search-scope and limitation foundations. Product-specific query practice and authorized validation remain."
+    }
+  ]
+}

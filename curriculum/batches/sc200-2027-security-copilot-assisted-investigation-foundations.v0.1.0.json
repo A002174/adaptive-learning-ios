@@ -1,0 +1,1243 @@
+{
+  "schemaVersion": "1.0",
+  "packageId": "sc200-2027-security-copilot-assisted-investigation-foundations",
+  "revision": "0.1.0",
+  "title": "SC-200 Security Copilot assisted investigation foundations — batch 14",
+  "description": "Original, source-grounded Security Copilot investigation foundations. It does not claim complete coverage of the mapped objective.",
+  "syntheticDemo": false,
+  "sources": [
+    {
+      "id": "A01",
+      "title": "SC-200 study guide",
+      "reference": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200",
+      "origin": "public",
+      "revision": "Skills measured as of January 19, 2027",
+      "rightsNote": "Objective locator only; this package contains original paraphrases."
+    },
+    {
+      "id": "B12-COPILOT",
+      "title": "What is Microsoft Security Copilot?",
+      "reference": "https://learn.microsoft.com/en-us/copilot/security/microsoft-security-copilot",
+      "origin": "public",
+      "revision": "retrieved 2026-12-22",
+      "rightsNote": "Original paraphrases with official locators; no source-text mirror."
+    }
+  ],
+  "topics": [
+    {
+      "id": "sc200-security-copilot-assisted-investigation",
+      "title": "Security Copilot assisted investigation foundations",
+      "parentId": null,
+      "weight": 1
+    }
+  ],
+  "concepts": [
+    {
+      "id": "copilot-assistive-boundary",
+      "revision": "0.1.0",
+      "statement": "Security Copilot can summarize, investigate, and suggest next steps for security work, but an analyst remains responsible for validating evidence, deciding scope, and authorizing consequential actions.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-security-copilot-assisted-investigation"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B12-COPILOT",
+          "locator": "microsoft-security-copilot#security-copilot-primary-use-cases"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "copilot-grounded-context",
+      "revision": "0.1.0",
+      "statement": "Security Copilot can use security-specific plugins, organizational information, authoritative sources, and threat intelligence to ground a response; the analyst should identify the supplied context and what evidence was not consulted.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-security-copilot-assisted-investigation"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B12-COPILOT",
+          "locator": "microsoft-security-copilot#how-does-security-copilot-work"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "copilot-embedded-investigation",
+      "revision": "0.1.0",
+      "statement": "Embedded Security Copilot experiences bring prompts into products such as Defender XDR and Microsoft Sentinel, so the product context and the precise question constrain a useful investigation request.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-security-copilot-assisted-investigation"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B12-COPILOT",
+          "locator": "microsoft-security-copilot#how-does-security-copilot-work"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "copilot-output-validation",
+      "revision": "0.1.0",
+      "statement": "A Copilot response is investigation support rather than a final finding: compare its claims with linked telemetry and records, preserve uncertainty, and document the analyst decision separately from generated narrative.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-security-copilot-assisted-investigation"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B12-COPILOT",
+          "locator": "microsoft-security-copilot#how-does-security-copilot-work"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    }
+  ],
+  "relationships": [
+    {
+      "from": "copilot-assistive-boundary",
+      "to": "copilot-grounded-context",
+      "kind": "prerequisite",
+      "strength": 0.75,
+      "explanation": "The preceding concept constrains a safe interpretation of the next Copilot-assisted investigation decision."
+    },
+    {
+      "from": "copilot-grounded-context",
+      "to": "copilot-embedded-investigation",
+      "kind": "prerequisite",
+      "strength": 0.75,
+      "explanation": "The preceding concept constrains a safe interpretation of the next Copilot-assisted investigation decision."
+    },
+    {
+      "from": "copilot-embedded-investigation",
+      "to": "copilot-output-validation",
+      "kind": "prerequisite",
+      "strength": 0.75,
+      "explanation": "The preceding concept constrains a safe interpretation of the next Copilot-assisted investigation decision."
+    }
+  ],
+  "activities": [
+    {
+      "id": "acquisition-copilot-assistive-boundary-1",
+      "conceptIds": [
+        "copilot-assistive-boundary"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the operational claim and retain its decision boundary.",
+      "content": [
+        "Security Copilot can summarize, investigate, and suggest next steps for security work, but an analyst remains responsible for validating evidence, deciding scope, and authorizing consequential actions.",
+        "This is a source-grounded partial intake unit, not an authorization to change a production environment."
+      ],
+      "estimatedSeconds": 20,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B12-COPILOT",
+          "locator": "microsoft-security-copilot#security-copilot-primary-use-cases"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "copilot-assistive-boundary",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "analyst-validation",
+            "description": "Separates generated assistance from source evidence, analyst judgment, and authorized action.",
+            "weight": 1,
+            "expected": "Security Copilot can summarize, investigate, and suggest next steps for security work, but an analyst remains responsible for validating evidence, deciding scope, and authorizing consequential actions."
+          }
+        ]
+      },
+      "feedback": "Security Copilot can summarize, investigate, and suggest next steps for security work, but an analyst remains responsible for validating evidence, deciding scope, and authorizing consequential actions."
+    },
+    {
+      "id": "acquisition-copilot-assistive-boundary-2",
+      "conceptIds": [
+        "copilot-assistive-boundary"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the companion qualifier; do not turn an assistant output into proof.",
+      "content": [
+        "Security Copilot can summarize, investigate, and suggest next steps for security work, but an analyst remains responsible for validating evidence, deciding scope, and authorizing consequential actions.",
+        "This is a source-grounded partial intake unit, not an authorization to change a production environment."
+      ],
+      "estimatedSeconds": 20,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B12-COPILOT",
+          "locator": "microsoft-security-copilot#security-copilot-primary-use-cases"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "copilot-assistive-boundary",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "analyst-validation",
+            "description": "Separates generated assistance from source evidence, analyst judgment, and authorized action.",
+            "weight": 1,
+            "expected": "Security Copilot can summarize, investigate, and suggest next steps for security work, but an analyst remains responsible for validating evidence, deciding scope, and authorizing consequential actions."
+          }
+        ]
+      },
+      "feedback": "Security Copilot can summarize, investigate, and suggest next steps for security work, but an analyst remains responsible for validating evidence, deciding scope, and authorizing consequential actions."
+    },
+    {
+      "id": "comprehension-copilot-assistive-boundary-1",
+      "conceptIds": [
+        "copilot-assistive-boundary"
+      ],
+      "architecture": "comprehension",
+      "prompt": "Explain how this claim changes a Copilot-assisted investigation.",
+      "content": [
+        "Distinguish available evidence, generated interpretation, analyst judgment, and authorization."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B12-COPILOT",
+          "locator": "microsoft-security-copilot#security-copilot-primary-use-cases"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "copilot-assistive-boundary",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "analyst-validation",
+            "description": "Separates generated assistance from source evidence, analyst judgment, and authorized action.",
+            "weight": 1,
+            "expected": "Security Copilot can summarize, investigate, and suggest next steps for security work, but an analyst remains responsible for validating evidence, deciding scope, and authorizing consequential actions."
+          }
+        ]
+      },
+      "feedback": "Security Copilot can summarize, investigate, and suggest next steps for security work, but an analyst remains responsible for validating evidence, deciding scope, and authorizing consequential actions."
+    },
+    {
+      "id": "consolidation-copilot-assistive-boundary-1",
+      "conceptIds": [
+        "copilot-assistive-boundary"
+      ],
+      "architecture": "consolidation",
+      "prompt": "From memory, state the claim and one limit that prevents overreliance on generated output.",
+      "content": [
+        "Compare your response to the cited original paraphrase."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B12-COPILOT",
+          "locator": "microsoft-security-copilot#security-copilot-primary-use-cases"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "copilot-assistive-boundary",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "analyst-validation",
+            "description": "Separates generated assistance from source evidence, analyst judgment, and authorized action.",
+            "weight": 1,
+            "expected": "Security Copilot can summarize, investigate, and suggest next steps for security work, but an analyst remains responsible for validating evidence, deciding scope, and authorizing consequential actions."
+          }
+        ]
+      },
+      "feedback": "Security Copilot can summarize, investigate, and suggest next steps for security work, but an analyst remains responsible for validating evidence, deciding scope, and authorizing consequential actions."
+    },
+    {
+      "id": "application-copilot-assistive-boundary-1",
+      "conceptIds": [
+        "copilot-assistive-boundary"
+      ],
+      "architecture": "application",
+      "prompt": "In a synthetic incident, name the evidence you would provide or verify, the next safe action, and the unresolved boundary.",
+      "content": [
+        "This is a learning scenario, not a live incident procedure or permission to take response actions."
+      ],
+      "estimatedSeconds": 120,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B12-COPILOT",
+          "locator": "microsoft-security-copilot#security-copilot-primary-use-cases"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "scenario",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "copilot-assistive-boundary",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "analyst-validation",
+            "description": "Separates generated assistance from source evidence, analyst judgment, and authorized action.",
+            "weight": 1,
+            "expected": "Security Copilot can summarize, investigate, and suggest next steps for security work, but an analyst remains responsible for validating evidence, deciding scope, and authorizing consequential actions."
+          }
+        ]
+      },
+      "feedback": "Validate claims against available telemetry and follow only authorized response paths."
+    },
+    {
+      "id": "creation-copilot-assistive-boundary-1",
+      "conceptIds": [
+        "copilot-assistive-boundary"
+      ],
+      "architecture": "creation",
+      "prompt": "Design a concise synthetic investigation note that separates prompt context, cited evidence, Copilot output, analyst judgment, authority, and review follow-up.",
+      "content": [
+        "The artifact must retain uncertainty and is not a production remediation plan."
+      ],
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B12-COPILOT",
+          "locator": "microsoft-security-copilot#security-copilot-primary-use-cases"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "copilot-assistive-boundary",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "analyst-validation",
+            "description": "Separates generated assistance from source evidence, analyst judgment, and authorized action.",
+            "weight": 1,
+            "expected": "Security Copilot can summarize, investigate, and suggest next steps for security work, but an analyst remains responsible for validating evidence, deciding scope, and authorizing consequential actions."
+          }
+        ]
+      },
+      "feedback": "Validate claims against available telemetry and follow only authorized response paths."
+    },
+    {
+      "id": "acquisition-copilot-grounded-context-1",
+      "conceptIds": [
+        "copilot-grounded-context"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the operational claim and retain its decision boundary.",
+      "content": [
+        "Security Copilot can use security-specific plugins, organizational information, authoritative sources, and threat intelligence to ground a response; the analyst should identify the supplied context and what evidence was not consulted.",
+        "This is a source-grounded partial intake unit, not an authorization to change a production environment."
+      ],
+      "estimatedSeconds": 20,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B12-COPILOT",
+          "locator": "microsoft-security-copilot#how-does-security-copilot-work"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "copilot-grounded-context",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "analyst-validation",
+            "description": "Separates generated assistance from source evidence, analyst judgment, and authorized action.",
+            "weight": 1,
+            "expected": "Security Copilot can use security-specific plugins, organizational information, authoritative sources, and threat intelligence to ground a response; the analyst should identify the supplied context and what evidence was not consulted."
+          }
+        ]
+      },
+      "feedback": "Security Copilot can use security-specific plugins, organizational information, authoritative sources, and threat intelligence to ground a response; the analyst should identify the supplied context and what evidence was not consulted."
+    },
+    {
+      "id": "acquisition-copilot-grounded-context-2",
+      "conceptIds": [
+        "copilot-grounded-context"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the companion qualifier; do not turn an assistant output into proof.",
+      "content": [
+        "Security Copilot can use security-specific plugins, organizational information, authoritative sources, and threat intelligence to ground a response; the analyst should identify the supplied context and what evidence was not consulted.",
+        "This is a source-grounded partial intake unit, not an authorization to change a production environment."
+      ],
+      "estimatedSeconds": 20,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B12-COPILOT",
+          "locator": "microsoft-security-copilot#how-does-security-copilot-work"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "copilot-grounded-context",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "analyst-validation",
+            "description": "Separates generated assistance from source evidence, analyst judgment, and authorized action.",
+            "weight": 1,
+            "expected": "Security Copilot can use security-specific plugins, organizational information, authoritative sources, and threat intelligence to ground a response; the analyst should identify the supplied context and what evidence was not consulted."
+          }
+        ]
+      },
+      "feedback": "Security Copilot can use security-specific plugins, organizational information, authoritative sources, and threat intelligence to ground a response; the analyst should identify the supplied context and what evidence was not consulted."
+    },
+    {
+      "id": "comprehension-copilot-grounded-context-1",
+      "conceptIds": [
+        "copilot-grounded-context"
+      ],
+      "architecture": "comprehension",
+      "prompt": "Explain how this claim changes a Copilot-assisted investigation.",
+      "content": [
+        "Distinguish available evidence, generated interpretation, analyst judgment, and authorization."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B12-COPILOT",
+          "locator": "microsoft-security-copilot#how-does-security-copilot-work"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "copilot-grounded-context",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "analyst-validation",
+            "description": "Separates generated assistance from source evidence, analyst judgment, and authorized action.",
+            "weight": 1,
+            "expected": "Security Copilot can use security-specific plugins, organizational information, authoritative sources, and threat intelligence to ground a response; the analyst should identify the supplied context and what evidence was not consulted."
+          }
+        ]
+      },
+      "feedback": "Security Copilot can use security-specific plugins, organizational information, authoritative sources, and threat intelligence to ground a response; the analyst should identify the supplied context and what evidence was not consulted."
+    },
+    {
+      "id": "consolidation-copilot-grounded-context-1",
+      "conceptIds": [
+        "copilot-grounded-context"
+      ],
+      "architecture": "consolidation",
+      "prompt": "From memory, state the claim and one limit that prevents overreliance on generated output.",
+      "content": [
+        "Compare your response to the cited original paraphrase."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B12-COPILOT",
+          "locator": "microsoft-security-copilot#how-does-security-copilot-work"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "copilot-grounded-context",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "analyst-validation",
+            "description": "Separates generated assistance from source evidence, analyst judgment, and authorized action.",
+            "weight": 1,
+            "expected": "Security Copilot can use security-specific plugins, organizational information, authoritative sources, and threat intelligence to ground a response; the analyst should identify the supplied context and what evidence was not consulted."
+          }
+        ]
+      },
+      "feedback": "Security Copilot can use security-specific plugins, organizational information, authoritative sources, and threat intelligence to ground a response; the analyst should identify the supplied context and what evidence was not consulted."
+    },
+    {
+      "id": "application-copilot-grounded-context-1",
+      "conceptIds": [
+        "copilot-grounded-context"
+      ],
+      "architecture": "application",
+      "prompt": "In a synthetic incident, name the evidence you would provide or verify, the next safe action, and the unresolved boundary.",
+      "content": [
+        "This is a learning scenario, not a live incident procedure or permission to take response actions."
+      ],
+      "estimatedSeconds": 120,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B12-COPILOT",
+          "locator": "microsoft-security-copilot#how-does-security-copilot-work"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "scenario",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "copilot-grounded-context",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "analyst-validation",
+            "description": "Separates generated assistance from source evidence, analyst judgment, and authorized action.",
+            "weight": 1,
+            "expected": "Security Copilot can use security-specific plugins, organizational information, authoritative sources, and threat intelligence to ground a response; the analyst should identify the supplied context and what evidence was not consulted."
+          }
+        ]
+      },
+      "feedback": "Validate claims against available telemetry and follow only authorized response paths."
+    },
+    {
+      "id": "creation-copilot-grounded-context-1",
+      "conceptIds": [
+        "copilot-grounded-context"
+      ],
+      "architecture": "creation",
+      "prompt": "Design a concise synthetic investigation note that separates prompt context, cited evidence, Copilot output, analyst judgment, authority, and review follow-up.",
+      "content": [
+        "The artifact must retain uncertainty and is not a production remediation plan."
+      ],
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B12-COPILOT",
+          "locator": "microsoft-security-copilot#how-does-security-copilot-work"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "copilot-grounded-context",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "analyst-validation",
+            "description": "Separates generated assistance from source evidence, analyst judgment, and authorized action.",
+            "weight": 1,
+            "expected": "Security Copilot can use security-specific plugins, organizational information, authoritative sources, and threat intelligence to ground a response; the analyst should identify the supplied context and what evidence was not consulted."
+          }
+        ]
+      },
+      "feedback": "Validate claims against available telemetry and follow only authorized response paths."
+    },
+    {
+      "id": "acquisition-copilot-embedded-investigation-1",
+      "conceptIds": [
+        "copilot-embedded-investigation"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the operational claim and retain its decision boundary.",
+      "content": [
+        "Embedded Security Copilot experiences bring prompts into products such as Defender XDR and Microsoft Sentinel, so the product context and the precise question constrain a useful investigation request.",
+        "This is a source-grounded partial intake unit, not an authorization to change a production environment."
+      ],
+      "estimatedSeconds": 20,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B12-COPILOT",
+          "locator": "microsoft-security-copilot#how-does-security-copilot-work"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "copilot-embedded-investigation",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "analyst-validation",
+            "description": "Separates generated assistance from source evidence, analyst judgment, and authorized action.",
+            "weight": 1,
+            "expected": "Embedded Security Copilot experiences bring prompts into products such as Defender XDR and Microsoft Sentinel, so the product context and the precise question constrain a useful investigation request."
+          }
+        ]
+      },
+      "feedback": "Embedded Security Copilot experiences bring prompts into products such as Defender XDR and Microsoft Sentinel, so the product context and the precise question constrain a useful investigation request."
+    },
+    {
+      "id": "acquisition-copilot-embedded-investigation-2",
+      "conceptIds": [
+        "copilot-embedded-investigation"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the companion qualifier; do not turn an assistant output into proof.",
+      "content": [
+        "Embedded Security Copilot experiences bring prompts into products such as Defender XDR and Microsoft Sentinel, so the product context and the precise question constrain a useful investigation request.",
+        "This is a source-grounded partial intake unit, not an authorization to change a production environment."
+      ],
+      "estimatedSeconds": 20,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B12-COPILOT",
+          "locator": "microsoft-security-copilot#how-does-security-copilot-work"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "copilot-embedded-investigation",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "analyst-validation",
+            "description": "Separates generated assistance from source evidence, analyst judgment, and authorized action.",
+            "weight": 1,
+            "expected": "Embedded Security Copilot experiences bring prompts into products such as Defender XDR and Microsoft Sentinel, so the product context and the precise question constrain a useful investigation request."
+          }
+        ]
+      },
+      "feedback": "Embedded Security Copilot experiences bring prompts into products such as Defender XDR and Microsoft Sentinel, so the product context and the precise question constrain a useful investigation request."
+    },
+    {
+      "id": "comprehension-copilot-embedded-investigation-1",
+      "conceptIds": [
+        "copilot-embedded-investigation"
+      ],
+      "architecture": "comprehension",
+      "prompt": "Explain how this claim changes a Copilot-assisted investigation.",
+      "content": [
+        "Distinguish available evidence, generated interpretation, analyst judgment, and authorization."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B12-COPILOT",
+          "locator": "microsoft-security-copilot#how-does-security-copilot-work"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "copilot-embedded-investigation",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "analyst-validation",
+            "description": "Separates generated assistance from source evidence, analyst judgment, and authorized action.",
+            "weight": 1,
+            "expected": "Embedded Security Copilot experiences bring prompts into products such as Defender XDR and Microsoft Sentinel, so the product context and the precise question constrain a useful investigation request."
+          }
+        ]
+      },
+      "feedback": "Embedded Security Copilot experiences bring prompts into products such as Defender XDR and Microsoft Sentinel, so the product context and the precise question constrain a useful investigation request."
+    },
+    {
+      "id": "consolidation-copilot-embedded-investigation-1",
+      "conceptIds": [
+        "copilot-embedded-investigation"
+      ],
+      "architecture": "consolidation",
+      "prompt": "From memory, state the claim and one limit that prevents overreliance on generated output.",
+      "content": [
+        "Compare your response to the cited original paraphrase."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B12-COPILOT",
+          "locator": "microsoft-security-copilot#how-does-security-copilot-work"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "copilot-embedded-investigation",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "analyst-validation",
+            "description": "Separates generated assistance from source evidence, analyst judgment, and authorized action.",
+            "weight": 1,
+            "expected": "Embedded Security Copilot experiences bring prompts into products such as Defender XDR and Microsoft Sentinel, so the product context and the precise question constrain a useful investigation request."
+          }
+        ]
+      },
+      "feedback": "Embedded Security Copilot experiences bring prompts into products such as Defender XDR and Microsoft Sentinel, so the product context and the precise question constrain a useful investigation request."
+    },
+    {
+      "id": "application-copilot-embedded-investigation-1",
+      "conceptIds": [
+        "copilot-embedded-investigation"
+      ],
+      "architecture": "application",
+      "prompt": "In a synthetic incident, name the evidence you would provide or verify, the next safe action, and the unresolved boundary.",
+      "content": [
+        "This is a learning scenario, not a live incident procedure or permission to take response actions."
+      ],
+      "estimatedSeconds": 120,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B12-COPILOT",
+          "locator": "microsoft-security-copilot#how-does-security-copilot-work"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "scenario",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "copilot-embedded-investigation",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "analyst-validation",
+            "description": "Separates generated assistance from source evidence, analyst judgment, and authorized action.",
+            "weight": 1,
+            "expected": "Embedded Security Copilot experiences bring prompts into products such as Defender XDR and Microsoft Sentinel, so the product context and the precise question constrain a useful investigation request."
+          }
+        ]
+      },
+      "feedback": "Validate claims against available telemetry and follow only authorized response paths."
+    },
+    {
+      "id": "creation-copilot-embedded-investigation-1",
+      "conceptIds": [
+        "copilot-embedded-investigation"
+      ],
+      "architecture": "creation",
+      "prompt": "Design a concise synthetic investigation note that separates prompt context, cited evidence, Copilot output, analyst judgment, authority, and review follow-up.",
+      "content": [
+        "The artifact must retain uncertainty and is not a production remediation plan."
+      ],
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B12-COPILOT",
+          "locator": "microsoft-security-copilot#how-does-security-copilot-work"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "copilot-embedded-investigation",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "analyst-validation",
+            "description": "Separates generated assistance from source evidence, analyst judgment, and authorized action.",
+            "weight": 1,
+            "expected": "Embedded Security Copilot experiences bring prompts into products such as Defender XDR and Microsoft Sentinel, so the product context and the precise question constrain a useful investigation request."
+          }
+        ]
+      },
+      "feedback": "Validate claims against available telemetry and follow only authorized response paths."
+    },
+    {
+      "id": "acquisition-copilot-output-validation-1",
+      "conceptIds": [
+        "copilot-output-validation"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the operational claim and retain its decision boundary.",
+      "content": [
+        "A Copilot response is investigation support rather than a final finding: compare its claims with linked telemetry and records, preserve uncertainty, and document the analyst decision separately from generated narrative.",
+        "This is a source-grounded partial intake unit, not an authorization to change a production environment."
+      ],
+      "estimatedSeconds": 20,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B12-COPILOT",
+          "locator": "microsoft-security-copilot#how-does-security-copilot-work"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "copilot-output-validation",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "analyst-validation",
+            "description": "Separates generated assistance from source evidence, analyst judgment, and authorized action.",
+            "weight": 1,
+            "expected": "A Copilot response is investigation support rather than a final finding: compare its claims with linked telemetry and records, preserve uncertainty, and document the analyst decision separately from generated narrative."
+          }
+        ]
+      },
+      "feedback": "A Copilot response is investigation support rather than a final finding: compare its claims with linked telemetry and records, preserve uncertainty, and document the analyst decision separately from generated narrative."
+    },
+    {
+      "id": "acquisition-copilot-output-validation-2",
+      "conceptIds": [
+        "copilot-output-validation"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the companion qualifier; do not turn an assistant output into proof.",
+      "content": [
+        "A Copilot response is investigation support rather than a final finding: compare its claims with linked telemetry and records, preserve uncertainty, and document the analyst decision separately from generated narrative.",
+        "This is a source-grounded partial intake unit, not an authorization to change a production environment."
+      ],
+      "estimatedSeconds": 20,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B12-COPILOT",
+          "locator": "microsoft-security-copilot#how-does-security-copilot-work"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "copilot-output-validation",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "analyst-validation",
+            "description": "Separates generated assistance from source evidence, analyst judgment, and authorized action.",
+            "weight": 1,
+            "expected": "A Copilot response is investigation support rather than a final finding: compare its claims with linked telemetry and records, preserve uncertainty, and document the analyst decision separately from generated narrative."
+          }
+        ]
+      },
+      "feedback": "A Copilot response is investigation support rather than a final finding: compare its claims with linked telemetry and records, preserve uncertainty, and document the analyst decision separately from generated narrative."
+    },
+    {
+      "id": "comprehension-copilot-output-validation-1",
+      "conceptIds": [
+        "copilot-output-validation"
+      ],
+      "architecture": "comprehension",
+      "prompt": "Explain how this claim changes a Copilot-assisted investigation.",
+      "content": [
+        "Distinguish available evidence, generated interpretation, analyst judgment, and authorization."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B12-COPILOT",
+          "locator": "microsoft-security-copilot#how-does-security-copilot-work"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "copilot-output-validation",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "analyst-validation",
+            "description": "Separates generated assistance from source evidence, analyst judgment, and authorized action.",
+            "weight": 1,
+            "expected": "A Copilot response is investigation support rather than a final finding: compare its claims with linked telemetry and records, preserve uncertainty, and document the analyst decision separately from generated narrative."
+          }
+        ]
+      },
+      "feedback": "A Copilot response is investigation support rather than a final finding: compare its claims with linked telemetry and records, preserve uncertainty, and document the analyst decision separately from generated narrative."
+    },
+    {
+      "id": "consolidation-copilot-output-validation-1",
+      "conceptIds": [
+        "copilot-output-validation"
+      ],
+      "architecture": "consolidation",
+      "prompt": "From memory, state the claim and one limit that prevents overreliance on generated output.",
+      "content": [
+        "Compare your response to the cited original paraphrase."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B12-COPILOT",
+          "locator": "microsoft-security-copilot#how-does-security-copilot-work"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "copilot-output-validation",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "analyst-validation",
+            "description": "Separates generated assistance from source evidence, analyst judgment, and authorized action.",
+            "weight": 1,
+            "expected": "A Copilot response is investigation support rather than a final finding: compare its claims with linked telemetry and records, preserve uncertainty, and document the analyst decision separately from generated narrative."
+          }
+        ]
+      },
+      "feedback": "A Copilot response is investigation support rather than a final finding: compare its claims with linked telemetry and records, preserve uncertainty, and document the analyst decision separately from generated narrative."
+    },
+    {
+      "id": "application-copilot-output-validation-1",
+      "conceptIds": [
+        "copilot-output-validation"
+      ],
+      "architecture": "application",
+      "prompt": "In a synthetic incident, name the evidence you would provide or verify, the next safe action, and the unresolved boundary.",
+      "content": [
+        "This is a learning scenario, not a live incident procedure or permission to take response actions."
+      ],
+      "estimatedSeconds": 120,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B12-COPILOT",
+          "locator": "microsoft-security-copilot#how-does-security-copilot-work"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "scenario",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "copilot-output-validation",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "analyst-validation",
+            "description": "Separates generated assistance from source evidence, analyst judgment, and authorized action.",
+            "weight": 1,
+            "expected": "A Copilot response is investigation support rather than a final finding: compare its claims with linked telemetry and records, preserve uncertainty, and document the analyst decision separately from generated narrative."
+          }
+        ]
+      },
+      "feedback": "Validate claims against available telemetry and follow only authorized response paths."
+    },
+    {
+      "id": "creation-copilot-output-validation-1",
+      "conceptIds": [
+        "copilot-output-validation"
+      ],
+      "architecture": "creation",
+      "prompt": "Design a concise synthetic investigation note that separates prompt context, cited evidence, Copilot output, analyst judgment, authority, and review follow-up.",
+      "content": [
+        "The artifact must retain uncertainty and is not a production remediation plan."
+      ],
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B12-COPILOT",
+          "locator": "microsoft-security-copilot#how-does-security-copilot-work"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "copilot-output-validation",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "analyst-validation",
+            "description": "Separates generated assistance from source evidence, analyst judgment, and authorized action.",
+            "weight": 1,
+            "expected": "A Copilot response is investigation support rather than a final finding: compare its claims with linked telemetry and records, preserve uncertainty, and document the analyst decision separately from generated narrative."
+          }
+        ]
+      },
+      "feedback": "Validate claims against available telemetry and follow only authorized response paths."
+    }
+  ],
+  "coverage": [
+    {
+      "id": "IR-XDR-08",
+      "objective": "Investigate with agentic AI, including embedded Security Copilot",
+      "status": "partial",
+      "conceptIds": [
+        "copilot-assistive-boundary",
+        "copilot-grounded-context",
+        "copilot-embedded-investigation",
+        "copilot-output-validation"
+      ],
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "IR-XDR-08"
+      },
+      "notes": "Covers assistive-use boundaries, grounded context, embedded investigation context, and output validation. Product-specific prompt workflows, permissions, data handling, agent configuration, and authorized hands-on validation remain."
+    }
+  ]
+}

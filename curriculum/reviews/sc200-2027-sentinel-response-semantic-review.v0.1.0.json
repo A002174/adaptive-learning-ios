@@ -1,0 +1,13 @@
+{
+  "reviewVersion":"0.1.0",
+  "curriculumRevision":"SC200-2027-01",
+  "reviewedAt":"2026-12-22",
+  "reviewRule":"Traceability and content-depth review only; no partial route is promoted by this file.",
+  "objectives":[
+    {"objectiveId":"OPS-AUTO-10","objective":"Create and configure Sentinel automation rules","exactCourseUnits":["automation-microsoft-sentinel/2-understand-automation-options","automation-microsoft-sentinel/3-create-automation-rules"],"generatedConcepts":["auto-rule-components","auto-trigger-choice","auto-order-state","auto-basic-vs-playbook"],"status":"partial_semantically_reviewed","remainingGates":["Current portal permissions and all condition variants.","Authorized synthetic or lab automation-rule execution and evidence review."]},
+    {"objectiveId":"OPS-AUTO-11","objective":"Create and configure Sentinel playbooks","exactCourseUnits":["threat-response-sentinel-playbooks/3-playbook-overview","threat-response-sentinel-playbooks/4-playbook-trigger","threat-response-sentinel-playbooks/5-playbook-on-demand"],"generatedConcepts":["auto-basic-vs-playbook","playbook-compatibility","playbook-permission-observability"],"status":"partial_semantically_reviewed","remainingGates":["Logic Apps/connector permissions and cost constraints.","Authorized playbook run with observable execution evidence."]},
+    {"objectiveId":"IR-XDR-07","objective":"Investigate and remediate Sentinel alerts and incidents","exactCourseUnits":["incident-management-sentinel/3-describe-incident-management","incident-management-sentinel/4-understand-evidence-entities","incident-management-sentinel/5-manage-incidents"],"generatedConcepts":["sentinel-incident-case-context","sentinel-incident-timeline","sentinel-entity-pivot","sentinel-incident-actions-boundary","sentinel-case-record"],"status":"partial_semantically_reviewed","remainingGates":["Current remediation authority and role checks.","Authorized incident investigation and response evidence."]},
+    {"objectiveId":"HUNT-SENTINEL-01","objective":"Create and monitor hunting queries","exactCourseUnits":["hunt-threats-sentinel/3-query-management-creation","hunt-threats-sentinel/4-bookmarks","hunt-threats-sentinel/5-livestream"],"generatedConcepts":["sentinel-hunt-hypothesis","sentinel-hunt-bookmarks","sentinel-hunt-outcome"],"status":"partial_semantically_reviewed","remainingGates":["Deterministic synthetic hunt-result validation.","Authorized monitoring/retention behavior validation."]}
+  ],
+  "completionEligible":false
+}

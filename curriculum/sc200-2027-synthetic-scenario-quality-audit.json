@@ -1,0 +1,609 @@
+{
+  "summary": {
+    "generatedAt": "2026-12-22",
+    "curriculumRevision": "SC200-2027-01",
+    "bundleCount": 19,
+    "scenarioCount": 57,
+    "objectivesWithScenarioEvidence": 54,
+    "errors": [],
+    "completionEligible": 0,
+    "rule": "Scenario quality checks only validate original deterministic learning artifacts; they never authorize production work or prove hands-on competence."
+  },
+  "bundles": [
+    {
+      "filename": "sc200-2027-case-ediscovery-graph-synthetic.v0.1.0.json",
+      "scenarioCount": 3,
+      "problems": []
+    },
+    {
+      "filename": "sc200-2027-defender-endpoint-governance-synthetic.v0.1.0.json",
+      "scenarioCount": 3,
+      "problems": []
+    },
+    {
+      "filename": "sc200-2027-defender-operations-controls-synthetic.v0.1.0.json",
+      "scenarioCount": 3,
+      "problems": []
+    },
+    {
+      "filename": "sc200-2027-defender-operations-synthetic.v0.1.0.json",
+      "scenarioCount": 3,
+      "problems": []
+    },
+    {
+      "filename": "sc200-2027-defender-response-synthetic.v0.1.0.json",
+      "scenarioCount": 3,
+      "problems": []
+    },
+    {
+      "filename": "sc200-2027-identity-copilot-response-synthetic.v0.1.0.json",
+      "scenarioCount": 3,
+      "problems": []
+    },
+    {
+      "filename": "sc200-2027-incident-endpoint-synthetic.v0.1.0.json",
+      "scenarioCount": 3,
+      "problems": []
+    },
+    {
+      "filename": "sc200-2027-kql-hunting-synthetic.v0.1.0.json",
+      "scenarioCount": 3,
+      "problems": []
+    },
+    {
+      "filename": "sc200-2027-m365-identity-synthetic.v0.1.0.json",
+      "scenarioCount": 3,
+      "problems": []
+    },
+    {
+      "filename": "sc200-2027-sentinel-configuration-synthetic.v0.1.0.json",
+      "scenarioCount": 3,
+      "problems": []
+    },
+    {
+      "filename": "sc200-2027-sentinel-data-lake-hunting-synthetic.v0.1.0.json",
+      "scenarioCount": 3,
+      "problems": []
+    },
+    {
+      "filename": "sc200-2027-sentinel-ingestion-paths-synthetic.v0.1.0.json",
+      "scenarioCount": 3,
+      "problems": []
+    },
+    {
+      "filename": "sc200-2027-sentinel-platform-detection-synthetic.v0.1.0.json",
+      "scenarioCount": 3,
+      "problems": []
+    },
+    {
+      "filename": "sc200-2027-sentinel-platform-ingestion-synthetic.v0.1.0.json",
+      "scenarioCount": 3,
+      "problems": []
+    },
+    {
+      "filename": "sc200-2027-sentinel-response-synthetic.v0.1.0.json",
+      "scenarioCount": 3,
+      "problems": []
+    },
+    {
+      "filename": "sc200-2027-threat-hunting-graph-synthetic.v0.1.0.json",
+      "scenarioCount": 3,
+      "problems": []
+    },
+    {
+      "filename": "sc200-2027-xdr-automation-governance-synthetic.v0.1.0.json",
+      "scenarioCount": 3,
+      "problems": []
+    },
+    {
+      "filename": "sc200-2027-xdr-detection-hunting-synthetic.v0.1.0.json",
+      "scenarioCount": 3,
+      "problems": []
+    },
+    {
+      "filename": "sc200-2027-xdr-m365-response-synthetic.v0.1.0.json",
+      "scenarioCount": 3,
+      "problems": []
+    }
+  ],
+  "objectiveEvidence": [
+    {
+      "objectiveId": "HUNT-SENTINEL-01",
+      "scenarios": [
+        {
+          "filename": "sc200-2027-threat-hunting-graph-synthetic.v0.1.0.json",
+          "scenarioId": "sentinel-hunt-query-evidence"
+        }
+      ]
+    },
+    {
+      "objectiveId": "HUNT-SENTINEL-02",
+      "scenarios": [
+        {
+          "filename": "sc200-2027-sentinel-data-lake-hunting-synthetic.v0.1.0.json",
+          "scenarioId": "sentinel-search-job-scope"
+        }
+      ]
+    },
+    {
+      "objectiveId": "HUNT-SENTINEL-03",
+      "scenarios": [
+        {
+          "filename": "sc200-2027-sentinel-data-lake-hunting-synthetic.v0.1.0.json",
+          "scenarioId": "sentinel-summary-rule-schema"
+        }
+      ]
+    },
+    {
+      "objectiveId": "HUNT-SENTINEL-04",
+      "scenarios": [
+        {
+          "filename": "sc200-2027-sentinel-data-lake-hunting-synthetic.v0.1.0.json",
+          "scenarioId": "sentinel-notebook-data-boundary"
+        }
+      ]
+    },
+    {
+      "objectiveId": "HUNT-XDR-01",
+      "scenarios": [
+        {
+          "filename": "sc200-2027-kql-hunting-synthetic.v0.1.0.json",
+          "scenarioId": "kql-table-fit-process-execution"
+        }
+      ]
+    },
+    {
+      "objectiveId": "HUNT-XDR-02",
+      "scenarios": [
+        {
+          "filename": "sc200-2027-kql-hunting-synthetic.v0.1.0.json",
+          "scenarioId": "kql-authentication-burst"
+        }
+      ]
+    },
+    {
+      "objectiveId": "HUNT-XDR-03",
+      "scenarios": [
+        {
+          "filename": "sc200-2027-kql-hunting-synthetic.v0.1.0.json",
+          "scenarioId": "kql-signin-to-endpoint-pivot"
+        }
+      ]
+    },
+    {
+      "objectiveId": "HUNT-XDR-04",
+      "scenarios": [
+        {
+          "filename": "sc200-2027-xdr-detection-hunting-synthetic.v0.1.0.json",
+          "scenarioId": "xdr-threat-intel-corroboration"
+        }
+      ]
+    },
+    {
+      "objectiveId": "HUNT-XDR-05",
+      "scenarios": [
+        {
+          "filename": "sc200-2027-threat-hunting-graph-synthetic.v0.1.0.json",
+          "scenarioId": "xdr-hunting-graph-blast-radius"
+        }
+      ]
+    },
+    {
+      "objectiveId": "HUNT-XDR-06",
+      "scenarios": [
+        {
+          "filename": "sc200-2027-case-ediscovery-graph-synthetic.v0.1.0.json",
+          "scenarioId": "sentinel-graph-relationship-corroboration"
+        }
+      ]
+    },
+    {
+      "objectiveId": "IR-ENDPOINT-01",
+      "scenarios": [
+        {
+          "filename": "sc200-2027-defender-response-synthetic.v0.1.0.json",
+          "scenarioId": "defender-endpoint-timeline-evidence-boundary"
+        }
+      ]
+    },
+    {
+      "objectiveId": "IR-ENDPOINT-02",
+      "scenarios": [
+        {
+          "filename": "sc200-2027-incident-endpoint-synthetic.v0.1.0.json",
+          "scenarioId": "endpoint-action-authority"
+        }
+      ]
+    },
+    {
+      "objectiveId": "IR-ENDPOINT-03",
+      "scenarios": [
+        {
+          "filename": "sc200-2027-defender-response-synthetic.v0.1.0.json",
+          "scenarioId": "defender-endpoint-entity-pivot"
+        },
+        {
+          "filename": "sc200-2027-incident-endpoint-synthetic.v0.1.0.json",
+          "scenarioId": "endpoint-evidence-package-boundary"
+        }
+      ]
+    },
+    {
+      "objectiveId": "IR-ENDPOINT-04",
+      "scenarios": [
+        {
+          "filename": "sc200-2027-defender-operations-synthetic.v0.1.0.json",
+          "scenarioId": "xdr-attack-disruption-review"
+        }
+      ]
+    },
+    {
+      "objectiveId": "IR-M365-01",
+      "scenarios": [
+        {
+          "filename": "sc200-2027-m365-identity-synthetic.v0.1.0.json",
+          "scenarioId": "purview-audit-scope"
+        }
+      ]
+    },
+    {
+      "objectiveId": "IR-M365-02",
+      "scenarios": [
+        {
+          "filename": "sc200-2027-case-ediscovery-graph-synthetic.v0.1.0.json",
+          "scenarioId": "purview-content-search-scope"
+        }
+      ]
+    },
+    {
+      "objectiveId": "IR-M365-03",
+      "scenarios": [
+        {
+          "filename": "sc200-2027-m365-identity-synthetic.v0.1.0.json",
+          "scenarioId": "ediscovery-graph-evidence-boundary"
+        }
+      ]
+    },
+    {
+      "objectiveId": "IR-XDR-01",
+      "scenarios": [
+        {
+          "filename": "sc200-2027-xdr-m365-response-synthetic.v0.1.0.json",
+          "scenarioId": "mdo-remediation-authority"
+        }
+      ]
+    },
+    {
+      "objectiveId": "IR-XDR-02",
+      "scenarios": [
+        {
+          "filename": "sc200-2027-identity-copilot-response-synthetic.v0.1.0.json",
+          "scenarioId": "purview-compromised-entity-scope"
+        }
+      ]
+    },
+    {
+      "objectiveId": "IR-XDR-03",
+      "scenarios": [
+        {
+          "filename": "sc200-2027-defender-response-synthetic.v0.1.0.json",
+          "scenarioId": "defender-cloud-alert-prioritization"
+        }
+      ]
+    },
+    {
+      "objectiveId": "IR-XDR-04",
+      "scenarios": [
+        {
+          "filename": "sc200-2027-xdr-m365-response-synthetic.v0.1.0.json",
+          "scenarioId": "mdca-session-control-boundary"
+        }
+      ]
+    },
+    {
+      "objectiveId": "IR-XDR-05",
+      "scenarios": [
+        {
+          "filename": "sc200-2027-m365-identity-synthetic.v0.1.0.json",
+          "scenarioId": "entra-risk-corroboration"
+        }
+      ]
+    },
+    {
+      "objectiveId": "IR-XDR-06",
+      "scenarios": [
+        {
+          "filename": "sc200-2027-identity-copilot-response-synthetic.v0.1.0.json",
+          "scenarioId": "mdi-alert-remediation-boundary"
+        }
+      ]
+    },
+    {
+      "objectiveId": "IR-XDR-07",
+      "scenarios": [
+        {
+          "filename": "sc200-2027-incident-endpoint-synthetic.v0.1.0.json",
+          "scenarioId": "incident-alert-case-scope"
+        },
+        {
+          "filename": "sc200-2027-sentinel-response-synthetic.v0.1.0.json",
+          "scenarioId": "sentinel-case-closure-boundary"
+        }
+      ]
+    },
+    {
+      "objectiveId": "IR-XDR-08",
+      "scenarios": [
+        {
+          "filename": "sc200-2027-identity-copilot-response-synthetic.v0.1.0.json",
+          "scenarioId": "security-copilot-analyst-review"
+        }
+      ]
+    },
+    {
+      "objectiveId": "IR-XDR-09",
+      "scenarios": [
+        {
+          "filename": "sc200-2027-xdr-m365-response-synthetic.v0.1.0.json",
+          "scenarioId": "xdr-cross-domain-time-correlation"
+        }
+      ]
+    },
+    {
+      "objectiveId": "IR-XDR-10",
+      "scenarios": [
+        {
+          "filename": "sc200-2027-case-ediscovery-graph-synthetic.v0.1.0.json",
+          "scenarioId": "xdr-case-closure-evidence"
+        }
+      ]
+    },
+    {
+      "objectiveId": "OPS-AUTO-01",
+      "scenarios": [
+        {
+          "filename": "sc200-2027-defender-operations-controls-synthetic.v0.1.0.json",
+          "scenarioId": "defender-notification-recipient-scope"
+        }
+      ]
+    },
+    {
+      "objectiveId": "OPS-AUTO-02",
+      "scenarios": [
+        {
+          "filename": "sc200-2027-defender-operations-controls-synthetic.v0.1.0.json",
+          "scenarioId": "defender-alert-suppression-expiry"
+        }
+      ]
+    },
+    {
+      "objectiveId": "OPS-AUTO-03",
+      "scenarios": [
+        {
+          "filename": "sc200-2027-defender-operations-controls-synthetic.v0.1.0.json",
+          "scenarioId": "defender-advanced-feature-change"
+        }
+      ]
+    },
+    {
+      "objectiveId": "OPS-AUTO-04",
+      "scenarios": [
+        {
+          "filename": "sc200-2027-defender-endpoint-governance-synthetic.v0.1.0.json",
+          "scenarioId": "mde-rule-setting-staged-scope"
+        }
+      ]
+    },
+    {
+      "objectiveId": "OPS-AUTO-05",
+      "scenarios": [
+        {
+          "filename": "sc200-2027-defender-endpoint-governance-synthetic.v0.1.0.json",
+          "scenarioId": "mde-custom-collection-minimization"
+        }
+      ]
+    },
+    {
+      "objectiveId": "OPS-AUTO-06",
+      "scenarios": [
+        {
+          "filename": "sc200-2027-defender-operations-synthetic.v0.1.0.json",
+          "scenarioId": "mde-asr-staged-enforcement"
+        }
+      ]
+    },
+    {
+      "objectiveId": "OPS-AUTO-07",
+      "scenarios": [
+        {
+          "filename": "sc200-2027-xdr-automation-governance-synthetic.v0.1.0.json",
+          "scenarioId": "xdr-air-action-review"
+        }
+      ]
+    },
+    {
+      "objectiveId": "OPS-AUTO-08",
+      "scenarios": [
+        {
+          "filename": "sc200-2027-xdr-automation-governance-synthetic.v0.1.0.json",
+          "scenarioId": "xdr-attack-disruption-recovery"
+        }
+      ]
+    },
+    {
+      "objectiveId": "OPS-AUTO-09",
+      "scenarios": [
+        {
+          "filename": "sc200-2027-defender-endpoint-governance-synthetic.v0.1.0.json",
+          "scenarioId": "mde-device-group-boundary"
+        }
+      ]
+    },
+    {
+      "objectiveId": "OPS-AUTO-10",
+      "scenarios": [
+        {
+          "filename": "sc200-2027-sentinel-response-synthetic.v0.1.0.json",
+          "scenarioId": "sentinel-automation-rule-boundary"
+        }
+      ]
+    },
+    {
+      "objectiveId": "OPS-AUTO-11",
+      "scenarios": [
+        {
+          "filename": "sc200-2027-sentinel-response-synthetic.v0.1.0.json",
+          "scenarioId": "sentinel-playbook-authority"
+        }
+      ]
+    },
+    {
+      "objectiveId": "OPS-DETECT-01",
+      "scenarios": [
+        {
+          "filename": "sc200-2027-defender-operations-synthetic.v0.1.0.json",
+          "scenarioId": "xdr-custom-detection-change"
+        },
+        {
+          "filename": "sc200-2027-xdr-detection-hunting-synthetic.v0.1.0.json",
+          "scenarioId": "xdr-custom-detection-contract"
+        }
+      ]
+    },
+    {
+      "objectiveId": "OPS-DETECT-02",
+      "scenarios": [
+        {
+          "filename": "sc200-2027-xdr-automation-governance-synthetic.v0.1.0.json",
+          "scenarioId": "xdr-custom-detection-change-control"
+        }
+      ]
+    },
+    {
+      "objectiveId": "OPS-DETECT-03",
+      "scenarios": [
+        {
+          "filename": "sc200-2027-sentinel-configuration-synthetic.v0.1.0.json",
+          "scenarioId": "sentinel-scheduled-rule-contract"
+        }
+      ]
+    },
+    {
+      "objectiveId": "OPS-DETECT-04",
+      "scenarios": [
+        {
+          "filename": "sc200-2027-xdr-detection-hunting-synthetic.v0.1.0.json",
+          "scenarioId": "xdr-mitre-coverage-boundary"
+        }
+      ]
+    },
+    {
+      "objectiveId": "OPS-DETECT-05",
+      "scenarios": [
+        {
+          "filename": "sc200-2027-sentinel-platform-detection-synthetic.v0.1.0.json",
+          "scenarioId": "sentinel-anomaly-baseline-boundary"
+        }
+      ]
+    },
+    {
+      "objectiveId": "OPS-INGEST-01",
+      "scenarios": [
+        {
+          "filename": "sc200-2027-sentinel-configuration-synthetic.v0.1.0.json",
+          "scenarioId": "sentinel-connector-acceptance"
+        }
+      ]
+    },
+    {
+      "objectiveId": "OPS-INGEST-02",
+      "scenarios": [
+        {
+          "filename": "sc200-2027-sentinel-platform-ingestion-synthetic.v0.1.0.json",
+          "scenarioId": "sentinel-ama-dcr-evidence-path"
+        }
+      ]
+    },
+    {
+      "objectiveId": "OPS-INGEST-03",
+      "scenarios": [
+        {
+          "filename": "sc200-2027-sentinel-ingestion-paths-synthetic.v0.1.0.json",
+          "scenarioId": "sentinel-wef-forwarding-path"
+        }
+      ]
+    },
+    {
+      "objectiveId": "OPS-INGEST-04",
+      "scenarios": [
+        {
+          "filename": "sc200-2027-sentinel-ingestion-paths-synthetic.v0.1.0.json",
+          "scenarioId": "sentinel-syslog-cef-normalization"
+        }
+      ]
+    },
+    {
+      "objectiveId": "OPS-INGEST-05",
+      "scenarios": [
+        {
+          "filename": "sc200-2027-sentinel-ingestion-paths-synthetic.v0.1.0.json",
+          "scenarioId": "sentinel-activity-log-single-path"
+        }
+      ]
+    },
+    {
+      "objectiveId": "OPS-INGEST-06",
+      "scenarios": [
+        {
+          "filename": "sc200-2027-threat-hunting-graph-synthetic.v0.1.0.json",
+          "scenarioId": "sentinel-threat-indicator-expiry"
+        }
+      ]
+    },
+    {
+      "objectiveId": "OPS-INGEST-07",
+      "scenarios": [
+        {
+          "filename": "sc200-2027-sentinel-platform-ingestion-synthetic.v0.1.0.json",
+          "scenarioId": "sentinel-custom-table-schema-contract"
+        }
+      ]
+    },
+    {
+      "objectiveId": "OPS-PLATFORM-01",
+      "scenarios": [
+        {
+          "filename": "sc200-2027-sentinel-configuration-synthetic.v0.1.0.json",
+          "scenarioId": "sentinel-role-task-scope"
+        }
+      ]
+    },
+    {
+      "objectiveId": "OPS-PLATFORM-02",
+      "scenarios": [
+        {
+          "filename": "sc200-2027-sentinel-platform-ingestion-synthetic.v0.1.0.json",
+          "scenarioId": "sentinel-retention-scope"
+        }
+      ]
+    },
+    {
+      "objectiveId": "OPS-PLATFORM-03",
+      "scenarios": [
+        {
+          "filename": "sc200-2027-sentinel-platform-detection-synthetic.v0.1.0.json",
+          "scenarioId": "sentinel-workbook-query-parameter"
+        }
+      ]
+    },
+    {
+      "objectiveId": "OPS-PLATFORM-04",
+      "scenarios": [
+        {
+          "filename": "sc200-2027-sentinel-platform-detection-synthetic.v0.1.0.json",
+          "scenarioId": "sentinel-optimization-recommendation-evidence"
+        }
+      ]
+    }
+  ]
+}

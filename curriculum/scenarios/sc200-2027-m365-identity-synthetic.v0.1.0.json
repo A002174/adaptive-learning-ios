@@ -1,0 +1,50 @@
+{
+  "scenarioVersion": "1.0",
+  "curriculumRevision": "SC200-2027-01",
+  "status": "partial_synthetic_validation_bundle",
+  "purpose": "Original deterministic Microsoft 365 and identity scenarios for evidence, authorization, and scope decisions without production tenant data.",
+  "sources": [
+    {"sourceId": "B07", "locator": "office-365-air"},
+    {"sourceId": "B08", "locator": "identity-protection"},
+    {"sourceId": "B09", "locator": "purview-audit,ediscovery,graph-activity"}
+  ],
+  "scenarios": [
+    {
+      "id": "entra-risk-corroboration",
+      "objectiveId": "IR-XDR-05",
+      "title": "Corroborate an Entra risky-user signal before remediation",
+      "signals": [
+        {"type": "user-risk", "value": "high"},
+        {"type": "sign-in-risk", "value": "none"},
+        {"type": "known-business-travel", "value": "true"}
+      ],
+      "expected": {"decision": "investigate before remediation", "requiredContext": ["risk type", "sign-in history", "user/business context", "authorized remediation path"], "reason": "A high user-risk signal is evidence to investigate, not a standalone instruction to take an irreversible action."},
+      "validation": "The response must distinguish risk evidence from remediation authority and preserve a corroboration step."
+    },
+    {
+      "id": "purview-audit-scope",
+      "objectiveId": "IR-M365-01",
+      "title": "Reject an audit search whose scope cannot answer the case question",
+      "caseQuestion": "Who changed mailbox forwarding for finance users during the approved incident window?",
+      "search": {"recordTypes": ["Teams"], "start": "2026-12-01T00:00:00Z", "end": "2026-12-02T00:00:00Z", "users": ["finance@contoso.example"]},
+      "expected": {"accepted": false, "missing": ["mailbox-related audit record scope", "defined incident window justification"], "repair": "Select applicable mailbox/audit operations and document the case time boundary before interpreting results."},
+      "validation": "The proposed search is rejected because its record type cannot establish the stated mailbox-forwarding evidence."
+    },
+    {
+      "id": "ediscovery-graph-evidence-boundary",
+      "objectiveId": "IR-M365-03",
+      "title": "Preserve the distinction between Graph activity metadata and content evidence",
+      "records": [
+        {"source": "Graph activity log", "fact": "application performed file access at 10:00Z"},
+        {"source": "eDiscovery export", "fact": "content item collected under case scope"}
+      ],
+      "expected": {"activityLogUse": "timeline and actor/context lead", "contentEvidenceUse": "case-scoped content review", "rule": "Do not represent activity metadata as proof of the content of a document or message."},
+      "validation": "A valid analysis preserves both sources and states their different evidentiary limits."
+    }
+  ],
+  "completionEligible": false,
+  "remainingGates": [
+    "Expand role, licensing, retention, and service-specific remediation constraints from current documentation.",
+    "Validate only authorized synthetic or lab workflows for identity, audit, eDiscovery, and Graph collection."
+  ]
+}

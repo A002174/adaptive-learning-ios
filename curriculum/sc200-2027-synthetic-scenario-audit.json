@@ -1,0 +1,566 @@
+{
+  "summary": {
+    "generatedAt": "2026-12-22",
+    "curriculumRevision": "SC200-2027-01",
+    "totalObjectives": 54,
+    "objectivesWithSyntheticScenarioEvidence": 54,
+    "scenarioCount": 57,
+    "errors": [],
+    "completionEligible": 0,
+    "rule": "Synthetic scenarios are original learning validation artifacts. They neither replace source review nor authorize hands-on validation."
+  },
+  "objectives": [
+    {
+      "objectiveId": "OPS-AUTO-01",
+      "objective": "Configure Defender XDR email notifications for incidents, actions, and threat intelligence",
+      "scenarioEvidence": [
+        {
+          "filename": "sc200-2027-defender-operations-controls-synthetic.v0.1.0.json",
+          "scenarioId": "defender-notification-recipient-scope"
+        }
+      ]
+    },
+    {
+      "objectiveId": "OPS-AUTO-02",
+      "objective": "Configure Defender XDR alerts, including tuning, suppression, and correlation",
+      "scenarioEvidence": [
+        {
+          "filename": "sc200-2027-defender-operations-controls-synthetic.v0.1.0.json",
+          "scenarioId": "defender-alert-suppression-expiry"
+        }
+      ]
+    },
+    {
+      "objectiveId": "OPS-AUTO-03",
+      "objective": "Configure Defender for Endpoint advanced features",
+      "scenarioEvidence": [
+        {
+          "filename": "sc200-2027-defender-operations-controls-synthetic.v0.1.0.json",
+          "scenarioId": "defender-advanced-feature-change"
+        }
+      ]
+    },
+    {
+      "objectiveId": "OPS-AUTO-04",
+      "objective": "Configure Defender for Endpoint rule settings",
+      "scenarioEvidence": [
+        {
+          "filename": "sc200-2027-defender-endpoint-governance-synthetic.v0.1.0.json",
+          "scenarioId": "mde-rule-setting-staged-scope"
+        }
+      ]
+    },
+    {
+      "objectiveId": "OPS-AUTO-05",
+      "objective": "Configure custom data collection in Defender for Endpoint",
+      "scenarioEvidence": [
+        {
+          "filename": "sc200-2027-defender-endpoint-governance-synthetic.v0.1.0.json",
+          "scenarioId": "mde-custom-collection-minimization"
+        }
+      ]
+    },
+    {
+      "objectiveId": "OPS-AUTO-06",
+      "objective": "Configure Defender for Endpoint security policies, including ASR rules",
+      "scenarioEvidence": [
+        {
+          "filename": "sc200-2027-defender-operations-synthetic.v0.1.0.json",
+          "scenarioId": "mde-asr-staged-enforcement"
+        }
+      ]
+    },
+    {
+      "objectiveId": "OPS-AUTO-07",
+      "objective": "Manage Defender XDR automated investigation and response",
+      "scenarioEvidence": [
+        {
+          "filename": "sc200-2027-xdr-automation-governance-synthetic.v0.1.0.json",
+          "scenarioId": "xdr-air-action-review"
+        }
+      ]
+    },
+    {
+      "objectiveId": "OPS-AUTO-08",
+      "objective": "Configure Defender XDR automatic attack disruption",
+      "scenarioEvidence": [
+        {
+          "filename": "sc200-2027-xdr-automation-governance-synthetic.v0.1.0.json",
+          "scenarioId": "xdr-attack-disruption-recovery"
+        }
+      ]
+    },
+    {
+      "objectiveId": "OPS-AUTO-09",
+      "objective": "Manage Defender for Endpoint device groups, permissions, and automation levels",
+      "scenarioEvidence": [
+        {
+          "filename": "sc200-2027-defender-endpoint-governance-synthetic.v0.1.0.json",
+          "scenarioId": "mde-device-group-boundary"
+        }
+      ]
+    },
+    {
+      "objectiveId": "OPS-AUTO-10",
+      "objective": "Create and configure Sentinel automation rules",
+      "scenarioEvidence": [
+        {
+          "filename": "sc200-2027-sentinel-response-synthetic.v0.1.0.json",
+          "scenarioId": "sentinel-automation-rule-boundary"
+        }
+      ]
+    },
+    {
+      "objectiveId": "OPS-AUTO-11",
+      "objective": "Create and configure Sentinel playbooks",
+      "scenarioEvidence": [
+        {
+          "filename": "sc200-2027-sentinel-response-synthetic.v0.1.0.json",
+          "scenarioId": "sentinel-playbook-authority"
+        }
+      ]
+    },
+    {
+      "objectiveId": "OPS-PLATFORM-01",
+      "objective": "Specify Microsoft Sentinel roles",
+      "scenarioEvidence": [
+        {
+          "filename": "sc200-2027-sentinel-configuration-synthetic.v0.1.0.json",
+          "scenarioId": "sentinel-role-task-scope"
+        }
+      ]
+    },
+    {
+      "objectiveId": "OPS-PLATFORM-02",
+      "objective": "Manage retention for XDR and Sentinel table tiers",
+      "scenarioEvidence": [
+        {
+          "filename": "sc200-2027-sentinel-platform-ingestion-synthetic.v0.1.0.json",
+          "scenarioId": "sentinel-retention-scope"
+        }
+      ]
+    },
+    {
+      "objectiveId": "OPS-PLATFORM-03",
+      "objective": "Create and configure Sentinel workbooks",
+      "scenarioEvidence": [
+        {
+          "filename": "sc200-2027-sentinel-platform-detection-synthetic.v0.1.0.json",
+          "scenarioId": "sentinel-workbook-query-parameter"
+        }
+      ]
+    },
+    {
+      "objectiveId": "OPS-PLATFORM-04",
+      "objective": "Optimize the Sentinel platform, including SOC optimization recommendations",
+      "scenarioEvidence": [
+        {
+          "filename": "sc200-2027-sentinel-platform-detection-synthetic.v0.1.0.json",
+          "scenarioId": "sentinel-optimization-recommendation-evidence"
+        }
+      ]
+    },
+    {
+      "objectiveId": "OPS-INGEST-01",
+      "objective": "Select data connectors from source requirements, including Windows logs and security events",
+      "scenarioEvidence": [
+        {
+          "filename": "sc200-2027-sentinel-configuration-synthetic.v0.1.0.json",
+          "scenarioId": "sentinel-connector-acceptance"
+        }
+      ]
+    },
+    {
+      "objectiveId": "OPS-INGEST-02",
+      "objective": "Configure Windows Security Events via AMA, including data collection rules",
+      "scenarioEvidence": [
+        {
+          "filename": "sc200-2027-sentinel-platform-ingestion-synthetic.v0.1.0.json",
+          "scenarioId": "sentinel-ama-dcr-evidence-path"
+        }
+      ]
+    },
+    {
+      "objectiveId": "OPS-INGEST-03",
+      "objective": "Plan and configure Windows Event Forwarding",
+      "scenarioEvidence": [
+        {
+          "filename": "sc200-2027-sentinel-ingestion-paths-synthetic.v0.1.0.json",
+          "scenarioId": "sentinel-wef-forwarding-path"
+        }
+      ]
+    },
+    {
+      "objectiveId": "OPS-INGEST-04",
+      "objective": "Plan and configure Syslog and CEF via AMA",
+      "scenarioEvidence": [
+        {
+          "filename": "sc200-2027-sentinel-ingestion-paths-synthetic.v0.1.0.json",
+          "scenarioId": "sentinel-syslog-cef-normalization"
+        }
+      ]
+    },
+    {
+      "objectiveId": "OPS-INGEST-05",
+      "objective": "Configure Azure activity-log collection by Azure Policy and diagnostic settings",
+      "scenarioEvidence": [
+        {
+          "filename": "sc200-2027-sentinel-ingestion-paths-synthetic.v0.1.0.json",
+          "scenarioId": "sentinel-activity-log-single-path"
+        }
+      ]
+    },
+    {
+      "objectiveId": "OPS-INGEST-06",
+      "objective": "Ingest threat indicators into Sentinel",
+      "scenarioEvidence": [
+        {
+          "filename": "sc200-2027-threat-hunting-graph-synthetic.v0.1.0.json",
+          "scenarioId": "sentinel-threat-indicator-expiry"
+        }
+      ]
+    },
+    {
+      "objectiveId": "OPS-INGEST-07",
+      "objective": "Create custom workspace log tables",
+      "scenarioEvidence": [
+        {
+          "filename": "sc200-2027-sentinel-platform-ingestion-synthetic.v0.1.0.json",
+          "scenarioId": "sentinel-custom-table-schema-contract"
+        }
+      ]
+    },
+    {
+      "objectiveId": "OPS-DETECT-01",
+      "objective": "Create custom detections with Defender XDR Advanced Hunting",
+      "scenarioEvidence": [
+        {
+          "filename": "sc200-2027-defender-operations-synthetic.v0.1.0.json",
+          "scenarioId": "xdr-custom-detection-change"
+        },
+        {
+          "filename": "sc200-2027-xdr-detection-hunting-synthetic.v0.1.0.json",
+          "scenarioId": "xdr-custom-detection-contract"
+        }
+      ]
+    },
+    {
+      "objectiveId": "OPS-DETECT-02",
+      "objective": "Manage Defender XDR custom detections",
+      "scenarioEvidence": [
+        {
+          "filename": "sc200-2027-xdr-automation-governance-synthetic.v0.1.0.json",
+          "scenarioId": "xdr-custom-detection-change-control"
+        }
+      ]
+    },
+    {
+      "objectiveId": "OPS-DETECT-03",
+      "objective": "Configure Sentinel analytics rules: scheduled, NRT, threat-intelligence, and machine-learning",
+      "scenarioEvidence": [
+        {
+          "filename": "sc200-2027-sentinel-configuration-synthetic.v0.1.0.json",
+          "scenarioId": "sentinel-scheduled-rule-contract"
+        }
+      ]
+    },
+    {
+      "objectiveId": "OPS-DETECT-04",
+      "objective": "Analyze attack-vector coverage with MITRE ATT&CK",
+      "scenarioEvidence": [
+        {
+          "filename": "sc200-2027-xdr-detection-hunting-synthetic.v0.1.0.json",
+          "scenarioId": "xdr-mitre-coverage-boundary"
+        }
+      ]
+    },
+    {
+      "objectiveId": "OPS-DETECT-05",
+      "objective": "Configure Sentinel anomalies",
+      "scenarioEvidence": [
+        {
+          "filename": "sc200-2027-sentinel-platform-detection-synthetic.v0.1.0.json",
+          "scenarioId": "sentinel-anomaly-baseline-boundary"
+        }
+      ]
+    },
+    {
+      "objectiveId": "IR-XDR-01",
+      "objective": "Investigate and remediate Defender for Office 365 threats, including automatic attack disruption",
+      "scenarioEvidence": [
+        {
+          "filename": "sc200-2027-xdr-m365-response-synthetic.v0.1.0.json",
+          "scenarioId": "mdo-remediation-authority"
+        }
+      ]
+    },
+    {
+      "objectiveId": "IR-XDR-02",
+      "objective": "Investigate and remediate compromised entities identified by Microsoft Purview",
+      "scenarioEvidence": [
+        {
+          "filename": "sc200-2027-identity-copilot-response-synthetic.v0.1.0.json",
+          "scenarioId": "purview-compromised-entity-scope"
+        }
+      ]
+    },
+    {
+      "objectiveId": "IR-XDR-03",
+      "objective": "Investigate and remediate Defender for Cloud workload-protection alerts",
+      "scenarioEvidence": [
+        {
+          "filename": "sc200-2027-defender-response-synthetic.v0.1.0.json",
+          "scenarioId": "defender-cloud-alert-prioritization"
+        }
+      ]
+    },
+    {
+      "objectiveId": "IR-XDR-04",
+      "objective": "Investigate and remediate Defender for Cloud Apps security risks",
+      "scenarioEvidence": [
+        {
+          "filename": "sc200-2027-xdr-m365-response-synthetic.v0.1.0.json",
+          "scenarioId": "mdca-session-control-boundary"
+        }
+      ]
+    },
+    {
+      "objectiveId": "IR-XDR-05",
+      "objective": "Investigate and remediate compromised Entra identities",
+      "scenarioEvidence": [
+        {
+          "filename": "sc200-2027-m365-identity-synthetic.v0.1.0.json",
+          "scenarioId": "entra-risk-corroboration"
+        }
+      ]
+    },
+    {
+      "objectiveId": "IR-XDR-06",
+      "objective": "Investigate and remediate Defender for Identity alerts",
+      "scenarioEvidence": [
+        {
+          "filename": "sc200-2027-identity-copilot-response-synthetic.v0.1.0.json",
+          "scenarioId": "mdi-alert-remediation-boundary"
+        }
+      ]
+    },
+    {
+      "objectiveId": "IR-XDR-07",
+      "objective": "Investigate and remediate Sentinel alerts and incidents",
+      "scenarioEvidence": [
+        {
+          "filename": "sc200-2027-incident-endpoint-synthetic.v0.1.0.json",
+          "scenarioId": "incident-alert-case-scope"
+        },
+        {
+          "filename": "sc200-2027-sentinel-response-synthetic.v0.1.0.json",
+          "scenarioId": "sentinel-case-closure-boundary"
+        }
+      ]
+    },
+    {
+      "objectiveId": "IR-XDR-08",
+      "objective": "Investigate with agentic AI, including embedded Security Copilot",
+      "scenarioEvidence": [
+        {
+          "filename": "sc200-2027-identity-copilot-response-synthetic.v0.1.0.json",
+          "scenarioId": "security-copilot-analyst-review"
+        }
+      ]
+    },
+    {
+      "objectiveId": "IR-XDR-09",
+      "objective": "Investigate complex multi-stage, multi-domain, and lateral-movement attacks",
+      "scenarioEvidence": [
+        {
+          "filename": "sc200-2027-xdr-m365-response-synthetic.v0.1.0.json",
+          "scenarioId": "xdr-cross-domain-time-correlation"
+        }
+      ]
+    },
+    {
+      "objectiveId": "IR-XDR-10",
+      "objective": "Manage security incidents with case management",
+      "scenarioEvidence": [
+        {
+          "filename": "sc200-2027-case-ediscovery-graph-synthetic.v0.1.0.json",
+          "scenarioId": "xdr-case-closure-evidence"
+        }
+      ]
+    },
+    {
+      "objectiveId": "IR-ENDPOINT-01",
+      "objective": "Investigate device timelines",
+      "scenarioEvidence": [
+        {
+          "filename": "sc200-2027-defender-response-synthetic.v0.1.0.json",
+          "scenarioId": "defender-endpoint-timeline-evidence-boundary"
+        }
+      ]
+    },
+    {
+      "objectiveId": "IR-ENDPOINT-02",
+      "objective": "Perform authorized device actions, including live response and investigation-package collection",
+      "scenarioEvidence": [
+        {
+          "filename": "sc200-2027-incident-endpoint-synthetic.v0.1.0.json",
+          "scenarioId": "endpoint-action-authority"
+        }
+      ]
+    },
+    {
+      "objectiveId": "IR-ENDPOINT-03",
+      "objective": "Perform evidence and entity investigation",
+      "scenarioEvidence": [
+        {
+          "filename": "sc200-2027-defender-response-synthetic.v0.1.0.json",
+          "scenarioId": "defender-endpoint-entity-pivot"
+        },
+        {
+          "filename": "sc200-2027-incident-endpoint-synthetic.v0.1.0.json",
+          "scenarioId": "endpoint-evidence-package-boundary"
+        }
+      ]
+    },
+    {
+      "objectiveId": "IR-ENDPOINT-04",
+      "objective": "Investigate and remediate incidents identified by automatic attack disruption",
+      "scenarioEvidence": [
+        {
+          "filename": "sc200-2027-defender-operations-synthetic.v0.1.0.json",
+          "scenarioId": "xdr-attack-disruption-review"
+        }
+      ]
+    },
+    {
+      "objectiveId": "IR-M365-01",
+      "objective": "Investigate threats with Purview Audit",
+      "scenarioEvidence": [
+        {
+          "filename": "sc200-2027-m365-identity-synthetic.v0.1.0.json",
+          "scenarioId": "purview-audit-scope"
+        }
+      ]
+    },
+    {
+      "objectiveId": "IR-M365-02",
+      "objective": "Investigate threats with Purview eDiscovery Content Search",
+      "scenarioEvidence": [
+        {
+          "filename": "sc200-2027-case-ediscovery-graph-synthetic.v0.1.0.json",
+          "scenarioId": "purview-content-search-scope"
+        }
+      ]
+    },
+    {
+      "objectiveId": "IR-M365-03",
+      "objective": "Investigate threats with Microsoft Graph activity logs",
+      "scenarioEvidence": [
+        {
+          "filename": "sc200-2027-m365-identity-synthetic.v0.1.0.json",
+          "scenarioId": "ediscovery-graph-evidence-boundary"
+        }
+      ]
+    },
+    {
+      "objectiveId": "HUNT-XDR-01",
+      "objective": "Select an appropriate KQL table",
+      "scenarioEvidence": [
+        {
+          "filename": "sc200-2027-kql-hunting-synthetic.v0.1.0.json",
+          "scenarioId": "kql-table-fit-process-execution"
+        }
+      ]
+    },
+    {
+      "objectiveId": "HUNT-XDR-02",
+      "objective": "Identify threats with KQL",
+      "scenarioEvidence": [
+        {
+          "filename": "sc200-2027-kql-hunting-synthetic.v0.1.0.json",
+          "scenarioId": "kql-authentication-burst"
+        }
+      ]
+    },
+    {
+      "objectiveId": "HUNT-XDR-03",
+      "objective": "Create Advanced Hunting queries",
+      "scenarioEvidence": [
+        {
+          "filename": "sc200-2027-kql-hunting-synthetic.v0.1.0.json",
+          "scenarioId": "kql-signin-to-endpoint-pivot"
+        }
+      ]
+    },
+    {
+      "objectiveId": "HUNT-XDR-04",
+      "objective": "Interpret threat intelligence in Defender XDR",
+      "scenarioEvidence": [
+        {
+          "filename": "sc200-2027-xdr-detection-hunting-synthetic.v0.1.0.json",
+          "scenarioId": "xdr-threat-intel-corroboration"
+        }
+      ]
+    },
+    {
+      "objectiveId": "HUNT-XDR-05",
+      "objective": "Create hunting graphs, including blast radius",
+      "scenarioEvidence": [
+        {
+          "filename": "sc200-2027-threat-hunting-graph-synthetic.v0.1.0.json",
+          "scenarioId": "xdr-hunting-graph-blast-radius"
+        }
+      ]
+    },
+    {
+      "objectiveId": "HUNT-XDR-06",
+      "objective": "Analyze entity relationships with Sentinel graph",
+      "scenarioEvidence": [
+        {
+          "filename": "sc200-2027-case-ediscovery-graph-synthetic.v0.1.0.json",
+          "scenarioId": "sentinel-graph-relationship-corroboration"
+        }
+      ]
+    },
+    {
+      "objectiveId": "HUNT-SENTINEL-01",
+      "objective": "Create and monitor hunting queries",
+      "scenarioEvidence": [
+        {
+          "filename": "sc200-2027-threat-hunting-graph-synthetic.v0.1.0.json",
+          "scenarioId": "sentinel-hunt-query-evidence"
+        }
+      ]
+    },
+    {
+      "objectiveId": "HUNT-SENTINEL-02",
+      "objective": "Create and manage Data Lake KQL jobs",
+      "scenarioEvidence": [
+        {
+          "filename": "sc200-2027-sentinel-data-lake-hunting-synthetic.v0.1.0.json",
+          "scenarioId": "sentinel-search-job-scope"
+        }
+      ]
+    },
+    {
+      "objectiveId": "HUNT-SENTINEL-03",
+      "objective": "Create and manage summary-rule tables for querying",
+      "scenarioEvidence": [
+        {
+          "filename": "sc200-2027-sentinel-data-lake-hunting-synthetic.v0.1.0.json",
+          "scenarioId": "sentinel-summary-rule-schema"
+        }
+      ]
+    },
+    {
+      "objectiveId": "HUNT-SENTINEL-04",
+      "objective": "Hunt with notebooks, including Sentinel MCP Server connection",
+      "scenarioEvidence": [
+        {
+          "filename": "sc200-2027-sentinel-data-lake-hunting-synthetic.v0.1.0.json",
+          "scenarioId": "sentinel-notebook-data-boundary"
+        }
+      ]
+    }
+  ]
+}

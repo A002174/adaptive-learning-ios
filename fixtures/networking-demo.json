@@ -1,0 +1,835 @@
+{
+  "schemaVersion": "1.0",
+  "packageId": "demo-networking",
+  "revision": "1",
+  "title": "Networking fundamentals — synthetic demo",
+  "description": "Five concepts intended to demonstrate import, sequencing, assessment and radar logic. Not a complete networking or certification curriculum. Original source notes: 1. Addressing — IP addresses identify network interfaces. 2. Name resolution — DNS resolves names to IP addresses. 3. Record types — A maps names to IPv4; AAAA maps names to IPv6. 4. Caching — TTL specifies permitted cache lifetime; shorter TTL can reduce staleness while increasing queries, depending on resolver behavior.",
+  "syntheticDemo": true,
+  "sources": [
+    {
+      "id": "demo-source",
+      "title": "Synthetic networking micro-curriculum",
+      "reference": "Embedded learning fixture; sections below are original demo notes, not an official exam guide.",
+      "origin": "synthetic",
+      "revision": "1",
+      "rightsNote": "Synthetic educational example created for this handoff."
+    }
+  ],
+  "topics": [
+    {
+      "id": "addressing",
+      "title": "Addressing",
+      "parentId": null,
+      "weight": 1
+    },
+    {
+      "id": "names",
+      "title": "Name resolution",
+      "parentId": null,
+      "weight": 1
+    },
+    {
+      "id": "records",
+      "title": "DNS records",
+      "parentId": null,
+      "weight": 1
+    }
+  ],
+  "concepts": [
+    {
+      "id": "ip",
+      "revision": "1",
+      "statement": "IP addresses identify network interfaces.",
+      "type": "concept",
+      "topicIds": [
+        "addressing"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "demo-source",
+          "locator": "1. Addressing"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "dns",
+      "revision": "1",
+      "statement": "DNS resolves names to IP addresses.",
+      "type": "concept",
+      "topicIds": [
+        "names"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "demo-source",
+          "locator": "2. Name resolution"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "a",
+      "revision": "1",
+      "statement": "A records map domain names to IPv4 addresses.",
+      "type": "concept",
+      "topicIds": [
+        "records"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "demo-source",
+          "locator": "3. Record types"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "aaaa",
+      "revision": "1",
+      "statement": "AAAA records map domain names to IPv6 addresses.",
+      "type": "concept",
+      "topicIds": [
+        "records"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "demo-source",
+          "locator": "3. Record types"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "ttl",
+      "revision": "1",
+      "statement": "DNS TTL specifies the permitted cache lifetime of a record.",
+      "type": "concept",
+      "topicIds": [
+        "names"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "demo-source",
+          "locator": "4. Caching"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    }
+  ],
+  "relationships": [
+    {
+      "from": "ip",
+      "to": "dns",
+      "kind": "expands",
+      "strength": 1,
+      "explanation": "Name resolution builds on addressing."
+    },
+    {
+      "from": "dns",
+      "to": "a",
+      "kind": "expands",
+      "strength": 1,
+      "explanation": "A is a specific record type."
+    },
+    {
+      "from": "a",
+      "to": "aaaa",
+      "kind": "contrasts",
+      "strength": 1,
+      "explanation": "IPv4 versus IPv6."
+    },
+    {
+      "from": "dns",
+      "to": "ttl",
+      "kind": "expands",
+      "strength": 1,
+      "explanation": "Caching extends resolution."
+    },
+    {
+      "from": "dns",
+      "to": "a",
+      "kind": "prerequisite",
+      "strength": 1,
+      "explanation": "Understanding resolution helps explain records."
+    }
+  ],
+  "activities": [
+    {
+      "id": "g-ip",
+      "conceptIds": [
+        "ip"
+      ],
+      "architecture": "acquisition",
+      "format": "glance",
+      "prompt": "IP address → network interface",
+      "content": [],
+      "options": [],
+      "estimatedSeconds": 2,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "demo-source",
+          "locator": "1. Addressing"
+        }
+      ],
+      "provenance": "source_grounded",
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "g-dns",
+      "conceptIds": [
+        "dns"
+      ],
+      "architecture": "acquisition",
+      "format": "glance",
+      "prompt": "DNS → name resolution",
+      "content": [],
+      "options": [],
+      "estimatedSeconds": 2,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "demo-source",
+          "locator": "2. Name resolution"
+        }
+      ],
+      "provenance": "source_grounded",
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "g-a",
+      "conceptIds": [
+        "a"
+      ],
+      "architecture": "acquisition",
+      "format": "glance",
+      "prompt": "A record → IPv4",
+      "content": [],
+      "options": [],
+      "estimatedSeconds": 2,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "demo-source",
+          "locator": "3. Record types"
+        }
+      ],
+      "provenance": "source_grounded",
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "g-aaaa",
+      "conceptIds": [
+        "aaaa"
+      ],
+      "architecture": "acquisition",
+      "format": "glance",
+      "prompt": "AAAA record → IPv6",
+      "content": [],
+      "options": [],
+      "estimatedSeconds": 2,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "demo-source",
+          "locator": "3. Record types"
+        }
+      ],
+      "provenance": "source_grounded",
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "g-ttl",
+      "conceptIds": [
+        "ttl"
+      ],
+      "architecture": "acquisition",
+      "format": "glance",
+      "prompt": "TTL → cache lifetime",
+      "content": [],
+      "options": [],
+      "estimatedSeconds": 2,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "demo-source",
+          "locator": "4. Caching"
+        }
+      ],
+      "provenance": "source_grounded",
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "q-recognize-a",
+      "conceptIds": [
+        "a"
+      ],
+      "architecture": "acquisition",
+      "format": "multiple_choice",
+      "prompt": "An A record maps a domain name to:",
+      "content": [],
+      "options": [
+        {
+          "id": "v4",
+          "text": "IPv4"
+        },
+        {
+          "id": "v6",
+          "text": "IPv6"
+        },
+        {
+          "id": "alias",
+          "text": "Another domain name"
+        }
+      ],
+      "estimatedSeconds": 6,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "demo-source",
+          "locator": "3. Record types"
+        }
+      ],
+      "provenance": "source_grounded",
+      "assessment": {
+        "method": "objective",
+        "targets": [
+          {
+            "conceptId": "a",
+            "dimension": "recognition",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [
+          "v4"
+        ],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": []
+      },
+      "feedback": "A maps a name to IPv4; AAAA maps to IPv6."
+    },
+    {
+      "id": "explain-dns",
+      "conceptIds": [
+        "dns",
+        "ip"
+      ],
+      "architecture": "comprehension",
+      "format": "explanation",
+      "prompt": "Why does DNS matter?",
+      "content": [
+        "A computer needs an IP address to reach a network interface. DNS connects human-readable names with the IP addresses used for communication."
+      ],
+      "options": [],
+      "estimatedSeconds": 25,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "demo-source",
+          "locator": "2. Name resolution"
+        }
+      ],
+      "provenance": "source_grounded",
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "recall-aaaa",
+      "conceptIds": [
+        "aaaa"
+      ],
+      "architecture": "consolidation",
+      "format": "fill_blank",
+      "prompt": "Which record type maps a name to an IPv6 address?",
+      "content": [],
+      "options": [],
+      "estimatedSeconds": 12,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "demo-source",
+          "locator": "3. Record types"
+        }
+      ],
+      "provenance": "source_grounded",
+      "assessment": {
+        "method": "objective",
+        "targets": [
+          {
+            "conceptId": "aaaa",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [
+          "AAAA"
+        ],
+        "correctOrder": [],
+        "criteria": []
+      },
+      "feedback": "AAAA is the DNS record type for IPv6."
+    },
+    {
+      "id": "scenario-dns",
+      "conceptIds": [
+        "dns"
+      ],
+      "architecture": "application",
+      "format": "scenario_choice",
+      "prompt": "A server is reachable by its IP address but its hostname fails. Which issue is most directly suggested?",
+      "content": [],
+      "options": [
+        {
+          "id": "resolution",
+          "text": "A name-resolution issue"
+        },
+        {
+          "id": "power",
+          "text": "The server is certainly powered off"
+        },
+        {
+          "id": "confirmed",
+          "text": "A confirmed physical cable failure"
+        }
+      ],
+      "estimatedSeconds": 35,
+      "effort": 4,
+      "sourceRefs": [
+        {
+          "sourceId": "demo-source",
+          "locator": "2. Name resolution"
+        }
+      ],
+      "provenance": "generated_example",
+      "assessment": {
+        "method": "objective",
+        "targets": [
+          {
+            "conceptId": "dns",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [
+          "resolution"
+        ],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": []
+      },
+      "feedback": "A possible DNS/name-resolution issue is suggested; additional testing is necessary to confirm."
+    },
+    {
+      "id": "design-ttl",
+      "conceptIds": [
+        "dns",
+        "ttl"
+      ],
+      "architecture": "creation",
+      "format": "design_challenge",
+      "prompt": "Propose a DNS record cache strategy for a service that changes IP addresses frequently. Explain the TTL trade-off.",
+      "content": [],
+      "options": [],
+      "estimatedSeconds": 180,
+      "effort": 5,
+      "sourceRefs": [
+        {
+          "sourceId": "demo-source",
+          "locator": "2. Name resolution and 4. Caching"
+        }
+      ],
+      "provenance": "generated_example",
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ttl",
+            "dimension": "synthesis",
+            "weight": 1
+          },
+          {
+            "conceptId": "dns",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "c1",
+            "description": "Explains trade-off",
+            "weight": 0.6,
+            "expected": "Shorter TTL can help clients pick up changes sooner but increases query load; higher TTL reduces queries but can prolong stale caching."
+          },
+          {
+            "id": "c2",
+            "description": "Justifies strategy",
+            "weight": 0.4,
+            "expected": "Connects TTL selection to the service's change frequency and acceptable staleness."
+          }
+        ]
+      },
+      "feedback": "Compare your answer with the rubric; self-review is not independently verified."
+    },
+    {
+      "id": "explain-records",
+      "conceptIds": [
+        "a",
+        "aaaa"
+      ],
+      "architecture": "comprehension",
+      "format": "explanation",
+      "prompt": "How do A and AAAA records differ?",
+      "content": [
+        "DNS can map a domain name to an IPv4 address with an A record or an IPv6 address with an AAAA record."
+      ],
+      "options": [],
+      "estimatedSeconds": 20,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "demo-source",
+          "locator": "3. Record types"
+        }
+      ],
+      "provenance": "generated_example",
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "explain-ttl",
+      "conceptIds": [
+        "ttl"
+      ],
+      "architecture": "comprehension",
+      "format": "explanation",
+      "prompt": "Why does cache lifetime matter?",
+      "content": [
+        "A DNS TTL defines how long a cached record is permitted to be used. Shorter TTL can reduce staleness but increase query load."
+      ],
+      "options": [],
+      "estimatedSeconds": 25,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "demo-source",
+          "locator": "4. Caching"
+        }
+      ],
+      "provenance": "generated_example",
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "retrieve-ip-dns",
+      "conceptIds": [
+        "ip",
+        "dns"
+      ],
+      "architecture": "consolidation",
+      "format": "open_response",
+      "prompt": "What does an IP address identify, and what does DNS connect?",
+      "content": [
+        "Recall before looking: IP addresses identify network interfaces. DNS resolves names to IP addresses. Self-review; this is not independently verified."
+      ],
+      "options": [],
+      "estimatedSeconds": 25,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "demo-source",
+          "locator": "1. Addressing"
+        },
+        {
+          "sourceId": "demo-source",
+          "locator": "2. Name resolution"
+        }
+      ],
+      "provenance": "generated_example",
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "retrieve-a",
+      "conceptIds": [
+        "a"
+      ],
+      "architecture": "consolidation",
+      "format": "open_response",
+      "prompt": "Which record type maps a name to IPv4?",
+      "content": [
+        "Answer: A. Self-review; no independent score."
+      ],
+      "options": [],
+      "estimatedSeconds": 10,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "demo-source",
+          "locator": "3. Record types"
+        }
+      ],
+      "provenance": "generated_example",
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "retrieve-ttl",
+      "conceptIds": [
+        "ttl"
+      ],
+      "architecture": "consolidation",
+      "format": "open_response",
+      "prompt": "What does TTL specify?",
+      "content": [
+        "Answer: the permitted lifetime of a cached DNS record. Self-review; no independent score."
+      ],
+      "options": [],
+      "estimatedSeconds": 10,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "demo-source",
+          "locator": "4. Caching"
+        }
+      ],
+      "provenance": "generated_example",
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "worked-address-records",
+      "conceptIds": [
+        "ip",
+        "a",
+        "aaaa",
+        "dns"
+      ],
+      "architecture": "application",
+      "format": "explanation",
+      "prompt": "Worked scenario: publish dual-stack service records",
+      "content": [
+        "Locate the service network interfaces and their IPv4/IPv6 addresses. Publish an A record for the IPv4 address and an AAAA record for IPv6. This is an illustrative worked scenario, not independently assessed skill.",
+        "DNS clients then resolve the service name to the published address records."
+      ],
+      "options": [],
+      "estimatedSeconds": 40,
+      "effort": 4,
+      "sourceRefs": [
+        {
+          "sourceId": "demo-source",
+          "locator": "1. Addressing"
+        },
+        {
+          "sourceId": "demo-source",
+          "locator": "3. Record types"
+        },
+        {
+          "sourceId": "demo-source",
+          "locator": "2. Name resolution"
+        }
+      ],
+      "provenance": "generated_example",
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "worked-cache",
+      "conceptIds": [
+        "ttl"
+      ],
+      "architecture": "application",
+      "format": "explanation",
+      "prompt": "Worked scenario: a service address changes",
+      "content": [
+        "A shorter TTL can reduce stale cached addresses after changes but increase query load. Consider change frequency and acceptable staleness."
+      ],
+      "options": [],
+      "estimatedSeconds": 35,
+      "effort": 4,
+      "sourceRefs": [
+        {
+          "sourceId": "demo-source",
+          "locator": "4. Caching"
+        }
+      ],
+      "provenance": "generated_example",
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "design-dualstack",
+      "conceptIds": [
+        "ip",
+        "dns",
+        "a",
+        "aaaa",
+        "ttl"
+      ],
+      "architecture": "creation",
+      "format": "design_challenge",
+      "prompt": "Design naming for a dual-stack service with frequently changing addresses.",
+      "content": [
+        "Scaffolding: identify service interfaces and addresses; DNS resolves names; A maps to IPv4, AAAA to IPv6; TTL determines permitted cache lifetime. Create a design using both record types and justify cache lifetime. Compare against these criteria: correct address mapping, name resolution purpose, TTL trade-offs. Self-review does not verify practical mastery."
+      ],
+      "options": [],
+      "estimatedSeconds": 180,
+      "effort": 5,
+      "sourceRefs": [
+        {
+          "sourceId": "demo-source",
+          "locator": "1. Addressing"
+        },
+        {
+          "sourceId": "demo-source",
+          "locator": "2. Name resolution"
+        },
+        {
+          "sourceId": "demo-source",
+          "locator": "3. Record types"
+        },
+        {
+          "sourceId": "demo-source",
+          "locator": "4. Caching"
+        }
+      ],
+      "provenance": "generated_example",
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "retrieve-aaaa-self",
+      "conceptIds": [
+        "aaaa"
+      ],
+      "architecture": "consolidation",
+      "format": "open_response",
+      "prompt": "Which DNS record type maps a name to IPv6?",
+      "content": [
+        "Answer: AAAA. Self-review; no independent score."
+      ],
+      "options": [],
+      "estimatedSeconds": 10,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "demo-source",
+          "locator": "3. Record types"
+        }
+      ],
+      "provenance": "generated_example",
+      "assessment": null,
+      "feedback": ""
+    }
+  ],
+  "coverage": [
+    {
+      "id": "cov1",
+      "sourceRef": {
+        "sourceId": "demo-source",
+        "locator": "1. Addressing"
+      },
+      "objective": "Recognize IP addressing",
+      "status": "mapped",
+      "conceptIds": [
+        "ip"
+      ],
+      "notes": "Mapped within this deliberately limited demo scope."
+    },
+    {
+      "id": "cov2",
+      "sourceRef": {
+        "sourceId": "demo-source",
+        "locator": "2. Name resolution"
+      },
+      "objective": "Explain and apply DNS name resolution",
+      "status": "mapped",
+      "conceptIds": [
+        "dns"
+      ],
+      "notes": "Mapped within this deliberately limited demo scope."
+    },
+    {
+      "id": "cov3",
+      "sourceRef": {
+        "sourceId": "demo-source",
+        "locator": "3. Record types"
+      },
+      "objective": "Distinguish A and AAAA records",
+      "status": "mapped",
+      "conceptIds": [
+        "a",
+        "aaaa"
+      ],
+      "notes": "Mapped within this deliberately limited demo scope."
+    },
+    {
+      "id": "cov4",
+      "sourceRef": {
+        "sourceId": "demo-source",
+        "locator": "4. Caching"
+      },
+      "objective": "Explain TTL purpose and trade-offs",
+      "status": "mapped",
+      "conceptIds": [
+        "ttl"
+      ],
+      "notes": "Mapped within this deliberately limited demo scope."
+    }
+  ]
+}

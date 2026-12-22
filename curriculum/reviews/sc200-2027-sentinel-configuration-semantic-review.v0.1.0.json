@@ -1,0 +1,17 @@
+{
+  "reviewVersion":"0.1.0",
+  "curriculumRevision":"SC200-2027-01",
+  "reviewedAt":"2026-12-22",
+  "reviewRule":"Traceability and remaining-gate review only; partial routes are not completion-eligible.",
+  "sourceInventory":[
+    {"id":"A01","reference":"https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200"},
+    {"id":"A03-SENTINEL","reference":"../sc200-2027-sentinel-course-unit-locators.json"},
+    {"id":"B01","reference":"https://learn.microsoft.com/en-us/azure/sentinel"}
+  ],
+  "objectives":[
+    {"objectiveId":"OPS-PLATFORM-01","objective":"Specify Microsoft Sentinel roles","generatedConcepts":["sentinel-role-task-fit","sentinel-rbac-scope"],"exactCourseUnits":["create-manage-azure-sentinel-workspaces/5-understand-azure-sentinel-permissions-roles"],"status":"partial_semantically_reviewed","remainingGates":["Review current role and scope prerequisites in product documentation.","Validate least-privilege task execution in an authorized sandbox."]},
+    {"objectiveId":"OPS-INGEST-01","objective":"Select data connectors from source requirements, including Windows logs and security events","generatedConcepts":["sentinel-connector-source-fit","sentinel-connector-change-boundary"],"exactCourseUnits":["connect-data-to-azure-sentinel-with-data-connectors/2-ingest-log-data-with-data-connectors","connect-data-to-azure-sentinel-with-data-connectors/3-understand-data-connector-providers","connect-data-to-azure-sentinel-with-data-connectors/4-view-connected-hosts"],"status":"partial_semantically_reviewed","remainingGates":["Map Windows-event source-specific requirements and field acceptance criteria.","Validate connector health and required fields in an authorized synthetic or lab workspace."]},
+    {"objectiveId":"OPS-DETECT-03","objective":"Configure Sentinel analytics rules: scheduled, NRT, threat-intelligence, and machine-learning","generatedConcepts":["sentinel-rule-query-contract","sentinel-rule-template-or-custom"],"exactCourseUnits":["analyze-data-in-sentinel/4-analytics-rules","analyze-data-in-sentinel/5-create-rule-from-templates","analyze-data-in-sentinel/6-create-rule-from-wizard","analyze-data-in-sentinel/7-manage-analytics-rules"],"status":"partial_semantically_reviewed","remainingGates":["Expand type-specific constraints for NRT, threat-intelligence, and ML rules.","Validate query output, lookback, entity mapping, and incident behavior against authorized synthetic data."]}
+  ],
+  "completionEligible":false
+}

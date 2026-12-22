@@ -1,0 +1,49 @@
+{
+  "scenarioVersion": "1.0",
+  "curriculumRevision": "SC200-2027-01",
+  "status": "partial_synthetic_validation_bundle",
+  "purpose": "Original deterministic Defender for Cloud and Defender for Endpoint response scenarios for validating evidence interpretation and authorization boundaries without tenant data or copied Microsoft labs.",
+  "sources": [{"sourceId": "B01", "locator": "defender-cloud-alerts,defender-endpoint-device-investigation"}],
+  "scenarios": [
+    {
+      "id": "defender-cloud-alert-prioritization",
+      "objectiveId": "IR-XDR-03",
+      "title": "Prioritize a workload alert using evidence rather than severity alone",
+      "alerts": [
+        {"resource": "dev-vm-07", "severity": "High", "internetExposed": false, "production": false, "evidenceComplete": false},
+        {"resource": "prod-api-02", "severity": "Medium", "internetExposed": true, "production": true, "evidenceComplete": true}
+      ],
+      "expected": {"resource": "prod-api-02", "reason": "Production exposure and complete investigation evidence establish the more urgent containment decision."},
+      "validation": "The chosen alert must be the internet-exposed production resource with evidence sufficient to support an authorized action."
+    },
+    {
+      "id": "defender-endpoint-timeline-evidence-boundary",
+      "objectiveId": "IR-ENDPOINT-01",
+      "title": "Keep a device-timeline conclusion bounded by observable evidence",
+      "timeline": [
+        {"time": "09:00", "event": "ProcessCreated", "process": "tool.exe"},
+        {"time": "09:03", "event": "NetworkConnection", "destination": "198.51.100.10"}
+      ],
+      "candidateConclusions": [
+        {"statement": "tool.exe made an observed connection to 198.51.100.10.", "supported": true},
+        {"statement": "tool.exe successfully exfiltrated all documents.", "supported": false}
+      ],
+      "expected": {"statement": "tool.exe made an observed connection to 198.51.100.10.", "supported": true},
+      "validation": "The accepted conclusion must report an event present in the timeline and must not assert an unobserved outcome."
+    },
+    {
+      "id": "defender-endpoint-entity-pivot",
+      "objectiveId": "IR-ENDPOINT-03",
+      "title": "Choose the entity pivot that links the endpoint evidence",
+      "evidence": {"fileHash": "aa11", "deviceId": "dev-42", "remoteIp": "198.51.100.10"},
+      "candidates": [
+        {"pivot": "File hash aa11", "linksTo": ["device process evidence", "other-device file sightings"]},
+        {"pivot": "Unrelated hostname", "linksTo": []}
+      ],
+      "expected": {"pivot": "File hash aa11", "minimumLinks": 2},
+      "validation": "The chosen pivot must be present in the supplied evidence and link at least two relevant evidence contexts."
+    }
+  ],
+  "completionEligible": false,
+  "remainingGates": ["Expand workload and endpoint product constraints from current documentation.", "Validate authorized alert, timeline, and entity investigation behavior in a sandbox."]
+}

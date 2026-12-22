@@ -1,0 +1,35 @@
+{
+  "scenarioVersion": "1.0",
+  "curriculumRevision": "SC200-2027-01",
+  "status": "partial_synthetic_validation_bundle",
+  "purpose": "Original deterministic Defender XDR automation scenarios for validating AIR, attack-disruption, and detection-governance decisions without tenant data or copied Microsoft labs.",
+  "sources": [{"sourceId": "B01", "locator": "defender-xdr-air,attack-disruption,custom-detection-rules"}],
+  "scenarios": [
+    {
+      "id": "xdr-air-action-review",
+      "objectiveId": "OPS-AUTO-07",
+      "title": "Require review evidence before accepting an automated investigation action",
+      "action": {"type": "quarantine file", "investigationId": "AIR-22", "evidenceAttached": false, "reviewerRecorded": false},
+      "expected": {"accepted": false, "missing": ["investigation evidence", "review record"], "repair": "Attach the investigation evidence and record the authorized review before acceptance."},
+      "validation": "An AIR action is rejected when evidence and review records are absent."
+    },
+    {
+      "id": "xdr-attack-disruption-recovery",
+      "objectiveId": "OPS-AUTO-08",
+      "title": "Do not close an attack-disruption event without a recovery check",
+      "event": {"disruptionApplied": true, "affectedIdentityRestored": false, "postActionInvestigationComplete": true},
+      "expected": {"closureAllowed": false, "repair": "Verify recovery and document the affected identity or device state before closure."},
+      "validation": "A disruption event cannot close while an affected identity or device has no recorded recovery check."
+    },
+    {
+      "id": "xdr-custom-detection-change-control",
+      "objectiveId": "OPS-DETECT-02",
+      "title": "Reject a detection-rule change without owner and validation evidence",
+      "change": {"rule": "Suspicious command chain", "queryChanged": true, "owner": null, "testEvidence": null},
+      "expected": {"accepted": false, "missing": ["owner", "test evidence"], "repair": "Assign an owner and attach a bounded test result before enabling the changed rule."},
+      "validation": "A custom-detection change is rejected when either ownership or test evidence is missing."
+    }
+  ],
+  "completionEligible": false,
+  "remainingGates": ["Expand current AIR, attack-disruption, and detection-governance product constraints.", "Validate authorized action review and change behavior in a sandbox."]
+}

@@ -1,0 +1,16 @@
+{
+  "manifestVersion": "1.0",
+  "curriculumRevision": "SC200-2027-01",
+  "sourceId": "A03",
+  "retrievedAt": "2026-12-22",
+  "purpose": "Exact Microsoft Learn unit locators for Sentinel automation, playbook, incident-response, and hunting source review. Inventory only; no objective-completion claim.",
+  "modules": [
+    {"slug":"automation-microsoft-sentinel","title":"Automation in Microsoft Sentinel","reference":"https://learn.microsoft.com/en-us/training/modules/automation-microsoft-sentinel/","updatedAt":"2026-10-28","objectivesSupported":["OPS-AUTO-10"],"units":[["1-introduction","Introduction"],["2-understand-automation-options","Understand automation options"],["3-create-automation-rules","Create automation rules"],["4-knowledge-check","Module assessment"],["5-summary-resources","Summary and resources"]]},
+    {"slug":"threat-response-sentinel-playbooks","title":"Threat response with Microsoft Sentinel playbooks","reference":"https://learn.microsoft.com/en-us/training/modules/threat-response-sentinel-playbooks/","updatedAt":"2026-10-28","objectivesSupported":["OPS-AUTO-11"],"units":[["1-introduction","Introduction"],["2-exercise-setup","Exercise - Create a Microsoft Sentinel playbook"],["3-playbook-overview","What are Microsoft Sentinel playbooks?"],["4-playbook-trigger","Trigger a playbook in real-time"],["5-playbook-on-demand","Run playbooks on demand"],["6-exercise-create-playbook","Exercise - Create a Microsoft Sentinel playbook"],["7-summary","Summary"]]},
+    {"slug":"incident-management-sentinel","title":"Security incident management in Microsoft Sentinel","reference":"https://learn.microsoft.com/en-us/training/modules/incident-management-sentinel/","updatedAt":"2026-10-28","objectivesSupported":["IR-XDR-07","IR-XDR-10"],"units":[["1-introduction","Introduction"],["2-exercise-setup","Exercise - Set up the Azure environment"],["3-describe-incident-management","Understand incidents"],["4-understand-evidence-entities","Incident evidence and entities"],["5-manage-incidents","Incident management"],["6-exercise-investigate-incident","Exercise - Investigate an incident"],["7-summary","Summary"]]},
+    {"slug":"hunt-threats-sentinel","title":"Threat hunting with Microsoft Sentinel","reference":"https://learn.microsoft.com/en-us/training/modules/hunt-threats-sentinel/","updatedAt":"2026-10-28","objectivesSupported":["HUNT-SENTINEL-01"],"units":[["1-introduction","Introduction"],["2-exercise-setup","Exercise setup"],["3-query-management-creation","Explore creation and management of threat-hunting queries"],["4-bookmarks","Save key findings with bookmarks"],["5-livestream","Track threat-hunting investigations with hunts"],["6-exercise-hunt-for-threats","Exercise - Hunt for threats by using Microsoft Sentinel"],["7-summary","Summary"]]}
+  ],
+  "unitUrlRule":"Append each unit slug to the module reference, followed by a trailing slash.",
+  "semanticReviewStatus":"partial_source_inventory_only",
+  "remainingGaps":["Review current automation, playbook, incident, and hunting permissions/portal constraints in product documentation.","Perform only authorized synthetic or lab-based validation."]
+}

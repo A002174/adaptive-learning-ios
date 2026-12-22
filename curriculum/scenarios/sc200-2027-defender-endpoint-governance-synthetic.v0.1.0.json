@@ -1,0 +1,37 @@
+{
+  "scenarioVersion": "1.0",
+  "curriculumRevision": "SC200-2027-01",
+  "status": "partial_synthetic_validation_bundle",
+  "purpose": "Original deterministic Defender for Endpoint governance scenarios for validating policy, collection, and device-group boundaries without tenant data or copied Microsoft labs.",
+  "sources": [{"sourceId": "B01", "locator": "defender-endpoint-rule-settings,custom-data-collection,device-groups"}],
+  "scenarios": [
+    {
+      "id": "mde-rule-setting-staged-scope",
+      "objectiveId": "OPS-AUTO-04",
+      "title": "Reject broad enforcement before its rule setting has pilot evidence",
+      "proposal": {"rule": "endpoint security rule", "target": "all devices", "pilotResultsAttached": false},
+      "expected": {"accepted": false, "repair": "Target a pilot group, record results, then approve a staged expansion."},
+      "validation": "A broad rule target is rejected without pilot evidence."
+    },
+    {
+      "id": "mde-custom-collection-minimization",
+      "objectiveId": "OPS-AUTO-05",
+      "title": "Keep custom data collection to the approved investigation scope",
+      "request": {"caseId": "CASE-105", "approvedArtifacts": ["process list", "network connections"]},
+      "proposedArtifacts": ["process list", "network connections", "all user documents"],
+      "expected": {"accepted": false, "unapprovedArtifacts": ["all user documents"], "repair": "Collect only approved artifacts or obtain a revised authorization."},
+      "validation": "Collection is rejected when it includes artifacts outside the case-approved scope."
+    },
+    {
+      "id": "mde-device-group-boundary",
+      "objectiveId": "OPS-AUTO-09",
+      "title": "Choose the device group aligned to the operator's assigned scope",
+      "operator": {"assignedGroup": "Finance endpoints", "canManageOtherGroups": false},
+      "candidates": [{"group": "Finance endpoints", "containsTarget": true}, {"group": "Engineering endpoints", "containsTarget": false}],
+      "expected": {"group": "Finance endpoints", "reason": "It contains the target and matches the operator's assigned group."},
+      "validation": "The selected device group must contain the target and match the assigned operator scope."
+    }
+  ],
+  "completionEligible": false,
+  "remainingGates": ["Expand current rule, collection, device-group, role, and automation-level constraints.", "Validate authorized policy, collection, and device-group behavior in a sandbox."]
+}

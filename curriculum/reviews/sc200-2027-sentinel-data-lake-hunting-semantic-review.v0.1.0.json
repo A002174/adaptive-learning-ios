@@ -1,0 +1,12 @@
+{
+  "reviewVersion":"0.1.0",
+  "curriculumRevision":"SC200-2027-01",
+  "reviewedAt":"2026-12-22",
+  "reviewRule":"This traceability review identifies exact course support and depth gaps. It does not promote partial objectives.",
+  "objectives":[
+    {"objectiveId":"HUNT-SENTINEL-02","objective":"Create and manage Data Lake KQL jobs","exactCourseUnits":["use-search-jobs-microsoft-sentinel/2-hunt-search-job","use-search-jobs-microsoft-sentinel/3-restore-historical-data"],"generatedConcepts":["sentinel-kql-job-purpose"],"status":"partial_semantically_reviewed","remainingGates":["Expand Data Lake KQL job lifecycle, output, cost, and access constraints from current product documentation.","Validate a job using authorized synthetic or lab data." ]},
+    {"objectiveId":"HUNT-SENTINEL-03","objective":"Create and manage summary-rule tables for querying","exactCourseUnits":["query-data-sentinel/4-query-data"],"generatedConcepts":["sentinel-summary-rule-purpose"],"status":"partial_semantically_reviewed","remainingGates":["Primary procedural support must come from current summary-rule product documentation; course unit is contextual only.","Expand schedule, destination, schema, and query behavior, then validate with authorized synthetic or lab data."]},
+    {"objectiveId":"HUNT-SENTINEL-04","objective":"Hunt with notebooks, including Sentinel MCP Server connection","exactCourseUnits":["perform-threat-hunting-sentinel-with-notebooks/2-access-azure-sentinel-data-with-external-tools","perform-threat-hunting-sentinel-with-notebooks/3-hunt-with-notebooks","perform-threat-hunting-sentinel-with-notebooks/4-create-notebook","perform-threat-hunting-sentinel-with-notebooks/5-explore-notebook-code"],"generatedConcepts":["sentinel-notebook-hunt","sentinel-mcp-boundary"],"status":"partial_semantically_reviewed","remainingGates":["Map current Sentinel MCP Server connection requirements from official documentation.","Validate notebook/MCP data access only in an authorized environment."]}
+  ],
+  "completionEligible":false
+}

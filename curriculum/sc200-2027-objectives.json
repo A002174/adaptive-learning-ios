@@ -1,0 +1,108 @@
+{
+  "manifestVersion": "1.0",
+  "curriculumRevision": "SC200-2027-01",
+  "status": "objective_inventory_complete_content_decomposition_pending",
+  "source": {
+    "id": "A01",
+    "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200",
+    "retrievedAt": "2026-12-22",
+    "locator": "Skills measured as of January 19, 2027"
+  },
+  "domains": [
+    {
+      "id": "OPS",
+      "title": "Manage a security operations environment",
+      "weight": "40-45%",
+      "groups": [
+        { "id": "OPS-AUTO", "title": "Configure automation for Microsoft Defender XDR and Microsoft Sentinel", "objectives": [
+          ["OPS-AUTO-01", "Configure Defender XDR email notifications for incidents, actions, and threat intelligence"],
+          ["OPS-AUTO-02", "Configure Defender XDR alerts, including tuning, suppression, and correlation"],
+          ["OPS-AUTO-03", "Configure Defender for Endpoint advanced features"],
+          ["OPS-AUTO-04", "Configure Defender for Endpoint rule settings"],
+          ["OPS-AUTO-05", "Configure custom data collection in Defender for Endpoint"],
+          ["OPS-AUTO-06", "Configure Defender for Endpoint security policies, including ASR rules"],
+          ["OPS-AUTO-07", "Manage Defender XDR automated investigation and response"],
+          ["OPS-AUTO-08", "Configure Defender XDR automatic attack disruption"],
+          ["OPS-AUTO-09", "Manage Defender for Endpoint device groups, permissions, and automation levels"],
+          ["OPS-AUTO-10", "Create and configure Sentinel automation rules"],
+          ["OPS-AUTO-11", "Create and configure Sentinel playbooks"]
+        ] },
+        { "id": "OPS-PLATFORM", "title": "Configure the Microsoft Sentinel SIEM and platform", "objectives": [
+          ["OPS-PLATFORM-01", "Specify Microsoft Sentinel roles"],
+          ["OPS-PLATFORM-02", "Manage retention for XDR and Sentinel table tiers"],
+          ["OPS-PLATFORM-03", "Create and configure Sentinel workbooks"],
+          ["OPS-PLATFORM-04", "Optimize the Sentinel platform, including SOC optimization recommendations"]
+        ] },
+        { "id": "OPS-INGEST", "title": "Ingest data into the Microsoft Sentinel SIEM and platform", "objectives": [
+          ["OPS-INGEST-01", "Select data connectors from source requirements, including Windows logs and security events"],
+          ["OPS-INGEST-02", "Configure Windows Security Events via AMA, including data collection rules"],
+          ["OPS-INGEST-03", "Plan and configure Windows Event Forwarding"],
+          ["OPS-INGEST-04", "Plan and configure Syslog and CEF via AMA"],
+          ["OPS-INGEST-05", "Configure Azure activity-log collection by Azure Policy and diagnostic settings"],
+          ["OPS-INGEST-06", "Ingest threat indicators into Sentinel"],
+          ["OPS-INGEST-07", "Create custom workspace log tables"]
+        ] },
+        { "id": "OPS-DETECT", "title": "Configure detections", "objectives": [
+          ["OPS-DETECT-01", "Create custom detections with Defender XDR Advanced Hunting"],
+          ["OPS-DETECT-02", "Manage Defender XDR custom detections"],
+          ["OPS-DETECT-03", "Configure Sentinel analytics rules: scheduled, NRT, threat-intelligence, and machine-learning"],
+          ["OPS-DETECT-04", "Analyze attack-vector coverage with MITRE ATT&CK"],
+          ["OPS-DETECT-05", "Configure Sentinel anomalies"]
+        ] }
+      ]
+    },
+    {
+      "id": "IR",
+      "title": "Respond to security incidents",
+      "weight": "35-40%",
+      "groups": [
+        { "id": "IR-XDR", "title": "Respond to alerts and incidents in Microsoft Defender XDR", "objectives": [
+          ["IR-XDR-01", "Investigate and remediate Defender for Office 365 threats, including automatic attack disruption"],
+          ["IR-XDR-02", "Investigate and remediate compromised entities identified by Microsoft Purview"],
+          ["IR-XDR-03", "Investigate and remediate Defender for Cloud workload-protection alerts"],
+          ["IR-XDR-04", "Investigate and remediate Defender for Cloud Apps security risks"],
+          ["IR-XDR-05", "Investigate and remediate compromised Entra identities"],
+          ["IR-XDR-06", "Investigate and remediate Defender for Identity alerts"],
+          ["IR-XDR-07", "Investigate and remediate Sentinel alerts and incidents"],
+          ["IR-XDR-08", "Investigate with agentic AI, including embedded Security Copilot"],
+          ["IR-XDR-09", "Investigate complex multi-stage, multi-domain, and lateral-movement attacks"],
+          ["IR-XDR-10", "Manage security incidents with case management"]
+        ] },
+        { "id": "IR-ENDPOINT", "title": "Respond to alerts and incidents in Microsoft Defender for Endpoint", "objectives": [
+          ["IR-ENDPOINT-01", "Investigate device timelines"],
+          ["IR-ENDPOINT-02", "Perform authorized device actions, including live response and investigation-package collection"],
+          ["IR-ENDPOINT-03", "Perform evidence and entity investigation"],
+          ["IR-ENDPOINT-04", "Investigate and remediate incidents identified by automatic attack disruption"]
+        ] },
+        { "id": "IR-M365", "title": "Investigate Microsoft 365 activities to identify threats", "objectives": [
+          ["IR-M365-01", "Investigate threats with Purview Audit"],
+          ["IR-M365-02", "Investigate threats with Purview eDiscovery Content Search"],
+          ["IR-M365-03", "Investigate threats with Microsoft Graph activity logs"]
+        ] }
+      ]
+    },
+    {
+      "id": "HUNT",
+      "title": "Perform threat hunting",
+      "weight": "20-25%",
+      "groups": [
+        { "id": "HUNT-XDR", "title": "Detect threats by using Microsoft Defender XDR", "objectives": [
+          ["HUNT-XDR-01", "Select an appropriate KQL table"],
+          ["HUNT-XDR-02", "Identify threats with KQL"],
+          ["HUNT-XDR-03", "Create Advanced Hunting queries"],
+          ["HUNT-XDR-04", "Interpret threat intelligence in Defender XDR"],
+          ["HUNT-XDR-05", "Create hunting graphs, including blast radius"],
+          ["HUNT-XDR-06", "Analyze entity relationships with Sentinel graph"]
+        ] },
+        { "id": "HUNT-SENTINEL", "title": "Detect threats by using the Microsoft Sentinel platform", "objectives": [
+          ["HUNT-SENTINEL-01", "Create and monitor hunting queries"],
+          ["HUNT-SENTINEL-02", "Create and manage Data Lake KQL jobs"],
+          ["HUNT-SENTINEL-03", "Create and manage summary-rule tables for querying"],
+          ["HUNT-SENTINEL-04", "Hunt with notebooks, including Sentinel MCP Server connection"]
+        ] }
+      ]
+    }
+  ],
+  "counts": { "objectives": 54, "architecturesRequiredPerObjective": 5, "minimumRouteMappings": 270 },
+  "completionRule": "No objective can be marked curriculum-complete until each route has source-supported semantic coverage, activity IDs, an assessment or explicitly documented non-assessment reason, and no unresolved source/version conflict."
+}

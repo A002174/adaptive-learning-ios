@@ -1,0 +1,20 @@
+const fs = require('fs');
+const path = require('path');
+const root = path.resolve(__dirname, '..');
+const bundle = JSON.parse(fs.readFileSync(path.join(root, 'curriculum', 'scenarios', 'sc200-2027-xdr-m365-response-synthetic.v0.1.0.json'), 'utf8'));
+const errors = [];
+const byId = new Map((bundle.scenarios || []).map((scenario) => [scenario.id, scenario]));
+if (byId.size !== 3) errors.push('Expected three unique XDR/M365 response scenarios.');
+const mdo = byId.get('mdo-remediation-authority');
+const mdoAction = mdo?.proposals?.find((proposal) => proposal.action === mdo?.expected?.action);
+if (mdo?.incident?.approvalRecorded || mdoAction?.changesMessageState) errors.push('MDO action violates the approval boundary.');
+const mdca = byId.get('mdca-session-control-boundary');
+const mdcaAction = mdca?.proposals?.find((proposal) => proposal.action === mdca?.expected?.action);
+if (mdca?.finding?.operatorCanChangePolicy || mdcaAction?.requiresPolicyWrite || !mdca?.expected?.accepted) errors.push('Cloud Apps action violates the policy-write boundary.');
+const correlation = byId.get('xdr-cross-domain-time-correlation');
+const linked = correlation?.signals?.filter((signal) => correlation.expected.linkedSources.includes(signal.source));
+if (!linked || linked.length !== 2 || !linked.every((signal) => signal.entity === correlation.expected.entity)) errors.push('XDR correlation does not retain the shared entity.');
+const minutes = linked ? (Number(linked[1].time.slice(3)) + Number(linked[1].time.slice(0, 2)) * 60) - (Number(linked[0].time.slice(3)) + Number(linked[0].time.slice(0, 2)) * 60) : Infinity;
+if (minutes > correlation?.expected?.maxMinuteGap) errors.push('XDR correlation exceeds the allowed time window.');
+if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
+console.log(`Validated ${bundle.scenarios.length} deterministic XDR and M365 response scenarios.`);

@@ -1,0 +1,41 @@
+{
+  "scenarioVersion": "1.0",
+  "curriculumRevision": "SC200-2027-01",
+  "status": "partial_synthetic_validation_bundle",
+  "purpose": "Original deterministic Sentinel automation, playbook, and incident-response scenarios without tenant data or copied Microsoft labs.",
+  "sources": [
+    {"sourceId": "B01", "locator": "automation-rules,playbooks,incident-management"}
+  ],
+  "scenarios": [
+    {
+      "id": "sentinel-automation-rule-boundary",
+      "objectiveId": "OPS-AUTO-10",
+      "title": "Use an automation rule for a bounded incident update",
+      "trigger": {"source": "analytics-rule incident", "severity": "high", "tactics": ["CredentialAccess"]},
+      "proposal": {"action": "assign owner and add an investigation tag", "requiresExternalApi": false, "requiresMultiStepEnrichment": false},
+      "expected": {"choice": "automation rule", "reason": "The action is an in-product bounded update and does not require external or multi-step orchestration."},
+      "validation": "A valid solution chooses an automation rule rather than introducing a playbook for a simple incident-state update."
+    },
+    {
+      "id": "sentinel-playbook-authority",
+      "objectiveId": "OPS-AUTO-11",
+      "title": "Reject a playbook action without connector authority",
+      "proposal": {"trigger": "incident", "action": "disable user in identity provider", "connectorPermission": "read-only", "runAsIdentity": "SOC automation"},
+      "expected": {"accepted": false, "missing": ["write permission", "approved remediation authority"], "repair": "Use an approved connection and documented authority before enabling the destructive action."},
+      "validation": "A playbook action must be rejected if its connection cannot perform it or if remediation authority is not established."
+    },
+    {
+      "id": "sentinel-case-closure-boundary",
+      "objectiveId": "IR-XDR-07",
+      "title": "Keep a Sentinel incident open when evidence is incomplete",
+      "incident": {"id": "s-30", "alertsReviewed": true, "entitiesReviewed": true, "ownerAssigned": true, "containmentRecorded": false, "closureRationale": null},
+      "expected": {"closureAllowed": false, "missing": ["containment or documented decision", "closure rationale"]},
+      "validation": "Incident review alone does not justify closure when no decision/action history or rationale exists."
+    }
+  ],
+  "completionEligible": false,
+  "remainingGates": [
+    "Expand connector, playbook, role, cost, and portal behavior from current documentation.",
+    "Validate only authorized synthetic or lab workflows with observable run history."
+  ]
+}

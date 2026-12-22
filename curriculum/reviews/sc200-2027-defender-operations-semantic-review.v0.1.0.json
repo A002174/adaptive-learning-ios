@@ -1,0 +1,73 @@
+{
+  "reviewVersion": "0.1.0",
+  "curriculumRevision": "SC200-2027-01",
+  "reviewedAt": "2026-12-22",
+  "reviewRule": "Traceability and content-depth review only; no partial route is promoted by this file.",
+  "objectives": [
+    {
+      "objectiveId": "OPS-AUTO-01",
+      "objective": "Configure Defender XDR email notifications for incidents, actions, and threat intelligence",
+      "exactCourseUnits": ["configure-settings-for-alerts-detections-microsoft-defender-for-endpoint/3-configure-alert-notifications"],
+      "generatedConcepts": ["defender-notification-scope"],
+      "status": "partial_semantically_reviewed",
+      "remainingGates": ["Validate recipient, event-category, and device-group scope combinations against current portal roles.", "Run an authorized synthetic notification test and retain delivery evidence."]
+    },
+    {
+      "objectiveId": "OPS-AUTO-02",
+      "objective": "Configure Defender XDR alert tuning and suppression",
+      "exactCourseUnits": ["configure-settings-for-alerts-detections-microsoft-defender-for-endpoint/4-manage-alert-suppression"],
+      "generatedConcepts": ["defender-alert-tuning-boundary"],
+      "status": "partial_semantically_reviewed",
+      "remainingGates": ["Expand current suppression-rule scope, expiration, and review constraints.", "Validate a narrowly scoped synthetic suppression without masking unrelated signals."]
+    },
+    {
+      "objectiveId": "OPS-AUTO-03",
+      "objective": "Configure Defender for Endpoint advanced features",
+      "exactCourseUnits": ["configure-settings-for-alerts-detections-microsoft-defender-for-endpoint/2-configure-advanced-features", "configure-manage-automation-microsoft-defender-for-endpoint/2-configure-advanced-features", "deploy-microsoft-defender-for-endpoints-environment/8-configure-environment-advanced-features"],
+      "generatedConcepts": ["mde-advanced-feature-boundary"],
+      "status": "partial_semantically_reviewed",
+      "remainingGates": ["Decompose feature-specific prerequisites, data handling, and platform availability.", "Validate an authorized change and its observable data/workflow effect."]
+    },
+    {
+      "objectiveId": "OPS-AUTO-04",
+      "objective": "Configure Defender for Endpoint security settings and rules",
+      "exactCourseUnits": ["implement-windows-10-security-enhancements-with-microsoft-defender-for-endpoint/2-understand-attack-surface-reduction", "implement-windows-10-security-enhancements-with-microsoft-defender-for-endpoint/3-enable-attack-surface-reduction-rules"],
+      "generatedConcepts": ["mde-rule-deployment-boundary"],
+      "status": "partial_semantically_reviewed",
+      "remainingGates": ["Expand supported-policy and deployment-channel variants.", "Validate staged scope, exclusions, and business-impact checks in an authorized environment."]
+    },
+    {
+      "objectiveId": "OPS-AUTO-05",
+      "objective": "Configure custom data collection in Defender for Endpoint",
+      "exactCourseUnits": ["configure-manage-automation-microsoft-defender-for-endpoint/3-manage-automation-upload-folder-settings"],
+      "generatedConcepts": ["mde-custom-collection-boundary"],
+      "status": "partial_semantically_reviewed",
+      "remainingGates": ["Review collection commands, device scope, privacy, and retention constraints.", "Validate a bounded authorized collection and evidence handoff."]
+    },
+    {
+      "objectiveId": "OPS-AUTO-06",
+      "objective": "Configure Defender for Endpoint security policies, including ASR rules",
+      "exactCourseUnits": ["implement-windows-10-security-enhancements-with-microsoft-defender-for-endpoint/2-understand-attack-surface-reduction", "implement-windows-10-security-enhancements-with-microsoft-defender-for-endpoint/3-enable-attack-surface-reduction-rules"],
+      "generatedConcepts": ["mde-asr-policy-validation"],
+      "status": "partial_semantically_reviewed",
+      "remainingGates": ["Expand rule-by-rule supported-platform, exclusion, and audit-to-block constraints.", "Validate a staged authorized policy rollout and rollback evidence."]
+    },
+    {
+      "objectiveId": "OPS-AUTO-07",
+      "objective": "Configure Defender for Endpoint automated investigation and remediation",
+      "exactCourseUnits": ["configure-manage-automation-microsoft-defender-for-endpoint/4-configure-automated-investigation-remediation-capabilities", "configure-manage-automation-microsoft-defender-for-endpoint/5-block-risk-devices"],
+      "generatedConcepts": ["mde-air-remediation-authority"],
+      "status": "partial_semantically_reviewed",
+      "remainingGates": ["Validate automation-level behavior and recovery authority per device group.", "Run an authorized synthetic investigation through action review."]
+    },
+    {
+      "objectiveId": "OPS-AUTO-09",
+      "objective": "Manage Defender for Endpoint device groups, permissions, and automation levels",
+      "exactCourseUnits": ["deploy-microsoft-defender-for-endpoints-environment/5-manage-access", "deploy-microsoft-defender-for-endpoints-environment/6-create-manage-roles-for-role-based-access-control", "deploy-microsoft-defender-for-endpoints-environment/7-configure-device-groups"],
+      "generatedConcepts": ["mde-device-group-governance"],
+      "status": "partial_semantically_reviewed",
+      "remainingGates": ["Expand grouping-rule, role, and automation-level interaction details.", "Validate least-privilege access and device-group membership in an authorized tenant."]
+    }
+  ],
+  "completionEligible": false
+}

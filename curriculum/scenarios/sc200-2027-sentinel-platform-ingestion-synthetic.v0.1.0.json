@@ -1,0 +1,39 @@
+{
+  "scenarioVersion": "1.0",
+  "curriculumRevision": "SC200-2027-01",
+  "status": "partial_synthetic_validation_bundle",
+  "purpose": "Original deterministic Sentinel platform and ingestion scenarios for validating scope, collection, and detection decisions without tenant data or copied Microsoft labs.",
+  "sources": [{"sourceId": "B01", "locator": "sentinel-workspaces,data-connectors,analytics-rules"}],
+  "scenarios": [
+    {
+      "id": "sentinel-retention-scope",
+      "objectiveId": "OPS-PLATFORM-02",
+      "title": "Reject a retention plan that cannot meet the investigation window",
+      "requirement": {"interactiveDays": 90, "searchableArchiveDays": 365, "table": "SecurityEvent"},
+      "candidates": [{"name": "Short interactive only", "interactiveDays": 30, "archiveDays": 0}, {"name": "Interactive plus searchable archive", "interactiveDays": 90, "archiveDays": 365}],
+      "expected": {"plan": "Interactive plus searchable archive", "reason": "It preserves the stated interactive and longer investigation windows for the named table."},
+      "validation": "The selected plan must satisfy both the 90-day interactive and 365-day searchable requirements."
+    },
+    {
+      "id": "sentinel-ama-dcr-evidence-path",
+      "objectiveId": "OPS-INGEST-02",
+      "title": "Accept Windows event collection only when the DCR and evidence path align",
+      "requirements": {"agent": "Azure Monitor Agent", "events": ["4624", "4625"], "evidence": ["DCR association", "connected-host health", "event arrival"]},
+      "candidates": [{"name": "AMA with associated DCR", "agent": "Azure Monitor Agent", "events": ["4624", "4625"], "dcrAssociated": true, "hostHealth": true}, {"name": "AMA without DCR association", "agent": "Azure Monitor Agent", "events": ["4624", "4625"], "dcrAssociated": false, "hostHealth": true}],
+      "expected": {"collector": "AMA with associated DCR", "checks": ["DCR association", "connected-host health", "event arrival"]},
+      "validation": "The accepted candidate must use AMA, include the requested events, and have an associated DCR and host-health evidence."
+    },
+    {
+      "id": "sentinel-custom-table-schema-contract",
+      "objectiveId": "OPS-INGEST-07",
+      "title": "Reject a custom table transformation that discards the event time",
+      "inputFields": ["event_time", "device_id", "severity"],
+      "transformationOutputs": ["DeviceId", "Severity"],
+      "requiredOutputs": ["TimeGenerated", "DeviceId", "Severity"],
+      "expected": {"accepted": false, "missingFields": ["TimeGenerated"], "repair": "Map event_time to TimeGenerated before validating table ingestion and downstream queries."},
+      "validation": "The custom-table contract is rejected when its transformation does not produce the event-time field required for chronological investigation."
+    }
+  ],
+  "completionEligible": false,
+  "remainingGates": ["Expand platform, DCR, connector, transformation, and anomaly variants from current product documentation.", "Validate authorized workspace settings and ingestion behavior in a tenant."]
+}

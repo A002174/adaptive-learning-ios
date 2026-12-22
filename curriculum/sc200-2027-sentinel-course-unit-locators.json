@@ -1,0 +1,67 @@
+{
+  "manifestVersion": "1.0",
+  "curriculumRevision": "SC200-2027-01",
+  "sourceId": "A03",
+  "retrievedAt": "2026-12-22",
+  "purpose": "Exact Microsoft Learn unit locators retrieved for the first Sentinel configuration, ingestion, and analytics slice. These are source-inventory inputs, not copied lesson text or objective-completion claims.",
+  "modules": [
+    {
+      "slug": "create-manage-azure-sentinel-workspaces",
+      "title": "Create and manage Microsoft Sentinel workspaces",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/create-manage-azure-sentinel-workspaces/",
+      "updatedAt": "2026-10-28",
+      "objectivesSupported": ["OPS-PLATFORM-01", "OPS-PLATFORM-02"],
+      "units": [
+        ["1-introduction", "Introduction"],
+        ["2-plan-for-azure-sentinel-workspace", "Plan for the Microsoft Sentinel workspace"],
+        ["3-create-azure-sentinel-workspace", "Create a Microsoft Sentinel workspace"],
+        ["4-manage-workspaces-across-tenants-using-azure-lighthouse", "Manage workspaces across tenants using Azure Lighthouse"],
+        ["5-understand-azure-sentinel-permissions-roles", "Understand Microsoft Sentinel permissions and roles"],
+        ["6-manage-azure-sentinel-settings", "Manage Microsoft Sentinel settings"],
+        ["7-configure-logs", "Configure logs"],
+        ["8-knowledge-check", "Module assessment"],
+        ["9-summary-resources", "Summary and resources"]
+      ]
+    },
+    {
+      "slug": "connect-data-to-azure-sentinel-with-data-connectors",
+      "title": "Connect data to Microsoft Sentinel using data connectors",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/connect-data-to-azure-sentinel-with-data-connectors/",
+      "updatedAt": "2026-10-28",
+      "objectivesSupported": ["OPS-INGEST-01", "OPS-INGEST-04"],
+      "units": [
+        ["1-introduction", "Introduction"],
+        ["2-ingest-log-data-with-data-connectors", "Ingest log data with data connectors"],
+        ["3-understand-data-connector-providers", "Understand data connector providers"],
+        ["4-view-connected-hosts", "View connected hosts"],
+        ["5-knowledge-check", "Module assessment"],
+        ["6-summary-resources", "Summary and resources"]
+      ]
+    },
+    {
+      "slug": "analyze-data-in-sentinel",
+      "title": "Threat detection with Microsoft Sentinel analytics",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/analyze-data-in-sentinel/",
+      "updatedAt": "2026-10-28",
+      "objectivesSupported": ["OPS-DETECT-03", "OPS-DETECT-05"],
+      "units": [
+        ["1-introduction", "Introduction"],
+        ["2-exercise-setup", "Exercise - Detect threats with Microsoft Sentinel analytics"],
+        ["3-azure-sentinel-analytics-overview", "What is Microsoft Sentinel Analytics?"],
+        ["4-analytics-rules", "Types of analytics rules"],
+        ["5-create-rule-from-templates", "Create an analytics rule from templates"],
+        ["6-create-rule-from-wizard", "Create an analytics rule from wizard"],
+        ["7-manage-analytics-rules", "Manage analytics rules"],
+        ["8-exercise-detect-threats", "Exercise - Detect threats with Microsoft Sentinel analytics"],
+        ["9-summary", "Summary"]
+      ]
+    }
+  ],
+  "unitUrlRule": "Append each unit slug to the module reference, followed by a trailing slash.",
+  "semanticReviewStatus": "partial_source_inventory_only",
+  "remainingGaps": [
+    "Map the remaining Sentinel objectives to exact course units or product documentation.",
+    "Review each unit's substantive content and product-version constraints before asserting semantic coverage.",
+    "Run only authorized synthetic or lab-based configuration validation."
+  ]
+}

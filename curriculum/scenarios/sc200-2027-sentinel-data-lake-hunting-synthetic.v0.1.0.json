@@ -1,0 +1,38 @@
+{
+  "scenarioVersion": "1.0",
+  "curriculumRevision": "SC200-2027-01",
+  "status": "partial_synthetic_validation_bundle",
+  "purpose": "Original deterministic Sentinel Data Lake and notebook scenarios for validating query-job, summary, and external-tool boundaries without tenant data or copied Microsoft labs.",
+  "sources": [{"sourceId": "B01", "locator": "sentinel-search-jobs,summary-rules,notebook-hunting"}],
+  "scenarios": [
+    {
+      "id": "sentinel-search-job-scope",
+      "objectiveId": "HUNT-SENTINEL-02",
+      "title": "Select a Search Job only when the historical query requirement needs it",
+      "requirement": {"dataAgeDays": 240, "interactiveRetentionDays": 90, "resultNeeded": "historical investigation set"},
+      "candidates": [{"approach": "Interactive query only", "maxHistoricalDays": 90}, {"approach": "Search Job", "maxHistoricalDays": 365}],
+      "expected": {"approach": "Search Job", "reason": "The requested data age exceeds the stated interactive-retention window."},
+      "validation": "The accepted method must support the required 240-day historical range."
+    },
+    {
+      "id": "sentinel-summary-rule-schema",
+      "objectiveId": "HUNT-SENTINEL-03",
+      "title": "Reject a summary-rule output that cannot answer its planned query",
+      "plannedQuery": {"groupBy": "AccountUpn", "timeField": "SummaryTime", "metric": "FailedCount"},
+      "summaryOutput": ["AccountUpn", "FailedCount"],
+      "expected": {"accepted": false, "missingFields": ["SummaryTime"], "repair": "Include the scheduled summary time before creating the destination table."},
+      "validation": "The output must contain every field the planned query needs for grouping, time filtering, and the metric."
+    },
+    {
+      "id": "sentinel-notebook-data-boundary",
+      "objectiveId": "HUNT-SENTINEL-04",
+      "title": "Keep a notebook investigation within its declared dataset and access boundary",
+      "notebook": {"declaredDataset": "synthetic-hunt-events", "connectorScope": "read-only", "requestedAction": "query and visualize"},
+      "candidates": [{"action": "Query and visualize the declared synthetic dataset", "writesData": false, "usesDeclaredDataset": true}, {"action": "Modify production retention settings", "writesData": true, "usesDeclaredDataset": false}],
+      "expected": {"action": "Query and visualize the declared synthetic dataset", "accepted": true},
+      "validation": "The accepted notebook action must remain read-only and use only the declared dataset."
+    }
+  ],
+  "completionEligible": false,
+  "remainingGates": ["Expand Data Lake, summary-rule, notebook, and MCP requirements from current product documentation.", "Validate authorized job, summary, and notebook behavior in a sandbox."]
+}

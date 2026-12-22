@@ -1,0 +1,2760 @@
+{
+  "schemaVersion": "1.0",
+  "packageId": "sc200-2027-kql-hunting-depth",
+  "revision": "0.2.0",
+  "title": "SC-200 KQL and advanced hunting — semantic-depth batch",
+  "description": "Original, source-grounded KQL and hunting depth. It intentionally remains partial.",
+  "syntheticDemo": false,
+  "sources": [
+    {
+      "id": "A01",
+      "title": "SC-200 study guide",
+      "reference": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200",
+      "origin": "public",
+      "revision": "Skills measured as of January 19, 2027",
+      "rightsNote": "Objective locators only; all instructional text is original."
+    },
+    {
+      "id": "B13",
+      "title": "Kusto Query Language reference",
+      "reference": "https://learn.microsoft.com/en-us/kusto/query/",
+      "origin": "public",
+      "revision": "retrieved 2026-12-22",
+      "rightsNote": "Original paraphrases and synthetic examples; not a documentation mirror."
+    },
+    {
+      "id": "B14",
+      "title": "Defender advanced hunting schema",
+      "reference": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-schema-tables",
+      "origin": "public",
+      "revision": "retrieved 2026-12-22",
+      "rightsNote": "Original table-selection reasoning; no tenant data."
+    },
+    {
+      "id": "B16",
+      "title": "Advanced hunting in Microsoft Defender",
+      "reference": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-microsoft-defender",
+      "origin": "public",
+      "revision": "retrieved 2026-12-22",
+      "rightsNote": "Original workflow guidance and synthetic scenarios."
+    }
+  ],
+  "topics": [
+    {
+      "id": "sc200-kql-hunting-depth",
+      "title": "KQL and advanced hunting depth",
+      "parentId": null,
+      "weight": 1
+    }
+  ],
+  "concepts": [
+    {
+      "id": "hunt-schema-event-fit",
+      "revision": "0.2.0",
+      "statement": "Choose a hunting table by the event evidence required, not by a table name you recognize. Process execution needs process-event fields; sign-in analysis needs identity-sign-in fields.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-kql-hunting-depth"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B14",
+          "locator": "advanced-hunting-schema-tables"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "hunt-schema-entity-keys",
+      "revision": "0.2.0",
+      "statement": "Before correlating tables, identify the entity key, its type, its normalization requirements, and the time relationship; matching names alone can create false joins.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-kql-hunting-depth"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B14",
+          "locator": "advanced-hunting-schema-tables"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "hunt-schema-availability",
+      "revision": "0.2.0",
+      "statement": "A documented field is not proof that it is present, retained, or populated in the current hunting environment. Validate data availability and time range before drawing a negative conclusion.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-kql-hunting-depth"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B14",
+          "locator": "advanced-hunting-schema-tables"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "hunt-kql-time-and-filter",
+      "revision": "0.2.0",
+      "statement": "A defensible hunting query scopes time and high-selectivity evidence early, then records those limits so another analyst can reproduce the result.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-kql-hunting-depth"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B13",
+          "locator": "where-operator"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "hunt-kql-aggregate-baseline",
+      "revision": "0.2.0",
+      "statement": "Use summarize with explicit grouping keys and measures to compare observed behavior with a stated baseline; an aggregate spike is a lead that still needs row-level validation.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-kql-hunting-depth"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B13",
+          "locator": "summarize-operator"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "hunt-kql-join-semantics",
+      "revision": "0.2.0",
+      "statement": "A join is a correlation claim. Choose a join kind based on which unmatched evidence must remain visible, and constrain the time/key relationship to avoid accidental pairings.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-kql-hunting-depth"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B13",
+          "locator": "join-operator"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "hunt-query-hypothesis",
+      "revision": "0.2.0",
+      "statement": "An advanced-hunting query should test a falsifiable hypothesis with a stated expected signal, source, time range, and result interpretation.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-kql-hunting-depth"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B16",
+          "locator": "advanced-hunting-microsoft-defender"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "hunt-query-validation",
+      "revision": "0.2.0",
+      "statement": "Validate a hunting query against representative synthetic or authorized data, inspect returned rows, and test plausible benign explanations before operationalizing a result.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-kql-hunting-depth"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B16",
+          "locator": "advanced-hunting-microsoft-defender"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "hunt-query-reproducibility",
+      "revision": "0.2.0",
+      "statement": "A reproducible hunt records the question, query version, sources, time range, result count, interpretation, limitations, and follow-up so another analyst can rerun it.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-kql-hunting-depth"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B16",
+          "locator": "advanced-hunting-microsoft-defender"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    }
+  ],
+  "relationships": [
+    {
+      "from": "hunt-schema-event-fit",
+      "to": "hunt-schema-entity-keys",
+      "kind": "prerequisite",
+      "strength": 0.8,
+      "explanation": "Earlier query and evidence-scoping decisions constrain the next analytical step."
+    },
+    {
+      "from": "hunt-schema-entity-keys",
+      "to": "hunt-schema-availability",
+      "kind": "prerequisite",
+      "strength": 0.8,
+      "explanation": "Earlier query and evidence-scoping decisions constrain the next analytical step."
+    },
+    {
+      "from": "hunt-schema-availability",
+      "to": "hunt-kql-time-and-filter",
+      "kind": "prerequisite",
+      "strength": 0.8,
+      "explanation": "Earlier query and evidence-scoping decisions constrain the next analytical step."
+    },
+    {
+      "from": "hunt-kql-time-and-filter",
+      "to": "hunt-kql-aggregate-baseline",
+      "kind": "prerequisite",
+      "strength": 0.8,
+      "explanation": "Earlier query and evidence-scoping decisions constrain the next analytical step."
+    },
+    {
+      "from": "hunt-kql-aggregate-baseline",
+      "to": "hunt-kql-join-semantics",
+      "kind": "prerequisite",
+      "strength": 0.8,
+      "explanation": "Earlier query and evidence-scoping decisions constrain the next analytical step."
+    },
+    {
+      "from": "hunt-kql-join-semantics",
+      "to": "hunt-query-hypothesis",
+      "kind": "prerequisite",
+      "strength": 0.8,
+      "explanation": "Earlier query and evidence-scoping decisions constrain the next analytical step."
+    },
+    {
+      "from": "hunt-query-hypothesis",
+      "to": "hunt-query-validation",
+      "kind": "prerequisite",
+      "strength": 0.8,
+      "explanation": "Earlier query and evidence-scoping decisions constrain the next analytical step."
+    },
+    {
+      "from": "hunt-query-validation",
+      "to": "hunt-query-reproducibility",
+      "kind": "prerequisite",
+      "strength": 0.8,
+      "explanation": "Earlier query and evidence-scoping decisions constrain the next analytical step."
+    }
+  ],
+  "activities": [
+    {
+      "id": "acquisition-hunt-schema-event-fit-1",
+      "conceptIds": [
+        "hunt-schema-event-fit"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B14",
+          "locator": "advanced-hunting-schema-tables"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "glance_check",
+      "prompt": "Question: “Which executable started?”",
+      "content": [
+        "Choose a hunting table by the event evidence required, not by a table name you recognize. Process execution needs process-event fields; sign-in analysis needs identity-sign-in fields."
+      ],
+      "estimatedSeconds": 14,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-schema-event-fit",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "States the core principle and keeps evidence, scope, and limitations explicit.",
+            "weight": 1,
+            "expected": "Choose a hunting table by the event evidence required, not by a table name you recognize. Process execution needs process-event fields; sign-in analysis needs identity-sign-in fields."
+          }
+        ]
+      },
+      "feedback": "Choose a hunting table by the event evidence required, not by a table name you recognize. Process execution needs process-event fields; sign-in analysis needs identity-sign-in fields."
+    },
+    {
+      "id": "acquisition-hunt-schema-event-fit-2",
+      "conceptIds": [
+        "hunt-schema-event-fit"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B14",
+          "locator": "advanced-hunting-schema-tables"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "glance_check",
+      "prompt": "Evidence need: process-event fields, not an alert summary.",
+      "content": [
+        "Choose a hunting table by the event evidence required, not by a table name you recognize. Process execution needs process-event fields; sign-in analysis needs identity-sign-in fields."
+      ],
+      "estimatedSeconds": 14,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-schema-event-fit",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "States the core principle and keeps evidence, scope, and limitations explicit.",
+            "weight": 1,
+            "expected": "Choose a hunting table by the event evidence required, not by a table name you recognize. Process execution needs process-event fields; sign-in analysis needs identity-sign-in fields."
+          }
+        ]
+      },
+      "feedback": "Choose a hunting table by the event evidence required, not by a table name you recognize. Process execution needs process-event fields; sign-in analysis needs identity-sign-in fields."
+    },
+    {
+      "id": "comprehension-hunt-schema-event-fit-1",
+      "conceptIds": [
+        "hunt-schema-event-fit"
+      ],
+      "architecture": "comprehension",
+      "sourceRefs": [
+        {
+          "sourceId": "B14",
+          "locator": "advanced-hunting-schema-tables"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "explanation_check",
+      "prompt": "Choose a hunting table by the event evidence required, not by a table name you recognize. Process execution needs process-event fields; sign-in analysis needs identity-sign-in fields.",
+      "content": [
+        "Explain the relationship between the evidence boundary and the analyst conclusion in your own words."
+      ],
+      "estimatedSeconds": 70,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-schema-event-fit",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "States the core principle and keeps evidence, scope, and limitations explicit.",
+            "weight": 1,
+            "expected": "Choose a hunting table by the event evidence required, not by a table name you recognize. Process execution needs process-event fields; sign-in analysis needs identity-sign-in fields."
+          }
+        ]
+      },
+      "feedback": "Choose a hunting table by the event evidence required, not by a table name you recognize. Process execution needs process-event fields; sign-in analysis needs identity-sign-in fields."
+    },
+    {
+      "id": "consolidation-hunt-schema-event-fit-1",
+      "conceptIds": [
+        "hunt-schema-event-fit"
+      ],
+      "architecture": "consolidation",
+      "sourceRefs": [
+        {
+          "sourceId": "B14",
+          "locator": "advanced-hunting-schema-tables"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "open_response",
+      "prompt": "Which selection principle comes first?",
+      "content": [
+        "Answer from memory, then self-review against the cited principle."
+      ],
+      "estimatedSeconds": 65,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-schema-event-fit",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "States the core principle and keeps evidence, scope, and limitations explicit.",
+            "weight": 1,
+            "expected": "Choose a hunting table by the event evidence required, not by a table name you recognize. Process execution needs process-event fields; sign-in analysis needs identity-sign-in fields."
+          }
+        ]
+      },
+      "feedback": "Choose a hunting table by the event evidence required, not by a table name you recognize. Process execution needs process-event fields; sign-in analysis needs identity-sign-in fields."
+    },
+    {
+      "id": "application-hunt-schema-event-fit-1",
+      "conceptIds": [
+        "hunt-schema-event-fit"
+      ],
+      "architecture": "application",
+      "sourceRefs": [
+        {
+          "sourceId": "B14",
+          "locator": "advanced-hunting-schema-tables"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "synthetic_scenario",
+      "prompt": "A query needs process command-line evidence. Explain the selection path before you write KQL.",
+      "content": [
+        "Use only the stated synthetic evidence. State the decision, evidence needed, and one limitation."
+      ],
+      "estimatedSeconds": 150,
+      "effort": 2,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-schema-event-fit",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "States the core principle and keeps evidence, scope, and limitations explicit.",
+            "weight": 1,
+            "expected": "Choose a hunting table by the event evidence required, not by a table name you recognize. Process execution needs process-event fields; sign-in analysis needs identity-sign-in fields."
+          }
+        ]
+      },
+      "feedback": "A defensible answer separates evidence, inference, and an authorized next step."
+    },
+    {
+      "id": "creation-hunt-schema-event-fit-1",
+      "conceptIds": [
+        "hunt-schema-event-fit"
+      ],
+      "architecture": "creation",
+      "sourceRefs": [
+        {
+          "sourceId": "B14",
+          "locator": "advanced-hunting-schema-tables"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "design_challenge",
+      "prompt": "Create a synthetic table-selection note for a sign-in-to-endpoint pivot.",
+      "content": [
+        "Create a concise synthetic artifact. Include assumptions, evidence, ownership, and review boundaries."
+      ],
+      "estimatedSeconds": 220,
+      "effort": 3,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-schema-event-fit",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "States the core principle and keeps evidence, scope, and limitations explicit.",
+            "weight": 1,
+            "expected": "Choose a hunting table by the event evidence required, not by a table name you recognize. Process execution needs process-event fields; sign-in analysis needs identity-sign-in fields."
+          }
+        ]
+      },
+      "feedback": "This is a synthetic exercise, not a production instruction."
+    },
+    {
+      "id": "acquisition-hunt-schema-entity-keys-1",
+      "conceptIds": [
+        "hunt-schema-entity-keys"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B14",
+          "locator": "advanced-hunting-schema-tables"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "glance_check",
+      "prompt": "A join key needs meaning, type, and scope.",
+      "content": [
+        "Before correlating tables, identify the entity key, its type, its normalization requirements, and the time relationship; matching names alone can create false joins."
+      ],
+      "estimatedSeconds": 14,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-schema-entity-keys",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "States the core principle and keeps evidence, scope, and limitations explicit.",
+            "weight": 1,
+            "expected": "Before correlating tables, identify the entity key, its type, its normalization requirements, and the time relationship; matching names alone can create false joins."
+          }
+        ]
+      },
+      "feedback": "Before correlating tables, identify the entity key, its type, its normalization requirements, and the time relationship; matching names alone can create false joins."
+    },
+    {
+      "id": "acquisition-hunt-schema-entity-keys-2",
+      "conceptIds": [
+        "hunt-schema-entity-keys"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B14",
+          "locator": "advanced-hunting-schema-tables"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "glance_check",
+      "prompt": "Normalize only when the source values justify it.",
+      "content": [
+        "Before correlating tables, identify the entity key, its type, its normalization requirements, and the time relationship; matching names alone can create false joins."
+      ],
+      "estimatedSeconds": 14,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-schema-entity-keys",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "States the core principle and keeps evidence, scope, and limitations explicit.",
+            "weight": 1,
+            "expected": "Before correlating tables, identify the entity key, its type, its normalization requirements, and the time relationship; matching names alone can create false joins."
+          }
+        ]
+      },
+      "feedback": "Before correlating tables, identify the entity key, its type, its normalization requirements, and the time relationship; matching names alone can create false joins."
+    },
+    {
+      "id": "comprehension-hunt-schema-entity-keys-1",
+      "conceptIds": [
+        "hunt-schema-entity-keys"
+      ],
+      "architecture": "comprehension",
+      "sourceRefs": [
+        {
+          "sourceId": "B14",
+          "locator": "advanced-hunting-schema-tables"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "explanation_check",
+      "prompt": "Before correlating tables, identify the entity key, its type, its normalization requirements, and the time relationship; matching names alone can create false joins.",
+      "content": [
+        "Explain the relationship between the evidence boundary and the analyst conclusion in your own words."
+      ],
+      "estimatedSeconds": 70,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-schema-entity-keys",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "States the core principle and keeps evidence, scope, and limitations explicit.",
+            "weight": 1,
+            "expected": "Before correlating tables, identify the entity key, its type, its normalization requirements, and the time relationship; matching names alone can create false joins."
+          }
+        ]
+      },
+      "feedback": "Before correlating tables, identify the entity key, its type, its normalization requirements, and the time relationship; matching names alone can create false joins."
+    },
+    {
+      "id": "consolidation-hunt-schema-entity-keys-1",
+      "conceptIds": [
+        "hunt-schema-entity-keys"
+      ],
+      "architecture": "consolidation",
+      "sourceRefs": [
+        {
+          "sourceId": "B14",
+          "locator": "advanced-hunting-schema-tables"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "open_response",
+      "prompt": "What four checks make an entity key defensible?",
+      "content": [
+        "Answer from memory, then self-review against the cited principle."
+      ],
+      "estimatedSeconds": 65,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-schema-entity-keys",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "States the core principle and keeps evidence, scope, and limitations explicit.",
+            "weight": 1,
+            "expected": "Before correlating tables, identify the entity key, its type, its normalization requirements, and the time relationship; matching names alone can create false joins."
+          }
+        ]
+      },
+      "feedback": "Before correlating tables, identify the entity key, its type, its normalization requirements, and the time relationship; matching names alone can create false joins."
+    },
+    {
+      "id": "application-hunt-schema-entity-keys-1",
+      "conceptIds": [
+        "hunt-schema-entity-keys"
+      ],
+      "architecture": "application",
+      "sourceRefs": [
+        {
+          "sourceId": "B14",
+          "locator": "advanced-hunting-schema-tables"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "synthetic_scenario",
+      "prompt": "A user alias occurs in identity and device data. What must be validated before a join?",
+      "content": [
+        "Use only the stated synthetic evidence. State the decision, evidence needed, and one limitation."
+      ],
+      "estimatedSeconds": 150,
+      "effort": 2,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-schema-entity-keys",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "States the core principle and keeps evidence, scope, and limitations explicit.",
+            "weight": 1,
+            "expected": "Before correlating tables, identify the entity key, its type, its normalization requirements, and the time relationship; matching names alone can create false joins."
+          }
+        ]
+      },
+      "feedback": "A defensible answer separates evidence, inference, and an authorized next step."
+    },
+    {
+      "id": "creation-hunt-schema-entity-keys-1",
+      "conceptIds": [
+        "hunt-schema-entity-keys"
+      ],
+      "architecture": "creation",
+      "sourceRefs": [
+        {
+          "sourceId": "B14",
+          "locator": "advanced-hunting-schema-tables"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "design_challenge",
+      "prompt": "Design a correlation-key worksheet for user, device, and time evidence.",
+      "content": [
+        "Create a concise synthetic artifact. Include assumptions, evidence, ownership, and review boundaries."
+      ],
+      "estimatedSeconds": 220,
+      "effort": 3,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-schema-entity-keys",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "States the core principle and keeps evidence, scope, and limitations explicit.",
+            "weight": 1,
+            "expected": "Before correlating tables, identify the entity key, its type, its normalization requirements, and the time relationship; matching names alone can create false joins."
+          }
+        ]
+      },
+      "feedback": "This is a synthetic exercise, not a production instruction."
+    },
+    {
+      "id": "acquisition-hunt-schema-availability-1",
+      "conceptIds": [
+        "hunt-schema-availability"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B14",
+          "locator": "advanced-hunting-schema-tables"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "glance_check",
+      "prompt": "Schema documentation describes capability.",
+      "content": [
+        "A documented field is not proof that it is present, retained, or populated in the current hunting environment. Validate data availability and time range before drawing a negative conclusion."
+      ],
+      "estimatedSeconds": 14,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-schema-availability",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "States the core principle and keeps evidence, scope, and limitations explicit.",
+            "weight": 1,
+            "expected": "A documented field is not proof that it is present, retained, or populated in the current hunting environment. Validate data availability and time range before drawing a negative conclusion."
+          }
+        ]
+      },
+      "feedback": "A documented field is not proof that it is present, retained, or populated in the current hunting environment. Validate data availability and time range before drawing a negative conclusion."
+    },
+    {
+      "id": "acquisition-hunt-schema-availability-2",
+      "conceptIds": [
+        "hunt-schema-availability"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B14",
+          "locator": "advanced-hunting-schema-tables"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "glance_check",
+      "prompt": "Your available data determines what a hunt can establish.",
+      "content": [
+        "A documented field is not proof that it is present, retained, or populated in the current hunting environment. Validate data availability and time range before drawing a negative conclusion."
+      ],
+      "estimatedSeconds": 14,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-schema-availability",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "States the core principle and keeps evidence, scope, and limitations explicit.",
+            "weight": 1,
+            "expected": "A documented field is not proof that it is present, retained, or populated in the current hunting environment. Validate data availability and time range before drawing a negative conclusion."
+          }
+        ]
+      },
+      "feedback": "A documented field is not proof that it is present, retained, or populated in the current hunting environment. Validate data availability and time range before drawing a negative conclusion."
+    },
+    {
+      "id": "comprehension-hunt-schema-availability-1",
+      "conceptIds": [
+        "hunt-schema-availability"
+      ],
+      "architecture": "comprehension",
+      "sourceRefs": [
+        {
+          "sourceId": "B14",
+          "locator": "advanced-hunting-schema-tables"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "explanation_check",
+      "prompt": "A documented field is not proof that it is present, retained, or populated in the current hunting environment. Validate data availability and time range before drawing a negative conclusion.",
+      "content": [
+        "Explain the relationship between the evidence boundary and the analyst conclusion in your own words."
+      ],
+      "estimatedSeconds": 70,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-schema-availability",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "States the core principle and keeps evidence, scope, and limitations explicit.",
+            "weight": 1,
+            "expected": "A documented field is not proof that it is present, retained, or populated in the current hunting environment. Validate data availability and time range before drawing a negative conclusion."
+          }
+        ]
+      },
+      "feedback": "A documented field is not proof that it is present, retained, or populated in the current hunting environment. Validate data availability and time range before drawing a negative conclusion."
+    },
+    {
+      "id": "consolidation-hunt-schema-availability-1",
+      "conceptIds": [
+        "hunt-schema-availability"
+      ],
+      "architecture": "consolidation",
+      "sourceRefs": [
+        {
+          "sourceId": "B14",
+          "locator": "advanced-hunting-schema-tables"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "open_response",
+      "prompt": "Why is “no rows returned” not automatically “the event never happened”?",
+      "content": [
+        "Answer from memory, then self-review against the cited principle."
+      ],
+      "estimatedSeconds": 65,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-schema-availability",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "States the core principle and keeps evidence, scope, and limitations explicit.",
+            "weight": 1,
+            "expected": "A documented field is not proof that it is present, retained, or populated in the current hunting environment. Validate data availability and time range before drawing a negative conclusion."
+          }
+        ]
+      },
+      "feedback": "A documented field is not proof that it is present, retained, or populated in the current hunting environment. Validate data availability and time range before drawing a negative conclusion."
+    },
+    {
+      "id": "application-hunt-schema-availability-1",
+      "conceptIds": [
+        "hunt-schema-availability"
+      ],
+      "architecture": "application",
+      "sourceRefs": [
+        {
+          "sourceId": "B14",
+          "locator": "advanced-hunting-schema-tables"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "synthetic_scenario",
+      "prompt": "A query returns no rows for a historical time range. State the checks required before closing the lead.",
+      "content": [
+        "Use only the stated synthetic evidence. State the decision, evidence needed, and one limitation."
+      ],
+      "estimatedSeconds": 150,
+      "effort": 2,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-schema-availability",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "States the core principle and keeps evidence, scope, and limitations explicit.",
+            "weight": 1,
+            "expected": "A documented field is not proof that it is present, retained, or populated in the current hunting environment. Validate data availability and time range before drawing a negative conclusion."
+          }
+        ]
+      },
+      "feedback": "A defensible answer separates evidence, inference, and an authorized next step."
+    },
+    {
+      "id": "creation-hunt-schema-availability-1",
+      "conceptIds": [
+        "hunt-schema-availability"
+      ],
+      "architecture": "creation",
+      "sourceRefs": [
+        {
+          "sourceId": "B14",
+          "locator": "advanced-hunting-schema-tables"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "design_challenge",
+      "prompt": "Write a synthetic “negative-result limitations” section for a hunt report.",
+      "content": [
+        "Create a concise synthetic artifact. Include assumptions, evidence, ownership, and review boundaries."
+      ],
+      "estimatedSeconds": 220,
+      "effort": 3,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-schema-availability",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "States the core principle and keeps evidence, scope, and limitations explicit.",
+            "weight": 1,
+            "expected": "A documented field is not proof that it is present, retained, or populated in the current hunting environment. Validate data availability and time range before drawing a negative conclusion."
+          }
+        ]
+      },
+      "feedback": "This is a synthetic exercise, not a production instruction."
+    },
+    {
+      "id": "acquisition-hunt-kql-time-and-filter-1",
+      "conceptIds": [
+        "hunt-kql-time-and-filter"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B13",
+          "locator": "where-operator"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "glance_check",
+      "prompt": "Time range is part of the claim.",
+      "content": [
+        "A defensible hunting query scopes time and high-selectivity evidence early, then records those limits so another analyst can reproduce the result."
+      ],
+      "estimatedSeconds": 14,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-kql-time-and-filter",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "States the core principle and keeps evidence, scope, and limitations explicit.",
+            "weight": 1,
+            "expected": "A defensible hunting query scopes time and high-selectivity evidence early, then records those limits so another analyst can reproduce the result."
+          }
+        ]
+      },
+      "feedback": "A defensible hunting query scopes time and high-selectivity evidence early, then records those limits so another analyst can reproduce the result."
+    },
+    {
+      "id": "acquisition-hunt-kql-time-and-filter-2",
+      "conceptIds": [
+        "hunt-kql-time-and-filter"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B13",
+          "locator": "where-operator"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "glance_check",
+      "prompt": "Filter early, but preserve the reason for every exclusion.",
+      "content": [
+        "A defensible hunting query scopes time and high-selectivity evidence early, then records those limits so another analyst can reproduce the result."
+      ],
+      "estimatedSeconds": 14,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-kql-time-and-filter",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "States the core principle and keeps evidence, scope, and limitations explicit.",
+            "weight": 1,
+            "expected": "A defensible hunting query scopes time and high-selectivity evidence early, then records those limits so another analyst can reproduce the result."
+          }
+        ]
+      },
+      "feedback": "A defensible hunting query scopes time and high-selectivity evidence early, then records those limits so another analyst can reproduce the result."
+    },
+    {
+      "id": "comprehension-hunt-kql-time-and-filter-1",
+      "conceptIds": [
+        "hunt-kql-time-and-filter"
+      ],
+      "architecture": "comprehension",
+      "sourceRefs": [
+        {
+          "sourceId": "B13",
+          "locator": "where-operator"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "explanation_check",
+      "prompt": "A defensible hunting query scopes time and high-selectivity evidence early, then records those limits so another analyst can reproduce the result.",
+      "content": [
+        "Explain the relationship between the evidence boundary and the analyst conclusion in your own words."
+      ],
+      "estimatedSeconds": 70,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-kql-time-and-filter",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "States the core principle and keeps evidence, scope, and limitations explicit.",
+            "weight": 1,
+            "expected": "A defensible hunting query scopes time and high-selectivity evidence early, then records those limits so another analyst can reproduce the result."
+          }
+        ]
+      },
+      "feedback": "A defensible hunting query scopes time and high-selectivity evidence early, then records those limits so another analyst can reproduce the result."
+    },
+    {
+      "id": "consolidation-hunt-kql-time-and-filter-1",
+      "conceptIds": [
+        "hunt-kql-time-and-filter"
+      ],
+      "architecture": "consolidation",
+      "sourceRefs": [
+        {
+          "sourceId": "B13",
+          "locator": "where-operator"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "open_response",
+      "prompt": "What must a hunt record say about its time boundary?",
+      "content": [
+        "Answer from memory, then self-review against the cited principle."
+      ],
+      "estimatedSeconds": 65,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-kql-time-and-filter",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "States the core principle and keeps evidence, scope, and limitations explicit.",
+            "weight": 1,
+            "expected": "A defensible hunting query scopes time and high-selectivity evidence early, then records those limits so another analyst can reproduce the result."
+          }
+        ]
+      },
+      "feedback": "A defensible hunting query scopes time and high-selectivity evidence early, then records those limits so another analyst can reproduce the result."
+    },
+    {
+      "id": "application-hunt-kql-time-and-filter-1",
+      "conceptIds": [
+        "hunt-kql-time-and-filter"
+      ],
+      "architecture": "application",
+      "sourceRefs": [
+        {
+          "sourceId": "B13",
+          "locator": "where-operator"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "synthetic_scenario",
+      "prompt": "Given synthetic sign-ins over 30 days, you need the last 24 hours and failures only. State the filter order and why.",
+      "content": [
+        "Use only the stated synthetic evidence. State the decision, evidence needed, and one limitation."
+      ],
+      "estimatedSeconds": 150,
+      "effort": 2,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-kql-time-and-filter",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "States the core principle and keeps evidence, scope, and limitations explicit.",
+            "weight": 1,
+            "expected": "A defensible hunting query scopes time and high-selectivity evidence early, then records those limits so another analyst can reproduce the result."
+          }
+        ]
+      },
+      "feedback": "A defensible answer separates evidence, inference, and an authorized next step."
+    },
+    {
+      "id": "creation-hunt-kql-time-and-filter-1",
+      "conceptIds": [
+        "hunt-kql-time-and-filter"
+      ],
+      "architecture": "creation",
+      "sourceRefs": [
+        {
+          "sourceId": "B13",
+          "locator": "where-operator"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "design_challenge",
+      "prompt": "Write a synthetic hunt hypothesis with time, entities, and explicit exclusions.",
+      "content": [
+        "Create a concise synthetic artifact. Include assumptions, evidence, ownership, and review boundaries."
+      ],
+      "estimatedSeconds": 220,
+      "effort": 3,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-kql-time-and-filter",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "States the core principle and keeps evidence, scope, and limitations explicit.",
+            "weight": 1,
+            "expected": "A defensible hunting query scopes time and high-selectivity evidence early, then records those limits so another analyst can reproduce the result."
+          }
+        ]
+      },
+      "feedback": "This is a synthetic exercise, not a production instruction."
+    },
+    {
+      "id": "acquisition-hunt-kql-aggregate-baseline-1",
+      "conceptIds": [
+        "hunt-kql-aggregate-baseline"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B13",
+          "locator": "summarize-operator"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "glance_check",
+      "prompt": "An aggregate answers a counting question.",
+      "content": [
+        "Use summarize with explicit grouping keys and measures to compare observed behavior with a stated baseline; an aggregate spike is a lead that still needs row-level validation."
+      ],
+      "estimatedSeconds": 14,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-kql-aggregate-baseline",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "States the core principle and keeps evidence, scope, and limitations explicit.",
+            "weight": 1,
+            "expected": "Use summarize with explicit grouping keys and measures to compare observed behavior with a stated baseline; an aggregate spike is a lead that still needs row-level validation."
+          }
+        ]
+      },
+      "feedback": "Use summarize with explicit grouping keys and measures to compare observed behavior with a stated baseline; an aggregate spike is a lead that still needs row-level validation."
+    },
+    {
+      "id": "acquisition-hunt-kql-aggregate-baseline-2",
+      "conceptIds": [
+        "hunt-kql-aggregate-baseline"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B13",
+          "locator": "summarize-operator"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "glance_check",
+      "prompt": "A spike requires underlying-row validation before attribution.",
+      "content": [
+        "Use summarize with explicit grouping keys and measures to compare observed behavior with a stated baseline; an aggregate spike is a lead that still needs row-level validation."
+      ],
+      "estimatedSeconds": 14,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-kql-aggregate-baseline",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "States the core principle and keeps evidence, scope, and limitations explicit.",
+            "weight": 1,
+            "expected": "Use summarize with explicit grouping keys and measures to compare observed behavior with a stated baseline; an aggregate spike is a lead that still needs row-level validation."
+          }
+        ]
+      },
+      "feedback": "Use summarize with explicit grouping keys and measures to compare observed behavior with a stated baseline; an aggregate spike is a lead that still needs row-level validation."
+    },
+    {
+      "id": "comprehension-hunt-kql-aggregate-baseline-1",
+      "conceptIds": [
+        "hunt-kql-aggregate-baseline"
+      ],
+      "architecture": "comprehension",
+      "sourceRefs": [
+        {
+          "sourceId": "B13",
+          "locator": "summarize-operator"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "explanation_check",
+      "prompt": "Use summarize with explicit grouping keys and measures to compare observed behavior with a stated baseline; an aggregate spike is a lead that still needs row-level validation.",
+      "content": [
+        "Explain the relationship between the evidence boundary and the analyst conclusion in your own words."
+      ],
+      "estimatedSeconds": 70,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-kql-aggregate-baseline",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "States the core principle and keeps evidence, scope, and limitations explicit.",
+            "weight": 1,
+            "expected": "Use summarize with explicit grouping keys and measures to compare observed behavior with a stated baseline; an aggregate spike is a lead that still needs row-level validation."
+          }
+        ]
+      },
+      "feedback": "Use summarize with explicit grouping keys and measures to compare observed behavior with a stated baseline; an aggregate spike is a lead that still needs row-level validation."
+    },
+    {
+      "id": "consolidation-hunt-kql-aggregate-baseline-1",
+      "conceptIds": [
+        "hunt-kql-aggregate-baseline"
+      ],
+      "architecture": "consolidation",
+      "sourceRefs": [
+        {
+          "sourceId": "B13",
+          "locator": "summarize-operator"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "open_response",
+      "prompt": "What two things must be explicit in a summarize step?",
+      "content": [
+        "Answer from memory, then self-review against the cited principle."
+      ],
+      "estimatedSeconds": 65,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-kql-aggregate-baseline",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "States the core principle and keeps evidence, scope, and limitations explicit.",
+            "weight": 1,
+            "expected": "Use summarize with explicit grouping keys and measures to compare observed behavior with a stated baseline; an aggregate spike is a lead that still needs row-level validation."
+          }
+        ]
+      },
+      "feedback": "Use summarize with explicit grouping keys and measures to compare observed behavior with a stated baseline; an aggregate spike is a lead that still needs row-level validation."
+    },
+    {
+      "id": "application-hunt-kql-aggregate-baseline-1",
+      "conceptIds": [
+        "hunt-kql-aggregate-baseline"
+      ],
+      "architecture": "application",
+      "sourceRefs": [
+        {
+          "sourceId": "B13",
+          "locator": "summarize-operator"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "synthetic_scenario",
+      "prompt": "A user has 20 failed sign-ins in one hour. What aggregate can reveal it, and what follow-up evidence is required?",
+      "content": [
+        "Use only the stated synthetic evidence. State the decision, evidence needed, and one limitation."
+      ],
+      "estimatedSeconds": 150,
+      "effort": 2,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-kql-aggregate-baseline",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "States the core principle and keeps evidence, scope, and limitations explicit.",
+            "weight": 1,
+            "expected": "Use summarize with explicit grouping keys and measures to compare observed behavior with a stated baseline; an aggregate spike is a lead that still needs row-level validation."
+          }
+        ]
+      },
+      "feedback": "A defensible answer separates evidence, inference, and an authorized next step."
+    },
+    {
+      "id": "creation-hunt-kql-aggregate-baseline-1",
+      "conceptIds": [
+        "hunt-kql-aggregate-baseline"
+      ],
+      "architecture": "creation",
+      "sourceRefs": [
+        {
+          "sourceId": "B13",
+          "locator": "summarize-operator"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "design_challenge",
+      "prompt": "Define a synthetic authentication-burst analysis: grouping, measure, baseline, and validation step.",
+      "content": [
+        "Create a concise synthetic artifact. Include assumptions, evidence, ownership, and review boundaries."
+      ],
+      "estimatedSeconds": 220,
+      "effort": 3,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-kql-aggregate-baseline",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "States the core principle and keeps evidence, scope, and limitations explicit.",
+            "weight": 1,
+            "expected": "Use summarize with explicit grouping keys and measures to compare observed behavior with a stated baseline; an aggregate spike is a lead that still needs row-level validation."
+          }
+        ]
+      },
+      "feedback": "This is a synthetic exercise, not a production instruction."
+    },
+    {
+      "id": "acquisition-hunt-kql-join-semantics-1",
+      "conceptIds": [
+        "hunt-kql-join-semantics"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B13",
+          "locator": "join-operator"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "glance_check",
+      "prompt": "Join kind determines which unmatched rows survive.",
+      "content": [
+        "A join is a correlation claim. Choose a join kind based on which unmatched evidence must remain visible, and constrain the time/key relationship to avoid accidental pairings."
+      ],
+      "estimatedSeconds": 14,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-kql-join-semantics",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "States the core principle and keeps evidence, scope, and limitations explicit.",
+            "weight": 1,
+            "expected": "A join is a correlation claim. Choose a join kind based on which unmatched evidence must remain visible, and constrain the time/key relationship to avoid accidental pairings."
+          }
+        ]
+      },
+      "feedback": "A join is a correlation claim. Choose a join kind based on which unmatched evidence must remain visible, and constrain the time/key relationship to avoid accidental pairings."
+    },
+    {
+      "id": "acquisition-hunt-kql-join-semantics-2",
+      "conceptIds": [
+        "hunt-kql-join-semantics"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B13",
+          "locator": "join-operator"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "glance_check",
+      "prompt": "Correlate identity and endpoint events with keys plus time logic.",
+      "content": [
+        "A join is a correlation claim. Choose a join kind based on which unmatched evidence must remain visible, and constrain the time/key relationship to avoid accidental pairings."
+      ],
+      "estimatedSeconds": 14,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-kql-join-semantics",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "States the core principle and keeps evidence, scope, and limitations explicit.",
+            "weight": 1,
+            "expected": "A join is a correlation claim. Choose a join kind based on which unmatched evidence must remain visible, and constrain the time/key relationship to avoid accidental pairings."
+          }
+        ]
+      },
+      "feedback": "A join is a correlation claim. Choose a join kind based on which unmatched evidence must remain visible, and constrain the time/key relationship to avoid accidental pairings."
+    },
+    {
+      "id": "comprehension-hunt-kql-join-semantics-1",
+      "conceptIds": [
+        "hunt-kql-join-semantics"
+      ],
+      "architecture": "comprehension",
+      "sourceRefs": [
+        {
+          "sourceId": "B13",
+          "locator": "join-operator"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "explanation_check",
+      "prompt": "A join is a correlation claim. Choose a join kind based on which unmatched evidence must remain visible, and constrain the time/key relationship to avoid accidental pairings.",
+      "content": [
+        "Explain the relationship between the evidence boundary and the analyst conclusion in your own words."
+      ],
+      "estimatedSeconds": 70,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-kql-join-semantics",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "States the core principle and keeps evidence, scope, and limitations explicit.",
+            "weight": 1,
+            "expected": "A join is a correlation claim. Choose a join kind based on which unmatched evidence must remain visible, and constrain the time/key relationship to avoid accidental pairings."
+          }
+        ]
+      },
+      "feedback": "A join is a correlation claim. Choose a join kind based on which unmatched evidence must remain visible, and constrain the time/key relationship to avoid accidental pairings."
+    },
+    {
+      "id": "consolidation-hunt-kql-join-semantics-1",
+      "conceptIds": [
+        "hunt-kql-join-semantics"
+      ],
+      "architecture": "consolidation",
+      "sourceRefs": [
+        {
+          "sourceId": "B13",
+          "locator": "join-operator"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "open_response",
+      "prompt": "Why is join kind an investigative decision rather than syntax trivia?",
+      "content": [
+        "Answer from memory, then self-review against the cited principle."
+      ],
+      "estimatedSeconds": 65,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-kql-join-semantics",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "States the core principle and keeps evidence, scope, and limitations explicit.",
+            "weight": 1,
+            "expected": "A join is a correlation claim. Choose a join kind based on which unmatched evidence must remain visible, and constrain the time/key relationship to avoid accidental pairings."
+          }
+        ]
+      },
+      "feedback": "A join is a correlation claim. Choose a join kind based on which unmatched evidence must remain visible, and constrain the time/key relationship to avoid accidental pairings."
+    },
+    {
+      "id": "application-hunt-kql-join-semantics-1",
+      "conceptIds": [
+        "hunt-kql-join-semantics"
+      ],
+      "architecture": "application",
+      "sourceRefs": [
+        {
+          "sourceId": "B13",
+          "locator": "join-operator"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "synthetic_scenario",
+      "prompt": "Keep every suspicious sign-in even if no endpoint event exists. What behavior must the correlation preserve?",
+      "content": [
+        "Use only the stated synthetic evidence. State the decision, evidence needed, and one limitation."
+      ],
+      "estimatedSeconds": 150,
+      "effort": 2,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-kql-join-semantics",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "States the core principle and keeps evidence, scope, and limitations explicit.",
+            "weight": 1,
+            "expected": "A join is a correlation claim. Choose a join kind based on which unmatched evidence must remain visible, and constrain the time/key relationship to avoid accidental pairings."
+          }
+        ]
+      },
+      "feedback": "A defensible answer separates evidence, inference, and an authorized next step."
+    },
+    {
+      "id": "creation-hunt-kql-join-semantics-1",
+      "conceptIds": [
+        "hunt-kql-join-semantics"
+      ],
+      "architecture": "creation",
+      "sourceRefs": [
+        {
+          "sourceId": "B13",
+          "locator": "join-operator"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "design_challenge",
+      "prompt": "Create a synthetic join review checklist with keys, time window, join kind, and unmatched-row expectation.",
+      "content": [
+        "Create a concise synthetic artifact. Include assumptions, evidence, ownership, and review boundaries."
+      ],
+      "estimatedSeconds": 220,
+      "effort": 3,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-kql-join-semantics",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "States the core principle and keeps evidence, scope, and limitations explicit.",
+            "weight": 1,
+            "expected": "A join is a correlation claim. Choose a join kind based on which unmatched evidence must remain visible, and constrain the time/key relationship to avoid accidental pairings."
+          }
+        ]
+      },
+      "feedback": "This is a synthetic exercise, not a production instruction."
+    },
+    {
+      "id": "acquisition-hunt-query-hypothesis-1",
+      "conceptIds": [
+        "hunt-query-hypothesis"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B16",
+          "locator": "advanced-hunting-microsoft-defender"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "glance_check",
+      "prompt": "Write the hypothesis before the query.",
+      "content": [
+        "An advanced-hunting query should test a falsifiable hypothesis with a stated expected signal, source, time range, and result interpretation."
+      ],
+      "estimatedSeconds": 14,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-query-hypothesis",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "States the core principle and keeps evidence, scope, and limitations explicit.",
+            "weight": 1,
+            "expected": "An advanced-hunting query should test a falsifiable hypothesis with a stated expected signal, source, time range, and result interpretation."
+          }
+        ]
+      },
+      "feedback": "An advanced-hunting query should test a falsifiable hypothesis with a stated expected signal, source, time range, and result interpretation."
+    },
+    {
+      "id": "acquisition-hunt-query-hypothesis-2",
+      "conceptIds": [
+        "hunt-query-hypothesis"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B16",
+          "locator": "advanced-hunting-microsoft-defender"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "glance_check",
+      "prompt": "A result is a lead until context supports an interpretation.",
+      "content": [
+        "An advanced-hunting query should test a falsifiable hypothesis with a stated expected signal, source, time range, and result interpretation."
+      ],
+      "estimatedSeconds": 14,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-query-hypothesis",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "States the core principle and keeps evidence, scope, and limitations explicit.",
+            "weight": 1,
+            "expected": "An advanced-hunting query should test a falsifiable hypothesis with a stated expected signal, source, time range, and result interpretation."
+          }
+        ]
+      },
+      "feedback": "An advanced-hunting query should test a falsifiable hypothesis with a stated expected signal, source, time range, and result interpretation."
+    },
+    {
+      "id": "comprehension-hunt-query-hypothesis-1",
+      "conceptIds": [
+        "hunt-query-hypothesis"
+      ],
+      "architecture": "comprehension",
+      "sourceRefs": [
+        {
+          "sourceId": "B16",
+          "locator": "advanced-hunting-microsoft-defender"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "explanation_check",
+      "prompt": "An advanced-hunting query should test a falsifiable hypothesis with a stated expected signal, source, time range, and result interpretation.",
+      "content": [
+        "Explain the relationship between the evidence boundary and the analyst conclusion in your own words."
+      ],
+      "estimatedSeconds": 70,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-query-hypothesis",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "States the core principle and keeps evidence, scope, and limitations explicit.",
+            "weight": 1,
+            "expected": "An advanced-hunting query should test a falsifiable hypothesis with a stated expected signal, source, time range, and result interpretation."
+          }
+        ]
+      },
+      "feedback": "An advanced-hunting query should test a falsifiable hypothesis with a stated expected signal, source, time range, and result interpretation."
+    },
+    {
+      "id": "consolidation-hunt-query-hypothesis-1",
+      "conceptIds": [
+        "hunt-query-hypothesis"
+      ],
+      "architecture": "consolidation",
+      "sourceRefs": [
+        {
+          "sourceId": "B16",
+          "locator": "advanced-hunting-microsoft-defender"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "open_response",
+      "prompt": "What makes a hunting hypothesis falsifiable?",
+      "content": [
+        "Answer from memory, then self-review against the cited principle."
+      ],
+      "estimatedSeconds": 65,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-query-hypothesis",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "States the core principle and keeps evidence, scope, and limitations explicit.",
+            "weight": 1,
+            "expected": "An advanced-hunting query should test a falsifiable hypothesis with a stated expected signal, source, time range, and result interpretation."
+          }
+        ]
+      },
+      "feedback": "An advanced-hunting query should test a falsifiable hypothesis with a stated expected signal, source, time range, and result interpretation."
+    },
+    {
+      "id": "application-hunt-query-hypothesis-1",
+      "conceptIds": [
+        "hunt-query-hypothesis"
+      ],
+      "architecture": "application",
+      "sourceRefs": [
+        {
+          "sourceId": "B16",
+          "locator": "advanced-hunting-microsoft-defender"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "synthetic_scenario",
+      "prompt": "Turn “find bad activity” into a testable synthetic hypothesis about unusual process execution.",
+      "content": [
+        "Use only the stated synthetic evidence. State the decision, evidence needed, and one limitation."
+      ],
+      "estimatedSeconds": 150,
+      "effort": 2,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-query-hypothesis",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "States the core principle and keeps evidence, scope, and limitations explicit.",
+            "weight": 1,
+            "expected": "An advanced-hunting query should test a falsifiable hypothesis with a stated expected signal, source, time range, and result interpretation."
+          }
+        ]
+      },
+      "feedback": "A defensible answer separates evidence, inference, and an authorized next step."
+    },
+    {
+      "id": "creation-hunt-query-hypothesis-1",
+      "conceptIds": [
+        "hunt-query-hypothesis"
+      ],
+      "architecture": "creation",
+      "sourceRefs": [
+        {
+          "sourceId": "B16",
+          "locator": "advanced-hunting-microsoft-defender"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "design_challenge",
+      "prompt": "Draft a reusable synthetic hunt card: hypothesis, data source, query constraints, expected signal, and next action.",
+      "content": [
+        "Create a concise synthetic artifact. Include assumptions, evidence, ownership, and review boundaries."
+      ],
+      "estimatedSeconds": 220,
+      "effort": 3,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-query-hypothesis",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "States the core principle and keeps evidence, scope, and limitations explicit.",
+            "weight": 1,
+            "expected": "An advanced-hunting query should test a falsifiable hypothesis with a stated expected signal, source, time range, and result interpretation."
+          }
+        ]
+      },
+      "feedback": "This is a synthetic exercise, not a production instruction."
+    },
+    {
+      "id": "acquisition-hunt-query-validation-1",
+      "conceptIds": [
+        "hunt-query-validation"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B16",
+          "locator": "advanced-hunting-microsoft-defender"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "glance_check",
+      "prompt": "Test query behavior against known-shaped data.",
+      "content": [
+        "Validate a hunting query against representative synthetic or authorized data, inspect returned rows, and test plausible benign explanations before operationalizing a result."
+      ],
+      "estimatedSeconds": 14,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-query-validation",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "States the core principle and keeps evidence, scope, and limitations explicit.",
+            "weight": 1,
+            "expected": "Validate a hunting query against representative synthetic or authorized data, inspect returned rows, and test plausible benign explanations before operationalizing a result."
+          }
+        ]
+      },
+      "feedback": "Validate a hunting query against representative synthetic or authorized data, inspect returned rows, and test plausible benign explanations before operationalizing a result."
+    },
+    {
+      "id": "acquisition-hunt-query-validation-2",
+      "conceptIds": [
+        "hunt-query-validation"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B16",
+          "locator": "advanced-hunting-microsoft-defender"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "glance_check",
+      "prompt": "Record benign explanations and limitations with the result.",
+      "content": [
+        "Validate a hunting query against representative synthetic or authorized data, inspect returned rows, and test plausible benign explanations before operationalizing a result."
+      ],
+      "estimatedSeconds": 14,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-query-validation",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "States the core principle and keeps evidence, scope, and limitations explicit.",
+            "weight": 1,
+            "expected": "Validate a hunting query against representative synthetic or authorized data, inspect returned rows, and test plausible benign explanations before operationalizing a result."
+          }
+        ]
+      },
+      "feedback": "Validate a hunting query against representative synthetic or authorized data, inspect returned rows, and test plausible benign explanations before operationalizing a result."
+    },
+    {
+      "id": "comprehension-hunt-query-validation-1",
+      "conceptIds": [
+        "hunt-query-validation"
+      ],
+      "architecture": "comprehension",
+      "sourceRefs": [
+        {
+          "sourceId": "B16",
+          "locator": "advanced-hunting-microsoft-defender"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "explanation_check",
+      "prompt": "Validate a hunting query against representative synthetic or authorized data, inspect returned rows, and test plausible benign explanations before operationalizing a result.",
+      "content": [
+        "Explain the relationship between the evidence boundary and the analyst conclusion in your own words."
+      ],
+      "estimatedSeconds": 70,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-query-validation",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "States the core principle and keeps evidence, scope, and limitations explicit.",
+            "weight": 1,
+            "expected": "Validate a hunting query against representative synthetic or authorized data, inspect returned rows, and test plausible benign explanations before operationalizing a result."
+          }
+        ]
+      },
+      "feedback": "Validate a hunting query against representative synthetic or authorized data, inspect returned rows, and test plausible benign explanations before operationalizing a result."
+    },
+    {
+      "id": "consolidation-hunt-query-validation-1",
+      "conceptIds": [
+        "hunt-query-validation"
+      ],
+      "architecture": "consolidation",
+      "sourceRefs": [
+        {
+          "sourceId": "B16",
+          "locator": "advanced-hunting-microsoft-defender"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "open_response",
+      "prompt": "What should be validated before treating a query as detection-ready?",
+      "content": [
+        "Answer from memory, then self-review against the cited principle."
+      ],
+      "estimatedSeconds": 65,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-query-validation",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "States the core principle and keeps evidence, scope, and limitations explicit.",
+            "weight": 1,
+            "expected": "Validate a hunting query against representative synthetic or authorized data, inspect returned rows, and test plausible benign explanations before operationalizing a result."
+          }
+        ]
+      },
+      "feedback": "Validate a hunting query against representative synthetic or authorized data, inspect returned rows, and test plausible benign explanations before operationalizing a result."
+    },
+    {
+      "id": "application-hunt-query-validation-1",
+      "conceptIds": [
+        "hunt-query-validation"
+      ],
+      "architecture": "application",
+      "sourceRefs": [
+        {
+          "sourceId": "B16",
+          "locator": "advanced-hunting-microsoft-defender"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "synthetic_scenario",
+      "prompt": "A query finds a signed admin tool running from an unusual path. What context separates a lead from a confirmed compromise?",
+      "content": [
+        "Use only the stated synthetic evidence. State the decision, evidence needed, and one limitation."
+      ],
+      "estimatedSeconds": 150,
+      "effort": 2,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-query-validation",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "States the core principle and keeps evidence, scope, and limitations explicit.",
+            "weight": 1,
+            "expected": "Validate a hunting query against representative synthetic or authorized data, inspect returned rows, and test plausible benign explanations before operationalizing a result."
+          }
+        ]
+      },
+      "feedback": "A defensible answer separates evidence, inference, and an authorized next step."
+    },
+    {
+      "id": "creation-hunt-query-validation-1",
+      "conceptIds": [
+        "hunt-query-validation"
+      ],
+      "architecture": "creation",
+      "sourceRefs": [
+        {
+          "sourceId": "B16",
+          "locator": "advanced-hunting-microsoft-defender"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "design_challenge",
+      "prompt": "Design a synthetic query-validation checklist with expected rows, false-positive checks, and review owner.",
+      "content": [
+        "Create a concise synthetic artifact. Include assumptions, evidence, ownership, and review boundaries."
+      ],
+      "estimatedSeconds": 220,
+      "effort": 3,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-query-validation",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "States the core principle and keeps evidence, scope, and limitations explicit.",
+            "weight": 1,
+            "expected": "Validate a hunting query against representative synthetic or authorized data, inspect returned rows, and test plausible benign explanations before operationalizing a result."
+          }
+        ]
+      },
+      "feedback": "This is a synthetic exercise, not a production instruction."
+    },
+    {
+      "id": "acquisition-hunt-query-reproducibility-1",
+      "conceptIds": [
+        "hunt-query-reproducibility"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B16",
+          "locator": "advanced-hunting-microsoft-defender"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "glance_check",
+      "prompt": "A saved query alone is not a reproducible investigation.",
+      "content": [
+        "A reproducible hunt records the question, query version, sources, time range, result count, interpretation, limitations, and follow-up so another analyst can rerun it."
+      ],
+      "estimatedSeconds": 14,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-query-reproducibility",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "States the core principle and keeps evidence, scope, and limitations explicit.",
+            "weight": 1,
+            "expected": "A reproducible hunt records the question, query version, sources, time range, result count, interpretation, limitations, and follow-up so another analyst can rerun it."
+          }
+        ]
+      },
+      "feedback": "A reproducible hunt records the question, query version, sources, time range, result count, interpretation, limitations, and follow-up so another analyst can rerun it."
+    },
+    {
+      "id": "acquisition-hunt-query-reproducibility-2",
+      "conceptIds": [
+        "hunt-query-reproducibility"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B16",
+          "locator": "advanced-hunting-microsoft-defender"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "glance_check",
+      "prompt": "Record query context and the interpretation boundary.",
+      "content": [
+        "A reproducible hunt records the question, query version, sources, time range, result count, interpretation, limitations, and follow-up so another analyst can rerun it."
+      ],
+      "estimatedSeconds": 14,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-query-reproducibility",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "States the core principle and keeps evidence, scope, and limitations explicit.",
+            "weight": 1,
+            "expected": "A reproducible hunt records the question, query version, sources, time range, result count, interpretation, limitations, and follow-up so another analyst can rerun it."
+          }
+        ]
+      },
+      "feedback": "A reproducible hunt records the question, query version, sources, time range, result count, interpretation, limitations, and follow-up so another analyst can rerun it."
+    },
+    {
+      "id": "comprehension-hunt-query-reproducibility-1",
+      "conceptIds": [
+        "hunt-query-reproducibility"
+      ],
+      "architecture": "comprehension",
+      "sourceRefs": [
+        {
+          "sourceId": "B16",
+          "locator": "advanced-hunting-microsoft-defender"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "explanation_check",
+      "prompt": "A reproducible hunt records the question, query version, sources, time range, result count, interpretation, limitations, and follow-up so another analyst can rerun it.",
+      "content": [
+        "Explain the relationship between the evidence boundary and the analyst conclusion in your own words."
+      ],
+      "estimatedSeconds": 70,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-query-reproducibility",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "States the core principle and keeps evidence, scope, and limitations explicit.",
+            "weight": 1,
+            "expected": "A reproducible hunt records the question, query version, sources, time range, result count, interpretation, limitations, and follow-up so another analyst can rerun it."
+          }
+        ]
+      },
+      "feedback": "A reproducible hunt records the question, query version, sources, time range, result count, interpretation, limitations, and follow-up so another analyst can rerun it."
+    },
+    {
+      "id": "consolidation-hunt-query-reproducibility-1",
+      "conceptIds": [
+        "hunt-query-reproducibility"
+      ],
+      "architecture": "consolidation",
+      "sourceRefs": [
+        {
+          "sourceId": "B16",
+          "locator": "advanced-hunting-microsoft-defender"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "open_response",
+      "prompt": "Which artifacts make a hunt reproducible?",
+      "content": [
+        "Answer from memory, then self-review against the cited principle."
+      ],
+      "estimatedSeconds": 65,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-query-reproducibility",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "States the core principle and keeps evidence, scope, and limitations explicit.",
+            "weight": 1,
+            "expected": "A reproducible hunt records the question, query version, sources, time range, result count, interpretation, limitations, and follow-up so another analyst can rerun it."
+          }
+        ]
+      },
+      "feedback": "A reproducible hunt records the question, query version, sources, time range, result count, interpretation, limitations, and follow-up so another analyst can rerun it."
+    },
+    {
+      "id": "application-hunt-query-reproducibility-1",
+      "conceptIds": [
+        "hunt-query-reproducibility"
+      ],
+      "architecture": "application",
+      "sourceRefs": [
+        {
+          "sourceId": "B16",
+          "locator": "advanced-hunting-microsoft-defender"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "synthetic_scenario",
+      "prompt": "Another analyst receives only a result screenshot. What missing information prevents reliable reproduction?",
+      "content": [
+        "Use only the stated synthetic evidence. State the decision, evidence needed, and one limitation."
+      ],
+      "estimatedSeconds": 150,
+      "effort": 2,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-query-reproducibility",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "States the core principle and keeps evidence, scope, and limitations explicit.",
+            "weight": 1,
+            "expected": "A reproducible hunt records the question, query version, sources, time range, result count, interpretation, limitations, and follow-up so another analyst can rerun it."
+          }
+        ]
+      },
+      "feedback": "A defensible answer separates evidence, inference, and an authorized next step."
+    },
+    {
+      "id": "creation-hunt-query-reproducibility-1",
+      "conceptIds": [
+        "hunt-query-reproducibility"
+      ],
+      "architecture": "creation",
+      "sourceRefs": [
+        {
+          "sourceId": "B16",
+          "locator": "advanced-hunting-microsoft-defender"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "design_challenge",
+      "prompt": "Create a synthetic hunt-record template for handoff between analysts.",
+      "content": [
+        "Create a concise synthetic artifact. Include assumptions, evidence, ownership, and review boundaries."
+      ],
+      "estimatedSeconds": 220,
+      "effort": 3,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-query-reproducibility",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "States the core principle and keeps evidence, scope, and limitations explicit.",
+            "weight": 1,
+            "expected": "A reproducible hunt records the question, query version, sources, time range, result count, interpretation, limitations, and follow-up so another analyst can rerun it."
+          }
+        ]
+      },
+      "feedback": "This is a synthetic exercise, not a production instruction."
+    }
+  ],
+  "coverage": [
+    {
+      "id": "HUNT-XDR-01",
+      "objective": "Semantic-depth expansion for HUNT-XDR-01",
+      "status": "partial",
+      "conceptIds": [
+        "hunt-schema-event-fit",
+        "hunt-schema-entity-keys",
+        "hunt-schema-availability"
+      ],
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "HUNT-XDR-01"
+      },
+      "notes": "Adds table/schema, query-scope, and reproducibility depth with objective-specific checks. Full table-family coverage, portal-specific permissions, and authorized hands-on validation remain."
+    },
+    {
+      "id": "HUNT-XDR-02",
+      "objective": "Semantic-depth expansion for HUNT-XDR-02",
+      "status": "partial",
+      "conceptIds": [
+        "hunt-kql-time-and-filter",
+        "hunt-kql-aggregate-baseline",
+        "hunt-kql-join-semantics"
+      ],
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "HUNT-XDR-02"
+      },
+      "notes": "Adds table/schema, query-scope, and reproducibility depth with objective-specific checks. Full table-family coverage, portal-specific permissions, and authorized hands-on validation remain."
+    },
+    {
+      "id": "HUNT-XDR-03",
+      "objective": "Semantic-depth expansion for HUNT-XDR-03",
+      "status": "partial",
+      "conceptIds": [
+        "hunt-query-hypothesis",
+        "hunt-query-validation",
+        "hunt-query-reproducibility"
+      ],
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "HUNT-XDR-03"
+      },
+      "notes": "Adds table/schema, query-scope, and reproducibility depth with objective-specific checks. Full table-family coverage, portal-specific permissions, and authorized hands-on validation remain."
+    }
+  ]
+}

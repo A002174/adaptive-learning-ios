@@ -1,0 +1,64 @@
+{
+  "reviewVersion": "0.1.0",
+  "curriculumRevision": "SC200-2027-01",
+  "reviewedAt": "2026-12-22",
+  "scope": "First objective-level semantic review: Defender XDR advanced hunting and KQL.",
+  "reviewRule": "This review validates traceability and identifies remaining gates. It does not promote an objective while authorized hands-on validation and full semantic review are incomplete.",
+  "sourceInventory": [
+    {"id":"A01","reference":"https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200"},
+    {"id":"A03-KQL","reference":"../sc200-2027-kql-course-unit-locators.json"},
+    {"id":"B13","reference":"https://learn.microsoft.com/en-us/kusto/query/"},
+    {"id":"B14","reference":"https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-schema-tables"},
+    {"id":"B16","reference":"https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-microsoft-defender"}
+  ],
+  "objectives": [
+    {
+      "objectiveId":"HUNT-XDR-01",
+      "objective":"Select an appropriate KQL table",
+      "generatedConcepts":["hunt-schema-event-fit","hunt-schema-entity-keys","hunt-schema-availability"],
+      "exactCourseUnits":[
+        "construct-kusto-query-language-statements/2-understand-kusto-query-language-statement-structure",
+        "construct-kusto-query-language-statements/3-use-search-operator",
+        "construct-kusto-query-language-statements/4-use-where-operator",
+        "build-multi-table-statements-kusto-query-language/2-use-union-operator",
+        "build-multi-table-statements-kusto-query-language/3-use-join-operator"
+      ],
+      "productEvidence":["B14: table purpose and fields","B16: hunting workflow and data-availability constraints"],
+      "fiveModeEvidence":"KQL hunting foundation plus depth batch contains two ordered Glances and one activity in each other architecture for every mapped concept.",
+      "status":"partial_semantically_reviewed",
+      "remainingGates":["Review additional Defender table families and product-specific field behavior.","Validate selection against authorized synthetic or lab data and document expected vs actual availability."]
+    },
+    {
+      "objectiveId":"HUNT-XDR-02",
+      "objective":"Identify threats with KQL",
+      "generatedConcepts":["hunt-kql-time-and-filter","hunt-kql-aggregate-baseline","hunt-kql-join-semantics"],
+      "exactCourseUnits":[
+        "construct-kusto-query-language-statements/4-use-where-operator",
+        "analyze-results-kusto-query-language/2-use-summarize-operator",
+        "analyze-results-kusto-query-language/3-use-summarize-operator-to-filter-results",
+        "analyze-results-kusto-query-language/4-use-summarize-operator-to-prepare-data",
+        "build-multi-table-statements-kusto-query-language/3-use-join-operator"
+      ],
+      "productEvidence":["B13: operator semantics","B16: hunting workflow"],
+      "fiveModeEvidence":"KQL hunting foundation plus depth batch contains two ordered Glances and one activity in each other architecture for every mapped concept.",
+      "status":"partial_semantically_reviewed",
+      "remainingGates":["Add table-family-specific threat scenarios and expected result sets.","Execute deterministic synthetic query tests and retain a result-validation rubric."]
+    },
+    {
+      "objectiveId":"HUNT-XDR-03",
+      "objective":"Create Advanced Hunting queries",
+      "generatedConcepts":["hunt-query-hypothesis","hunt-query-validation","hunt-query-reproducibility"],
+      "exactCourseUnits":[
+        "construct-kusto-query-language-statements/2-understand-kusto-query-language-statement-structure",
+        "construct-kusto-query-language-statements/5-use-let-statement",
+        "work-with-data-kusto-query-language/5-create-parsers-functions",
+        "mitigate-incidents-microsoft-365-defender/8-explore-advanced-hunting"
+      ],
+      "productEvidence":["B13: query composition","B16: Defender advanced-hunting workflow"],
+      "fiveModeEvidence":"KQL hunting foundation plus depth batch contains two ordered Glances and one activity in each other architecture for every mapped concept.",
+      "status":"partial_semantically_reviewed",
+      "remainingGates":["Review current portal permissions, retention, and query-result limits.","Run an authorized synthetic or lab query lifecycle and independently evaluate the resulting hunt record."]
+    }
+  ],
+  "completionEligible":false
+}

@@ -1,0 +1,1244 @@
+{
+  "schemaVersion": "1.0",
+  "packageId": "sc200-2027-defender-xdr-incident-foundations",
+  "revision": "0.1.0",
+  "title": "SC-200 Defender XDR incident response foundations — batch 6",
+  "description": "Original, source-grounded incident-response foundations. It does not claim complete coverage of mapped objectives.",
+  "syntheticDemo": false,
+  "sources": [
+    {
+      "id": "A01",
+      "title": "SC-200 study guide",
+      "reference": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200",
+      "origin": "public",
+      "revision": "Skills measured as of January 19, 2027",
+      "rightsNote": "Objective locators only; this package contains original paraphrases."
+    },
+    {
+      "id": "B02-INCIDENT",
+      "title": "Incidents and alerts in the Microsoft Defender portal",
+      "reference": "https://learn.microsoft.com/en-us/defender-xdr/incidents-overview",
+      "origin": "public",
+      "revision": "retrieved 2026-12-22",
+      "rightsNote": "Original paraphrases with official locators; no source-text mirror."
+    }
+  ],
+  "topics": [
+    {
+      "id": "sc200-defender-xdr-incident-response",
+      "title": "SC-200 Defender XDR incident response foundations — batch 6",
+      "parentId": null,
+      "weight": 1
+    }
+  ],
+  "concepts": [
+    {
+      "id": "xdr-incident-alert-distinction",
+      "revision": "0.1.0",
+      "statement": "In Defender XDR, alerts are individual detections while incidents correlate related alerts and evidence into a broader attack story for investigation.",
+      "type": "relationship",
+      "topicIds": [
+        "sc200-defender-xdr-incident-response"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B02-INCIDENT",
+          "locator": "incidents-overview#incidents-and-alerts"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "xdr-evidence-scope",
+      "revision": "0.1.0",
+      "statement": "Defender XDR incident investigation uses correlated alerts and affected assets to establish what happened, which entities are involved, and how far the activity may extend.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-defender-xdr-incident-response"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B02-INCIDENT",
+          "locator": "incidents-overview#investigate-incidents"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "xdr-cross-domain-correlation",
+      "revision": "0.1.0",
+      "statement": "Defender XDR can correlate signals from multiple Microsoft security products, so a complex incident should be investigated across its contributing domains instead of relying on one product view.",
+      "type": "relationship",
+      "topicIds": [
+        "sc200-defender-xdr-incident-response"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B02-INCIDENT",
+          "locator": "incidents-overview#incident-correlation"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "xdr-triage-prioritization",
+      "revision": "0.1.0",
+      "statement": "Incident prioritization should combine severity with the evidence, affected assets, potential impact, and current investigation state rather than treating a displayed label as the final response decision.",
+      "type": "conditional",
+      "topicIds": [
+        "sc200-defender-xdr-incident-response"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B02-INCIDENT",
+          "locator": "incidents-overview#prioritize-incidents"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "xdr-case-management",
+      "revision": "0.1.0",
+      "statement": "Defender XDR incident management requires clear ownership, status, evidence-based decisions, and recorded actions so that collaboration and closure remain auditable.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-defender-xdr-incident-response"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B02-INCIDENT",
+          "locator": "incidents-overview#manage-incidents"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    }
+  ],
+  "relationships": [
+    {
+      "from": "xdr-incident-alert-distinction",
+      "to": "xdr-evidence-scope",
+      "kind": "prerequisite",
+      "strength": 0.8,
+      "explanation": "The preceding concept provides context for the next investigation decision."
+    },
+    {
+      "from": "xdr-evidence-scope",
+      "to": "xdr-cross-domain-correlation",
+      "kind": "prerequisite",
+      "strength": 0.8,
+      "explanation": "The preceding concept provides context for the next investigation decision."
+    },
+    {
+      "from": "xdr-cross-domain-correlation",
+      "to": "xdr-triage-prioritization",
+      "kind": "prerequisite",
+      "strength": 0.8,
+      "explanation": "The preceding concept provides context for the next investigation decision."
+    },
+    {
+      "from": "xdr-triage-prioritization",
+      "to": "xdr-case-management",
+      "kind": "prerequisite",
+      "strength": 0.8,
+      "explanation": "The preceding concept provides context for the next investigation decision."
+    }
+  ],
+  "activities": [
+    {
+      "id": "acquisition-xdr-incident-alert-distinction-1",
+      "conceptIds": [
+        "xdr-incident-alert-distinction"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B02-INCIDENT",
+          "locator": "incidents-overview#incidents-and-alerts"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "An alert is a detection signal; an incident is the correlated case.",
+      "content": [
+        "In Defender XDR, alerts are individual detections while incidents correlate related alerts and evidence into a broader attack story for investigation."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "acquisition-xdr-incident-alert-distinction-2",
+      "conceptIds": [
+        "xdr-incident-alert-distinction"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B02-INCIDENT",
+          "locator": "incidents-overview#incidents-and-alerts"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Correlation helps investigation but must still be validated.",
+      "content": [
+        "In Defender XDR, alerts are individual detections while incidents correlate related alerts and evidence into a broader attack story for investigation."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "comprehension-xdr-incident-alert-distinction-1",
+      "conceptIds": [
+        "xdr-incident-alert-distinction"
+      ],
+      "architecture": "comprehension",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B02-INCIDENT",
+          "locator": "incidents-overview#incidents-and-alerts"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "prompt": "In Defender XDR, alerts are individual detections while incidents correlate related alerts and evidence into a broader attack story for investigation.",
+      "content": [
+        "Start by distinguishing the signal from the investigation container. Examine why alerts are grouped, then test whether their entities, time, and behavior support one incident narrative."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "consolidation-xdr-incident-alert-distinction-1",
+      "conceptIds": [
+        "xdr-incident-alert-distinction"
+      ],
+      "architecture": "consolidation",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B02-INCIDENT",
+          "locator": "incidents-overview#incidents-and-alerts"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "How do alerts and incidents differ operationally?",
+      "content": [
+        "Answer from memory, then compare with the cited concept."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "xdr-incident-alert-distinction",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the source-grounded concept without overstating evidence or authority.",
+            "weight": 1,
+            "expected": "In Defender XDR, alerts are individual detections while incidents correlate related alerts and evidence into a broader attack story for investigation."
+          }
+        ]
+      },
+      "feedback": "In Defender XDR, alerts are individual detections while incidents correlate related alerts and evidence into a broader attack story for investigation."
+    },
+    {
+      "id": "application-xdr-incident-alert-distinction-1",
+      "conceptIds": [
+        "xdr-incident-alert-distinction"
+      ],
+      "architecture": "application",
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B02-INCIDENT",
+          "locator": "incidents-overview#incidents-and-alerts"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "Three alerts are in one incident but have different users. What must be validated before treating them as one compromise?",
+      "content": [
+        "State a decision, evidence needed to validate it, and one boundary or uncertainty."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "xdr-incident-alert-distinction",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the source-grounded concept without overstating evidence or authority.",
+            "weight": 1,
+            "expected": "In Defender XDR, alerts are individual detections while incidents correlate related alerts and evidence into a broader attack story for investigation."
+          }
+        ]
+      },
+      "feedback": "Keep conclusions and response actions proportionate to corroborated evidence."
+    },
+    {
+      "id": "creation-xdr-incident-alert-distinction-1",
+      "conceptIds": [
+        "xdr-incident-alert-distinction"
+      ],
+      "architecture": "creation",
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B02-INCIDENT",
+          "locator": "incidents-overview#incidents-and-alerts"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "prompt": "Draft a synthetic correlation-review checklist for an XDR incident.",
+      "content": [
+        "Create a concise synthetic artifact. Include evidence, assumptions, authority, and review or rollback boundaries."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "xdr-incident-alert-distinction",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the source-grounded concept without overstating evidence or authority.",
+            "weight": 1,
+            "expected": "In Defender XDR, alerts are individual detections while incidents correlate related alerts and evidence into a broader attack story for investigation."
+          }
+        ]
+      },
+      "feedback": "This is a synthetic exercise, not a production-response instruction."
+    },
+    {
+      "id": "acquisition-xdr-evidence-scope-1",
+      "conceptIds": [
+        "xdr-evidence-scope"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B02-INCIDENT",
+          "locator": "incidents-overview#investigate-incidents"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Scope is a question to investigate, not a field copied from the incident.",
+      "content": [
+        "Defender XDR incident investigation uses correlated alerts and affected assets to establish what happened, which entities are involved, and how far the activity may extend."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "acquisition-xdr-evidence-scope-2",
+      "conceptIds": [
+        "xdr-evidence-scope"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B02-INCIDENT",
+          "locator": "incidents-overview#investigate-incidents"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Use affected assets to plan evidence pivots and containment boundaries.",
+      "content": [
+        "Defender XDR incident investigation uses correlated alerts and affected assets to establish what happened, which entities are involved, and how far the activity may extend."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "comprehension-xdr-evidence-scope-1",
+      "conceptIds": [
+        "xdr-evidence-scope"
+      ],
+      "architecture": "comprehension",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B02-INCIDENT",
+          "locator": "incidents-overview#investigate-incidents"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "prompt": "Defender XDR incident investigation uses correlated alerts and affected assets to establish what happened, which entities are involved, and how far the activity may extend.",
+      "content": [
+        "Build scope from corroborated evidence. Separate confirmed impact, likely related activity, and unverified leads so that containment decisions remain proportionate."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "consolidation-xdr-evidence-scope-1",
+      "conceptIds": [
+        "xdr-evidence-scope"
+      ],
+      "architecture": "consolidation",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B02-INCIDENT",
+          "locator": "incidents-overview#investigate-incidents"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "Which three categories should an evidence-bounded scope statement separate?",
+      "content": [
+        "Answer from memory, then compare with the cited concept."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "xdr-evidence-scope",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the source-grounded concept without overstating evidence or authority.",
+            "weight": 1,
+            "expected": "Defender XDR incident investigation uses correlated alerts and affected assets to establish what happened, which entities are involved, and how far the activity may extend."
+          }
+        ]
+      },
+      "feedback": "Defender XDR incident investigation uses correlated alerts and affected assets to establish what happened, which entities are involved, and how far the activity may extend."
+    },
+    {
+      "id": "application-xdr-evidence-scope-1",
+      "conceptIds": [
+        "xdr-evidence-scope"
+      ],
+      "architecture": "application",
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B02-INCIDENT",
+          "locator": "incidents-overview#investigate-incidents"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "A phishing alert names one mailbox and one device. What evidence distinguishes affected from merely associated assets?",
+      "content": [
+        "State a decision, evidence needed to validate it, and one boundary or uncertainty."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "xdr-evidence-scope",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the source-grounded concept without overstating evidence or authority.",
+            "weight": 1,
+            "expected": "Defender XDR incident investigation uses correlated alerts and affected assets to establish what happened, which entities are involved, and how far the activity may extend."
+          }
+        ]
+      },
+      "feedback": "Keep conclusions and response actions proportionate to corroborated evidence."
+    },
+    {
+      "id": "creation-xdr-evidence-scope-1",
+      "conceptIds": [
+        "xdr-evidence-scope"
+      ],
+      "architecture": "creation",
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B02-INCIDENT",
+          "locator": "incidents-overview#investigate-incidents"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "prompt": "Create a synthetic scope statement with confirmed, suspected, excluded, and unknown entities.",
+      "content": [
+        "Create a concise synthetic artifact. Include evidence, assumptions, authority, and review or rollback boundaries."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "xdr-evidence-scope",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the source-grounded concept without overstating evidence or authority.",
+            "weight": 1,
+            "expected": "Defender XDR incident investigation uses correlated alerts and affected assets to establish what happened, which entities are involved, and how far the activity may extend."
+          }
+        ]
+      },
+      "feedback": "This is a synthetic exercise, not a production-response instruction."
+    },
+    {
+      "id": "acquisition-xdr-cross-domain-correlation-1",
+      "conceptIds": [
+        "xdr-cross-domain-correlation"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B02-INCIDENT",
+          "locator": "incidents-overview#incident-correlation"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Cross-domain correlation broadens evidence, not certainty.",
+      "content": [
+        "Defender XDR can correlate signals from multiple Microsoft security products, so a complex incident should be investigated across its contributing domains instead of relying on one product view."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "acquisition-xdr-cross-domain-correlation-2",
+      "conceptIds": [
+        "xdr-cross-domain-correlation"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B02-INCIDENT",
+          "locator": "incidents-overview#incident-correlation"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Identify each contributing product and the evidence it adds.",
+      "content": [
+        "Defender XDR can correlate signals from multiple Microsoft security products, so a complex incident should be investigated across its contributing domains instead of relying on one product view."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "comprehension-xdr-cross-domain-correlation-1",
+      "conceptIds": [
+        "xdr-cross-domain-correlation"
+      ],
+      "architecture": "comprehension",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B02-INCIDENT",
+          "locator": "incidents-overview#incident-correlation"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "prompt": "Defender XDR can correlate signals from multiple Microsoft security products, so a complex incident should be investigated across its contributing domains instead of relying on one product view.",
+      "content": [
+        "A multi-domain incident might link identity, endpoint, email, cloud, or application evidence. Preserve provenance for each claim and look for timing or entity relationships that support the proposed chain."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "consolidation-xdr-cross-domain-correlation-1",
+      "conceptIds": [
+        "xdr-cross-domain-correlation"
+      ],
+      "architecture": "consolidation",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B02-INCIDENT",
+          "locator": "incidents-overview#incident-correlation"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "Why should evidence provenance be retained in a multi-domain incident?",
+      "content": [
+        "Answer from memory, then compare with the cited concept."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "xdr-cross-domain-correlation",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the source-grounded concept without overstating evidence or authority.",
+            "weight": 1,
+            "expected": "Defender XDR can correlate signals from multiple Microsoft security products, so a complex incident should be investigated across its contributing domains instead of relying on one product view."
+          }
+        ]
+      },
+      "feedback": "Defender XDR can correlate signals from multiple Microsoft security products, so a complex incident should be investigated across its contributing domains instead of relying on one product view."
+    },
+    {
+      "id": "application-xdr-cross-domain-correlation-1",
+      "conceptIds": [
+        "xdr-cross-domain-correlation"
+      ],
+      "architecture": "application",
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B02-INCIDENT",
+          "locator": "incidents-overview#incident-correlation"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "An incident links a risky sign-in and device malware. How should the analyst test a relationship without assuming causation?",
+      "content": [
+        "State a decision, evidence needed to validate it, and one boundary or uncertainty."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "xdr-cross-domain-correlation",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the source-grounded concept without overstating evidence or authority.",
+            "weight": 1,
+            "expected": "Defender XDR can correlate signals from multiple Microsoft security products, so a complex incident should be investigated across its contributing domains instead of relying on one product view."
+          }
+        ]
+      },
+      "feedback": "Keep conclusions and response actions proportionate to corroborated evidence."
+    },
+    {
+      "id": "creation-xdr-cross-domain-correlation-1",
+      "conceptIds": [
+        "xdr-cross-domain-correlation"
+      ],
+      "architecture": "creation",
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B02-INCIDENT",
+          "locator": "incidents-overview#incident-correlation"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "prompt": "Design a cross-domain evidence matrix with source, entity, timestamp, claim, and confidence.",
+      "content": [
+        "Create a concise synthetic artifact. Include evidence, assumptions, authority, and review or rollback boundaries."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "xdr-cross-domain-correlation",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the source-grounded concept without overstating evidence or authority.",
+            "weight": 1,
+            "expected": "Defender XDR can correlate signals from multiple Microsoft security products, so a complex incident should be investigated across its contributing domains instead of relying on one product view."
+          }
+        ]
+      },
+      "feedback": "This is a synthetic exercise, not a production-response instruction."
+    },
+    {
+      "id": "acquisition-xdr-triage-prioritization-1",
+      "conceptIds": [
+        "xdr-triage-prioritization"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B02-INCIDENT",
+          "locator": "incidents-overview#prioritize-incidents"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Severity informs priority but does not replace investigation.",
+      "content": [
+        "Incident prioritization should combine severity with the evidence, affected assets, potential impact, and current investigation state rather than treating a displayed label as the final response decision."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "acquisition-xdr-triage-prioritization-2",
+      "conceptIds": [
+        "xdr-triage-prioritization"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B02-INCIDENT",
+          "locator": "incidents-overview#prioritize-incidents"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Prioritize with impact, asset context, and evidence quality.",
+      "content": [
+        "Incident prioritization should combine severity with the evidence, affected assets, potential impact, and current investigation state rather than treating a displayed label as the final response decision."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "comprehension-xdr-triage-prioritization-1",
+      "conceptIds": [
+        "xdr-triage-prioritization"
+      ],
+      "architecture": "comprehension",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B02-INCIDENT",
+          "locator": "incidents-overview#prioritize-incidents"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "prompt": "Incident prioritization should combine severity with the evidence, affected assets, potential impact, and current investigation state rather than treating a displayed label as the final response decision.",
+      "content": [
+        "Triage is a bounded decision under uncertainty. State why an incident is prioritized, what could change that priority, and which evidence must be collected next."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "consolidation-xdr-triage-prioritization-1",
+      "conceptIds": [
+        "xdr-triage-prioritization"
+      ],
+      "architecture": "consolidation",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B02-INCIDENT",
+          "locator": "incidents-overview#prioritize-incidents"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "Why is severity alone insufficient for response prioritization?",
+      "content": [
+        "Answer from memory, then compare with the cited concept."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "xdr-triage-prioritization",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the source-grounded concept without overstating evidence or authority.",
+            "weight": 1,
+            "expected": "Incident prioritization should combine severity with the evidence, affected assets, potential impact, and current investigation state rather than treating a displayed label as the final response decision."
+          }
+        ]
+      },
+      "feedback": "Incident prioritization should combine severity with the evidence, affected assets, potential impact, and current investigation state rather than treating a displayed label as the final response decision."
+    },
+    {
+      "id": "application-xdr-triage-prioritization-1",
+      "conceptIds": [
+        "xdr-triage-prioritization"
+      ],
+      "architecture": "application",
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B02-INCIDENT",
+          "locator": "incidents-overview#prioritize-incidents"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "A low-severity incident affects a privileged account. What factors can justify escalation?",
+      "content": [
+        "State a decision, evidence needed to validate it, and one boundary or uncertainty."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "xdr-triage-prioritization",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the source-grounded concept without overstating evidence or authority.",
+            "weight": 1,
+            "expected": "Incident prioritization should combine severity with the evidence, affected assets, potential impact, and current investigation state rather than treating a displayed label as the final response decision."
+          }
+        ]
+      },
+      "feedback": "Keep conclusions and response actions proportionate to corroborated evidence."
+    },
+    {
+      "id": "creation-xdr-triage-prioritization-1",
+      "conceptIds": [
+        "xdr-triage-prioritization"
+      ],
+      "architecture": "creation",
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B02-INCIDENT",
+          "locator": "incidents-overview#prioritize-incidents"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "prompt": "Write a synthetic triage rationale with priority, impact hypothesis, evidence gaps, and review trigger.",
+      "content": [
+        "Create a concise synthetic artifact. Include evidence, assumptions, authority, and review or rollback boundaries."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "xdr-triage-prioritization",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the source-grounded concept without overstating evidence or authority.",
+            "weight": 1,
+            "expected": "Incident prioritization should combine severity with the evidence, affected assets, potential impact, and current investigation state rather than treating a displayed label as the final response decision."
+          }
+        ]
+      },
+      "feedback": "This is a synthetic exercise, not a production-response instruction."
+    },
+    {
+      "id": "acquisition-xdr-case-management-1",
+      "conceptIds": [
+        "xdr-case-management"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B02-INCIDENT",
+          "locator": "incidents-overview#manage-incidents"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Assign an owner and keep case status aligned to evidence.",
+      "content": [
+        "Defender XDR incident management requires clear ownership, status, evidence-based decisions, and recorded actions so that collaboration and closure remain auditable."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "acquisition-xdr-case-management-2",
+      "conceptIds": [
+        "xdr-case-management"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B02-INCIDENT",
+          "locator": "incidents-overview#manage-incidents"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Closure needs documented reasoning, not only a resolved label.",
+      "content": [
+        "Defender XDR incident management requires clear ownership, status, evidence-based decisions, and recorded actions so that collaboration and closure remain auditable."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "comprehension-xdr-case-management-1",
+      "conceptIds": [
+        "xdr-case-management"
+      ],
+      "architecture": "comprehension",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B02-INCIDENT",
+          "locator": "incidents-overview#manage-incidents"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "prompt": "Defender XDR incident management requires clear ownership, status, evidence-based decisions, and recorded actions so that collaboration and closure remain auditable.",
+      "content": [
+        "Case management maintains operational continuity. Updates should distinguish investigation progress, response actions, residual risk, and follow-up work rather than collapsing them into a generic note."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "consolidation-xdr-case-management-1",
+      "conceptIds": [
+        "xdr-case-management"
+      ],
+      "architecture": "consolidation",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B02-INCIDENT",
+          "locator": "incidents-overview#manage-incidents"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "What information should a defensible incident closure capture?",
+      "content": [
+        "Answer from memory, then compare with the cited concept."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "xdr-case-management",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the source-grounded concept without overstating evidence or authority.",
+            "weight": 1,
+            "expected": "Defender XDR incident management requires clear ownership, status, evidence-based decisions, and recorded actions so that collaboration and closure remain auditable."
+          }
+        ]
+      },
+      "feedback": "Defender XDR incident management requires clear ownership, status, evidence-based decisions, and recorded actions so that collaboration and closure remain auditable."
+    },
+    {
+      "id": "application-xdr-case-management-1",
+      "conceptIds": [
+        "xdr-case-management"
+      ],
+      "architecture": "application",
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B02-INCIDENT",
+          "locator": "incidents-overview#manage-incidents"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "An incident is resolved after containment, but root cause is still being investigated. How should the record express that state?",
+      "content": [
+        "State a decision, evidence needed to validate it, and one boundary or uncertainty."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "xdr-case-management",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the source-grounded concept without overstating evidence or authority.",
+            "weight": 1,
+            "expected": "Defender XDR incident management requires clear ownership, status, evidence-based decisions, and recorded actions so that collaboration and closure remain auditable."
+          }
+        ]
+      },
+      "feedback": "Keep conclusions and response actions proportionate to corroborated evidence."
+    },
+    {
+      "id": "creation-xdr-case-management-1",
+      "conceptIds": [
+        "xdr-case-management"
+      ],
+      "architecture": "creation",
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B02-INCIDENT",
+          "locator": "incidents-overview#manage-incidents"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "prompt": "Build a synthetic closure checklist with evidence, actions, residual risk, follow-up, and approval fields.",
+      "content": [
+        "Create a concise synthetic artifact. Include evidence, assumptions, authority, and review or rollback boundaries."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "xdr-case-management",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the source-grounded concept without overstating evidence or authority.",
+            "weight": 1,
+            "expected": "Defender XDR incident management requires clear ownership, status, evidence-based decisions, and recorded actions so that collaboration and closure remain auditable."
+          }
+        ]
+      },
+      "feedback": "This is a synthetic exercise, not a production-response instruction."
+    }
+  ],
+  "coverage": [
+    {
+      "id": "IR-XDR-09",
+      "objective": "Investigate complex multi-stage, multi-domain, and lateral-movement attacks",
+      "conceptIds": [
+        "xdr-incident-alert-distinction",
+        "xdr-evidence-scope",
+        "xdr-cross-domain-correlation"
+      ],
+      "notes": "Covers correlation, scoped investigation, and evidence provenance foundations. Product-specific lateral-movement evidence and authorized validation remain.",
+      "status": "partial",
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "IR-XDR-09"
+      }
+    },
+    {
+      "id": "IR-XDR-10",
+      "objective": "Manage security incidents with case management",
+      "conceptIds": [
+        "xdr-triage-prioritization",
+        "xdr-case-management"
+      ],
+      "notes": "Covers prioritization and auditable case-management foundations. Current portal configuration and authorized operational validation remain.",
+      "status": "partial",
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "IR-XDR-10"
+      }
+    }
+  ]
+}

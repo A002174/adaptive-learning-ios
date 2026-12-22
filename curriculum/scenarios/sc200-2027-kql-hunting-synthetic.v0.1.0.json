@@ -1,0 +1,77 @@
+{
+  "scenarioVersion": "1.0",
+  "curriculumRevision": "SC200-2027-01",
+  "status": "partial_synthetic_validation_bundle",
+  "purpose": "Original deterministic KQL/advanced-hunting scenarios for validating learning-route decisions without copying Microsoft labs or using tenant data.",
+  "sources": [
+    {"sourceId": "B13", "locator": "where-operator,summarize-operator,join-operator"},
+    {"sourceId": "B14", "locator": "advanced-hunting-schema-tables"},
+    {"sourceId": "B16", "locator": "advanced-hunting-microsoft-defender"}
+  ],
+  "scenarios": [
+    {
+      "id": "kql-table-fit-process-execution",
+      "objectiveId": "HUNT-XDR-01",
+      "title": "Select the table for a suspicious process execution question",
+      "evidenceNeed": "Determine which process and command line launched an unsigned executable on a device.",
+      "availableTables": [
+        {"name": "DeviceProcessEvents", "fields": ["Timestamp", "DeviceId", "FileName", "ProcessCommandLine", "InitiatingProcessFileName"]},
+        {"name": "IdentityLogonEvents", "fields": ["Timestamp", "AccountUpn", "ActionType", "FailureReason"]},
+        {"name": "AlertInfo", "fields": ["Timestamp", "AlertId", "Title", "Severity"]}
+      ],
+      "expected": {
+        "table": "DeviceProcessEvents",
+        "requiredFields": ["FileName", "ProcessCommandLine", "DeviceId"],
+        "rejectionReason": "Alert summaries and sign-in events do not provide the required process-command evidence."
+      },
+      "validation": "The selected table must contain every required field and the response must state why a superficially related table is insufficient."
+    },
+    {
+      "id": "kql-authentication-burst",
+      "objectiveId": "HUNT-XDR-02",
+      "title": "Detect an authentication-failure burst and preserve its time boundary",
+      "events": [
+        {"Timestamp": "2026-12-22T09:01:00Z", "AccountUpn": "alex@contoso.example", "ActionType": "LogonFailed"},
+        {"Timestamp": "2026-12-22T09:11:00Z", "AccountUpn": "alex@contoso.example", "ActionType": "LogonFailed"},
+        {"Timestamp": "2026-12-22T09:22:00Z", "AccountUpn": "alex@contoso.example", "ActionType": "LogonFailed"},
+        {"Timestamp": "2026-12-22T09:44:00Z", "AccountUpn": "alex@contoso.example", "ActionType": "LogonFailed"},
+        {"Timestamp": "2026-12-22T09:50:00Z", "AccountUpn": "pat@contoso.example", "ActionType": "LogonFailed"},
+        {"Timestamp": "2026-12-22T10:03:00Z", "AccountUpn": "alex@contoso.example", "ActionType": "LogonSucceeded"}
+      ],
+      "expected": {
+        "timeWindow": "2026-12-22T09:00:00Z through 2026-12-22T10:00:00Z",
+        "filter": "ActionType == LogonFailed",
+        "grouping": ["AccountUpn", "one-hour time bin"],
+        "result": [{"AccountUpn": "alex@contoso.example", "failedCount": 4}],
+        "nextStep": "Inspect underlying rows and relevant sign-in context before attributing the burst."
+      },
+      "validation": "A valid solution preserves the stated window, excludes the success event, groups by account and time, and reports Alex with four failures."
+    },
+    {
+      "id": "kql-signin-to-endpoint-pivot",
+      "objectiveId": "HUNT-XDR-03",
+      "title": "Correlate suspicious sign-ins to endpoint activity without losing unmatched sign-ins",
+      "signIns": [
+        {"Timestamp": "2026-12-22T12:00:00Z", "AccountUpn": "alex@contoso.example", "SignInId": "s-100"},
+        {"Timestamp": "2026-12-22T12:05:00Z", "AccountUpn": "pat@contoso.example", "SignInId": "s-101"}
+      ],
+      "processes": [
+        {"Timestamp": "2026-12-22T12:08:00Z", "AccountUpn": "alex@contoso.example", "DeviceId": "d-01", "FileName": "rundll32.exe"}
+      ],
+      "expected": {
+        "joinKind": "leftouter from sign-ins to processes",
+        "joinKey": "normalized AccountUpn",
+        "timeConstraint": "process event within 15 minutes after sign-in",
+        "correlatedSignInId": "s-100",
+        "unmatchedSignInId": "s-101",
+        "interpretation": "The Alex relationship is a lead requiring row-level investigation; Pat remains visible as unmatched evidence."
+      },
+      "validation": "A valid solution retains both sign-ins, matches only Alex to d-01, and states that a graph/join edge is not proof of compromise."
+    }
+  ],
+  "completionEligible": false,
+  "remainingGates": [
+    "Extend to additional Defender table families and query operators.",
+    "Validate current portal roles, schema availability, and retention in an authorized tenant."
+  ]
+}

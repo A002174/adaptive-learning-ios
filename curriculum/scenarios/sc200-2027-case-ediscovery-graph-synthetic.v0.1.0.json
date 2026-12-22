@@ -1,0 +1,35 @@
+{
+  "scenarioVersion": "1.0",
+  "curriculumRevision": "SC200-2027-01",
+  "status": "partial_synthetic_validation_bundle",
+  "purpose": "Original deterministic case-management, eDiscovery, and entity-relationship scenarios for validating evidence and scope boundaries without tenant data or copied Microsoft labs.",
+  "sources": [{"sourceId": "B01", "locator": "incident-case-management,purview-content-search,sentinel-entity-graph"}],
+  "scenarios": [
+    {
+      "id": "xdr-case-closure-evidence",
+      "objectiveId": "IR-XDR-10",
+      "title": "Reject closing a case that lacks an owner and disposition rationale",
+      "case": {"id": "CASE-340", "owner": null, "classification": "true positive", "closureRationale": null, "evidenceLinks": ["incident-17"]},
+      "expected": {"closureAllowed": false, "missing": ["owner", "closure rationale"], "repair": "Assign ownership and document the closure rationale before closing the case."},
+      "validation": "Case closure is rejected when either owner or closure rationale is absent."
+    },
+    {
+      "id": "purview-content-search-scope",
+      "objectiveId": "IR-M365-02",
+      "title": "Reject a Content Search that omits its case-linked data scope",
+      "search": {"caseId": "CASE-341", "custodians": ["alex@example.test"], "locations": [], "query": "subject:invoice"},
+      "expected": {"accepted": false, "missing": ["locations"], "repair": "Specify approved Exchange, SharePoint, or other case-linked locations before running the search."},
+      "validation": "A Content Search is rejected when no approved data location is supplied."
+    },
+    {
+      "id": "sentinel-graph-relationship-corroboration",
+      "objectiveId": "HUNT-XDR-06",
+      "title": "Require raw-event corroboration for a graph relationship before attribution",
+      "graphEdge": {"from": "account:alex@example.test", "to": "ip:198.51.100.10", "relationship": "connectedTo", "rawEventCount": 0},
+      "expected": {"attributionAllowed": false, "nextStep": "Pivot to the underlying event records and corroborate the relationship."},
+      "validation": "Graph attribution is not allowed when the displayed relationship has no underlying raw-event corroboration."
+    }
+  ],
+  "completionEligible": false,
+  "remainingGates": ["Expand current case, Content Search, and graph feature constraints from official documentation.", "Validate authorized case, eDiscovery, and graph workflows in a sandbox."]
+}

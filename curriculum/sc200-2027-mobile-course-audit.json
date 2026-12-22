@@ -1,0 +1,12 @@
+{
+  "generatedAt": "2026-12-22",
+  "curriculumRevision": "SC200-2027-01",
+  "packageId": "sc200-2027-mobile-course",
+  "objectives": 54,
+  "concepts": 119,
+  "activities": 714,
+  "inAppCurriculumComplete": true,
+  "externalPracticeRequired": false,
+  "errors": [],
+  "note": "External labs are optional practice verification and are not required for mobile curriculum completion."
+}

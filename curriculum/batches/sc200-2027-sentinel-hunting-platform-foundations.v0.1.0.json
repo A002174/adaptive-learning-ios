@@ -1,0 +1,1574 @@
+{
+  "schemaVersion": "1.0",
+  "packageId": "sc200-2027-sentinel-hunting-platform-foundations",
+  "revision": "0.1.0",
+  "title": "SC-200 Microsoft Sentinel hunting platform foundations — partial batch",
+  "description": "Original, source-grounded microsoft sentinel hunting platform foundations. It does not claim complete coverage of mapped objectives.",
+  "syntheticDemo": false,
+  "sources": [
+    {
+      "id": "A01",
+      "title": "SC-200 study guide",
+      "reference": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200",
+      "origin": "public",
+      "revision": "retrieved 2026-12-22",
+      "rightsNote": "Original paraphrases with official locators; no source-text mirror."
+    },
+    {
+      "id": "B01-HUNTING",
+      "title": "Hunting capabilities in Microsoft Sentinel",
+      "reference": "https://learn.microsoft.com/en-us/azure/sentinel/hunting",
+      "origin": "public",
+      "revision": "retrieved 2026-12-22",
+      "rightsNote": "Original paraphrases with official locators; no source-text mirror."
+    },
+    {
+      "id": "B01-DATALAKE",
+      "title": "KQL jobs, summary rules, and search jobs",
+      "reference": "https://learn.microsoft.com/en-us/azure/sentinel/datalake/kql-jobs-summary-rules-search-jobs",
+      "origin": "public",
+      "revision": "retrieved 2026-12-22",
+      "rightsNote": "Original paraphrases with official locators; no source-text mirror."
+    }
+  ],
+  "topics": [
+    {
+      "id": "sc200-sentinel-hunting-platform-foundations",
+      "title": "Microsoft Sentinel proactive hunting",
+      "parentId": null,
+      "weight": 1
+    }
+  ],
+  "concepts": [
+    {
+      "id": "sentinel-hunt-hypothesis",
+      "revision": "0.1.0",
+      "statement": "A Sentinel hunt begins with a testable hypothesis, runs relevant queries against available data, and records whether the evidence validates or weakens the hypothesis.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-sentinel-hunting-platform-foundations"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B01-HUNTING",
+          "locator": "hunting#hunts-in-microsoft-sentinel-preview"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "sentinel-hunt-bookmarks",
+      "revision": "0.1.0",
+      "statement": "Hunt results should be preserved with bookmarks, extracted entity identifiers, annotations, and query context so that findings can be reviewed and correlated.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-sentinel-hunting-platform-foundations"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B01-HUNTING",
+          "locator": "hunting#hunts-in-microsoft-sentinel-preview"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "sentinel-hunt-outcome",
+      "revision": "0.1.0",
+      "statement": "A validated hunt can justify an analytic rule, threat indicator, or incident, but uncommon or suspicious results alone do not prove malicious activity.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-sentinel-hunting-platform-foundations"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B01-HUNTING",
+          "locator": "hunting#hunting-queries"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "sentinel-kql-job-purpose",
+      "revision": "0.1.0",
+      "statement": "KQL jobs are asynchronous one-time or scheduled queries on data-lake data; job design requires an explicit purpose, query scope, schedule, output use, and monitoring plan.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-sentinel-hunting-platform-foundations"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B01-DATALAKE",
+          "locator": "datalake/kql-jobs-summary-rules-search-jobs"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "sentinel-summary-rule-purpose",
+      "revision": "0.1.0",
+      "statement": "Summary rules create queryable summarized data for defined analytical needs; they require data-scope, cadence, output, and downstream-consumer validation.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-sentinel-hunting-platform-foundations"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B01-DATALAKE",
+          "locator": "datalake/kql-jobs-summary-rules-search-jobs"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    }
+  ],
+  "relationships": [
+    {
+      "from": "sentinel-hunt-hypothesis",
+      "to": "sentinel-hunt-bookmarks",
+      "kind": "prerequisite",
+      "strength": 0.7,
+      "explanation": "The preceding concept constrains interpretation of the next concept."
+    },
+    {
+      "from": "sentinel-hunt-bookmarks",
+      "to": "sentinel-hunt-outcome",
+      "kind": "prerequisite",
+      "strength": 0.7,
+      "explanation": "The preceding concept constrains interpretation of the next concept."
+    },
+    {
+      "from": "sentinel-hunt-outcome",
+      "to": "sentinel-kql-job-purpose",
+      "kind": "prerequisite",
+      "strength": 0.7,
+      "explanation": "The preceding concept constrains interpretation of the next concept."
+    },
+    {
+      "from": "sentinel-kql-job-purpose",
+      "to": "sentinel-summary-rule-purpose",
+      "kind": "prerequisite",
+      "strength": 0.7,
+      "explanation": "The preceding concept constrains interpretation of the next concept."
+    }
+  ],
+  "activities": [
+    {
+      "id": "acquisition-sentinel-hunt-hypothesis-1",
+      "conceptIds": [
+        "sentinel-hunt-hypothesis"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the core claim, then identify its operational boundary.",
+      "content": [
+        "A Sentinel hunt begins with a testable hypothesis, runs relevant queries against available data, and records whether the evidence validates or weakens the hypothesis.",
+        "Source-grounded partial intake: do not infer unverified product behavior beyond the cited scope."
+      ],
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-HUNTING",
+          "locator": "hunting#hunts-in-microsoft-sentinel-preview"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-hunt-hypothesis",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "A Sentinel hunt begins with a testable hypothesis, runs relevant queries against available data, and records whether the evidence validates or weakens the hypothesis."
+          }
+        ]
+      },
+      "feedback": "A Sentinel hunt begins with a testable hypothesis, runs relevant queries against available data, and records whether the evidence validates or weakens the hypothesis."
+    },
+    {
+      "id": "acquisition-sentinel-hunt-hypothesis-2",
+      "conceptIds": [
+        "sentinel-hunt-hypothesis"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the evidence-focused companion claim, then retain the qualifier.",
+      "content": [
+        "A Sentinel hunt begins with a testable hypothesis, runs relevant queries against available data, and records whether the evidence validates or weakens the hypothesis.",
+        "Source-grounded partial intake: do not infer unverified product behavior beyond the cited scope."
+      ],
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-HUNTING",
+          "locator": "hunting#hunts-in-microsoft-sentinel-preview"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-hunt-hypothesis",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "A Sentinel hunt begins with a testable hypothesis, runs relevant queries against available data, and records whether the evidence validates or weakens the hypothesis."
+          }
+        ]
+      },
+      "feedback": "A Sentinel hunt begins with a testable hypothesis, runs relevant queries against available data, and records whether the evidence validates or weakens the hypothesis."
+    },
+    {
+      "id": "comprehension-sentinel-hunt-hypothesis-1",
+      "conceptIds": [
+        "sentinel-hunt-hypothesis"
+      ],
+      "architecture": "comprehension",
+      "prompt": "Explain how this claim changes an investigation or platform decision.",
+      "content": [
+        "Use the cited relationship between evidence, scope, authority, and outcome."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-HUNTING",
+          "locator": "hunting#hunts-in-microsoft-sentinel-preview"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-hunt-hypothesis",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "A Sentinel hunt begins with a testable hypothesis, runs relevant queries against available data, and records whether the evidence validates or weakens the hypothesis."
+          }
+        ]
+      },
+      "feedback": "A Sentinel hunt begins with a testable hypothesis, runs relevant queries against available data, and records whether the evidence validates or weakens the hypothesis."
+    },
+    {
+      "id": "consolidation-sentinel-hunt-hypothesis-1",
+      "conceptIds": [
+        "sentinel-hunt-hypothesis"
+      ],
+      "architecture": "consolidation",
+      "prompt": "From memory, state the claim and one constraint that prevents overreach.",
+      "content": [
+        "Compare your answer with the cited original paraphrase."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-HUNTING",
+          "locator": "hunting#hunts-in-microsoft-sentinel-preview"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-hunt-hypothesis",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "A Sentinel hunt begins with a testable hypothesis, runs relevant queries against available data, and records whether the evidence validates or weakens the hypothesis."
+          }
+        ]
+      },
+      "feedback": "A Sentinel hunt begins with a testable hypothesis, runs relevant queries against available data, and records whether the evidence validates or weakens the hypothesis."
+    },
+    {
+      "id": "application-sentinel-hunt-hypothesis-1",
+      "conceptIds": [
+        "sentinel-hunt-hypothesis"
+      ],
+      "architecture": "application",
+      "prompt": "In a synthetic case, state the evidence needed, the next safe action, and the decision boundary.",
+      "content": [
+        "Do not treat this exercise as a production instruction or an authorization to change a tenant."
+      ],
+      "estimatedSeconds": 120,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-HUNTING",
+          "locator": "hunting#hunts-in-microsoft-sentinel-preview"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "scenario",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-hunt-hypothesis",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "A Sentinel hunt begins with a testable hypothesis, runs relevant queries against available data, and records whether the evidence validates or weakens the hypothesis."
+          }
+        ]
+      },
+      "feedback": "Use only authorized actions; preserve uncertainty and review boundaries."
+    },
+    {
+      "id": "creation-sentinel-hunt-hypothesis-1",
+      "conceptIds": [
+        "sentinel-hunt-hypothesis"
+      ],
+      "architecture": "creation",
+      "prompt": "Design a concise synthetic analyst artifact that applies this claim with evidence, owner, authority, and review boundaries.",
+      "content": [
+        "The result is a learning artifact, not a deployment or remediation plan."
+      ],
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-HUNTING",
+          "locator": "hunting#hunts-in-microsoft-sentinel-preview"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-hunt-hypothesis",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "A Sentinel hunt begins with a testable hypothesis, runs relevant queries against available data, and records whether the evidence validates or weakens the hypothesis."
+          }
+        ]
+      },
+      "feedback": "Use only authorized actions; preserve uncertainty and review boundaries."
+    },
+    {
+      "id": "acquisition-sentinel-hunt-bookmarks-1",
+      "conceptIds": [
+        "sentinel-hunt-bookmarks"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the core claim, then identify its operational boundary.",
+      "content": [
+        "Hunt results should be preserved with bookmarks, extracted entity identifiers, annotations, and query context so that findings can be reviewed and correlated.",
+        "Source-grounded partial intake: do not infer unverified product behavior beyond the cited scope."
+      ],
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-HUNTING",
+          "locator": "hunting#hunts-in-microsoft-sentinel-preview"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-hunt-bookmarks",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Hunt results should be preserved with bookmarks, extracted entity identifiers, annotations, and query context so that findings can be reviewed and correlated."
+          }
+        ]
+      },
+      "feedback": "Hunt results should be preserved with bookmarks, extracted entity identifiers, annotations, and query context so that findings can be reviewed and correlated."
+    },
+    {
+      "id": "acquisition-sentinel-hunt-bookmarks-2",
+      "conceptIds": [
+        "sentinel-hunt-bookmarks"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the evidence-focused companion claim, then retain the qualifier.",
+      "content": [
+        "Hunt results should be preserved with bookmarks, extracted entity identifiers, annotations, and query context so that findings can be reviewed and correlated.",
+        "Source-grounded partial intake: do not infer unverified product behavior beyond the cited scope."
+      ],
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-HUNTING",
+          "locator": "hunting#hunts-in-microsoft-sentinel-preview"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-hunt-bookmarks",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Hunt results should be preserved with bookmarks, extracted entity identifiers, annotations, and query context so that findings can be reviewed and correlated."
+          }
+        ]
+      },
+      "feedback": "Hunt results should be preserved with bookmarks, extracted entity identifiers, annotations, and query context so that findings can be reviewed and correlated."
+    },
+    {
+      "id": "comprehension-sentinel-hunt-bookmarks-1",
+      "conceptIds": [
+        "sentinel-hunt-bookmarks"
+      ],
+      "architecture": "comprehension",
+      "prompt": "Explain how this claim changes an investigation or platform decision.",
+      "content": [
+        "Use the cited relationship between evidence, scope, authority, and outcome."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-HUNTING",
+          "locator": "hunting#hunts-in-microsoft-sentinel-preview"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-hunt-bookmarks",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Hunt results should be preserved with bookmarks, extracted entity identifiers, annotations, and query context so that findings can be reviewed and correlated."
+          }
+        ]
+      },
+      "feedback": "Hunt results should be preserved with bookmarks, extracted entity identifiers, annotations, and query context so that findings can be reviewed and correlated."
+    },
+    {
+      "id": "consolidation-sentinel-hunt-bookmarks-1",
+      "conceptIds": [
+        "sentinel-hunt-bookmarks"
+      ],
+      "architecture": "consolidation",
+      "prompt": "From memory, state the claim and one constraint that prevents overreach.",
+      "content": [
+        "Compare your answer with the cited original paraphrase."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-HUNTING",
+          "locator": "hunting#hunts-in-microsoft-sentinel-preview"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-hunt-bookmarks",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Hunt results should be preserved with bookmarks, extracted entity identifiers, annotations, and query context so that findings can be reviewed and correlated."
+          }
+        ]
+      },
+      "feedback": "Hunt results should be preserved with bookmarks, extracted entity identifiers, annotations, and query context so that findings can be reviewed and correlated."
+    },
+    {
+      "id": "application-sentinel-hunt-bookmarks-1",
+      "conceptIds": [
+        "sentinel-hunt-bookmarks"
+      ],
+      "architecture": "application",
+      "prompt": "In a synthetic case, state the evidence needed, the next safe action, and the decision boundary.",
+      "content": [
+        "Do not treat this exercise as a production instruction or an authorization to change a tenant."
+      ],
+      "estimatedSeconds": 120,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-HUNTING",
+          "locator": "hunting#hunts-in-microsoft-sentinel-preview"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "scenario",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-hunt-bookmarks",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Hunt results should be preserved with bookmarks, extracted entity identifiers, annotations, and query context so that findings can be reviewed and correlated."
+          }
+        ]
+      },
+      "feedback": "Use only authorized actions; preserve uncertainty and review boundaries."
+    },
+    {
+      "id": "creation-sentinel-hunt-bookmarks-1",
+      "conceptIds": [
+        "sentinel-hunt-bookmarks"
+      ],
+      "architecture": "creation",
+      "prompt": "Design a concise synthetic analyst artifact that applies this claim with evidence, owner, authority, and review boundaries.",
+      "content": [
+        "The result is a learning artifact, not a deployment or remediation plan."
+      ],
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-HUNTING",
+          "locator": "hunting#hunts-in-microsoft-sentinel-preview"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-hunt-bookmarks",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Hunt results should be preserved with bookmarks, extracted entity identifiers, annotations, and query context so that findings can be reviewed and correlated."
+          }
+        ]
+      },
+      "feedback": "Use only authorized actions; preserve uncertainty and review boundaries."
+    },
+    {
+      "id": "acquisition-sentinel-hunt-outcome-1",
+      "conceptIds": [
+        "sentinel-hunt-outcome"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the core claim, then identify its operational boundary.",
+      "content": [
+        "A validated hunt can justify an analytic rule, threat indicator, or incident, but uncommon or suspicious results alone do not prove malicious activity.",
+        "Source-grounded partial intake: do not infer unverified product behavior beyond the cited scope."
+      ],
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-HUNTING",
+          "locator": "hunting#hunting-queries"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-hunt-outcome",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "A validated hunt can justify an analytic rule, threat indicator, or incident, but uncommon or suspicious results alone do not prove malicious activity."
+          }
+        ]
+      },
+      "feedback": "A validated hunt can justify an analytic rule, threat indicator, or incident, but uncommon or suspicious results alone do not prove malicious activity."
+    },
+    {
+      "id": "acquisition-sentinel-hunt-outcome-2",
+      "conceptIds": [
+        "sentinel-hunt-outcome"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the evidence-focused companion claim, then retain the qualifier.",
+      "content": [
+        "A validated hunt can justify an analytic rule, threat indicator, or incident, but uncommon or suspicious results alone do not prove malicious activity.",
+        "Source-grounded partial intake: do not infer unverified product behavior beyond the cited scope."
+      ],
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-HUNTING",
+          "locator": "hunting#hunting-queries"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-hunt-outcome",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "A validated hunt can justify an analytic rule, threat indicator, or incident, but uncommon or suspicious results alone do not prove malicious activity."
+          }
+        ]
+      },
+      "feedback": "A validated hunt can justify an analytic rule, threat indicator, or incident, but uncommon or suspicious results alone do not prove malicious activity."
+    },
+    {
+      "id": "comprehension-sentinel-hunt-outcome-1",
+      "conceptIds": [
+        "sentinel-hunt-outcome"
+      ],
+      "architecture": "comprehension",
+      "prompt": "Explain how this claim changes an investigation or platform decision.",
+      "content": [
+        "Use the cited relationship between evidence, scope, authority, and outcome."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-HUNTING",
+          "locator": "hunting#hunting-queries"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-hunt-outcome",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "A validated hunt can justify an analytic rule, threat indicator, or incident, but uncommon or suspicious results alone do not prove malicious activity."
+          }
+        ]
+      },
+      "feedback": "A validated hunt can justify an analytic rule, threat indicator, or incident, but uncommon or suspicious results alone do not prove malicious activity."
+    },
+    {
+      "id": "consolidation-sentinel-hunt-outcome-1",
+      "conceptIds": [
+        "sentinel-hunt-outcome"
+      ],
+      "architecture": "consolidation",
+      "prompt": "From memory, state the claim and one constraint that prevents overreach.",
+      "content": [
+        "Compare your answer with the cited original paraphrase."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-HUNTING",
+          "locator": "hunting#hunting-queries"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-hunt-outcome",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "A validated hunt can justify an analytic rule, threat indicator, or incident, but uncommon or suspicious results alone do not prove malicious activity."
+          }
+        ]
+      },
+      "feedback": "A validated hunt can justify an analytic rule, threat indicator, or incident, but uncommon or suspicious results alone do not prove malicious activity."
+    },
+    {
+      "id": "application-sentinel-hunt-outcome-1",
+      "conceptIds": [
+        "sentinel-hunt-outcome"
+      ],
+      "architecture": "application",
+      "prompt": "In a synthetic case, state the evidence needed, the next safe action, and the decision boundary.",
+      "content": [
+        "Do not treat this exercise as a production instruction or an authorization to change a tenant."
+      ],
+      "estimatedSeconds": 120,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-HUNTING",
+          "locator": "hunting#hunting-queries"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "scenario",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-hunt-outcome",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "A validated hunt can justify an analytic rule, threat indicator, or incident, but uncommon or suspicious results alone do not prove malicious activity."
+          }
+        ]
+      },
+      "feedback": "Use only authorized actions; preserve uncertainty and review boundaries."
+    },
+    {
+      "id": "creation-sentinel-hunt-outcome-1",
+      "conceptIds": [
+        "sentinel-hunt-outcome"
+      ],
+      "architecture": "creation",
+      "prompt": "Design a concise synthetic analyst artifact that applies this claim with evidence, owner, authority, and review boundaries.",
+      "content": [
+        "The result is a learning artifact, not a deployment or remediation plan."
+      ],
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-HUNTING",
+          "locator": "hunting#hunting-queries"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-hunt-outcome",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "A validated hunt can justify an analytic rule, threat indicator, or incident, but uncommon or suspicious results alone do not prove malicious activity."
+          }
+        ]
+      },
+      "feedback": "Use only authorized actions; preserve uncertainty and review boundaries."
+    },
+    {
+      "id": "acquisition-sentinel-kql-job-purpose-1",
+      "conceptIds": [
+        "sentinel-kql-job-purpose"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the core claim, then identify its operational boundary.",
+      "content": [
+        "KQL jobs are asynchronous one-time or scheduled queries on data-lake data; job design requires an explicit purpose, query scope, schedule, output use, and monitoring plan.",
+        "Source-grounded partial intake: do not infer unverified product behavior beyond the cited scope."
+      ],
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-DATALAKE",
+          "locator": "datalake/kql-jobs-summary-rules-search-jobs"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-kql-job-purpose",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "KQL jobs are asynchronous one-time or scheduled queries on data-lake data; job design requires an explicit purpose, query scope, schedule, output use, and monitoring plan."
+          }
+        ]
+      },
+      "feedback": "KQL jobs are asynchronous one-time or scheduled queries on data-lake data; job design requires an explicit purpose, query scope, schedule, output use, and monitoring plan."
+    },
+    {
+      "id": "acquisition-sentinel-kql-job-purpose-2",
+      "conceptIds": [
+        "sentinel-kql-job-purpose"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the evidence-focused companion claim, then retain the qualifier.",
+      "content": [
+        "KQL jobs are asynchronous one-time or scheduled queries on data-lake data; job design requires an explicit purpose, query scope, schedule, output use, and monitoring plan.",
+        "Source-grounded partial intake: do not infer unverified product behavior beyond the cited scope."
+      ],
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-DATALAKE",
+          "locator": "datalake/kql-jobs-summary-rules-search-jobs"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-kql-job-purpose",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "KQL jobs are asynchronous one-time or scheduled queries on data-lake data; job design requires an explicit purpose, query scope, schedule, output use, and monitoring plan."
+          }
+        ]
+      },
+      "feedback": "KQL jobs are asynchronous one-time or scheduled queries on data-lake data; job design requires an explicit purpose, query scope, schedule, output use, and monitoring plan."
+    },
+    {
+      "id": "comprehension-sentinel-kql-job-purpose-1",
+      "conceptIds": [
+        "sentinel-kql-job-purpose"
+      ],
+      "architecture": "comprehension",
+      "prompt": "Explain how this claim changes an investigation or platform decision.",
+      "content": [
+        "Use the cited relationship between evidence, scope, authority, and outcome."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-DATALAKE",
+          "locator": "datalake/kql-jobs-summary-rules-search-jobs"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-kql-job-purpose",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "KQL jobs are asynchronous one-time or scheduled queries on data-lake data; job design requires an explicit purpose, query scope, schedule, output use, and monitoring plan."
+          }
+        ]
+      },
+      "feedback": "KQL jobs are asynchronous one-time or scheduled queries on data-lake data; job design requires an explicit purpose, query scope, schedule, output use, and monitoring plan."
+    },
+    {
+      "id": "consolidation-sentinel-kql-job-purpose-1",
+      "conceptIds": [
+        "sentinel-kql-job-purpose"
+      ],
+      "architecture": "consolidation",
+      "prompt": "From memory, state the claim and one constraint that prevents overreach.",
+      "content": [
+        "Compare your answer with the cited original paraphrase."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-DATALAKE",
+          "locator": "datalake/kql-jobs-summary-rules-search-jobs"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-kql-job-purpose",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "KQL jobs are asynchronous one-time or scheduled queries on data-lake data; job design requires an explicit purpose, query scope, schedule, output use, and monitoring plan."
+          }
+        ]
+      },
+      "feedback": "KQL jobs are asynchronous one-time or scheduled queries on data-lake data; job design requires an explicit purpose, query scope, schedule, output use, and monitoring plan."
+    },
+    {
+      "id": "application-sentinel-kql-job-purpose-1",
+      "conceptIds": [
+        "sentinel-kql-job-purpose"
+      ],
+      "architecture": "application",
+      "prompt": "In a synthetic case, state the evidence needed, the next safe action, and the decision boundary.",
+      "content": [
+        "Do not treat this exercise as a production instruction or an authorization to change a tenant."
+      ],
+      "estimatedSeconds": 120,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-DATALAKE",
+          "locator": "datalake/kql-jobs-summary-rules-search-jobs"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "scenario",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-kql-job-purpose",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "KQL jobs are asynchronous one-time or scheduled queries on data-lake data; job design requires an explicit purpose, query scope, schedule, output use, and monitoring plan."
+          }
+        ]
+      },
+      "feedback": "Use only authorized actions; preserve uncertainty and review boundaries."
+    },
+    {
+      "id": "creation-sentinel-kql-job-purpose-1",
+      "conceptIds": [
+        "sentinel-kql-job-purpose"
+      ],
+      "architecture": "creation",
+      "prompt": "Design a concise synthetic analyst artifact that applies this claim with evidence, owner, authority, and review boundaries.",
+      "content": [
+        "The result is a learning artifact, not a deployment or remediation plan."
+      ],
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-DATALAKE",
+          "locator": "datalake/kql-jobs-summary-rules-search-jobs"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-kql-job-purpose",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "KQL jobs are asynchronous one-time or scheduled queries on data-lake data; job design requires an explicit purpose, query scope, schedule, output use, and monitoring plan."
+          }
+        ]
+      },
+      "feedback": "Use only authorized actions; preserve uncertainty and review boundaries."
+    },
+    {
+      "id": "acquisition-sentinel-summary-rule-purpose-1",
+      "conceptIds": [
+        "sentinel-summary-rule-purpose"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the core claim, then identify its operational boundary.",
+      "content": [
+        "Summary rules create queryable summarized data for defined analytical needs; they require data-scope, cadence, output, and downstream-consumer validation.",
+        "Source-grounded partial intake: do not infer unverified product behavior beyond the cited scope."
+      ],
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-DATALAKE",
+          "locator": "datalake/kql-jobs-summary-rules-search-jobs"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-summary-rule-purpose",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Summary rules create queryable summarized data for defined analytical needs; they require data-scope, cadence, output, and downstream-consumer validation."
+          }
+        ]
+      },
+      "feedback": "Summary rules create queryable summarized data for defined analytical needs; they require data-scope, cadence, output, and downstream-consumer validation."
+    },
+    {
+      "id": "acquisition-sentinel-summary-rule-purpose-2",
+      "conceptIds": [
+        "sentinel-summary-rule-purpose"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the evidence-focused companion claim, then retain the qualifier.",
+      "content": [
+        "Summary rules create queryable summarized data for defined analytical needs; they require data-scope, cadence, output, and downstream-consumer validation.",
+        "Source-grounded partial intake: do not infer unverified product behavior beyond the cited scope."
+      ],
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-DATALAKE",
+          "locator": "datalake/kql-jobs-summary-rules-search-jobs"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-summary-rule-purpose",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Summary rules create queryable summarized data for defined analytical needs; they require data-scope, cadence, output, and downstream-consumer validation."
+          }
+        ]
+      },
+      "feedback": "Summary rules create queryable summarized data for defined analytical needs; they require data-scope, cadence, output, and downstream-consumer validation."
+    },
+    {
+      "id": "comprehension-sentinel-summary-rule-purpose-1",
+      "conceptIds": [
+        "sentinel-summary-rule-purpose"
+      ],
+      "architecture": "comprehension",
+      "prompt": "Explain how this claim changes an investigation or platform decision.",
+      "content": [
+        "Use the cited relationship between evidence, scope, authority, and outcome."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-DATALAKE",
+          "locator": "datalake/kql-jobs-summary-rules-search-jobs"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-summary-rule-purpose",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Summary rules create queryable summarized data for defined analytical needs; they require data-scope, cadence, output, and downstream-consumer validation."
+          }
+        ]
+      },
+      "feedback": "Summary rules create queryable summarized data for defined analytical needs; they require data-scope, cadence, output, and downstream-consumer validation."
+    },
+    {
+      "id": "consolidation-sentinel-summary-rule-purpose-1",
+      "conceptIds": [
+        "sentinel-summary-rule-purpose"
+      ],
+      "architecture": "consolidation",
+      "prompt": "From memory, state the claim and one constraint that prevents overreach.",
+      "content": [
+        "Compare your answer with the cited original paraphrase."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-DATALAKE",
+          "locator": "datalake/kql-jobs-summary-rules-search-jobs"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-summary-rule-purpose",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Summary rules create queryable summarized data for defined analytical needs; they require data-scope, cadence, output, and downstream-consumer validation."
+          }
+        ]
+      },
+      "feedback": "Summary rules create queryable summarized data for defined analytical needs; they require data-scope, cadence, output, and downstream-consumer validation."
+    },
+    {
+      "id": "application-sentinel-summary-rule-purpose-1",
+      "conceptIds": [
+        "sentinel-summary-rule-purpose"
+      ],
+      "architecture": "application",
+      "prompt": "In a synthetic case, state the evidence needed, the next safe action, and the decision boundary.",
+      "content": [
+        "Do not treat this exercise as a production instruction or an authorization to change a tenant."
+      ],
+      "estimatedSeconds": 120,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-DATALAKE",
+          "locator": "datalake/kql-jobs-summary-rules-search-jobs"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "scenario",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-summary-rule-purpose",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Summary rules create queryable summarized data for defined analytical needs; they require data-scope, cadence, output, and downstream-consumer validation."
+          }
+        ]
+      },
+      "feedback": "Use only authorized actions; preserve uncertainty and review boundaries."
+    },
+    {
+      "id": "creation-sentinel-summary-rule-purpose-1",
+      "conceptIds": [
+        "sentinel-summary-rule-purpose"
+      ],
+      "architecture": "creation",
+      "prompt": "Design a concise synthetic analyst artifact that applies this claim with evidence, owner, authority, and review boundaries.",
+      "content": [
+        "The result is a learning artifact, not a deployment or remediation plan."
+      ],
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-DATALAKE",
+          "locator": "datalake/kql-jobs-summary-rules-search-jobs"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-summary-rule-purpose",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Summary rules create queryable summarized data for defined analytical needs; they require data-scope, cadence, output, and downstream-consumer validation."
+          }
+        ]
+      },
+      "feedback": "Use only authorized actions; preserve uncertainty and review boundaries."
+    }
+  ],
+  "coverage": [
+    {
+      "id": "HUNT-SENTINEL-01",
+      "objective": "Create and monitor hunting queries",
+      "status": "partial",
+      "conceptIds": [
+        "sentinel-hunt-hypothesis",
+        "sentinel-hunt-bookmarks",
+        "sentinel-hunt-outcome"
+      ],
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "HUNT-SENTINEL-01"
+      },
+      "notes": "Source-grounded foundations only. Product-specific procedure, complete semantic scope, and authorized hands-on validation remain."
+    },
+    {
+      "id": "HUNT-SENTINEL-02",
+      "objective": "Create and manage Data Lake KQL jobs",
+      "status": "partial",
+      "conceptIds": [
+        "sentinel-kql-job-purpose"
+      ],
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "HUNT-SENTINEL-02"
+      },
+      "notes": "Source-grounded foundations only. Product-specific procedure, complete semantic scope, and authorized hands-on validation remain."
+    },
+    {
+      "id": "HUNT-SENTINEL-03",
+      "objective": "Create and manage summary-rule tables for querying",
+      "status": "partial",
+      "conceptIds": [
+        "sentinel-summary-rule-purpose"
+      ],
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "HUNT-SENTINEL-03"
+      },
+      "notes": "Source-grounded foundations only. Product-specific procedure, complete semantic scope, and authorized hands-on validation remain."
+    }
+  ]
+}

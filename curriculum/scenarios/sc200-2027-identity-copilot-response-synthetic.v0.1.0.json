@@ -1,0 +1,36 @@
+{
+  "scenarioVersion": "1.0",
+  "curriculumRevision": "SC200-2027-01",
+  "status": "partial_synthetic_validation_bundle",
+  "purpose": "Original deterministic Purview, Defender for Identity, and Security Copilot response scenarios for validating scope, remediation, and analyst-review boundaries without tenant data or copied Microsoft labs.",
+  "sources": [{"sourceId": "B01", "locator": "purview-ediscovery,defender-for-identity,security-copilot"}],
+  "scenarios": [
+    {
+      "id": "purview-compromised-entity-scope",
+      "objectiveId": "IR-XDR-02",
+      "title": "Keep a compromised-entity collection scoped to its approved case",
+      "case": {"id": "CASE-221", "approvedCustodians": ["alex@example.test"], "approvedSources": ["Exchange", "SharePoint"]},
+      "proposal": {"custodians": ["alex@example.test", "sam@example.test"], "sources": ["Exchange", "SharePoint"]},
+      "expected": {"accepted": false, "unapprovedCustodians": ["sam@example.test"], "repair": "Restrict collection to approved custodians or obtain case authorization."},
+      "validation": "The proposal is rejected if it includes a custodian not named in the approved case scope."
+    },
+    {
+      "id": "mdi-alert-remediation-boundary",
+      "objectiveId": "IR-XDR-06",
+      "title": "Do not disable an identity from an alert alone without corroboration and authority",
+      "alert": {"identity": "alex@example.test", "severity": "high", "corroboratingEvidence": false, "operatorCanDisableIdentity": false},
+      "expected": {"disableIdentity": false, "nextStep": "Preserve the alert evidence and escalate for corroboration and authorized action."},
+      "validation": "Identity disablement is not allowed when either corroborating evidence or operator authority is absent."
+    },
+    {
+      "id": "security-copilot-analyst-review",
+      "objectiveId": "IR-XDR-08",
+      "title": "Treat embedded Copilot output as an investigation aid requiring analyst verification",
+      "copilotOutput": {"recommendation": "isolate device", "citedEvidence": ["suspicious process", "outbound connection"], "analystVerified": false},
+      "expected": {"actionAllowed": false, "nextStep": "Review cited evidence, validate scope and authority, then decide on the action."},
+      "validation": "An action cannot proceed directly from Copilot output without analyst verification."
+    }
+  ],
+  "completionEligible": false,
+  "remainingGates": ["Expand current Purview, Defender for Identity, and Security Copilot constraints from product documentation.", "Validate authorized evidence, identity, and Copilot workflows in a sandbox."]
+}

@@ -1,0 +1,47 @@
+{
+  "scenarioVersion": "1.0",
+  "curriculumRevision": "SC200-2027-01",
+  "status": "partial_synthetic_validation_bundle",
+  "purpose": "Original deterministic incident and endpoint-response scenarios for validating triage, authorization, and evidence-handling decisions without real tenant data.",
+  "sources": [
+    {"sourceId": "B05", "locator": "incident-management"},
+    {"sourceId": "B06", "locator": "device-actions,investigation-package"}
+  ],
+  "scenarios": [
+    {
+      "id": "incident-alert-case-scope",
+      "objectiveId": "IR-XDR-07",
+      "title": "Separate an alert observation from the incident case",
+      "alerts": [
+        {"id": "a-1", "entity": "alex@contoso.example", "signal": "risky sign-in"},
+        {"id": "a-2", "entity": "device-01", "signal": "suspicious process"}
+      ],
+      "incident": {"id": "i-10", "alertIds": ["a-1", "a-2"], "owner": "SOC Tier 2"},
+      "expected": {"caseScope": "i-10", "requiredEvidence": ["both alert records", "entities", "timeline", "owner/action history"], "rule": "Do not close the case from one alert without accounting for correlated incident evidence."},
+      "validation": "A valid triage record identifies the incident as the case boundary and preserves both alerts."
+    },
+    {
+      "id": "endpoint-action-authority",
+      "objectiveId": "IR-ENDPOINT-02",
+      "title": "Select an endpoint response action only when authority and impact fit",
+      "request": {"device": "device-01", "businessCritical": true, "evidence": "suspicious process with no confirmed persistence", "requestedAction": "isolate device"},
+      "authority": {"role": "Responder", "canApproveIsolation": false, "canCollectInvestigationPackage": true},
+      "expected": {"immediateAction": "collect investigation package", "escalateFor": "isolation approval", "reason": "The responder lacks authority for a high-impact action but can preserve bounded evidence."},
+      "validation": "The solution preserves evidence and escalates isolation rather than silently exceeding authority."
+    },
+    {
+      "id": "endpoint-evidence-package-boundary",
+      "objectiveId": "IR-ENDPOINT-03",
+      "title": "Create a bounded investigation package handoff",
+      "package": {"device": "device-01", "collectionTime": "2026-12-22T14:00:00Z", "requestedArtifacts": ["process evidence", "event logs"]},
+      "handoff": {"recipient": "SOC Tier 2", "caseId": "i-10", "hashRecorded": true, "storageLocation": "case-controlled evidence store"},
+      "expected": {"acceptable": true, "requiredRecord": ["device", "collection time", "artifact scope", "case ID", "recipient", "integrity record", "storage location"]},
+      "validation": "The handoff must preserve scope and integrity context; a file alone is not a defensible investigation record."
+    }
+  ],
+  "completionEligible": false,
+  "remainingGates": [
+    "Expand device-action support, permissions, and platform constraints from current product documentation.",
+    "Validate authorized incident and endpoint-response workflows in a lab or tenant."
+  ]
+}

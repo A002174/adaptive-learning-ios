@@ -1,0 +1,393 @@
+{
+  "summary": {
+    "generatedAt": "2026-12-22",
+    "curriculumRevision": "SC200-2027-01",
+    "totalObjectives": 54,
+    "semanticReviewsPresent": 54,
+    "reviewsWithExactCourseUnits": 53,
+    "reviewsWithOfficialSemanticLocator": 54,
+    "errors": [],
+    "completionEligible": 0,
+    "rule": "Semantic review coverage documents traceability and remaining work. It never promotes a route or objective to complete."
+  },
+  "objectives": [
+    {
+      "objectiveId": "OPS-AUTO-01",
+      "objective": "Configure Defender XDR email notifications for incidents, actions, and threat intelligence",
+      "reviewFile": "sc200-2027-defender-operations-semantic-review.v0.1.0.json",
+      "status": "partial_semantically_reviewed",
+      "problems": []
+    },
+    {
+      "objectiveId": "OPS-AUTO-02",
+      "objective": "Configure Defender XDR alerts, including tuning, suppression, and correlation",
+      "reviewFile": "sc200-2027-defender-operations-semantic-review.v0.1.0.json",
+      "status": "partial_semantically_reviewed",
+      "problems": []
+    },
+    {
+      "objectiveId": "OPS-AUTO-03",
+      "objective": "Configure Defender for Endpoint advanced features",
+      "reviewFile": "sc200-2027-defender-operations-semantic-review.v0.1.0.json",
+      "status": "partial_semantically_reviewed",
+      "problems": []
+    },
+    {
+      "objectiveId": "OPS-AUTO-04",
+      "objective": "Configure Defender for Endpoint rule settings",
+      "reviewFile": "sc200-2027-defender-operations-semantic-review.v0.1.0.json",
+      "status": "partial_semantically_reviewed",
+      "problems": []
+    },
+    {
+      "objectiveId": "OPS-AUTO-05",
+      "objective": "Configure custom data collection in Defender for Endpoint",
+      "reviewFile": "sc200-2027-defender-operations-semantic-review.v0.1.0.json",
+      "status": "partial_semantically_reviewed",
+      "problems": []
+    },
+    {
+      "objectiveId": "OPS-AUTO-06",
+      "objective": "Configure Defender for Endpoint security policies, including ASR rules",
+      "reviewFile": "sc200-2027-defender-operations-semantic-review.v0.1.0.json",
+      "status": "partial_semantically_reviewed",
+      "problems": []
+    },
+    {
+      "objectiveId": "OPS-AUTO-07",
+      "objective": "Manage Defender XDR automated investigation and response",
+      "reviewFile": "sc200-2027-defender-operations-semantic-review.v0.1.0.json",
+      "status": "partial_semantically_reviewed",
+      "problems": []
+    },
+    {
+      "objectiveId": "OPS-AUTO-08",
+      "objective": "Configure Defender XDR automatic attack disruption",
+      "reviewFile": "sc200-2027-xdr-detection-hunting-semantic-review.v0.1.0.json",
+      "status": "partial_semantically_reviewed",
+      "problems": []
+    },
+    {
+      "objectiveId": "OPS-AUTO-09",
+      "objective": "Manage Defender for Endpoint device groups, permissions, and automation levels",
+      "reviewFile": "sc200-2027-defender-operations-semantic-review.v0.1.0.json",
+      "status": "partial_semantically_reviewed",
+      "problems": []
+    },
+    {
+      "objectiveId": "OPS-AUTO-10",
+      "objective": "Create and configure Sentinel automation rules",
+      "reviewFile": "sc200-2027-sentinel-response-semantic-review.v0.1.0.json",
+      "status": "partial_semantically_reviewed",
+      "problems": []
+    },
+    {
+      "objectiveId": "OPS-AUTO-11",
+      "objective": "Create and configure Sentinel playbooks",
+      "reviewFile": "sc200-2027-sentinel-response-semantic-review.v0.1.0.json",
+      "status": "partial_semantically_reviewed",
+      "problems": []
+    },
+    {
+      "objectiveId": "OPS-PLATFORM-01",
+      "objective": "Specify Microsoft Sentinel roles",
+      "reviewFile": "sc200-2027-sentinel-configuration-semantic-review.v0.1.0.json",
+      "status": "partial_semantically_reviewed",
+      "problems": []
+    },
+    {
+      "objectiveId": "OPS-PLATFORM-02",
+      "objective": "Manage retention for XDR and Sentinel table tiers",
+      "reviewFile": "sc200-2027-sentinel-platform-ingestion-semantic-review.v0.1.0.json",
+      "status": "partial_semantically_reviewed",
+      "problems": []
+    },
+    {
+      "objectiveId": "OPS-PLATFORM-03",
+      "objective": "Create and configure Sentinel workbooks",
+      "reviewFile": "sc200-2027-sentinel-platform-ingestion-semantic-review.v0.1.0.json",
+      "status": "partial_semantically_reviewed",
+      "problems": []
+    },
+    {
+      "objectiveId": "OPS-PLATFORM-04",
+      "objective": "Optimize the Sentinel platform, including SOC optimization recommendations",
+      "reviewFile": "sc200-2027-sentinel-platform-ingestion-semantic-review.v0.1.0.json",
+      "status": "partial_semantically_reviewed",
+      "problems": []
+    },
+    {
+      "objectiveId": "OPS-INGEST-01",
+      "objective": "Select data connectors from source requirements, including Windows logs and security events",
+      "reviewFile": "sc200-2027-sentinel-configuration-semantic-review.v0.1.0.json",
+      "status": "partial_semantically_reviewed",
+      "problems": []
+    },
+    {
+      "objectiveId": "OPS-INGEST-02",
+      "objective": "Configure Windows Security Events via AMA, including data collection rules",
+      "reviewFile": "sc200-2027-sentinel-platform-ingestion-semantic-review.v0.1.0.json",
+      "status": "partial_semantically_reviewed",
+      "problems": []
+    },
+    {
+      "objectiveId": "OPS-INGEST-03",
+      "objective": "Plan and configure Windows Event Forwarding",
+      "reviewFile": "sc200-2027-sentinel-platform-ingestion-semantic-review.v0.1.0.json",
+      "status": "partial_semantically_reviewed",
+      "problems": []
+    },
+    {
+      "objectiveId": "OPS-INGEST-04",
+      "objective": "Plan and configure Syslog and CEF via AMA",
+      "reviewFile": "sc200-2027-sentinel-platform-ingestion-semantic-review.v0.1.0.json",
+      "status": "partial_semantically_reviewed",
+      "problems": []
+    },
+    {
+      "objectiveId": "OPS-INGEST-05",
+      "objective": "Configure Azure activity-log collection by Azure Policy and diagnostic settings",
+      "reviewFile": "sc200-2027-sentinel-platform-ingestion-semantic-review.v0.1.0.json",
+      "status": "partial_semantically_reviewed",
+      "problems": []
+    },
+    {
+      "objectiveId": "OPS-INGEST-06",
+      "objective": "Ingest threat indicators into Sentinel",
+      "reviewFile": "sc200-2027-sentinel-platform-ingestion-semantic-review.v0.1.0.json",
+      "status": "partial_semantically_reviewed",
+      "problems": []
+    },
+    {
+      "objectiveId": "OPS-INGEST-07",
+      "objective": "Create custom workspace log tables",
+      "reviewFile": "sc200-2027-sentinel-platform-ingestion-semantic-review.v0.1.0.json",
+      "status": "partial_semantically_reviewed",
+      "problems": []
+    },
+    {
+      "objectiveId": "OPS-DETECT-01",
+      "objective": "Create custom detections with Defender XDR Advanced Hunting",
+      "reviewFile": "sc200-2027-xdr-detection-hunting-semantic-review.v0.1.0.json",
+      "status": "partial_semantically_reviewed",
+      "problems": []
+    },
+    {
+      "objectiveId": "OPS-DETECT-02",
+      "objective": "Manage Defender XDR custom detections",
+      "reviewFile": "sc200-2027-xdr-detection-hunting-semantic-review.v0.1.0.json",
+      "status": "partial_semantically_reviewed",
+      "problems": []
+    },
+    {
+      "objectiveId": "OPS-DETECT-03",
+      "objective": "Configure Sentinel analytics rules: scheduled, NRT, threat-intelligence, and machine-learning",
+      "reviewFile": "sc200-2027-sentinel-configuration-semantic-review.v0.1.0.json",
+      "status": "partial_semantically_reviewed",
+      "problems": []
+    },
+    {
+      "objectiveId": "OPS-DETECT-04",
+      "objective": "Analyze attack-vector coverage with MITRE ATT&CK",
+      "reviewFile": "sc200-2027-xdr-detection-hunting-semantic-review.v0.1.0.json",
+      "status": "partial_semantically_reviewed",
+      "problems": []
+    },
+    {
+      "objectiveId": "OPS-DETECT-05",
+      "objective": "Configure Sentinel anomalies",
+      "reviewFile": "sc200-2027-sentinel-platform-ingestion-semantic-review.v0.1.0.json",
+      "status": "partial_semantically_reviewed",
+      "problems": []
+    },
+    {
+      "objectiveId": "IR-XDR-01",
+      "objective": "Investigate and remediate Defender for Office 365 threats, including automatic attack disruption",
+      "reviewFile": "sc200-2027-xdr-m365-response-semantic-review.v0.1.0.json",
+      "status": "partial_semantically_reviewed",
+      "problems": []
+    },
+    {
+      "objectiveId": "IR-XDR-02",
+      "objective": "Investigate and remediate compromised entities identified by Microsoft Purview",
+      "reviewFile": "sc200-2027-xdr-m365-response-semantic-review.v0.1.0.json",
+      "status": "partial_semantically_reviewed",
+      "problems": []
+    },
+    {
+      "objectiveId": "IR-XDR-03",
+      "objective": "Investigate and remediate Defender for Cloud workload-protection alerts",
+      "reviewFile": "sc200-2027-defender-response-semantic-review.v0.1.0.json",
+      "status": "partial_semantically_reviewed",
+      "problems": []
+    },
+    {
+      "objectiveId": "IR-XDR-04",
+      "objective": "Investigate and remediate Defender for Cloud Apps security risks",
+      "reviewFile": "sc200-2027-xdr-m365-response-semantic-review.v0.1.0.json",
+      "status": "partial_semantically_reviewed",
+      "problems": []
+    },
+    {
+      "objectiveId": "IR-XDR-05",
+      "objective": "Investigate and remediate compromised Entra identities",
+      "reviewFile": "sc200-2027-m365-identity-semantic-review.v0.1.0.json",
+      "status": "partial_semantically_reviewed",
+      "problems": []
+    },
+    {
+      "objectiveId": "IR-XDR-06",
+      "objective": "Investigate and remediate Defender for Identity alerts",
+      "reviewFile": "sc200-2027-xdr-m365-response-semantic-review.v0.1.0.json",
+      "status": "partial_semantically_reviewed",
+      "problems": []
+    },
+    {
+      "objectiveId": "IR-XDR-07",
+      "objective": "Investigate and remediate Sentinel alerts and incidents",
+      "reviewFile": "sc200-2027-sentinel-response-semantic-review.v0.1.0.json",
+      "status": "partial_semantically_reviewed",
+      "problems": []
+    },
+    {
+      "objectiveId": "IR-XDR-08",
+      "objective": "Investigate with agentic AI, including embedded Security Copilot",
+      "reviewFile": "sc200-2027-xdr-m365-response-semantic-review.v0.1.0.json",
+      "status": "partial_semantically_reviewed",
+      "problems": []
+    },
+    {
+      "objectiveId": "IR-XDR-09",
+      "objective": "Investigate complex multi-stage, multi-domain, and lateral-movement attacks",
+      "reviewFile": "sc200-2027-xdr-m365-response-semantic-review.v0.1.0.json",
+      "status": "partial_semantically_reviewed",
+      "problems": []
+    },
+    {
+      "objectiveId": "IR-XDR-10",
+      "objective": "Manage security incidents with case management",
+      "reviewFile": "sc200-2027-xdr-m365-response-semantic-review.v0.1.0.json",
+      "status": "partial_semantically_reviewed",
+      "problems": []
+    },
+    {
+      "objectiveId": "IR-ENDPOINT-01",
+      "objective": "Investigate device timelines",
+      "reviewFile": "sc200-2027-defender-response-semantic-review.v0.1.0.json",
+      "status": "partial_semantically_reviewed",
+      "problems": []
+    },
+    {
+      "objectiveId": "IR-ENDPOINT-02",
+      "objective": "Perform authorized device actions, including live response and investigation-package collection",
+      "reviewFile": "sc200-2027-defender-response-semantic-review.v0.1.0.json",
+      "status": "partial_semantically_reviewed",
+      "problems": []
+    },
+    {
+      "objectiveId": "IR-ENDPOINT-03",
+      "objective": "Perform evidence and entity investigation",
+      "reviewFile": "sc200-2027-defender-response-semantic-review.v0.1.0.json",
+      "status": "partial_semantically_reviewed",
+      "problems": []
+    },
+    {
+      "objectiveId": "IR-ENDPOINT-04",
+      "objective": "Investigate and remediate incidents identified by automatic attack disruption",
+      "reviewFile": "sc200-2027-xdr-detection-hunting-semantic-review.v0.1.0.json",
+      "status": "partial_semantically_reviewed",
+      "problems": []
+    },
+    {
+      "objectiveId": "IR-M365-01",
+      "objective": "Investigate threats with Purview Audit",
+      "reviewFile": "sc200-2027-m365-identity-semantic-review.v0.1.0.json",
+      "status": "partial_semantically_reviewed",
+      "problems": []
+    },
+    {
+      "objectiveId": "IR-M365-02",
+      "objective": "Investigate threats with Purview eDiscovery Content Search",
+      "reviewFile": "sc200-2027-m365-identity-semantic-review.v0.1.0.json",
+      "status": "partial_semantically_reviewed",
+      "problems": []
+    },
+    {
+      "objectiveId": "IR-M365-03",
+      "objective": "Investigate threats with Microsoft Graph activity logs",
+      "reviewFile": "sc200-2027-m365-identity-semantic-review.v0.1.0.json",
+      "status": "partial_semantically_reviewed",
+      "problems": []
+    },
+    {
+      "objectiveId": "HUNT-XDR-01",
+      "objective": "Select an appropriate KQL table",
+      "reviewFile": "sc200-2027-kql-hunting-semantic-review.v0.1.0.json",
+      "status": "partial_semantically_reviewed",
+      "problems": []
+    },
+    {
+      "objectiveId": "HUNT-XDR-02",
+      "objective": "Identify threats with KQL",
+      "reviewFile": "sc200-2027-kql-hunting-semantic-review.v0.1.0.json",
+      "status": "partial_semantically_reviewed",
+      "problems": []
+    },
+    {
+      "objectiveId": "HUNT-XDR-03",
+      "objective": "Create Advanced Hunting queries",
+      "reviewFile": "sc200-2027-kql-hunting-semantic-review.v0.1.0.json",
+      "status": "partial_semantically_reviewed",
+      "problems": []
+    },
+    {
+      "objectiveId": "HUNT-XDR-04",
+      "objective": "Interpret threat intelligence in Defender XDR",
+      "reviewFile": "sc200-2027-xdr-detection-hunting-semantic-review.v0.1.0.json",
+      "status": "partial_semantically_reviewed",
+      "problems": []
+    },
+    {
+      "objectiveId": "HUNT-XDR-05",
+      "objective": "Create hunting graphs, including blast radius",
+      "reviewFile": "sc200-2027-xdr-detection-hunting-semantic-review.v0.1.0.json",
+      "status": "partial_semantically_reviewed",
+      "problems": []
+    },
+    {
+      "objectiveId": "HUNT-XDR-06",
+      "objective": "Analyze entity relationships with Sentinel graph",
+      "reviewFile": "sc200-2027-xdr-m365-response-semantic-review.v0.1.0.json",
+      "status": "partial_semantically_reviewed",
+      "problems": []
+    },
+    {
+      "objectiveId": "HUNT-SENTINEL-01",
+      "objective": "Create and monitor hunting queries",
+      "reviewFile": "sc200-2027-sentinel-response-semantic-review.v0.1.0.json",
+      "status": "partial_semantically_reviewed",
+      "problems": []
+    },
+    {
+      "objectiveId": "HUNT-SENTINEL-02",
+      "objective": "Create and manage Data Lake KQL jobs",
+      "reviewFile": "sc200-2027-sentinel-data-lake-hunting-semantic-review.v0.1.0.json",
+      "status": "partial_semantically_reviewed",
+      "problems": []
+    },
+    {
+      "objectiveId": "HUNT-SENTINEL-03",
+      "objective": "Create and manage summary-rule tables for querying",
+      "reviewFile": "sc200-2027-sentinel-data-lake-hunting-semantic-review.v0.1.0.json",
+      "status": "partial_semantically_reviewed",
+      "problems": []
+    },
+    {
+      "objectiveId": "HUNT-SENTINEL-04",
+      "objective": "Hunt with notebooks, including Sentinel MCP Server connection",
+      "reviewFile": "sc200-2027-sentinel-data-lake-hunting-semantic-review.v0.1.0.json",
+      "status": "partial_semantically_reviewed",
+      "problems": []
+    }
+  ]
+}

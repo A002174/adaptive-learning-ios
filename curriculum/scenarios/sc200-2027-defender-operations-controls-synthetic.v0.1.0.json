@@ -1,0 +1,36 @@
+{
+  "scenarioVersion": "1.0",
+  "curriculumRevision": "SC200-2027-01",
+  "status": "partial_synthetic_validation_bundle",
+  "purpose": "Original deterministic Defender XDR and Defender for Endpoint operations scenarios for validating alert, feature, and policy change boundaries without tenant data or copied Microsoft labs.",
+  "sources": [{"sourceId": "B01", "locator": "defender-xdr-notifications,defender-endpoint-advanced-features,defender-endpoint-rule-settings"}],
+  "scenarios": [
+    {
+      "id": "defender-notification-recipient-scope",
+      "objectiveId": "OPS-AUTO-01",
+      "title": "Keep incident notifications within the defined responder scope",
+      "policy": {"incidentSeverities": ["High", "Medium"], "approvedRecipients": ["soc-oncall@example.test", "incident-manager@example.test"]},
+      "proposedRecipients": ["soc-oncall@example.test", "all-employees@example.test"],
+      "expected": {"accepted": false, "unexpectedRecipients": ["all-employees@example.test"], "repair": "Limit the notification recipients to approved responder roles."},
+      "validation": "A notification configuration is rejected if any recipient is outside the approved responder scope."
+    },
+    {
+      "id": "defender-alert-suppression-expiry",
+      "objectiveId": "OPS-AUTO-02",
+      "title": "Reject indefinite suppression for an alert that needs periodic review",
+      "proposal": {"alert": "Known scanner activity", "suppressionDays": null, "owner": "SOC"},
+      "expected": {"accepted": false, "repair": "Set a bounded suppression duration and review date with an owner."},
+      "validation": "The suppression proposal is rejected when it has no expiry, preventing review of a tuning decision."
+    },
+    {
+      "id": "defender-advanced-feature-change",
+      "objectiveId": "OPS-AUTO-03",
+      "title": "Require a rollback path before enabling an advanced endpoint feature broadly",
+      "proposal": {"feature": "advanced endpoint feature", "deploymentRing": "all devices", "pilotEvidence": false, "rollbackPlan": false},
+      "expected": {"accepted": false, "missing": ["pilot evidence", "rollback plan"], "repair": "Pilot the feature, record expected evidence, and define a rollback before broad enablement."},
+      "validation": "Broad feature enablement is rejected unless pilot evidence and a rollback plan are both present."
+    }
+  ],
+  "completionEligible": false,
+  "remainingGates": ["Expand current notification, alert-tuning, and feature prerequisites from product documentation.", "Validate authorized configuration behavior in a sandbox."]
+}

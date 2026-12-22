@@ -1,0 +1,1277 @@
+{
+  "schemaVersion": "1.0",
+  "packageId": "sc200-2027-purview-ediscovery-graph-activity-foundations",
+  "revision": "0.1.0",
+  "title": "SC-200 Purview eDiscovery and Graph activity foundations — partial batch",
+  "description": "Original, source-grounded purview ediscovery and graph activity foundations. It does not claim complete coverage of mapped objectives.",
+  "syntheticDemo": false,
+  "sources": [
+    {
+      "id": "A01",
+      "title": "SC-200 study guide",
+      "reference": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200",
+      "origin": "public",
+      "revision": "retrieved 2026-12-22",
+      "rightsNote": "Original paraphrases with official locators; no source-text mirror."
+    },
+    {
+      "id": "B10-EDISCOVERY",
+      "title": "Get started with Content search",
+      "reference": "https://learn.microsoft.com/en-us/purview/ediscovery-content-search",
+      "origin": "public",
+      "revision": "retrieved 2026-12-22",
+      "rightsNote": "Original paraphrases with official locators; no source-text mirror."
+    },
+    {
+      "id": "B11-GRAPH-ACTIVITY",
+      "title": "Access Microsoft Graph activity logs for tenant monitoring",
+      "reference": "https://learn.microsoft.com/en-us/graph/microsoft-graph-activity-logs-overview",
+      "origin": "public",
+      "revision": "retrieved 2026-12-22",
+      "rightsNote": "Original paraphrases with official locators; no source-text mirror."
+    }
+  ],
+  "topics": [
+    {
+      "id": "sc200-purview-ediscovery-graph-activity-foundations",
+      "title": "Microsoft 365 investigative evidence",
+      "parentId": null,
+      "weight": 1
+    }
+  ],
+  "concepts": [
+    {
+      "id": "ediscovery-scope",
+      "revision": "0.1.0",
+      "statement": "A Content search investigation begins by selecting the justified cloud locations and query scope; search statistics and previews inform follow-up while avoiding claims that unsearched locations were examined.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-purview-ediscovery-graph-activity-foundations"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B10-EDISCOVERY",
+          "locator": "ediscovery-content-search#before-you-run-a-search"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "ediscovery-authority",
+      "revision": "0.1.0",
+      "statement": "Purview Content search access depends on an appropriate eDiscovery role assignment; investigators must treat permissions and hybrid-location limits as evidence constraints.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-purview-ediscovery-graph-activity-foundations"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B10-EDISCOVERY",
+          "locator": "ediscovery-content-search#before-you-run-a-search"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "graph-activity-routing",
+      "revision": "0.1.0",
+      "statement": "Microsoft Graph activity logs can be routed through Azure Monitor for tenant monitoring and analyzed in Log Analytics; collection destination and retention affect what evidence is available to an investigation.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-purview-ediscovery-graph-activity-foundations"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B11-GRAPH-ACTIVITY",
+          "locator": "microsoft-graph-activity-logs-overview"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "graph-activity-interpretation",
+      "revision": "0.1.0",
+      "statement": "Graph activity records support investigation of tenant API activity, but an analyst must correlate actor, operation, time range, and related evidence before drawing a compromise conclusion.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-purview-ediscovery-graph-activity-foundations"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B11-GRAPH-ACTIVITY",
+          "locator": "microsoft-graph-activity-logs-overview"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    }
+  ],
+  "relationships": [
+    {
+      "from": "ediscovery-scope",
+      "to": "ediscovery-authority",
+      "kind": "prerequisite",
+      "strength": 0.7,
+      "explanation": "The preceding concept constrains interpretation of the next concept."
+    },
+    {
+      "from": "ediscovery-authority",
+      "to": "graph-activity-routing",
+      "kind": "prerequisite",
+      "strength": 0.7,
+      "explanation": "The preceding concept constrains interpretation of the next concept."
+    },
+    {
+      "from": "graph-activity-routing",
+      "to": "graph-activity-interpretation",
+      "kind": "prerequisite",
+      "strength": 0.7,
+      "explanation": "The preceding concept constrains interpretation of the next concept."
+    }
+  ],
+  "activities": [
+    {
+      "id": "acquisition-ediscovery-scope-1",
+      "conceptIds": [
+        "ediscovery-scope"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the core claim, then identify its operational boundary.",
+      "content": [
+        "A Content search investigation begins by selecting the justified cloud locations and query scope; search statistics and previews inform follow-up while avoiding claims that unsearched locations were examined.",
+        "Source-grounded partial intake: do not infer unverified product behavior beyond the cited scope."
+      ],
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B10-EDISCOVERY",
+          "locator": "ediscovery-content-search#before-you-run-a-search"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ediscovery-scope",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "A Content search investigation begins by selecting the justified cloud locations and query scope; search statistics and previews inform follow-up while avoiding claims that unsearched locations were examined."
+          }
+        ]
+      },
+      "feedback": "A Content search investigation begins by selecting the justified cloud locations and query scope; search statistics and previews inform follow-up while avoiding claims that unsearched locations were examined."
+    },
+    {
+      "id": "acquisition-ediscovery-scope-2",
+      "conceptIds": [
+        "ediscovery-scope"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the evidence-focused companion claim, then retain the qualifier.",
+      "content": [
+        "A Content search investigation begins by selecting the justified cloud locations and query scope; search statistics and previews inform follow-up while avoiding claims that unsearched locations were examined.",
+        "Source-grounded partial intake: do not infer unverified product behavior beyond the cited scope."
+      ],
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B10-EDISCOVERY",
+          "locator": "ediscovery-content-search#before-you-run-a-search"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ediscovery-scope",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "A Content search investigation begins by selecting the justified cloud locations and query scope; search statistics and previews inform follow-up while avoiding claims that unsearched locations were examined."
+          }
+        ]
+      },
+      "feedback": "A Content search investigation begins by selecting the justified cloud locations and query scope; search statistics and previews inform follow-up while avoiding claims that unsearched locations were examined."
+    },
+    {
+      "id": "comprehension-ediscovery-scope-1",
+      "conceptIds": [
+        "ediscovery-scope"
+      ],
+      "architecture": "comprehension",
+      "prompt": "Explain how this claim changes an investigation or platform decision.",
+      "content": [
+        "Use the cited relationship between evidence, scope, authority, and outcome."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B10-EDISCOVERY",
+          "locator": "ediscovery-content-search#before-you-run-a-search"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ediscovery-scope",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "A Content search investigation begins by selecting the justified cloud locations and query scope; search statistics and previews inform follow-up while avoiding claims that unsearched locations were examined."
+          }
+        ]
+      },
+      "feedback": "A Content search investigation begins by selecting the justified cloud locations and query scope; search statistics and previews inform follow-up while avoiding claims that unsearched locations were examined."
+    },
+    {
+      "id": "consolidation-ediscovery-scope-1",
+      "conceptIds": [
+        "ediscovery-scope"
+      ],
+      "architecture": "consolidation",
+      "prompt": "From memory, state the claim and one constraint that prevents overreach.",
+      "content": [
+        "Compare your answer with the cited original paraphrase."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B10-EDISCOVERY",
+          "locator": "ediscovery-content-search#before-you-run-a-search"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ediscovery-scope",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "A Content search investigation begins by selecting the justified cloud locations and query scope; search statistics and previews inform follow-up while avoiding claims that unsearched locations were examined."
+          }
+        ]
+      },
+      "feedback": "A Content search investigation begins by selecting the justified cloud locations and query scope; search statistics and previews inform follow-up while avoiding claims that unsearched locations were examined."
+    },
+    {
+      "id": "application-ediscovery-scope-1",
+      "conceptIds": [
+        "ediscovery-scope"
+      ],
+      "architecture": "application",
+      "prompt": "In a synthetic case, state the evidence needed, the next safe action, and the decision boundary.",
+      "content": [
+        "Do not treat this exercise as a production instruction or an authorization to change a tenant."
+      ],
+      "estimatedSeconds": 120,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B10-EDISCOVERY",
+          "locator": "ediscovery-content-search#before-you-run-a-search"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "scenario",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ediscovery-scope",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "A Content search investigation begins by selecting the justified cloud locations and query scope; search statistics and previews inform follow-up while avoiding claims that unsearched locations were examined."
+          }
+        ]
+      },
+      "feedback": "Use only authorized actions; preserve uncertainty and review boundaries."
+    },
+    {
+      "id": "creation-ediscovery-scope-1",
+      "conceptIds": [
+        "ediscovery-scope"
+      ],
+      "architecture": "creation",
+      "prompt": "Design a concise synthetic analyst artifact that applies this claim with evidence, owner, authority, and review boundaries.",
+      "content": [
+        "The result is a learning artifact, not a deployment or remediation plan."
+      ],
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B10-EDISCOVERY",
+          "locator": "ediscovery-content-search#before-you-run-a-search"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ediscovery-scope",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "A Content search investigation begins by selecting the justified cloud locations and query scope; search statistics and previews inform follow-up while avoiding claims that unsearched locations were examined."
+          }
+        ]
+      },
+      "feedback": "Use only authorized actions; preserve uncertainty and review boundaries."
+    },
+    {
+      "id": "acquisition-ediscovery-authority-1",
+      "conceptIds": [
+        "ediscovery-authority"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the core claim, then identify its operational boundary.",
+      "content": [
+        "Purview Content search access depends on an appropriate eDiscovery role assignment; investigators must treat permissions and hybrid-location limits as evidence constraints.",
+        "Source-grounded partial intake: do not infer unverified product behavior beyond the cited scope."
+      ],
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B10-EDISCOVERY",
+          "locator": "ediscovery-content-search#before-you-run-a-search"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ediscovery-authority",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Purview Content search access depends on an appropriate eDiscovery role assignment; investigators must treat permissions and hybrid-location limits as evidence constraints."
+          }
+        ]
+      },
+      "feedback": "Purview Content search access depends on an appropriate eDiscovery role assignment; investigators must treat permissions and hybrid-location limits as evidence constraints."
+    },
+    {
+      "id": "acquisition-ediscovery-authority-2",
+      "conceptIds": [
+        "ediscovery-authority"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the evidence-focused companion claim, then retain the qualifier.",
+      "content": [
+        "Purview Content search access depends on an appropriate eDiscovery role assignment; investigators must treat permissions and hybrid-location limits as evidence constraints.",
+        "Source-grounded partial intake: do not infer unverified product behavior beyond the cited scope."
+      ],
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B10-EDISCOVERY",
+          "locator": "ediscovery-content-search#before-you-run-a-search"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ediscovery-authority",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Purview Content search access depends on an appropriate eDiscovery role assignment; investigators must treat permissions and hybrid-location limits as evidence constraints."
+          }
+        ]
+      },
+      "feedback": "Purview Content search access depends on an appropriate eDiscovery role assignment; investigators must treat permissions and hybrid-location limits as evidence constraints."
+    },
+    {
+      "id": "comprehension-ediscovery-authority-1",
+      "conceptIds": [
+        "ediscovery-authority"
+      ],
+      "architecture": "comprehension",
+      "prompt": "Explain how this claim changes an investigation or platform decision.",
+      "content": [
+        "Use the cited relationship between evidence, scope, authority, and outcome."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B10-EDISCOVERY",
+          "locator": "ediscovery-content-search#before-you-run-a-search"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ediscovery-authority",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Purview Content search access depends on an appropriate eDiscovery role assignment; investigators must treat permissions and hybrid-location limits as evidence constraints."
+          }
+        ]
+      },
+      "feedback": "Purview Content search access depends on an appropriate eDiscovery role assignment; investigators must treat permissions and hybrid-location limits as evidence constraints."
+    },
+    {
+      "id": "consolidation-ediscovery-authority-1",
+      "conceptIds": [
+        "ediscovery-authority"
+      ],
+      "architecture": "consolidation",
+      "prompt": "From memory, state the claim and one constraint that prevents overreach.",
+      "content": [
+        "Compare your answer with the cited original paraphrase."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B10-EDISCOVERY",
+          "locator": "ediscovery-content-search#before-you-run-a-search"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ediscovery-authority",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Purview Content search access depends on an appropriate eDiscovery role assignment; investigators must treat permissions and hybrid-location limits as evidence constraints."
+          }
+        ]
+      },
+      "feedback": "Purview Content search access depends on an appropriate eDiscovery role assignment; investigators must treat permissions and hybrid-location limits as evidence constraints."
+    },
+    {
+      "id": "application-ediscovery-authority-1",
+      "conceptIds": [
+        "ediscovery-authority"
+      ],
+      "architecture": "application",
+      "prompt": "In a synthetic case, state the evidence needed, the next safe action, and the decision boundary.",
+      "content": [
+        "Do not treat this exercise as a production instruction or an authorization to change a tenant."
+      ],
+      "estimatedSeconds": 120,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B10-EDISCOVERY",
+          "locator": "ediscovery-content-search#before-you-run-a-search"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "scenario",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ediscovery-authority",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Purview Content search access depends on an appropriate eDiscovery role assignment; investigators must treat permissions and hybrid-location limits as evidence constraints."
+          }
+        ]
+      },
+      "feedback": "Use only authorized actions; preserve uncertainty and review boundaries."
+    },
+    {
+      "id": "creation-ediscovery-authority-1",
+      "conceptIds": [
+        "ediscovery-authority"
+      ],
+      "architecture": "creation",
+      "prompt": "Design a concise synthetic analyst artifact that applies this claim with evidence, owner, authority, and review boundaries.",
+      "content": [
+        "The result is a learning artifact, not a deployment or remediation plan."
+      ],
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B10-EDISCOVERY",
+          "locator": "ediscovery-content-search#before-you-run-a-search"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ediscovery-authority",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Purview Content search access depends on an appropriate eDiscovery role assignment; investigators must treat permissions and hybrid-location limits as evidence constraints."
+          }
+        ]
+      },
+      "feedback": "Use only authorized actions; preserve uncertainty and review boundaries."
+    },
+    {
+      "id": "acquisition-graph-activity-routing-1",
+      "conceptIds": [
+        "graph-activity-routing"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the core claim, then identify its operational boundary.",
+      "content": [
+        "Microsoft Graph activity logs can be routed through Azure Monitor for tenant monitoring and analyzed in Log Analytics; collection destination and retention affect what evidence is available to an investigation.",
+        "Source-grounded partial intake: do not infer unverified product behavior beyond the cited scope."
+      ],
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B11-GRAPH-ACTIVITY",
+          "locator": "microsoft-graph-activity-logs-overview"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "graph-activity-routing",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Microsoft Graph activity logs can be routed through Azure Monitor for tenant monitoring and analyzed in Log Analytics; collection destination and retention affect what evidence is available to an investigation."
+          }
+        ]
+      },
+      "feedback": "Microsoft Graph activity logs can be routed through Azure Monitor for tenant monitoring and analyzed in Log Analytics; collection destination and retention affect what evidence is available to an investigation."
+    },
+    {
+      "id": "acquisition-graph-activity-routing-2",
+      "conceptIds": [
+        "graph-activity-routing"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the evidence-focused companion claim, then retain the qualifier.",
+      "content": [
+        "Microsoft Graph activity logs can be routed through Azure Monitor for tenant monitoring and analyzed in Log Analytics; collection destination and retention affect what evidence is available to an investigation.",
+        "Source-grounded partial intake: do not infer unverified product behavior beyond the cited scope."
+      ],
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B11-GRAPH-ACTIVITY",
+          "locator": "microsoft-graph-activity-logs-overview"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "graph-activity-routing",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Microsoft Graph activity logs can be routed through Azure Monitor for tenant monitoring and analyzed in Log Analytics; collection destination and retention affect what evidence is available to an investigation."
+          }
+        ]
+      },
+      "feedback": "Microsoft Graph activity logs can be routed through Azure Monitor for tenant monitoring and analyzed in Log Analytics; collection destination and retention affect what evidence is available to an investigation."
+    },
+    {
+      "id": "comprehension-graph-activity-routing-1",
+      "conceptIds": [
+        "graph-activity-routing"
+      ],
+      "architecture": "comprehension",
+      "prompt": "Explain how this claim changes an investigation or platform decision.",
+      "content": [
+        "Use the cited relationship between evidence, scope, authority, and outcome."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B11-GRAPH-ACTIVITY",
+          "locator": "microsoft-graph-activity-logs-overview"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "graph-activity-routing",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Microsoft Graph activity logs can be routed through Azure Monitor for tenant monitoring and analyzed in Log Analytics; collection destination and retention affect what evidence is available to an investigation."
+          }
+        ]
+      },
+      "feedback": "Microsoft Graph activity logs can be routed through Azure Monitor for tenant monitoring and analyzed in Log Analytics; collection destination and retention affect what evidence is available to an investigation."
+    },
+    {
+      "id": "consolidation-graph-activity-routing-1",
+      "conceptIds": [
+        "graph-activity-routing"
+      ],
+      "architecture": "consolidation",
+      "prompt": "From memory, state the claim and one constraint that prevents overreach.",
+      "content": [
+        "Compare your answer with the cited original paraphrase."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B11-GRAPH-ACTIVITY",
+          "locator": "microsoft-graph-activity-logs-overview"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "graph-activity-routing",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Microsoft Graph activity logs can be routed through Azure Monitor for tenant monitoring and analyzed in Log Analytics; collection destination and retention affect what evidence is available to an investigation."
+          }
+        ]
+      },
+      "feedback": "Microsoft Graph activity logs can be routed through Azure Monitor for tenant monitoring and analyzed in Log Analytics; collection destination and retention affect what evidence is available to an investigation."
+    },
+    {
+      "id": "application-graph-activity-routing-1",
+      "conceptIds": [
+        "graph-activity-routing"
+      ],
+      "architecture": "application",
+      "prompt": "In a synthetic case, state the evidence needed, the next safe action, and the decision boundary.",
+      "content": [
+        "Do not treat this exercise as a production instruction or an authorization to change a tenant."
+      ],
+      "estimatedSeconds": 120,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B11-GRAPH-ACTIVITY",
+          "locator": "microsoft-graph-activity-logs-overview"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "scenario",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "graph-activity-routing",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Microsoft Graph activity logs can be routed through Azure Monitor for tenant monitoring and analyzed in Log Analytics; collection destination and retention affect what evidence is available to an investigation."
+          }
+        ]
+      },
+      "feedback": "Use only authorized actions; preserve uncertainty and review boundaries."
+    },
+    {
+      "id": "creation-graph-activity-routing-1",
+      "conceptIds": [
+        "graph-activity-routing"
+      ],
+      "architecture": "creation",
+      "prompt": "Design a concise synthetic analyst artifact that applies this claim with evidence, owner, authority, and review boundaries.",
+      "content": [
+        "The result is a learning artifact, not a deployment or remediation plan."
+      ],
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B11-GRAPH-ACTIVITY",
+          "locator": "microsoft-graph-activity-logs-overview"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "graph-activity-routing",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Microsoft Graph activity logs can be routed through Azure Monitor for tenant monitoring and analyzed in Log Analytics; collection destination and retention affect what evidence is available to an investigation."
+          }
+        ]
+      },
+      "feedback": "Use only authorized actions; preserve uncertainty and review boundaries."
+    },
+    {
+      "id": "acquisition-graph-activity-interpretation-1",
+      "conceptIds": [
+        "graph-activity-interpretation"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the core claim, then identify its operational boundary.",
+      "content": [
+        "Graph activity records support investigation of tenant API activity, but an analyst must correlate actor, operation, time range, and related evidence before drawing a compromise conclusion.",
+        "Source-grounded partial intake: do not infer unverified product behavior beyond the cited scope."
+      ],
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B11-GRAPH-ACTIVITY",
+          "locator": "microsoft-graph-activity-logs-overview"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "graph-activity-interpretation",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Graph activity records support investigation of tenant API activity, but an analyst must correlate actor, operation, time range, and related evidence before drawing a compromise conclusion."
+          }
+        ]
+      },
+      "feedback": "Graph activity records support investigation of tenant API activity, but an analyst must correlate actor, operation, time range, and related evidence before drawing a compromise conclusion."
+    },
+    {
+      "id": "acquisition-graph-activity-interpretation-2",
+      "conceptIds": [
+        "graph-activity-interpretation"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the evidence-focused companion claim, then retain the qualifier.",
+      "content": [
+        "Graph activity records support investigation of tenant API activity, but an analyst must correlate actor, operation, time range, and related evidence before drawing a compromise conclusion.",
+        "Source-grounded partial intake: do not infer unverified product behavior beyond the cited scope."
+      ],
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B11-GRAPH-ACTIVITY",
+          "locator": "microsoft-graph-activity-logs-overview"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "graph-activity-interpretation",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Graph activity records support investigation of tenant API activity, but an analyst must correlate actor, operation, time range, and related evidence before drawing a compromise conclusion."
+          }
+        ]
+      },
+      "feedback": "Graph activity records support investigation of tenant API activity, but an analyst must correlate actor, operation, time range, and related evidence before drawing a compromise conclusion."
+    },
+    {
+      "id": "comprehension-graph-activity-interpretation-1",
+      "conceptIds": [
+        "graph-activity-interpretation"
+      ],
+      "architecture": "comprehension",
+      "prompt": "Explain how this claim changes an investigation or platform decision.",
+      "content": [
+        "Use the cited relationship between evidence, scope, authority, and outcome."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B11-GRAPH-ACTIVITY",
+          "locator": "microsoft-graph-activity-logs-overview"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "graph-activity-interpretation",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Graph activity records support investigation of tenant API activity, but an analyst must correlate actor, operation, time range, and related evidence before drawing a compromise conclusion."
+          }
+        ]
+      },
+      "feedback": "Graph activity records support investigation of tenant API activity, but an analyst must correlate actor, operation, time range, and related evidence before drawing a compromise conclusion."
+    },
+    {
+      "id": "consolidation-graph-activity-interpretation-1",
+      "conceptIds": [
+        "graph-activity-interpretation"
+      ],
+      "architecture": "consolidation",
+      "prompt": "From memory, state the claim and one constraint that prevents overreach.",
+      "content": [
+        "Compare your answer with the cited original paraphrase."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B11-GRAPH-ACTIVITY",
+          "locator": "microsoft-graph-activity-logs-overview"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "graph-activity-interpretation",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Graph activity records support investigation of tenant API activity, but an analyst must correlate actor, operation, time range, and related evidence before drawing a compromise conclusion."
+          }
+        ]
+      },
+      "feedback": "Graph activity records support investigation of tenant API activity, but an analyst must correlate actor, operation, time range, and related evidence before drawing a compromise conclusion."
+    },
+    {
+      "id": "application-graph-activity-interpretation-1",
+      "conceptIds": [
+        "graph-activity-interpretation"
+      ],
+      "architecture": "application",
+      "prompt": "In a synthetic case, state the evidence needed, the next safe action, and the decision boundary.",
+      "content": [
+        "Do not treat this exercise as a production instruction or an authorization to change a tenant."
+      ],
+      "estimatedSeconds": 120,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B11-GRAPH-ACTIVITY",
+          "locator": "microsoft-graph-activity-logs-overview"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "scenario",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "graph-activity-interpretation",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Graph activity records support investigation of tenant API activity, but an analyst must correlate actor, operation, time range, and related evidence before drawing a compromise conclusion."
+          }
+        ]
+      },
+      "feedback": "Use only authorized actions; preserve uncertainty and review boundaries."
+    },
+    {
+      "id": "creation-graph-activity-interpretation-1",
+      "conceptIds": [
+        "graph-activity-interpretation"
+      ],
+      "architecture": "creation",
+      "prompt": "Design a concise synthetic analyst artifact that applies this claim with evidence, owner, authority, and review boundaries.",
+      "content": [
+        "The result is a learning artifact, not a deployment or remediation plan."
+      ],
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B11-GRAPH-ACTIVITY",
+          "locator": "microsoft-graph-activity-logs-overview"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "graph-activity-interpretation",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Graph activity records support investigation of tenant API activity, but an analyst must correlate actor, operation, time range, and related evidence before drawing a compromise conclusion."
+          }
+        ]
+      },
+      "feedback": "Use only authorized actions; preserve uncertainty and review boundaries."
+    }
+  ],
+  "coverage": [
+    {
+      "id": "IR-XDR-02",
+      "objective": "Investigate and remediate compromised entities identified by Microsoft Purview",
+      "status": "partial",
+      "conceptIds": [
+        "ediscovery-scope",
+        "ediscovery-authority"
+      ],
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "IR-XDR-02"
+      },
+      "notes": "Source-grounded foundations only. Product-specific procedure, complete semantic scope, and authorized hands-on validation remain."
+    },
+    {
+      "id": "IR-M365-02",
+      "objective": "Investigate threats with Purview eDiscovery Content Search",
+      "status": "partial",
+      "conceptIds": [
+        "ediscovery-scope",
+        "ediscovery-authority"
+      ],
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "IR-M365-02"
+      },
+      "notes": "Source-grounded foundations only. Product-specific procedure, complete semantic scope, and authorized hands-on validation remain."
+    },
+    {
+      "id": "IR-M365-03",
+      "objective": "Investigate threats with Microsoft Graph activity logs",
+      "status": "partial",
+      "conceptIds": [
+        "graph-activity-routing",
+        "graph-activity-interpretation"
+      ],
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "IR-M365-03"
+      },
+      "notes": "Source-grounded foundations only. Product-specific procedure, complete semantic scope, and authorized hands-on validation remain."
+    }
+  ]
+}

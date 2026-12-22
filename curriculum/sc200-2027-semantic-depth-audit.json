@@ -1,0 +1,2821 @@
+{
+  "summary": {
+    "generatedAt": "2026-12-22",
+    "totalObjectives": 54,
+    "routesAudited": 270,
+    "readyForComplete": 0,
+    "commonGaps": {
+      "pending independent semantic and authorized hands-on validation": 270
+    }
+  },
+  "objectives": [
+    {
+      "objectiveId": "OPS-AUTO-01",
+      "objective": "Configure Defender XDR email notifications for incidents, actions, and threat intelligence",
+      "routes": [
+        {
+          "architecture": "acquisition",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "application",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        }
+      ],
+      "readyForComplete": false
+    },
+    {
+      "objectiveId": "OPS-AUTO-02",
+      "objective": "Configure Defender XDR alerts, including tuning, suppression, and correlation",
+      "routes": [
+        {
+          "architecture": "acquisition",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "application",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        }
+      ],
+      "readyForComplete": false
+    },
+    {
+      "objectiveId": "OPS-AUTO-03",
+      "objective": "Configure Defender for Endpoint advanced features",
+      "routes": [
+        {
+          "architecture": "acquisition",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "application",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        }
+      ],
+      "readyForComplete": false
+    },
+    {
+      "objectiveId": "OPS-AUTO-04",
+      "objective": "Configure Defender for Endpoint rule settings",
+      "routes": [
+        {
+          "architecture": "acquisition",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "application",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        }
+      ],
+      "readyForComplete": false
+    },
+    {
+      "objectiveId": "OPS-AUTO-05",
+      "objective": "Configure custom data collection in Defender for Endpoint",
+      "routes": [
+        {
+          "architecture": "acquisition",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "application",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        }
+      ],
+      "readyForComplete": false
+    },
+    {
+      "objectiveId": "OPS-AUTO-06",
+      "objective": "Configure Defender for Endpoint security policies, including ASR rules",
+      "routes": [
+        {
+          "architecture": "acquisition",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "application",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        }
+      ],
+      "readyForComplete": false
+    },
+    {
+      "objectiveId": "OPS-AUTO-07",
+      "objective": "Manage Defender XDR automated investigation and response",
+      "routes": [
+        {
+          "architecture": "acquisition",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "application",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        }
+      ],
+      "readyForComplete": false
+    },
+    {
+      "objectiveId": "OPS-AUTO-08",
+      "objective": "Configure Defender XDR automatic attack disruption",
+      "routes": [
+        {
+          "architecture": "acquisition",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "application",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        }
+      ],
+      "readyForComplete": false
+    },
+    {
+      "objectiveId": "OPS-AUTO-09",
+      "objective": "Manage Defender for Endpoint device groups, permissions, and automation levels",
+      "routes": [
+        {
+          "architecture": "acquisition",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "application",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        }
+      ],
+      "readyForComplete": false
+    },
+    {
+      "objectiveId": "OPS-AUTO-10",
+      "objective": "Create and configure Sentinel automation rules",
+      "routes": [
+        {
+          "architecture": "acquisition",
+          "state": "partial_source_grounded_batch",
+          "concepts": 4,
+          "activities": 8,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "state": "partial_source_grounded_batch",
+          "concepts": 4,
+          "activities": 4,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 4,
+          "activities": 4,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "application",
+          "state": "partial_source_grounded_batch",
+          "concepts": 4,
+          "activities": 4,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 4,
+          "activities": 4,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        }
+      ],
+      "readyForComplete": false
+    },
+    {
+      "objectiveId": "OPS-AUTO-11",
+      "objective": "Create and configure Sentinel playbooks",
+      "routes": [
+        {
+          "architecture": "acquisition",
+          "state": "partial_source_grounded_batch",
+          "concepts": 3,
+          "activities": 6,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "state": "partial_source_grounded_batch",
+          "concepts": 3,
+          "activities": 3,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 3,
+          "activities": 3,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "application",
+          "state": "partial_source_grounded_batch",
+          "concepts": 3,
+          "activities": 3,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 3,
+          "activities": 3,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        }
+      ],
+      "readyForComplete": false
+    },
+    {
+      "objectiveId": "OPS-PLATFORM-01",
+      "objective": "Specify Microsoft Sentinel roles",
+      "routes": [
+        {
+          "architecture": "acquisition",
+          "state": "partial_source_grounded_batch",
+          "concepts": 3,
+          "activities": 6,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "state": "partial_source_grounded_batch",
+          "concepts": 3,
+          "activities": 3,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 3,
+          "activities": 3,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "application",
+          "state": "partial_source_grounded_batch",
+          "concepts": 3,
+          "activities": 3,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 3,
+          "activities": 3,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        }
+      ],
+      "readyForComplete": false
+    },
+    {
+      "objectiveId": "OPS-PLATFORM-02",
+      "objective": "Manage retention for XDR and Sentinel table tiers",
+      "routes": [
+        {
+          "architecture": "acquisition",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "application",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        }
+      ],
+      "readyForComplete": false
+    },
+    {
+      "objectiveId": "OPS-PLATFORM-03",
+      "objective": "Create and configure Sentinel workbooks",
+      "routes": [
+        {
+          "architecture": "acquisition",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "application",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        }
+      ],
+      "readyForComplete": false
+    },
+    {
+      "objectiveId": "OPS-PLATFORM-04",
+      "objective": "Optimize the Sentinel platform, including SOC optimization recommendations",
+      "routes": [
+        {
+          "architecture": "acquisition",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "application",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        }
+      ],
+      "readyForComplete": false
+    },
+    {
+      "objectiveId": "OPS-INGEST-01",
+      "objective": "Select data connectors from source requirements, including Windows logs and security events",
+      "routes": [
+        {
+          "architecture": "acquisition",
+          "state": "partial_source_grounded_batch",
+          "concepts": 5,
+          "activities": 10,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "state": "partial_source_grounded_batch",
+          "concepts": 5,
+          "activities": 5,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 5,
+          "activities": 5,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "application",
+          "state": "partial_source_grounded_batch",
+          "concepts": 5,
+          "activities": 5,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 5,
+          "activities": 5,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        }
+      ],
+      "readyForComplete": false
+    },
+    {
+      "objectiveId": "OPS-INGEST-02",
+      "objective": "Configure Windows Security Events via AMA, including data collection rules",
+      "routes": [
+        {
+          "architecture": "acquisition",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 4,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "application",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        }
+      ],
+      "readyForComplete": false
+    },
+    {
+      "objectiveId": "OPS-INGEST-03",
+      "objective": "Plan and configure Windows Event Forwarding",
+      "routes": [
+        {
+          "architecture": "acquisition",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 4,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "application",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        }
+      ],
+      "readyForComplete": false
+    },
+    {
+      "objectiveId": "OPS-INGEST-04",
+      "objective": "Plan and configure Syslog and CEF via AMA",
+      "routes": [
+        {
+          "architecture": "acquisition",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 4,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "application",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        }
+      ],
+      "readyForComplete": false
+    },
+    {
+      "objectiveId": "OPS-INGEST-05",
+      "objective": "Configure Azure activity-log collection by Azure Policy and diagnostic settings",
+      "routes": [
+        {
+          "architecture": "acquisition",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 4,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "application",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        }
+      ],
+      "readyForComplete": false
+    },
+    {
+      "objectiveId": "OPS-INGEST-06",
+      "objective": "Ingest threat indicators into Sentinel",
+      "routes": [
+        {
+          "architecture": "acquisition",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 4,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "application",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        }
+      ],
+      "readyForComplete": false
+    },
+    {
+      "objectiveId": "OPS-INGEST-07",
+      "objective": "Create custom workspace log tables",
+      "routes": [
+        {
+          "architecture": "acquisition",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 4,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "application",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        }
+      ],
+      "readyForComplete": false
+    },
+    {
+      "objectiveId": "OPS-DETECT-01",
+      "objective": "Create custom detections with Defender XDR Advanced Hunting",
+      "routes": [
+        {
+          "architecture": "acquisition",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "application",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        }
+      ],
+      "readyForComplete": false
+    },
+    {
+      "objectiveId": "OPS-DETECT-02",
+      "objective": "Manage Defender XDR custom detections",
+      "routes": [
+        {
+          "architecture": "acquisition",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "application",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        }
+      ],
+      "readyForComplete": false
+    },
+    {
+      "objectiveId": "OPS-DETECT-03",
+      "objective": "Configure Sentinel analytics rules: scheduled, NRT, threat-intelligence, and machine-learning",
+      "routes": [
+        {
+          "architecture": "acquisition",
+          "state": "partial_source_grounded_batch",
+          "concepts": 5,
+          "activities": 10,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "state": "partial_source_grounded_batch",
+          "concepts": 5,
+          "activities": 5,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 5,
+          "activities": 5,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "application",
+          "state": "partial_source_grounded_batch",
+          "concepts": 5,
+          "activities": 5,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 5,
+          "activities": 5,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        }
+      ],
+      "readyForComplete": false
+    },
+    {
+      "objectiveId": "OPS-DETECT-04",
+      "objective": "Analyze attack-vector coverage with MITRE ATT&CK",
+      "routes": [
+        {
+          "architecture": "acquisition",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "application",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        }
+      ],
+      "readyForComplete": false
+    },
+    {
+      "objectiveId": "OPS-DETECT-05",
+      "objective": "Configure Sentinel anomalies",
+      "routes": [
+        {
+          "architecture": "acquisition",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 4,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "application",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        }
+      ],
+      "readyForComplete": false
+    },
+    {
+      "objectiveId": "IR-XDR-01",
+      "objective": "Investigate and remediate Defender for Office 365 threats, including automatic attack disruption",
+      "routes": [
+        {
+          "architecture": "acquisition",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 4,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "application",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        }
+      ],
+      "readyForComplete": false
+    },
+    {
+      "objectiveId": "IR-XDR-02",
+      "objective": "Investigate and remediate compromised entities identified by Microsoft Purview",
+      "routes": [
+        {
+          "architecture": "acquisition",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 4,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "application",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        }
+      ],
+      "readyForComplete": false
+    },
+    {
+      "objectiveId": "IR-XDR-03",
+      "objective": "Investigate and remediate Defender for Cloud workload-protection alerts",
+      "routes": [
+        {
+          "architecture": "acquisition",
+          "state": "partial_source_grounded_batch",
+          "concepts": 5,
+          "activities": 10,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "state": "partial_source_grounded_batch",
+          "concepts": 5,
+          "activities": 5,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 5,
+          "activities": 5,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "application",
+          "state": "partial_source_grounded_batch",
+          "concepts": 5,
+          "activities": 5,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 5,
+          "activities": 5,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        }
+      ],
+      "readyForComplete": false
+    },
+    {
+      "objectiveId": "IR-XDR-04",
+      "objective": "Investigate and remediate Defender for Cloud Apps security risks",
+      "routes": [
+        {
+          "architecture": "acquisition",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 4,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "application",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        }
+      ],
+      "readyForComplete": false
+    },
+    {
+      "objectiveId": "IR-XDR-05",
+      "objective": "Investigate and remediate compromised Entra identities",
+      "routes": [
+        {
+          "architecture": "acquisition",
+          "state": "partial_source_grounded_batch",
+          "concepts": 4,
+          "activities": 8,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "state": "partial_source_grounded_batch",
+          "concepts": 4,
+          "activities": 4,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 4,
+          "activities": 4,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "application",
+          "state": "partial_source_grounded_batch",
+          "concepts": 4,
+          "activities": 4,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 4,
+          "activities": 4,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        }
+      ],
+      "readyForComplete": false
+    },
+    {
+      "objectiveId": "IR-XDR-06",
+      "objective": "Investigate and remediate Defender for Identity alerts",
+      "routes": [
+        {
+          "architecture": "acquisition",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 4,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "application",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        }
+      ],
+      "readyForComplete": false
+    },
+    {
+      "objectiveId": "IR-XDR-07",
+      "objective": "Investigate and remediate Sentinel alerts and incidents",
+      "routes": [
+        {
+          "architecture": "acquisition",
+          "state": "partial_source_grounded_batch",
+          "concepts": 7,
+          "activities": 14,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "state": "partial_source_grounded_batch",
+          "concepts": 7,
+          "activities": 7,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 7,
+          "activities": 7,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "application",
+          "state": "partial_source_grounded_batch",
+          "concepts": 7,
+          "activities": 7,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 7,
+          "activities": 7,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        }
+      ],
+      "readyForComplete": false
+    },
+    {
+      "objectiveId": "IR-XDR-08",
+      "objective": "Investigate with agentic AI, including embedded Security Copilot",
+      "routes": [
+        {
+          "architecture": "acquisition",
+          "state": "partial_source_grounded_batch",
+          "concepts": 4,
+          "activities": 8,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "state": "partial_source_grounded_batch",
+          "concepts": 4,
+          "activities": 4,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 4,
+          "activities": 4,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "application",
+          "state": "partial_source_grounded_batch",
+          "concepts": 4,
+          "activities": 4,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 4,
+          "activities": 4,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        }
+      ],
+      "readyForComplete": false
+    },
+    {
+      "objectiveId": "IR-XDR-09",
+      "objective": "Investigate complex multi-stage, multi-domain, and lateral-movement attacks",
+      "routes": [
+        {
+          "architecture": "acquisition",
+          "state": "partial_source_grounded_batch",
+          "concepts": 4,
+          "activities": 8,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "state": "partial_source_grounded_batch",
+          "concepts": 4,
+          "activities": 4,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 4,
+          "activities": 4,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "application",
+          "state": "partial_source_grounded_batch",
+          "concepts": 4,
+          "activities": 4,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 4,
+          "activities": 4,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        }
+      ],
+      "readyForComplete": false
+    },
+    {
+      "objectiveId": "IR-XDR-10",
+      "objective": "Manage security incidents with case management",
+      "routes": [
+        {
+          "architecture": "acquisition",
+          "state": "partial_source_grounded_batch",
+          "concepts": 5,
+          "activities": 10,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "state": "partial_source_grounded_batch",
+          "concepts": 5,
+          "activities": 5,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 5,
+          "activities": 5,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "application",
+          "state": "partial_source_grounded_batch",
+          "concepts": 5,
+          "activities": 5,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 5,
+          "activities": 5,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        }
+      ],
+      "readyForComplete": false
+    },
+    {
+      "objectiveId": "IR-ENDPOINT-01",
+      "objective": "Investigate device timelines",
+      "routes": [
+        {
+          "architecture": "acquisition",
+          "state": "partial_source_grounded_batch",
+          "concepts": 3,
+          "activities": 6,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "state": "partial_source_grounded_batch",
+          "concepts": 3,
+          "activities": 3,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 3,
+          "activities": 3,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "application",
+          "state": "partial_source_grounded_batch",
+          "concepts": 3,
+          "activities": 3,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 3,
+          "activities": 3,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        }
+      ],
+      "readyForComplete": false
+    },
+    {
+      "objectiveId": "IR-ENDPOINT-02",
+      "objective": "Perform authorized device actions, including live response and investigation-package collection",
+      "routes": [
+        {
+          "architecture": "acquisition",
+          "state": "partial_source_grounded_batch",
+          "concepts": 4,
+          "activities": 8,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "state": "partial_source_grounded_batch",
+          "concepts": 4,
+          "activities": 4,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 4,
+          "activities": 4,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "application",
+          "state": "partial_source_grounded_batch",
+          "concepts": 4,
+          "activities": 4,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 4,
+          "activities": 4,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        }
+      ],
+      "readyForComplete": false
+    },
+    {
+      "objectiveId": "IR-ENDPOINT-03",
+      "objective": "Perform evidence and entity investigation",
+      "routes": [
+        {
+          "architecture": "acquisition",
+          "state": "partial_source_grounded_batch",
+          "concepts": 4,
+          "activities": 8,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "state": "partial_source_grounded_batch",
+          "concepts": 4,
+          "activities": 4,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 4,
+          "activities": 4,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "application",
+          "state": "partial_source_grounded_batch",
+          "concepts": 4,
+          "activities": 4,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 4,
+          "activities": 4,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        }
+      ],
+      "readyForComplete": false
+    },
+    {
+      "objectiveId": "IR-ENDPOINT-04",
+      "objective": "Investigate and remediate incidents identified by automatic attack disruption",
+      "routes": [
+        {
+          "architecture": "acquisition",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "application",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        }
+      ],
+      "readyForComplete": false
+    },
+    {
+      "objectiveId": "IR-M365-01",
+      "objective": "Investigate threats with Purview Audit",
+      "routes": [
+        {
+          "architecture": "acquisition",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 4,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "application",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        }
+      ],
+      "readyForComplete": false
+    },
+    {
+      "objectiveId": "IR-M365-02",
+      "objective": "Investigate threats with Purview eDiscovery Content Search",
+      "routes": [
+        {
+          "architecture": "acquisition",
+          "state": "partial_source_grounded_batch",
+          "concepts": 3,
+          "activities": 6,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "state": "partial_source_grounded_batch",
+          "concepts": 3,
+          "activities": 3,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 3,
+          "activities": 3,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "application",
+          "state": "partial_source_grounded_batch",
+          "concepts": 3,
+          "activities": 3,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 3,
+          "activities": 3,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        }
+      ],
+      "readyForComplete": false
+    },
+    {
+      "objectiveId": "IR-M365-03",
+      "objective": "Investigate threats with Microsoft Graph activity logs",
+      "routes": [
+        {
+          "architecture": "acquisition",
+          "state": "partial_source_grounded_batch",
+          "concepts": 3,
+          "activities": 6,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "state": "partial_source_grounded_batch",
+          "concepts": 3,
+          "activities": 3,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 3,
+          "activities": 3,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "application",
+          "state": "partial_source_grounded_batch",
+          "concepts": 3,
+          "activities": 3,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 3,
+          "activities": 3,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        }
+      ],
+      "readyForComplete": false
+    },
+    {
+      "objectiveId": "HUNT-XDR-01",
+      "objective": "Select an appropriate KQL table",
+      "routes": [
+        {
+          "architecture": "acquisition",
+          "state": "partial_source_grounded_batch",
+          "concepts": 5,
+          "activities": 10,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "state": "partial_source_grounded_batch",
+          "concepts": 5,
+          "activities": 5,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 5,
+          "activities": 5,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "application",
+          "state": "partial_source_grounded_batch",
+          "concepts": 5,
+          "activities": 5,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 5,
+          "activities": 5,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        }
+      ],
+      "readyForComplete": false
+    },
+    {
+      "objectiveId": "HUNT-XDR-02",
+      "objective": "Identify threats with KQL",
+      "routes": [
+        {
+          "architecture": "acquisition",
+          "state": "partial_source_grounded_batch",
+          "concepts": 6,
+          "activities": 12,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "state": "partial_source_grounded_batch",
+          "concepts": 6,
+          "activities": 6,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 6,
+          "activities": 6,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "application",
+          "state": "partial_source_grounded_batch",
+          "concepts": 6,
+          "activities": 6,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 6,
+          "activities": 6,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        }
+      ],
+      "readyForComplete": false
+    },
+    {
+      "objectiveId": "HUNT-XDR-03",
+      "objective": "Create Advanced Hunting queries",
+      "routes": [
+        {
+          "architecture": "acquisition",
+          "state": "partial_source_grounded_batch",
+          "concepts": 7,
+          "activities": 14,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "state": "partial_source_grounded_batch",
+          "concepts": 7,
+          "activities": 7,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 7,
+          "activities": 7,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "application",
+          "state": "partial_source_grounded_batch",
+          "concepts": 7,
+          "activities": 7,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 7,
+          "activities": 7,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        }
+      ],
+      "readyForComplete": false
+    },
+    {
+      "objectiveId": "HUNT-XDR-04",
+      "objective": "Interpret threat intelligence in Defender XDR",
+      "routes": [
+        {
+          "architecture": "acquisition",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "application",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        }
+      ],
+      "readyForComplete": false
+    },
+    {
+      "objectiveId": "HUNT-XDR-05",
+      "objective": "Create hunting graphs, including blast radius",
+      "routes": [
+        {
+          "architecture": "acquisition",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "application",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        }
+      ],
+      "readyForComplete": false
+    },
+    {
+      "objectiveId": "HUNT-XDR-06",
+      "objective": "Analyze entity relationships with Sentinel graph",
+      "routes": [
+        {
+          "architecture": "acquisition",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 4,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "application",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        }
+      ],
+      "readyForComplete": false
+    },
+    {
+      "objectiveId": "HUNT-SENTINEL-01",
+      "objective": "Create and monitor hunting queries",
+      "routes": [
+        {
+          "architecture": "acquisition",
+          "state": "partial_source_grounded_batch",
+          "concepts": 3,
+          "activities": 6,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "state": "partial_source_grounded_batch",
+          "concepts": 3,
+          "activities": 3,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 3,
+          "activities": 3,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "application",
+          "state": "partial_source_grounded_batch",
+          "concepts": 3,
+          "activities": 3,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 3,
+          "activities": 3,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        }
+      ],
+      "readyForComplete": false
+    },
+    {
+      "objectiveId": "HUNT-SENTINEL-02",
+      "objective": "Create and manage Data Lake KQL jobs",
+      "routes": [
+        {
+          "architecture": "acquisition",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "application",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        }
+      ],
+      "readyForComplete": false
+    },
+    {
+      "objectiveId": "HUNT-SENTINEL-03",
+      "objective": "Create and manage summary-rule tables for querying",
+      "routes": [
+        {
+          "architecture": "acquisition",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "application",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 1,
+          "activities": 1,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        }
+      ],
+      "readyForComplete": false
+    },
+    {
+      "objectiveId": "HUNT-SENTINEL-04",
+      "objective": "Hunt with notebooks, including Sentinel MCP Server connection",
+      "routes": [
+        {
+          "architecture": "acquisition",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 4,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "application",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "state": "partial_source_grounded_batch",
+          "concepts": 2,
+          "activities": 2,
+          "problems": [
+            "pending independent semantic and authorized hands-on validation"
+          ]
+        }
+      ],
+      "readyForComplete": false
+    }
+  ]
+}

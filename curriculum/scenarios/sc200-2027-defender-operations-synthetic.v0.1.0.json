@@ -1,0 +1,41 @@
+{
+  "scenarioVersion": "1.0",
+  "curriculumRevision": "SC200-2027-01",
+  "status": "partial_synthetic_validation_bundle",
+  "purpose": "Original deterministic Defender XDR and Defender for Endpoint operations scenarios. They test governance decisions without copying Microsoft labs or interacting with tenant resources.",
+  "sources": [
+    {"sourceId": "B02", "locator": "custom-detection-rules,configure-attack-disruption"},
+    {"sourceId": "B03", "locator": "attack-surface-reduction-rules-configure,configure-automated-investigations-remediation"}
+  ],
+  "scenarios": [
+    {
+      "id": "xdr-custom-detection-change",
+      "objectiveId": "OPS-DETECT-01",
+      "title": "Reject a custom detection lacking operational ownership",
+      "proposal": {"queryTested": true, "entityMapping": "AccountUpn", "schedule": "hourly", "severity": "medium", "owner": null, "reviewDate": null},
+      "expected": {"accepted": false, "missing": ["owner", "reviewDate"], "repair": "Assign accountable ownership and a review date before enabling the rule."},
+      "validation": "A tested query alone is insufficient; an enabled detection must have ownership and a tuning/review boundary."
+    },
+    {
+      "id": "mde-asr-staged-enforcement",
+      "objectiveId": "OPS-AUTO-06",
+      "title": "Choose a staged ASR policy rollout",
+      "policy": {"rule": "block credential stealing from LSASS", "proposedScope": "all endpoints", "mode": "block", "exclusions": [], "pilotEvidence": false},
+      "expected": {"accepted": false, "firstStep": "pilot or audit scope with defined success and impact checks", "reason": "Broad enforcement without observed impact or rollback evidence is not a defensible rollout."},
+      "validation": "The policy must be staged and include validation before broad enforcement."
+    },
+    {
+      "id": "xdr-attack-disruption-review",
+      "objectiveId": "IR-ENDPOINT-04",
+      "title": "Review an automatic attack-disruption action before closure",
+      "incident": {"id": "i-201", "affectedIdentity": "alex@contoso.example", "affectedDevice": "device-01", "action": "contained device", "evidenceReviewed": false, "recoveryAuthorized": false},
+      "expected": {"closureAllowed": false, "requiredChecks": ["correlated signals", "affected identity and device", "action history", "residual risk", "authorized recovery path"]},
+      "validation": "Containment does not establish closure; the action and remaining risk must be reviewed under authorized recovery authority."
+    }
+  ],
+  "completionEligible": false,
+  "remainingGates": [
+    "Expand current feature prerequisites, supported platforms, device-group settings, and role constraints.",
+    "Validate only authorized synthetic or lab configuration and response workflows."
+  ]
+}

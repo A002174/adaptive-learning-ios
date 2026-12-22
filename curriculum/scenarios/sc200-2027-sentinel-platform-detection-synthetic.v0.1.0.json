@@ -1,0 +1,35 @@
+{
+  "scenarioVersion": "1.0",
+  "curriculumRevision": "SC200-2027-01",
+  "status": "partial_synthetic_validation_bundle",
+  "purpose": "Original deterministic Sentinel platform and detection scenarios for validating workbook, optimization, and anomaly-review decisions without tenant data or copied Microsoft labs.",
+  "sources": [{"sourceId": "B01", "locator": "sentinel-workbooks,soc-optimization,analytics-anomalies"}],
+  "scenarios": [
+    {
+      "id": "sentinel-workbook-query-parameter",
+      "objectiveId": "OPS-PLATFORM-03",
+      "title": "Reject a workbook visual that has no bounded time parameter",
+      "workbook": {"visual": "Failed sign-ins by account", "queryHasTimeFilter": false, "timeParameterBound": false},
+      "expected": {"accepted": false, "repair": "Bind a declared time parameter to a query time filter before sharing the workbook."},
+      "validation": "A workbook visual is rejected when it cannot bound its query to the selected investigation period."
+    },
+    {
+      "id": "sentinel-optimization-recommendation-evidence",
+      "objectiveId": "OPS-PLATFORM-04",
+      "title": "Prioritize an optimization recommendation only with supporting operational evidence",
+      "recommendations": [{"name": "Tune unused rule", "evidence": {"ruleFiredRecently": false, "ownerConfirmed": false}}, {"name": "Repair disconnected connector", "evidence": {"connectorHealth": "disconnected", "requiredTelemetry": true}}],
+      "expected": {"name": "Repair disconnected connector", "reason": "It has direct health evidence and affects required telemetry."},
+      "validation": "The selected recommendation must have a documented evidence signal and an operational impact."
+    },
+    {
+      "id": "sentinel-anomaly-baseline-boundary",
+      "objectiveId": "OPS-DETECT-05",
+      "title": "Do not treat a newly enabled anomaly as a confirmed incident without baseline context",
+      "anomaly": {"baselineDaysAvailable": 2, "observedDeviation": "high", "corroboratingSignals": 0},
+      "expected": {"incidentConfirmed": false, "nextStep": "Collect baseline and corroborating evidence before escalation."},
+      "validation": "The anomaly is not confirmed when its baseline is immature and no corroborating signal is supplied."
+    }
+  ],
+  "completionEligible": false,
+  "remainingGates": ["Expand current workbook, optimization, and anomaly product constraints.", "Validate authorized workbook, recommendation, and anomaly behavior in a sandbox."]
+}

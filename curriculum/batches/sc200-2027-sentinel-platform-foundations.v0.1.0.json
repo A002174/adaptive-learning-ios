@@ -1,0 +1,1295 @@
+{
+  "schemaVersion": "1.0",
+  "packageId": "sc200-2027-sentinel-platform-foundations",
+  "revision": "0.1.0",
+  "title": "SC-200 Microsoft Sentinel platform foundations — partial batch",
+  "description": "Original, source-grounded microsoft sentinel platform foundations. It does not claim complete coverage of mapped objectives.",
+  "syntheticDemo": false,
+  "sources": [
+    {
+      "id": "A01",
+      "title": "SC-200 study guide",
+      "reference": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200",
+      "origin": "public",
+      "revision": "retrieved 2026-12-22",
+      "rightsNote": "Original paraphrases with official locators; no source-text mirror."
+    },
+    {
+      "id": "B01-PLATFORM",
+      "title": "Roles and permissions in the Microsoft Sentinel platform",
+      "reference": "https://learn.microsoft.com/en-us/azure/sentinel/roles",
+      "origin": "public",
+      "revision": "retrieved 2026-12-22",
+      "rightsNote": "Original paraphrases with official locators; no source-text mirror."
+    },
+    {
+      "id": "B01-RETENTION",
+      "title": "Manage tables, tiers, and retention in Sentinel",
+      "reference": "https://learn.microsoft.com/en-us/azure/sentinel/manage-table-tiers-retention",
+      "origin": "public",
+      "revision": "retrieved 2026-12-22",
+      "rightsNote": "Original paraphrases with official locators; no source-text mirror."
+    },
+    {
+      "id": "B01-OPTIMIZATION",
+      "title": "SOC optimization reference",
+      "reference": "https://learn.microsoft.com/en-us/azure/sentinel/soc-optimization/soc-optimization-reference",
+      "origin": "public",
+      "revision": "retrieved 2026-12-22",
+      "rightsNote": "Original paraphrases with official locators; no source-text mirror."
+    }
+  ],
+  "topics": [
+    {
+      "id": "sc200-sentinel-platform-foundations",
+      "title": "Microsoft Sentinel platform governance",
+      "parentId": null,
+      "weight": 1
+    }
+  ],
+  "concepts": [
+    {
+      "id": "sentinel-least-privilege",
+      "revision": "0.1.0",
+      "statement": "Microsoft Sentinel uses Azure and Entra role-based access control; role selection should grant the smallest scope that supports the analyst or service task.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-sentinel-platform-foundations"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B01-PLATFORM",
+          "locator": "roles#roles-and-permissions-in-the-microsoft-sentinel-platform"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "sentinel-retention-purpose",
+      "revision": "0.1.0",
+      "statement": "Table-tier and retention choices determine which Sentinel capabilities can use data, so retention design must link investigative, detection, cost, and regulatory requirements.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-sentinel-platform-foundations"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B01-RETENTION",
+          "locator": "manage-table-tiers-retention"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "sentinel-workbook-evidence",
+      "revision": "0.1.0",
+      "statement": "A Sentinel workbook is an operational visualization artifact whose usefulness depends on an explicit audience, data scope, query assumptions, and validation against current telemetry.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-sentinel-platform-foundations"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B01-RETENTION",
+          "locator": "manage-table-tiers-retention"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "sentinel-optimization-review",
+      "revision": "0.1.0",
+      "statement": "SOC optimization recommendations are inputs to a prioritized improvement review; an analyst validates impact, dependencies, and rollback before changing platform configuration.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-sentinel-platform-foundations"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B01-OPTIMIZATION",
+          "locator": "soc-optimization/soc-optimization-reference"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    }
+  ],
+  "relationships": [
+    {
+      "from": "sentinel-least-privilege",
+      "to": "sentinel-retention-purpose",
+      "kind": "prerequisite",
+      "strength": 0.7,
+      "explanation": "The preceding concept constrains interpretation of the next concept."
+    },
+    {
+      "from": "sentinel-retention-purpose",
+      "to": "sentinel-workbook-evidence",
+      "kind": "prerequisite",
+      "strength": 0.7,
+      "explanation": "The preceding concept constrains interpretation of the next concept."
+    },
+    {
+      "from": "sentinel-workbook-evidence",
+      "to": "sentinel-optimization-review",
+      "kind": "prerequisite",
+      "strength": 0.7,
+      "explanation": "The preceding concept constrains interpretation of the next concept."
+    }
+  ],
+  "activities": [
+    {
+      "id": "acquisition-sentinel-least-privilege-1",
+      "conceptIds": [
+        "sentinel-least-privilege"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the core claim, then identify its operational boundary.",
+      "content": [
+        "Microsoft Sentinel uses Azure and Entra role-based access control; role selection should grant the smallest scope that supports the analyst or service task.",
+        "Source-grounded partial intake: do not infer unverified product behavior beyond the cited scope."
+      ],
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-PLATFORM",
+          "locator": "roles#roles-and-permissions-in-the-microsoft-sentinel-platform"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-least-privilege",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Microsoft Sentinel uses Azure and Entra role-based access control; role selection should grant the smallest scope that supports the analyst or service task."
+          }
+        ]
+      },
+      "feedback": "Microsoft Sentinel uses Azure and Entra role-based access control; role selection should grant the smallest scope that supports the analyst or service task."
+    },
+    {
+      "id": "acquisition-sentinel-least-privilege-2",
+      "conceptIds": [
+        "sentinel-least-privilege"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the evidence-focused companion claim, then retain the qualifier.",
+      "content": [
+        "Microsoft Sentinel uses Azure and Entra role-based access control; role selection should grant the smallest scope that supports the analyst or service task.",
+        "Source-grounded partial intake: do not infer unverified product behavior beyond the cited scope."
+      ],
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-PLATFORM",
+          "locator": "roles#roles-and-permissions-in-the-microsoft-sentinel-platform"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-least-privilege",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Microsoft Sentinel uses Azure and Entra role-based access control; role selection should grant the smallest scope that supports the analyst or service task."
+          }
+        ]
+      },
+      "feedback": "Microsoft Sentinel uses Azure and Entra role-based access control; role selection should grant the smallest scope that supports the analyst or service task."
+    },
+    {
+      "id": "comprehension-sentinel-least-privilege-1",
+      "conceptIds": [
+        "sentinel-least-privilege"
+      ],
+      "architecture": "comprehension",
+      "prompt": "Explain how this claim changes an investigation or platform decision.",
+      "content": [
+        "Use the cited relationship between evidence, scope, authority, and outcome."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-PLATFORM",
+          "locator": "roles#roles-and-permissions-in-the-microsoft-sentinel-platform"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-least-privilege",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Microsoft Sentinel uses Azure and Entra role-based access control; role selection should grant the smallest scope that supports the analyst or service task."
+          }
+        ]
+      },
+      "feedback": "Microsoft Sentinel uses Azure and Entra role-based access control; role selection should grant the smallest scope that supports the analyst or service task."
+    },
+    {
+      "id": "consolidation-sentinel-least-privilege-1",
+      "conceptIds": [
+        "sentinel-least-privilege"
+      ],
+      "architecture": "consolidation",
+      "prompt": "From memory, state the claim and one constraint that prevents overreach.",
+      "content": [
+        "Compare your answer with the cited original paraphrase."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-PLATFORM",
+          "locator": "roles#roles-and-permissions-in-the-microsoft-sentinel-platform"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-least-privilege",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Microsoft Sentinel uses Azure and Entra role-based access control; role selection should grant the smallest scope that supports the analyst or service task."
+          }
+        ]
+      },
+      "feedback": "Microsoft Sentinel uses Azure and Entra role-based access control; role selection should grant the smallest scope that supports the analyst or service task."
+    },
+    {
+      "id": "application-sentinel-least-privilege-1",
+      "conceptIds": [
+        "sentinel-least-privilege"
+      ],
+      "architecture": "application",
+      "prompt": "In a synthetic case, state the evidence needed, the next safe action, and the decision boundary.",
+      "content": [
+        "Do not treat this exercise as a production instruction or an authorization to change a tenant."
+      ],
+      "estimatedSeconds": 120,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-PLATFORM",
+          "locator": "roles#roles-and-permissions-in-the-microsoft-sentinel-platform"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "scenario",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-least-privilege",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Microsoft Sentinel uses Azure and Entra role-based access control; role selection should grant the smallest scope that supports the analyst or service task."
+          }
+        ]
+      },
+      "feedback": "Use only authorized actions; preserve uncertainty and review boundaries."
+    },
+    {
+      "id": "creation-sentinel-least-privilege-1",
+      "conceptIds": [
+        "sentinel-least-privilege"
+      ],
+      "architecture": "creation",
+      "prompt": "Design a concise synthetic analyst artifact that applies this claim with evidence, owner, authority, and review boundaries.",
+      "content": [
+        "The result is a learning artifact, not a deployment or remediation plan."
+      ],
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-PLATFORM",
+          "locator": "roles#roles-and-permissions-in-the-microsoft-sentinel-platform"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-least-privilege",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Microsoft Sentinel uses Azure and Entra role-based access control; role selection should grant the smallest scope that supports the analyst or service task."
+          }
+        ]
+      },
+      "feedback": "Use only authorized actions; preserve uncertainty and review boundaries."
+    },
+    {
+      "id": "acquisition-sentinel-retention-purpose-1",
+      "conceptIds": [
+        "sentinel-retention-purpose"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the core claim, then identify its operational boundary.",
+      "content": [
+        "Table-tier and retention choices determine which Sentinel capabilities can use data, so retention design must link investigative, detection, cost, and regulatory requirements.",
+        "Source-grounded partial intake: do not infer unverified product behavior beyond the cited scope."
+      ],
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-RETENTION",
+          "locator": "manage-table-tiers-retention"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-retention-purpose",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Table-tier and retention choices determine which Sentinel capabilities can use data, so retention design must link investigative, detection, cost, and regulatory requirements."
+          }
+        ]
+      },
+      "feedback": "Table-tier and retention choices determine which Sentinel capabilities can use data, so retention design must link investigative, detection, cost, and regulatory requirements."
+    },
+    {
+      "id": "acquisition-sentinel-retention-purpose-2",
+      "conceptIds": [
+        "sentinel-retention-purpose"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the evidence-focused companion claim, then retain the qualifier.",
+      "content": [
+        "Table-tier and retention choices determine which Sentinel capabilities can use data, so retention design must link investigative, detection, cost, and regulatory requirements.",
+        "Source-grounded partial intake: do not infer unverified product behavior beyond the cited scope."
+      ],
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-RETENTION",
+          "locator": "manage-table-tiers-retention"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-retention-purpose",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Table-tier and retention choices determine which Sentinel capabilities can use data, so retention design must link investigative, detection, cost, and regulatory requirements."
+          }
+        ]
+      },
+      "feedback": "Table-tier and retention choices determine which Sentinel capabilities can use data, so retention design must link investigative, detection, cost, and regulatory requirements."
+    },
+    {
+      "id": "comprehension-sentinel-retention-purpose-1",
+      "conceptIds": [
+        "sentinel-retention-purpose"
+      ],
+      "architecture": "comprehension",
+      "prompt": "Explain how this claim changes an investigation or platform decision.",
+      "content": [
+        "Use the cited relationship between evidence, scope, authority, and outcome."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-RETENTION",
+          "locator": "manage-table-tiers-retention"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-retention-purpose",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Table-tier and retention choices determine which Sentinel capabilities can use data, so retention design must link investigative, detection, cost, and regulatory requirements."
+          }
+        ]
+      },
+      "feedback": "Table-tier and retention choices determine which Sentinel capabilities can use data, so retention design must link investigative, detection, cost, and regulatory requirements."
+    },
+    {
+      "id": "consolidation-sentinel-retention-purpose-1",
+      "conceptIds": [
+        "sentinel-retention-purpose"
+      ],
+      "architecture": "consolidation",
+      "prompt": "From memory, state the claim and one constraint that prevents overreach.",
+      "content": [
+        "Compare your answer with the cited original paraphrase."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-RETENTION",
+          "locator": "manage-table-tiers-retention"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-retention-purpose",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Table-tier and retention choices determine which Sentinel capabilities can use data, so retention design must link investigative, detection, cost, and regulatory requirements."
+          }
+        ]
+      },
+      "feedback": "Table-tier and retention choices determine which Sentinel capabilities can use data, so retention design must link investigative, detection, cost, and regulatory requirements."
+    },
+    {
+      "id": "application-sentinel-retention-purpose-1",
+      "conceptIds": [
+        "sentinel-retention-purpose"
+      ],
+      "architecture": "application",
+      "prompt": "In a synthetic case, state the evidence needed, the next safe action, and the decision boundary.",
+      "content": [
+        "Do not treat this exercise as a production instruction or an authorization to change a tenant."
+      ],
+      "estimatedSeconds": 120,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-RETENTION",
+          "locator": "manage-table-tiers-retention"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "scenario",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-retention-purpose",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Table-tier and retention choices determine which Sentinel capabilities can use data, so retention design must link investigative, detection, cost, and regulatory requirements."
+          }
+        ]
+      },
+      "feedback": "Use only authorized actions; preserve uncertainty and review boundaries."
+    },
+    {
+      "id": "creation-sentinel-retention-purpose-1",
+      "conceptIds": [
+        "sentinel-retention-purpose"
+      ],
+      "architecture": "creation",
+      "prompt": "Design a concise synthetic analyst artifact that applies this claim with evidence, owner, authority, and review boundaries.",
+      "content": [
+        "The result is a learning artifact, not a deployment or remediation plan."
+      ],
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-RETENTION",
+          "locator": "manage-table-tiers-retention"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-retention-purpose",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Table-tier and retention choices determine which Sentinel capabilities can use data, so retention design must link investigative, detection, cost, and regulatory requirements."
+          }
+        ]
+      },
+      "feedback": "Use only authorized actions; preserve uncertainty and review boundaries."
+    },
+    {
+      "id": "acquisition-sentinel-workbook-evidence-1",
+      "conceptIds": [
+        "sentinel-workbook-evidence"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the core claim, then identify its operational boundary.",
+      "content": [
+        "A Sentinel workbook is an operational visualization artifact whose usefulness depends on an explicit audience, data scope, query assumptions, and validation against current telemetry.",
+        "Source-grounded partial intake: do not infer unverified product behavior beyond the cited scope."
+      ],
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-RETENTION",
+          "locator": "manage-table-tiers-retention"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-workbook-evidence",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "A Sentinel workbook is an operational visualization artifact whose usefulness depends on an explicit audience, data scope, query assumptions, and validation against current telemetry."
+          }
+        ]
+      },
+      "feedback": "A Sentinel workbook is an operational visualization artifact whose usefulness depends on an explicit audience, data scope, query assumptions, and validation against current telemetry."
+    },
+    {
+      "id": "acquisition-sentinel-workbook-evidence-2",
+      "conceptIds": [
+        "sentinel-workbook-evidence"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the evidence-focused companion claim, then retain the qualifier.",
+      "content": [
+        "A Sentinel workbook is an operational visualization artifact whose usefulness depends on an explicit audience, data scope, query assumptions, and validation against current telemetry.",
+        "Source-grounded partial intake: do not infer unverified product behavior beyond the cited scope."
+      ],
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-RETENTION",
+          "locator": "manage-table-tiers-retention"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-workbook-evidence",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "A Sentinel workbook is an operational visualization artifact whose usefulness depends on an explicit audience, data scope, query assumptions, and validation against current telemetry."
+          }
+        ]
+      },
+      "feedback": "A Sentinel workbook is an operational visualization artifact whose usefulness depends on an explicit audience, data scope, query assumptions, and validation against current telemetry."
+    },
+    {
+      "id": "comprehension-sentinel-workbook-evidence-1",
+      "conceptIds": [
+        "sentinel-workbook-evidence"
+      ],
+      "architecture": "comprehension",
+      "prompt": "Explain how this claim changes an investigation or platform decision.",
+      "content": [
+        "Use the cited relationship between evidence, scope, authority, and outcome."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-RETENTION",
+          "locator": "manage-table-tiers-retention"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-workbook-evidence",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "A Sentinel workbook is an operational visualization artifact whose usefulness depends on an explicit audience, data scope, query assumptions, and validation against current telemetry."
+          }
+        ]
+      },
+      "feedback": "A Sentinel workbook is an operational visualization artifact whose usefulness depends on an explicit audience, data scope, query assumptions, and validation against current telemetry."
+    },
+    {
+      "id": "consolidation-sentinel-workbook-evidence-1",
+      "conceptIds": [
+        "sentinel-workbook-evidence"
+      ],
+      "architecture": "consolidation",
+      "prompt": "From memory, state the claim and one constraint that prevents overreach.",
+      "content": [
+        "Compare your answer with the cited original paraphrase."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-RETENTION",
+          "locator": "manage-table-tiers-retention"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-workbook-evidence",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "A Sentinel workbook is an operational visualization artifact whose usefulness depends on an explicit audience, data scope, query assumptions, and validation against current telemetry."
+          }
+        ]
+      },
+      "feedback": "A Sentinel workbook is an operational visualization artifact whose usefulness depends on an explicit audience, data scope, query assumptions, and validation against current telemetry."
+    },
+    {
+      "id": "application-sentinel-workbook-evidence-1",
+      "conceptIds": [
+        "sentinel-workbook-evidence"
+      ],
+      "architecture": "application",
+      "prompt": "In a synthetic case, state the evidence needed, the next safe action, and the decision boundary.",
+      "content": [
+        "Do not treat this exercise as a production instruction or an authorization to change a tenant."
+      ],
+      "estimatedSeconds": 120,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-RETENTION",
+          "locator": "manage-table-tiers-retention"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "scenario",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-workbook-evidence",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "A Sentinel workbook is an operational visualization artifact whose usefulness depends on an explicit audience, data scope, query assumptions, and validation against current telemetry."
+          }
+        ]
+      },
+      "feedback": "Use only authorized actions; preserve uncertainty and review boundaries."
+    },
+    {
+      "id": "creation-sentinel-workbook-evidence-1",
+      "conceptIds": [
+        "sentinel-workbook-evidence"
+      ],
+      "architecture": "creation",
+      "prompt": "Design a concise synthetic analyst artifact that applies this claim with evidence, owner, authority, and review boundaries.",
+      "content": [
+        "The result is a learning artifact, not a deployment or remediation plan."
+      ],
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-RETENTION",
+          "locator": "manage-table-tiers-retention"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-workbook-evidence",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "A Sentinel workbook is an operational visualization artifact whose usefulness depends on an explicit audience, data scope, query assumptions, and validation against current telemetry."
+          }
+        ]
+      },
+      "feedback": "Use only authorized actions; preserve uncertainty and review boundaries."
+    },
+    {
+      "id": "acquisition-sentinel-optimization-review-1",
+      "conceptIds": [
+        "sentinel-optimization-review"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the core claim, then identify its operational boundary.",
+      "content": [
+        "SOC optimization recommendations are inputs to a prioritized improvement review; an analyst validates impact, dependencies, and rollback before changing platform configuration.",
+        "Source-grounded partial intake: do not infer unverified product behavior beyond the cited scope."
+      ],
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-OPTIMIZATION",
+          "locator": "soc-optimization/soc-optimization-reference"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-optimization-review",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "SOC optimization recommendations are inputs to a prioritized improvement review; an analyst validates impact, dependencies, and rollback before changing platform configuration."
+          }
+        ]
+      },
+      "feedback": "SOC optimization recommendations are inputs to a prioritized improvement review; an analyst validates impact, dependencies, and rollback before changing platform configuration."
+    },
+    {
+      "id": "acquisition-sentinel-optimization-review-2",
+      "conceptIds": [
+        "sentinel-optimization-review"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the evidence-focused companion claim, then retain the qualifier.",
+      "content": [
+        "SOC optimization recommendations are inputs to a prioritized improvement review; an analyst validates impact, dependencies, and rollback before changing platform configuration.",
+        "Source-grounded partial intake: do not infer unverified product behavior beyond the cited scope."
+      ],
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-OPTIMIZATION",
+          "locator": "soc-optimization/soc-optimization-reference"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-optimization-review",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "SOC optimization recommendations are inputs to a prioritized improvement review; an analyst validates impact, dependencies, and rollback before changing platform configuration."
+          }
+        ]
+      },
+      "feedback": "SOC optimization recommendations are inputs to a prioritized improvement review; an analyst validates impact, dependencies, and rollback before changing platform configuration."
+    },
+    {
+      "id": "comprehension-sentinel-optimization-review-1",
+      "conceptIds": [
+        "sentinel-optimization-review"
+      ],
+      "architecture": "comprehension",
+      "prompt": "Explain how this claim changes an investigation or platform decision.",
+      "content": [
+        "Use the cited relationship between evidence, scope, authority, and outcome."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-OPTIMIZATION",
+          "locator": "soc-optimization/soc-optimization-reference"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-optimization-review",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "SOC optimization recommendations are inputs to a prioritized improvement review; an analyst validates impact, dependencies, and rollback before changing platform configuration."
+          }
+        ]
+      },
+      "feedback": "SOC optimization recommendations are inputs to a prioritized improvement review; an analyst validates impact, dependencies, and rollback before changing platform configuration."
+    },
+    {
+      "id": "consolidation-sentinel-optimization-review-1",
+      "conceptIds": [
+        "sentinel-optimization-review"
+      ],
+      "architecture": "consolidation",
+      "prompt": "From memory, state the claim and one constraint that prevents overreach.",
+      "content": [
+        "Compare your answer with the cited original paraphrase."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-OPTIMIZATION",
+          "locator": "soc-optimization/soc-optimization-reference"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-optimization-review",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "SOC optimization recommendations are inputs to a prioritized improvement review; an analyst validates impact, dependencies, and rollback before changing platform configuration."
+          }
+        ]
+      },
+      "feedback": "SOC optimization recommendations are inputs to a prioritized improvement review; an analyst validates impact, dependencies, and rollback before changing platform configuration."
+    },
+    {
+      "id": "application-sentinel-optimization-review-1",
+      "conceptIds": [
+        "sentinel-optimization-review"
+      ],
+      "architecture": "application",
+      "prompt": "In a synthetic case, state the evidence needed, the next safe action, and the decision boundary.",
+      "content": [
+        "Do not treat this exercise as a production instruction or an authorization to change a tenant."
+      ],
+      "estimatedSeconds": 120,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-OPTIMIZATION",
+          "locator": "soc-optimization/soc-optimization-reference"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "scenario",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-optimization-review",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "SOC optimization recommendations are inputs to a prioritized improvement review; an analyst validates impact, dependencies, and rollback before changing platform configuration."
+          }
+        ]
+      },
+      "feedback": "Use only authorized actions; preserve uncertainty and review boundaries."
+    },
+    {
+      "id": "creation-sentinel-optimization-review-1",
+      "conceptIds": [
+        "sentinel-optimization-review"
+      ],
+      "architecture": "creation",
+      "prompt": "Design a concise synthetic analyst artifact that applies this claim with evidence, owner, authority, and review boundaries.",
+      "content": [
+        "The result is a learning artifact, not a deployment or remediation plan."
+      ],
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-OPTIMIZATION",
+          "locator": "soc-optimization/soc-optimization-reference"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-optimization-review",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "SOC optimization recommendations are inputs to a prioritized improvement review; an analyst validates impact, dependencies, and rollback before changing platform configuration."
+          }
+        ]
+      },
+      "feedback": "Use only authorized actions; preserve uncertainty and review boundaries."
+    }
+  ],
+  "coverage": [
+    {
+      "id": "OPS-PLATFORM-01",
+      "objective": "Specify Microsoft Sentinel roles",
+      "status": "partial",
+      "conceptIds": [
+        "sentinel-least-privilege"
+      ],
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "OPS-PLATFORM-01"
+      },
+      "notes": "Source-grounded foundations only. Product-specific procedure, complete semantic scope, and authorized hands-on validation remain."
+    },
+    {
+      "id": "OPS-PLATFORM-02",
+      "objective": "Manage retention for XDR and Sentinel table tiers",
+      "status": "partial",
+      "conceptIds": [
+        "sentinel-retention-purpose"
+      ],
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "OPS-PLATFORM-02"
+      },
+      "notes": "Source-grounded foundations only. Product-specific procedure, complete semantic scope, and authorized hands-on validation remain."
+    },
+    {
+      "id": "OPS-PLATFORM-03",
+      "objective": "Create and configure Sentinel workbooks",
+      "status": "partial",
+      "conceptIds": [
+        "sentinel-workbook-evidence"
+      ],
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "OPS-PLATFORM-03"
+      },
+      "notes": "Source-grounded foundations only. Product-specific procedure, complete semantic scope, and authorized hands-on validation remain."
+    },
+    {
+      "id": "OPS-PLATFORM-04",
+      "objective": "Optimize the Sentinel platform, including SOC optimization recommendations",
+      "status": "partial",
+      "conceptIds": [
+        "sentinel-optimization-review"
+      ],
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "OPS-PLATFORM-04"
+      },
+      "notes": "Source-grounded foundations only. Product-specific procedure, complete semantic scope, and authorized hands-on validation remain."
+    }
+  ]
+}

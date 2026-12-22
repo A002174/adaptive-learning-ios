@@ -1,0 +1,38 @@
+{
+  "scenarioVersion": "1.0",
+  "curriculumRevision": "SC200-2027-01",
+  "status": "partial_synthetic_validation_bundle",
+  "purpose": "Original deterministic Defender XDR detection and hunting scenarios for validating detection, coverage, and intelligence decisions without tenant data or copied Microsoft labs.",
+  "sources": [{"sourceId": "B01", "locator": "defender-xdr-custom-detection-rules,threat-analytics,advanced-hunting"}],
+  "scenarios": [
+    {
+      "id": "xdr-custom-detection-contract",
+      "objectiveId": "OPS-DETECT-01",
+      "title": "Reject a custom detection that lacks an actionable entity",
+      "queryOutput": ["Timestamp", "ProcessCommandLine", "DeviceId"],
+      "ruleContract": {"requiredEntity": "AccountUpn", "requiredTime": "Timestamp"},
+      "expected": {"accepted": false, "missing": ["AccountUpn"], "repair": "Return or derive the required account entity before enabling the rule."},
+      "validation": "The detection is rejected because its query output omits the entity required by its rule contract."
+    },
+    {
+      "id": "xdr-mitre-coverage-boundary",
+      "objectiveId": "OPS-DETECT-04",
+      "title": "Do not claim technique coverage without matching evidence",
+      "claim": {"technique": "T1059", "coverage": "complete"},
+      "evidence": {"telemetryPresent": true, "detectionRuleMapped": false, "validatedAlert": false},
+      "expected": {"claimAccepted": false, "reason": "Telemetry alone is not validated detection coverage."},
+      "validation": "A complete-coverage claim requires telemetry, a mapped detection, and validated alert evidence."
+    },
+    {
+      "id": "xdr-threat-intel-corroboration",
+      "objectiveId": "HUNT-XDR-04",
+      "title": "Treat threat intelligence as a pivot, not an attribution conclusion",
+      "indicator": {"value": "198.51.100.10", "confidence": "medium", "expired": false},
+      "tenantEvidence": [{"device": "dev-41", "connection": "198.51.100.10", "time": "11:20"}],
+      "expected": {"nextStep": "Hunt and corroborate the indicator against tenant evidence", "attributionAllowed": false},
+      "validation": "The scenario must require tenant corroboration and forbid direct attribution from a medium-confidence indicator alone."
+    }
+  ],
+  "completionEligible": false,
+  "remainingGates": ["Expand current XDR detection, ATT&CK, and intelligence product constraints.", "Validate authorized detection and hunting behavior in a sandbox."]
+}

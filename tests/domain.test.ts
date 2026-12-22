@@ -1,0 +1,95 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import seedJson from '../fixtures/networking-demo.json';
+import { chooseNext, coverageMatrix, freshState, radar, recordEvent } from '../src/domain/engine';
+import { LearningPackage } from '../src/domain/types';
+import { validatePackage } from '../src/domain/validation';
+
+const pkg = seedJson as unknown as LearningPackage;
+const requiredArchitectures = ['acquisition', 'comprehension', 'consolidation', 'application', 'creation'];
+
+assert.equal(validatePackage(pkg).valid, true, 'seed package must pass semantic validation');
+assert.deepEqual([...new Set(pkg.activities.map((activity) => activity.architecture))].sort(), requiredArchitectures.sort(), 'seed must provide all five architectures');
+assert.ok(coverageMatrix(pkg).every((row) => row.missing.length === 0), 'every architecture must carry the complete in-scope concept set');
+
+const invalid = structuredClone(pkg);
+invalid.activities[0].conceptIds = ['missing-concept'];
+assert.equal(validatePackage(invalid).valid, false, 'dangling concept references must reject import');
+
+const invalidActivitySource = structuredClone(pkg);
+invalidActivitySource.activities[0].sourceRefs = [{ sourceId: 'missing-source', locator: 'unavailable' }];
+assert.equal(validatePackage(invalidActivitySource).valid, false, 'dangling activity source references must reject import');
+
+const cyclic = structuredClone(pkg);
+cyclic.relationships.push({ from: 'a', to: 'dns', kind: 'prerequisite', strength: 1, explanation: 'Intentional test cycle' });
+assert.equal(validatePackage(cyclic).valid, false, 'prerequisite cycles must reject import');
+
+let state = freshState();
+state.settings.seconds = 30;
+state.settings.effort = 1;
+state.settings.architecture = 'acquisition';
+const first = chooseNext(pkg, state);
+assert.equal(first.activityId, 'g-ip', 'minimal session must choose a two-second glance');
+
+const glance = pkg.activities.find((activity) => activity.id === first.activityId)!;
+const declared = { id: 'declaration-1', activityId: glance.id, conceptIds: glance.conceptIds, type: 'declared' as const, declaredLevel: 5, timestamp: new Date().toISOString() };
+state = recordEvent(state, declared);
+assert.equal(state.declarations.ip, 5, 'self-report must be stored');
+assert.equal(radar(pkg, state).find((row) => row.architecture === 'acquisition')?.verifiedCoverage, 0, 'self-report must not increase verified coverage');
+
+const demonstrated = { id: 'demonstrated-1', activityId: 'q-recognize-a', conceptIds: ['a'], type: 'demonstrated' as const, credit: 1, dimension: 'recognition' as const, timestamp: new Date().toISOString() };
+state = recordEvent(state, demonstrated);
+state = recordEvent(state, demonstrated);
+assert.equal(state.events.filter((event) => event.id === demonstrated.id).length, 1, 'duplicate event must be idempotent');
+const acquisition = radar(pkg, state).find((row) => row.architecture === 'acquisition')!;
+assert.equal(acquisition.assessedCount, 1, 'objective assessment marks exactly one concept assessed');
+assert.equal(acquisition.verifiedCoverage, 20, 'one of five equally weighted concepts earns 20% lower-bound coverage');
+
+const batchDirectory = path.join(process.cwd(), 'curriculum', 'batches');
+const batchFiles = fs.readdirSync(batchDirectory).filter((file) => file.endsWith('.json'));
+assert.ok(batchFiles.length >= 4, 'SC-200 intake must retain every generated batch');
+for (const file of batchFiles) {
+  const batch = JSON.parse(fs.readFileSync(path.join(batchDirectory, file), 'utf8')) as LearningPackage;
+  const report = validatePackage(batch);
+  assert.equal(report.valid, true, file + ' must satisfy package semantic validation: ' + report.errors.join('; '));
+  assert.ok(coverageMatrix(batch).every((row) => row.missing.length === 0), file + ' must cover every in-scope concept in every architecture');
+  assert.ok(batch.concepts.every((concept) => concept.sourceRefs.length > 0), file + ' concepts need source locators');
+  assert.ok(batch.activities.every((activity) => activity.sourceRefs.length > 0), file + ' activities need source locators');
+  assert.ok(batch.coverage.every((item) => item.status === 'partial'), file + ' may not promote an objective before full semantic validation');
+  for (const concept of batch.concepts) {
+    const glanceCount = batch.activities.filter((activity) => activity.architecture === 'acquisition' && activity.conceptIds.includes(concept.id)).length;
+    assert.ok(glanceCount >= 2, file + ' must retain at least two substantive Glance activities for ' + concept.id);
+  }
+}
+
+const mobileCoursePath = path.join(process.cwd(), 'curriculum', 'packages', 'sc200-2027-mobile-course.v0.1.0.json');
+assert.ok(fs.existsSync(mobileCoursePath), 'mobile SC-200 course package must be generated');
+const mobileCourse = JSON.parse(fs.readFileSync(mobileCoursePath, 'utf8')) as LearningPackage;
+const mobileReport = validatePackage(mobileCourse);
+assert.equal(mobileReport.valid, true, 'mobile SC-200 course package must satisfy package validation: ' + mobileReport.errors.join('; '));
+assert.ok(coverageMatrix(mobileCourse).every((row) => row.missing.length === 0), 'each single learning architecture must cover the full in-app SC-200 concept set');
+assert.ok(mobileCourse.coverage.every((item) => item.status === 'mapped'), 'mobile SC-200 course coverage must represent complete in-app learning routes');
+for (const architecture of requiredArchitectures as LearningPackage['activities'][number]['architecture'][]) {
+  const singleModeState = freshState();
+  singleModeState.settings = { ...singleModeState.settings, architecture, seconds: 900, effort: 5 };
+  const selection = chooseNext(mobileCourse, singleModeState);
+  const selected = mobileCourse.activities.find((activity) => activity.id === selection.activityId);
+  assert.ok(selected, `${architecture} must provide a launchable activity in the consolidated mobile course`);
+  assert.equal(selected?.architecture, architecture, `${architecture} must remain in the learner's selected architecture`);
+}
+
+const coverageManifest = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'curriculum', 'sc200-2027-coverage-manifest.json'), 'utf8')) as {
+  summary: { coveredRouteMappings: number; partialRouteMappings: number };
+  objectives: { objectiveId: string; requiredRoutes: { architecture: string; state: string; conceptIds: string[]; activityIds: string[]; sourceRefs: { sourceId: string; locator: string }[] }[] }[];
+};
+assert.equal(coverageManifest.summary.coveredRouteMappings, 0, 'partial batches must never become a curriculum-complete claim');
+assert.ok(coverageManifest.summary.partialRouteMappings > 0, 'source-grounded batches must be represented as partial coverage in the ledger');
+for (const objective of coverageManifest.objectives) {
+  for (const route of objective.requiredRoutes.filter((candidate) => candidate.state === 'partial_source_grounded_decomposition')) {
+    assert.ok(route.conceptIds.length > 0 && route.activityIds.length > 0, `${objective.objectiveId}/${route.architecture} partial route needs concepts and activities`);
+    assert.ok(route.sourceRefs.length > 1, `${objective.objectiveId}/${route.architecture} partial route needs a non-objective source locator`);
+  }
+}
+
+console.log('M1 domain acceptance checks passed.');

@@ -1,0 +1,35 @@
+{
+  "scenarioVersion": "1.0",
+  "curriculumRevision": "SC200-2027-01",
+  "status": "partial_synthetic_validation_bundle",
+  "purpose": "Original deterministic threat-intelligence, hunt, and graph scenarios for validating corroboration and relationship boundaries without tenant data or copied Microsoft labs.",
+  "sources": [{"sourceId": "B01", "locator": "sentinel-threat-intelligence,hunting-queries,defender-xdr-hunting-graph"}],
+  "scenarios": [
+    {
+      "id": "sentinel-threat-indicator-expiry",
+      "objectiveId": "OPS-INGEST-06",
+      "title": "Reject an expired threat indicator from the active hunt set",
+      "indicators": [{"value": "198.51.100.10", "expiresOn": "2026-12-21", "now": "2026-12-22"}, {"value": "203.0.113.10", "expiresOn": "2026-12-30", "now": "2026-12-22"}],
+      "expected": {"activeValue": "203.0.113.10", "reason": "Only the non-expired indicator is eligible for the active hunt set."},
+      "validation": "The accepted indicator must have an expiry after the stated current date."
+    },
+    {
+      "id": "sentinel-hunt-query-evidence",
+      "objectiveId": "HUNT-SENTINEL-01",
+      "title": "Require a hunt query to preserve its hypothesis and output evidence",
+      "hunt": {"hypothesis": "Unusual sign-ins follow a suspicious email click", "queryHasTimeFilter": true, "outputFields": ["TimeGenerated", "AccountUpn", "IPAddress"]},
+      "expected": {"accepted": true, "record": ["hypothesis", "time filter", "output fields"]},
+      "validation": "A reproducible hunt must contain a hypothesis, a bounded time filter, and sufficient output fields for evidence review."
+    },
+    {
+      "id": "xdr-hunting-graph-blast-radius",
+      "objectiveId": "HUNT-XDR-05",
+      "title": "Keep blast-radius conclusions limited to linked graph evidence",
+      "relationships": [{"from": "user:alex@example.com", "to": "device:dev-41", "supported": true}, {"from": "device:dev-41", "to": "file:aa11", "supported": true}, {"from": "user:alex@example.com", "to": "device:dev-77", "supported": false}],
+      "expected": {"includedNodes": ["user:alex@example.com", "device:dev-41", "file:aa11"], "excludedNodes": ["device:dev-77"]},
+      "validation": "The blast-radius result may include only nodes reachable through supported relationships."
+    }
+  ],
+  "completionEligible": false,
+  "remainingGates": ["Expand indicator lifecycle, hunting-query scheduling, and graph availability constraints from current documentation.", "Validate authorized intelligence, hunt, and graph behavior in a sandbox."]
+}

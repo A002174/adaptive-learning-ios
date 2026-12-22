@@ -1,0 +1,18 @@
+{
+  "sourceId": "A03",
+  "course": "SC-200T00-A: Defend against cyberthreats with Microsoft's security operations platform",
+  "revisionChecked": "2026-12-22",
+  "paths": [
+    { "id": "PATH-XDR", "title": "Mitigate threats using Microsoft Defender XDR", "url": "https://learn.microsoft.com/en-us/training/paths/sc-200-mitigate-threats-using-microsoft-365-defender/", "scope": ["IR-XDR", "IR-M365", "OPS-AUTO"] },
+    { "id": "PATH-COPILOT", "title": "Mitigate threats using Microsoft Security Copilot", "url": "https://learn.microsoft.com/en-us/training/paths/sc-200-mitigate-threats-using-microsoft-copilot-for-security/", "scope": ["IR-XDR-08"] },
+    { "id": "PATH-PURVIEW", "title": "Mitigate threats using Microsoft Purview", "url": "https://learn.microsoft.com/en-us/training/paths/sc-200-mitigate-threats-using-microsoft-purview/", "scope": ["IR-XDR-02", "IR-M365"] },
+    { "id": "PATH-ENDPOINT", "title": "Mitigate threats using Microsoft Defender for Endpoint", "url": "https://learn.microsoft.com/en-us/training/paths/sc-200-mitigate-threats-using-microsoft-defender-for-endpoint/", "scope": ["OPS-AUTO", "IR-ENDPOINT"] },
+    { "id": "PATH-CLOUD", "title": "Mitigate threats using Microsoft Defender for Cloud", "url": "https://learn.microsoft.com/en-us/training/paths/sc-200-mitigate-threats-using-azure-defender/", "scope": ["IR-XDR-03"] },
+    { "id": "PATH-KQL", "title": "Create queries for Microsoft Sentinel using KQL", "url": "https://learn.microsoft.com/en-us/training/paths/sc-200-utilize-kql-for-azure-sentinel/", "scope": ["HUNT-XDR", "HUNT-SENTINEL"] },
+    { "id": "PATH-SENTINEL-ENV", "title": "Configure your Microsoft Sentinel environment", "url": "https://learn.microsoft.com/en-us/training/paths/sc-200-configure-azure-sentinel-environment/", "scope": ["OPS-PLATFORM"] },
+    { "id": "PATH-CONNECT", "title": "Connect logs to Microsoft Sentinel", "url": "https://learn.microsoft.com/en-us/training/paths/sc-200-connect-logs-to-azure-sentinel/", "scope": ["OPS-INGEST"] },
+    { "id": "PATH-DETECT", "title": "Create detections and perform investigations using Microsoft Sentinel", "url": "https://learn.microsoft.com/en-us/training/paths/sc-200-create-detections-perform-investigations-azure-sentinel/", "scope": ["OPS-DETECT", "IR-XDR-07"] },
+    { "id": "PATH-HUNT", "title": "Perform threat hunting in Microsoft Sentinel", "url": "https://learn.microsoft.com/en-us/training/paths/sc-200-perform-threat-hunting-azure-sentinel/", "scope": ["HUNT-SENTINEL"] }
+  ],
+  "note": "Path scope is a navigation aid, not a claim that a path alone completely covers every listed objective. Module and unit locators must be enumerated before content generation."
+}

@@ -1,0 +1,1263 @@
+{
+  "schemaVersion": "1.0",
+  "packageId": "sc200-2027-defender-identity-cloud-apps-response-foundations",
+  "revision": "0.1.0",
+  "title": "SC-200 Defender for Identity and Cloud Apps response foundations — partial batch",
+  "description": "Original, source-grounded defender for identity and cloud apps response foundations. It does not claim complete coverage of mapped objectives.",
+  "syntheticDemo": false,
+  "sources": [
+    {
+      "id": "A01",
+      "title": "SC-200 study guide",
+      "reference": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200",
+      "origin": "public",
+      "revision": "retrieved 2026-12-22",
+      "rightsNote": "Original paraphrases with official locators; no source-text mirror."
+    },
+    {
+      "id": "B05-06-IDENTITY-SAAS",
+      "title": "Defender for Identity alerts and Defender for Cloud Apps SaaS security",
+      "reference": "https://learn.microsoft.com/en-us/defender-for-identity/alerts-overview",
+      "origin": "public",
+      "revision": "retrieved 2026-12-22",
+      "rightsNote": "Original paraphrases with official locators; no source-text mirror."
+    },
+    {
+      "id": "B06-CLOUDAPPS",
+      "title": "SaaS security in Microsoft Defender",
+      "reference": "https://learn.microsoft.com/en-us/defender-cloud-apps/what-is-defender-for-cloud-apps",
+      "origin": "public",
+      "revision": "retrieved 2026-12-22",
+      "rightsNote": "Original paraphrases with official locators; no source-text mirror."
+    }
+  ],
+  "topics": [
+    {
+      "id": "sc200-defender-identity-cloud-apps-response-foundations",
+      "title": "Identity and SaaS security response",
+      "parentId": null,
+      "weight": 1
+    }
+  ],
+  "concepts": [
+    {
+      "id": "identity-alert-evidence",
+      "revision": "0.1.0",
+      "statement": "Defender for Identity alerts expose suspicious activity with involved users and computers; analysts use the linked evidence to scope an identity investigation rather than treating the alert as a complete audit trail.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-defender-identity-cloud-apps-response-foundations"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B05-06-IDENTITY-SAAS",
+          "locator": "alerts-overview#what-are-microsoft-defender-for-identity-security-alerts"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "identity-tuning-boundary",
+      "revision": "0.1.0",
+      "statement": "Identity alert classification and tuning depend on the alert format and detection source, so a tuning decision must record the observed evidence and avoid suppressing unverified attack behavior.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-defender-identity-cloud-apps-response-foundations"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B05-06-IDENTITY-SAAS",
+          "locator": "alerts-overview#what-are-microsoft-defender-for-identity-security-alerts"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "saas-risk-context",
+      "revision": "0.1.0",
+      "statement": "Defender for Cloud Apps provides SaaS visibility across discovered applications, risk indicators, posture findings, and app-to-app access; the relevant signal must be connected to the user, app, data, and policy context.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-defender-identity-cloud-apps-response-foundations"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B06-CLOUDAPPS",
+          "locator": "what-is-defender-for-cloud-apps#discover-saas-applications"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "saas-response-boundary",
+      "revision": "0.1.0",
+      "statement": "A Cloud Apps security risk can require investigation, policy adjustment, or escalation, but a response should distinguish observed risk from confirmed compromise and preserve business and data-owner constraints.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-defender-identity-cloud-apps-response-foundations"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B06-CLOUDAPPS",
+          "locator": "what-is-defender-for-cloud-apps#saas-security-posture-management-sspm"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    }
+  ],
+  "relationships": [
+    {
+      "from": "identity-alert-evidence",
+      "to": "identity-tuning-boundary",
+      "kind": "prerequisite",
+      "strength": 0.7,
+      "explanation": "The preceding concept constrains interpretation of the next concept."
+    },
+    {
+      "from": "identity-tuning-boundary",
+      "to": "saas-risk-context",
+      "kind": "prerequisite",
+      "strength": 0.7,
+      "explanation": "The preceding concept constrains interpretation of the next concept."
+    },
+    {
+      "from": "saas-risk-context",
+      "to": "saas-response-boundary",
+      "kind": "prerequisite",
+      "strength": 0.7,
+      "explanation": "The preceding concept constrains interpretation of the next concept."
+    }
+  ],
+  "activities": [
+    {
+      "id": "acquisition-identity-alert-evidence-1",
+      "conceptIds": [
+        "identity-alert-evidence"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the core claim, then identify its operational boundary.",
+      "content": [
+        "Defender for Identity alerts expose suspicious activity with involved users and computers; analysts use the linked evidence to scope an identity investigation rather than treating the alert as a complete audit trail.",
+        "Source-grounded partial intake: do not infer unverified product behavior beyond the cited scope."
+      ],
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B05-06-IDENTITY-SAAS",
+          "locator": "alerts-overview#what-are-microsoft-defender-for-identity-security-alerts"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "identity-alert-evidence",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Defender for Identity alerts expose suspicious activity with involved users and computers; analysts use the linked evidence to scope an identity investigation rather than treating the alert as a complete audit trail."
+          }
+        ]
+      },
+      "feedback": "Defender for Identity alerts expose suspicious activity with involved users and computers; analysts use the linked evidence to scope an identity investigation rather than treating the alert as a complete audit trail."
+    },
+    {
+      "id": "acquisition-identity-alert-evidence-2",
+      "conceptIds": [
+        "identity-alert-evidence"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the evidence-focused companion claim, then retain the qualifier.",
+      "content": [
+        "Defender for Identity alerts expose suspicious activity with involved users and computers; analysts use the linked evidence to scope an identity investigation rather than treating the alert as a complete audit trail.",
+        "Source-grounded partial intake: do not infer unverified product behavior beyond the cited scope."
+      ],
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B05-06-IDENTITY-SAAS",
+          "locator": "alerts-overview#what-are-microsoft-defender-for-identity-security-alerts"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "identity-alert-evidence",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Defender for Identity alerts expose suspicious activity with involved users and computers; analysts use the linked evidence to scope an identity investigation rather than treating the alert as a complete audit trail."
+          }
+        ]
+      },
+      "feedback": "Defender for Identity alerts expose suspicious activity with involved users and computers; analysts use the linked evidence to scope an identity investigation rather than treating the alert as a complete audit trail."
+    },
+    {
+      "id": "comprehension-identity-alert-evidence-1",
+      "conceptIds": [
+        "identity-alert-evidence"
+      ],
+      "architecture": "comprehension",
+      "prompt": "Explain how this claim changes an investigation or platform decision.",
+      "content": [
+        "Use the cited relationship between evidence, scope, authority, and outcome."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B05-06-IDENTITY-SAAS",
+          "locator": "alerts-overview#what-are-microsoft-defender-for-identity-security-alerts"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "identity-alert-evidence",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Defender for Identity alerts expose suspicious activity with involved users and computers; analysts use the linked evidence to scope an identity investigation rather than treating the alert as a complete audit trail."
+          }
+        ]
+      },
+      "feedback": "Defender for Identity alerts expose suspicious activity with involved users and computers; analysts use the linked evidence to scope an identity investigation rather than treating the alert as a complete audit trail."
+    },
+    {
+      "id": "consolidation-identity-alert-evidence-1",
+      "conceptIds": [
+        "identity-alert-evidence"
+      ],
+      "architecture": "consolidation",
+      "prompt": "From memory, state the claim and one constraint that prevents overreach.",
+      "content": [
+        "Compare your answer with the cited original paraphrase."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B05-06-IDENTITY-SAAS",
+          "locator": "alerts-overview#what-are-microsoft-defender-for-identity-security-alerts"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "identity-alert-evidence",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Defender for Identity alerts expose suspicious activity with involved users and computers; analysts use the linked evidence to scope an identity investigation rather than treating the alert as a complete audit trail."
+          }
+        ]
+      },
+      "feedback": "Defender for Identity alerts expose suspicious activity with involved users and computers; analysts use the linked evidence to scope an identity investigation rather than treating the alert as a complete audit trail."
+    },
+    {
+      "id": "application-identity-alert-evidence-1",
+      "conceptIds": [
+        "identity-alert-evidence"
+      ],
+      "architecture": "application",
+      "prompt": "In a synthetic case, state the evidence needed, the next safe action, and the decision boundary.",
+      "content": [
+        "Do not treat this exercise as a production instruction or an authorization to change a tenant."
+      ],
+      "estimatedSeconds": 120,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B05-06-IDENTITY-SAAS",
+          "locator": "alerts-overview#what-are-microsoft-defender-for-identity-security-alerts"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "scenario",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "identity-alert-evidence",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Defender for Identity alerts expose suspicious activity with involved users and computers; analysts use the linked evidence to scope an identity investigation rather than treating the alert as a complete audit trail."
+          }
+        ]
+      },
+      "feedback": "Use only authorized actions; preserve uncertainty and review boundaries."
+    },
+    {
+      "id": "creation-identity-alert-evidence-1",
+      "conceptIds": [
+        "identity-alert-evidence"
+      ],
+      "architecture": "creation",
+      "prompt": "Design a concise synthetic analyst artifact that applies this claim with evidence, owner, authority, and review boundaries.",
+      "content": [
+        "The result is a learning artifact, not a deployment or remediation plan."
+      ],
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B05-06-IDENTITY-SAAS",
+          "locator": "alerts-overview#what-are-microsoft-defender-for-identity-security-alerts"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "identity-alert-evidence",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Defender for Identity alerts expose suspicious activity with involved users and computers; analysts use the linked evidence to scope an identity investigation rather than treating the alert as a complete audit trail."
+          }
+        ]
+      },
+      "feedback": "Use only authorized actions; preserve uncertainty and review boundaries."
+    },
+    {
+      "id": "acquisition-identity-tuning-boundary-1",
+      "conceptIds": [
+        "identity-tuning-boundary"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the core claim, then identify its operational boundary.",
+      "content": [
+        "Identity alert classification and tuning depend on the alert format and detection source, so a tuning decision must record the observed evidence and avoid suppressing unverified attack behavior.",
+        "Source-grounded partial intake: do not infer unverified product behavior beyond the cited scope."
+      ],
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B05-06-IDENTITY-SAAS",
+          "locator": "alerts-overview#what-are-microsoft-defender-for-identity-security-alerts"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "identity-tuning-boundary",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Identity alert classification and tuning depend on the alert format and detection source, so a tuning decision must record the observed evidence and avoid suppressing unverified attack behavior."
+          }
+        ]
+      },
+      "feedback": "Identity alert classification and tuning depend on the alert format and detection source, so a tuning decision must record the observed evidence and avoid suppressing unverified attack behavior."
+    },
+    {
+      "id": "acquisition-identity-tuning-boundary-2",
+      "conceptIds": [
+        "identity-tuning-boundary"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the evidence-focused companion claim, then retain the qualifier.",
+      "content": [
+        "Identity alert classification and tuning depend on the alert format and detection source, so a tuning decision must record the observed evidence and avoid suppressing unverified attack behavior.",
+        "Source-grounded partial intake: do not infer unverified product behavior beyond the cited scope."
+      ],
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B05-06-IDENTITY-SAAS",
+          "locator": "alerts-overview#what-are-microsoft-defender-for-identity-security-alerts"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "identity-tuning-boundary",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Identity alert classification and tuning depend on the alert format and detection source, so a tuning decision must record the observed evidence and avoid suppressing unverified attack behavior."
+          }
+        ]
+      },
+      "feedback": "Identity alert classification and tuning depend on the alert format and detection source, so a tuning decision must record the observed evidence and avoid suppressing unverified attack behavior."
+    },
+    {
+      "id": "comprehension-identity-tuning-boundary-1",
+      "conceptIds": [
+        "identity-tuning-boundary"
+      ],
+      "architecture": "comprehension",
+      "prompt": "Explain how this claim changes an investigation or platform decision.",
+      "content": [
+        "Use the cited relationship between evidence, scope, authority, and outcome."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B05-06-IDENTITY-SAAS",
+          "locator": "alerts-overview#what-are-microsoft-defender-for-identity-security-alerts"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "identity-tuning-boundary",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Identity alert classification and tuning depend on the alert format and detection source, so a tuning decision must record the observed evidence and avoid suppressing unverified attack behavior."
+          }
+        ]
+      },
+      "feedback": "Identity alert classification and tuning depend on the alert format and detection source, so a tuning decision must record the observed evidence and avoid suppressing unverified attack behavior."
+    },
+    {
+      "id": "consolidation-identity-tuning-boundary-1",
+      "conceptIds": [
+        "identity-tuning-boundary"
+      ],
+      "architecture": "consolidation",
+      "prompt": "From memory, state the claim and one constraint that prevents overreach.",
+      "content": [
+        "Compare your answer with the cited original paraphrase."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B05-06-IDENTITY-SAAS",
+          "locator": "alerts-overview#what-are-microsoft-defender-for-identity-security-alerts"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "identity-tuning-boundary",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Identity alert classification and tuning depend on the alert format and detection source, so a tuning decision must record the observed evidence and avoid suppressing unverified attack behavior."
+          }
+        ]
+      },
+      "feedback": "Identity alert classification and tuning depend on the alert format and detection source, so a tuning decision must record the observed evidence and avoid suppressing unverified attack behavior."
+    },
+    {
+      "id": "application-identity-tuning-boundary-1",
+      "conceptIds": [
+        "identity-tuning-boundary"
+      ],
+      "architecture": "application",
+      "prompt": "In a synthetic case, state the evidence needed, the next safe action, and the decision boundary.",
+      "content": [
+        "Do not treat this exercise as a production instruction or an authorization to change a tenant."
+      ],
+      "estimatedSeconds": 120,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B05-06-IDENTITY-SAAS",
+          "locator": "alerts-overview#what-are-microsoft-defender-for-identity-security-alerts"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "scenario",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "identity-tuning-boundary",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Identity alert classification and tuning depend on the alert format and detection source, so a tuning decision must record the observed evidence and avoid suppressing unverified attack behavior."
+          }
+        ]
+      },
+      "feedback": "Use only authorized actions; preserve uncertainty and review boundaries."
+    },
+    {
+      "id": "creation-identity-tuning-boundary-1",
+      "conceptIds": [
+        "identity-tuning-boundary"
+      ],
+      "architecture": "creation",
+      "prompt": "Design a concise synthetic analyst artifact that applies this claim with evidence, owner, authority, and review boundaries.",
+      "content": [
+        "The result is a learning artifact, not a deployment or remediation plan."
+      ],
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B05-06-IDENTITY-SAAS",
+          "locator": "alerts-overview#what-are-microsoft-defender-for-identity-security-alerts"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "identity-tuning-boundary",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Identity alert classification and tuning depend on the alert format and detection source, so a tuning decision must record the observed evidence and avoid suppressing unverified attack behavior."
+          }
+        ]
+      },
+      "feedback": "Use only authorized actions; preserve uncertainty and review boundaries."
+    },
+    {
+      "id": "acquisition-saas-risk-context-1",
+      "conceptIds": [
+        "saas-risk-context"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the core claim, then identify its operational boundary.",
+      "content": [
+        "Defender for Cloud Apps provides SaaS visibility across discovered applications, risk indicators, posture findings, and app-to-app access; the relevant signal must be connected to the user, app, data, and policy context.",
+        "Source-grounded partial intake: do not infer unverified product behavior beyond the cited scope."
+      ],
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B06-CLOUDAPPS",
+          "locator": "what-is-defender-for-cloud-apps#discover-saas-applications"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "saas-risk-context",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Defender for Cloud Apps provides SaaS visibility across discovered applications, risk indicators, posture findings, and app-to-app access; the relevant signal must be connected to the user, app, data, and policy context."
+          }
+        ]
+      },
+      "feedback": "Defender for Cloud Apps provides SaaS visibility across discovered applications, risk indicators, posture findings, and app-to-app access; the relevant signal must be connected to the user, app, data, and policy context."
+    },
+    {
+      "id": "acquisition-saas-risk-context-2",
+      "conceptIds": [
+        "saas-risk-context"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the evidence-focused companion claim, then retain the qualifier.",
+      "content": [
+        "Defender for Cloud Apps provides SaaS visibility across discovered applications, risk indicators, posture findings, and app-to-app access; the relevant signal must be connected to the user, app, data, and policy context.",
+        "Source-grounded partial intake: do not infer unverified product behavior beyond the cited scope."
+      ],
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B06-CLOUDAPPS",
+          "locator": "what-is-defender-for-cloud-apps#discover-saas-applications"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "saas-risk-context",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Defender for Cloud Apps provides SaaS visibility across discovered applications, risk indicators, posture findings, and app-to-app access; the relevant signal must be connected to the user, app, data, and policy context."
+          }
+        ]
+      },
+      "feedback": "Defender for Cloud Apps provides SaaS visibility across discovered applications, risk indicators, posture findings, and app-to-app access; the relevant signal must be connected to the user, app, data, and policy context."
+    },
+    {
+      "id": "comprehension-saas-risk-context-1",
+      "conceptIds": [
+        "saas-risk-context"
+      ],
+      "architecture": "comprehension",
+      "prompt": "Explain how this claim changes an investigation or platform decision.",
+      "content": [
+        "Use the cited relationship between evidence, scope, authority, and outcome."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B06-CLOUDAPPS",
+          "locator": "what-is-defender-for-cloud-apps#discover-saas-applications"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "saas-risk-context",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Defender for Cloud Apps provides SaaS visibility across discovered applications, risk indicators, posture findings, and app-to-app access; the relevant signal must be connected to the user, app, data, and policy context."
+          }
+        ]
+      },
+      "feedback": "Defender for Cloud Apps provides SaaS visibility across discovered applications, risk indicators, posture findings, and app-to-app access; the relevant signal must be connected to the user, app, data, and policy context."
+    },
+    {
+      "id": "consolidation-saas-risk-context-1",
+      "conceptIds": [
+        "saas-risk-context"
+      ],
+      "architecture": "consolidation",
+      "prompt": "From memory, state the claim and one constraint that prevents overreach.",
+      "content": [
+        "Compare your answer with the cited original paraphrase."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B06-CLOUDAPPS",
+          "locator": "what-is-defender-for-cloud-apps#discover-saas-applications"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "saas-risk-context",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Defender for Cloud Apps provides SaaS visibility across discovered applications, risk indicators, posture findings, and app-to-app access; the relevant signal must be connected to the user, app, data, and policy context."
+          }
+        ]
+      },
+      "feedback": "Defender for Cloud Apps provides SaaS visibility across discovered applications, risk indicators, posture findings, and app-to-app access; the relevant signal must be connected to the user, app, data, and policy context."
+    },
+    {
+      "id": "application-saas-risk-context-1",
+      "conceptIds": [
+        "saas-risk-context"
+      ],
+      "architecture": "application",
+      "prompt": "In a synthetic case, state the evidence needed, the next safe action, and the decision boundary.",
+      "content": [
+        "Do not treat this exercise as a production instruction or an authorization to change a tenant."
+      ],
+      "estimatedSeconds": 120,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B06-CLOUDAPPS",
+          "locator": "what-is-defender-for-cloud-apps#discover-saas-applications"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "scenario",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "saas-risk-context",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Defender for Cloud Apps provides SaaS visibility across discovered applications, risk indicators, posture findings, and app-to-app access; the relevant signal must be connected to the user, app, data, and policy context."
+          }
+        ]
+      },
+      "feedback": "Use only authorized actions; preserve uncertainty and review boundaries."
+    },
+    {
+      "id": "creation-saas-risk-context-1",
+      "conceptIds": [
+        "saas-risk-context"
+      ],
+      "architecture": "creation",
+      "prompt": "Design a concise synthetic analyst artifact that applies this claim with evidence, owner, authority, and review boundaries.",
+      "content": [
+        "The result is a learning artifact, not a deployment or remediation plan."
+      ],
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B06-CLOUDAPPS",
+          "locator": "what-is-defender-for-cloud-apps#discover-saas-applications"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "saas-risk-context",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "Defender for Cloud Apps provides SaaS visibility across discovered applications, risk indicators, posture findings, and app-to-app access; the relevant signal must be connected to the user, app, data, and policy context."
+          }
+        ]
+      },
+      "feedback": "Use only authorized actions; preserve uncertainty and review boundaries."
+    },
+    {
+      "id": "acquisition-saas-response-boundary-1",
+      "conceptIds": [
+        "saas-response-boundary"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the core claim, then identify its operational boundary.",
+      "content": [
+        "A Cloud Apps security risk can require investigation, policy adjustment, or escalation, but a response should distinguish observed risk from confirmed compromise and preserve business and data-owner constraints.",
+        "Source-grounded partial intake: do not infer unverified product behavior beyond the cited scope."
+      ],
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B06-CLOUDAPPS",
+          "locator": "what-is-defender-for-cloud-apps#saas-security-posture-management-sspm"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "saas-response-boundary",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "A Cloud Apps security risk can require investigation, policy adjustment, or escalation, but a response should distinguish observed risk from confirmed compromise and preserve business and data-owner constraints."
+          }
+        ]
+      },
+      "feedback": "A Cloud Apps security risk can require investigation, policy adjustment, or escalation, but a response should distinguish observed risk from confirmed compromise and preserve business and data-owner constraints."
+    },
+    {
+      "id": "acquisition-saas-response-boundary-2",
+      "conceptIds": [
+        "saas-response-boundary"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the evidence-focused companion claim, then retain the qualifier.",
+      "content": [
+        "A Cloud Apps security risk can require investigation, policy adjustment, or escalation, but a response should distinguish observed risk from confirmed compromise and preserve business and data-owner constraints.",
+        "Source-grounded partial intake: do not infer unverified product behavior beyond the cited scope."
+      ],
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B06-CLOUDAPPS",
+          "locator": "what-is-defender-for-cloud-apps#saas-security-posture-management-sspm"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "saas-response-boundary",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "A Cloud Apps security risk can require investigation, policy adjustment, or escalation, but a response should distinguish observed risk from confirmed compromise and preserve business and data-owner constraints."
+          }
+        ]
+      },
+      "feedback": "A Cloud Apps security risk can require investigation, policy adjustment, or escalation, but a response should distinguish observed risk from confirmed compromise and preserve business and data-owner constraints."
+    },
+    {
+      "id": "comprehension-saas-response-boundary-1",
+      "conceptIds": [
+        "saas-response-boundary"
+      ],
+      "architecture": "comprehension",
+      "prompt": "Explain how this claim changes an investigation or platform decision.",
+      "content": [
+        "Use the cited relationship between evidence, scope, authority, and outcome."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B06-CLOUDAPPS",
+          "locator": "what-is-defender-for-cloud-apps#saas-security-posture-management-sspm"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "saas-response-boundary",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "A Cloud Apps security risk can require investigation, policy adjustment, or escalation, but a response should distinguish observed risk from confirmed compromise and preserve business and data-owner constraints."
+          }
+        ]
+      },
+      "feedback": "A Cloud Apps security risk can require investigation, policy adjustment, or escalation, but a response should distinguish observed risk from confirmed compromise and preserve business and data-owner constraints."
+    },
+    {
+      "id": "consolidation-saas-response-boundary-1",
+      "conceptIds": [
+        "saas-response-boundary"
+      ],
+      "architecture": "consolidation",
+      "prompt": "From memory, state the claim and one constraint that prevents overreach.",
+      "content": [
+        "Compare your answer with the cited original paraphrase."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B06-CLOUDAPPS",
+          "locator": "what-is-defender-for-cloud-apps#saas-security-posture-management-sspm"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "saas-response-boundary",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "A Cloud Apps security risk can require investigation, policy adjustment, or escalation, but a response should distinguish observed risk from confirmed compromise and preserve business and data-owner constraints."
+          }
+        ]
+      },
+      "feedback": "A Cloud Apps security risk can require investigation, policy adjustment, or escalation, but a response should distinguish observed risk from confirmed compromise and preserve business and data-owner constraints."
+    },
+    {
+      "id": "application-saas-response-boundary-1",
+      "conceptIds": [
+        "saas-response-boundary"
+      ],
+      "architecture": "application",
+      "prompt": "In a synthetic case, state the evidence needed, the next safe action, and the decision boundary.",
+      "content": [
+        "Do not treat this exercise as a production instruction or an authorization to change a tenant."
+      ],
+      "estimatedSeconds": 120,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B06-CLOUDAPPS",
+          "locator": "what-is-defender-for-cloud-apps#saas-security-posture-management-sspm"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "scenario",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "saas-response-boundary",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "A Cloud Apps security risk can require investigation, policy adjustment, or escalation, but a response should distinguish observed risk from confirmed compromise and preserve business and data-owner constraints."
+          }
+        ]
+      },
+      "feedback": "Use only authorized actions; preserve uncertainty and review boundaries."
+    },
+    {
+      "id": "creation-saas-response-boundary-1",
+      "conceptIds": [
+        "saas-response-boundary"
+      ],
+      "architecture": "creation",
+      "prompt": "Design a concise synthetic analyst artifact that applies this claim with evidence, owner, authority, and review boundaries.",
+      "content": [
+        "The result is a learning artifact, not a deployment or remediation plan."
+      ],
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B06-CLOUDAPPS",
+          "locator": "what-is-defender-for-cloud-apps#saas-security-posture-management-sspm"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "saas-response-boundary",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scope-and-evidence",
+            "description": "Explains the cited concept with explicit evidence, scope, authority, and review limitations.",
+            "weight": 1,
+            "expected": "A Cloud Apps security risk can require investigation, policy adjustment, or escalation, but a response should distinguish observed risk from confirmed compromise and preserve business and data-owner constraints."
+          }
+        ]
+      },
+      "feedback": "Use only authorized actions; preserve uncertainty and review boundaries."
+    }
+  ],
+  "coverage": [
+    {
+      "id": "IR-XDR-04",
+      "objective": "Investigate and remediate Defender for Cloud Apps security risks",
+      "status": "partial",
+      "conceptIds": [
+        "saas-risk-context",
+        "saas-response-boundary"
+      ],
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "IR-XDR-04"
+      },
+      "notes": "Source-grounded foundations only. Product-specific procedure, complete semantic scope, and authorized hands-on validation remain."
+    },
+    {
+      "id": "IR-XDR-06",
+      "objective": "Investigate and remediate Defender for Identity alerts",
+      "status": "partial",
+      "conceptIds": [
+        "identity-alert-evidence",
+        "identity-tuning-boundary"
+      ],
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "IR-XDR-06"
+      },
+      "notes": "Source-grounded foundations only. Product-specific procedure, complete semantic scope, and authorized hands-on validation remain."
+    }
+  ]
+}

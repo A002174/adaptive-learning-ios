@@ -1,0 +1,50 @@
+{
+  "scenarioVersion": "1.0",
+  "curriculumRevision": "SC200-2027-01",
+  "status": "partial_synthetic_validation_bundle",
+  "purpose": "Original deterministic Sentinel configuration scenarios for validating access, collection, and scheduled-rule decisions without tenant data or copied Microsoft labs.",
+  "sources": [
+    {"sourceId": "B01", "locator": "sentinel-roles,data-connectors,create-analytics-rules"}
+  ],
+  "scenarios": [
+    {
+      "id": "sentinel-role-task-scope",
+      "objectiveId": "OPS-PLATFORM-01",
+      "title": "Choose the least-privileged role for a detection-rule task",
+      "task": "An analyst must create and tune an analytics rule in one specified Sentinel workspace but must not manage connector configuration or broader Azure resources.",
+      "candidates": [
+        {"role": "Microsoft Sentinel Responder", "canCreateAnalyticsRules": false, "scope": "workspace"},
+        {"role": "Microsoft Sentinel Contributor", "canCreateAnalyticsRules": true, "scope": "workspace"},
+        {"role": "Owner", "canCreateAnalyticsRules": true, "scope": "subscription"}
+      ],
+      "expected": {"role": "Microsoft Sentinel Contributor", "scope": "workspace", "reason": "It performs the defined analytics task at the narrowest listed scope."},
+      "validation": "The chosen role must create analytics rules and have workspace—not subscription—scope."
+    },
+    {
+      "id": "sentinel-connector-acceptance",
+      "objectiveId": "OPS-INGEST-01",
+      "title": "Accept a connector only after its requirements and evidence path fit",
+      "sourceRequirements": {"telemetry": "Windows Security Events", "collection": "Azure Monitor Agent with a data collection rule", "evidenceNeeded": "connected-host health and expected event arrival"},
+      "candidates": [
+        {"name": "Windows Security Events via AMA", "telemetry": "Windows Security Events", "requiresDcr": true, "reportsConnectedHost": true},
+        {"name": "Generic Syslog", "telemetry": "Syslog", "requiresDcr": false, "reportsConnectedHost": false}
+      ],
+      "expected": {"connector": "Windows Security Events via AMA", "acceptanceChecks": ["DCR association", "host connection state", "expected event arrival"]},
+      "validation": "The accepted connector must match the stated telemetry and support the required collection and health evidence."
+    },
+    {
+      "id": "sentinel-scheduled-rule-contract",
+      "objectiveId": "OPS-DETECT-03",
+      "title": "Reject a scheduled-rule query that cannot honor its lookback contract",
+      "queryOutputs": ["AccountUpn", "FailureReason", "Count"],
+      "ruleContract": {"table": "SigninLogs", "lookbackField": "TimeGenerated", "requiredOutput": ["AccountUpn", "TimeGenerated"]},
+      "expected": {"accepted": false, "missingFields": ["TimeGenerated"], "repair": "Include TimeGenerated or a valid time derivation before testing schedule and entity mapping."},
+      "validation": "The rule is rejected because the output omits the field required to establish the scheduled lookback boundary."
+    }
+  ],
+  "completionEligible": false,
+  "remainingGates": [
+    "Expand role, connector, and analytics variants from current product documentation.",
+    "Validate authorized workspace configuration and analytics behavior in a tenant."
+  ]
+}

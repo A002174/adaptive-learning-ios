@@ -1,0 +1,1246 @@
+{
+  "schemaVersion": "1.0",
+  "packageId": "sc200-2027-sentinel-incident-response-foundations",
+  "revision": "0.1.0",
+  "title": "SC-200 Microsoft Sentinel incident response foundations — batch 5",
+  "description": "Original, source-grounded incident-response foundations. It does not claim complete coverage of mapped objectives.",
+  "syntheticDemo": false,
+  "sources": [
+    {
+      "id": "A01",
+      "title": "SC-200 study guide",
+      "reference": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200",
+      "origin": "public",
+      "revision": "Skills measured as of January 19, 2027",
+      "rightsNote": "Objective locators only; this package contains original paraphrases."
+    },
+    {
+      "id": "B01-INCIDENT",
+      "title": "Investigate Microsoft Sentinel incidents in depth",
+      "reference": "https://learn.microsoft.com/en-us/azure/sentinel/investigate-incidents",
+      "origin": "public",
+      "revision": "retrieved 2026-12-22",
+      "rightsNote": "Original paraphrases with official locators; no source-text mirror."
+    }
+  ],
+  "topics": [
+    {
+      "id": "sc200-sentinel-incident-response",
+      "title": "SC-200 Microsoft Sentinel incident response foundations — batch 5",
+      "parentId": null,
+      "weight": 1
+    }
+  ],
+  "concepts": [
+    {
+      "id": "sentinel-incident-case-context",
+      "revision": "0.1.0",
+      "statement": "A Sentinel incident aggregates relevant alert evidence and inherits associated entities and alert properties, giving analysts a shared investigation container.",
+      "type": "relationship",
+      "topicIds": [
+        "sc200-sentinel-incident-response"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B01-INCIDENT",
+          "locator": "investigate-incidents#investigate-incidents"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "sentinel-incident-timeline",
+      "revision": "0.1.0",
+      "statement": "The Sentinel incident timeline combines alerts and hunting bookmarks to help reconstruct activity order; individual details should be pivoted into supporting evidence before conclusions are made.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-sentinel-incident-response"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B01-INCIDENT",
+          "locator": "investigate-incidents#reconstruct-the-timeline-of-the-attack-story"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "sentinel-entity-pivot",
+      "revision": "0.1.0",
+      "statement": "Incident entities can be reviewed as users, devices, addresses, files, and other supported types; their details, timelines, and insights guide bounded pivots beyond the initial alert.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-sentinel-incident-response"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B01-INCIDENT",
+          "locator": "investigate-incidents#explore-the-incidents-entities"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "sentinel-incident-actions-boundary",
+      "revision": "0.1.0",
+      "statement": "Sentinel incident actions can run playbooks or create future automation, but response action should be chosen only after confirming scope, authorization, compatibility, and the effect on evidence.",
+      "type": "conditional",
+      "topicIds": [
+        "sc200-sentinel-incident-response"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B01-INCIDENT",
+          "locator": "investigate-incidents#prepare-the-ground-properly"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "sentinel-case-record",
+      "revision": "0.1.0",
+      "statement": "Incident tasks, activity logs, and comments provide investigation continuity by recording work already performed, planned actions, and analyst decisions.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-sentinel-incident-response"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B01-INCIDENT",
+          "locator": "investigate-incidents#prepare-the-ground-properly"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    }
+  ],
+  "relationships": [
+    {
+      "from": "sentinel-incident-case-context",
+      "to": "sentinel-incident-timeline",
+      "kind": "prerequisite",
+      "strength": 0.8,
+      "explanation": "The preceding concept provides context for the next investigation decision."
+    },
+    {
+      "from": "sentinel-incident-timeline",
+      "to": "sentinel-entity-pivot",
+      "kind": "prerequisite",
+      "strength": 0.8,
+      "explanation": "The preceding concept provides context for the next investigation decision."
+    },
+    {
+      "from": "sentinel-entity-pivot",
+      "to": "sentinel-incident-actions-boundary",
+      "kind": "prerequisite",
+      "strength": 0.8,
+      "explanation": "The preceding concept provides context for the next investigation decision."
+    },
+    {
+      "from": "sentinel-incident-actions-boundary",
+      "to": "sentinel-case-record",
+      "kind": "prerequisite",
+      "strength": 0.8,
+      "explanation": "The preceding concept provides context for the next investigation decision."
+    }
+  ],
+  "activities": [
+    {
+      "id": "acquisition-sentinel-incident-case-context-1",
+      "conceptIds": [
+        "sentinel-incident-case-context"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-INCIDENT",
+          "locator": "investigate-incidents#investigate-incidents"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "An incident organizes related alert evidence into one case.",
+      "content": [
+        "A Sentinel incident aggregates relevant alert evidence and inherits associated entities and alert properties, giving analysts a shared investigation container."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "acquisition-sentinel-incident-case-context-2",
+      "conceptIds": [
+        "sentinel-incident-case-context"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-INCIDENT",
+          "locator": "investigate-incidents#investigate-incidents"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Use the incident context before judging an individual alert in isolation.",
+      "content": [
+        "A Sentinel incident aggregates relevant alert evidence and inherits associated entities and alert properties, giving analysts a shared investigation container."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "comprehension-sentinel-incident-case-context-1",
+      "conceptIds": [
+        "sentinel-incident-case-context"
+      ],
+      "architecture": "comprehension",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-INCIDENT",
+          "locator": "investigate-incidents#investigate-incidents"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "prompt": "A Sentinel incident aggregates relevant alert evidence and inherits associated entities and alert properties, giving analysts a shared investigation container.",
+      "content": [
+        "Treat the incident as the working case: begin with its alerts, entities, status, severity, and evidence rather than assuming one alert tells the full story."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "consolidation-sentinel-incident-case-context-1",
+      "conceptIds": [
+        "sentinel-incident-case-context"
+      ],
+      "architecture": "consolidation",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-INCIDENT",
+          "locator": "investigate-incidents#investigate-incidents"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "Why is the incident a better starting point than a single alert for correlated activity?",
+      "content": [
+        "Answer from memory, then compare with the cited concept."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-incident-case-context",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the source-grounded concept without overstating evidence or authority.",
+            "weight": 1,
+            "expected": "A Sentinel incident aggregates relevant alert evidence and inherits associated entities and alert properties, giving analysts a shared investigation container."
+          }
+        ]
+      },
+      "feedback": "A Sentinel incident aggregates relevant alert evidence and inherits associated entities and alert properties, giving analysts a shared investigation container."
+    },
+    {
+      "id": "application-sentinel-incident-case-context-1",
+      "conceptIds": [
+        "sentinel-incident-case-context"
+      ],
+      "architecture": "application",
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-INCIDENT",
+          "locator": "investigate-incidents#investigate-incidents"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "A user alert and a device alert enter the same incident. What context should be reviewed before assigning a root cause?",
+      "content": [
+        "State a decision, evidence needed to validate it, and one boundary or uncertainty."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-incident-case-context",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the source-grounded concept without overstating evidence or authority.",
+            "weight": 1,
+            "expected": "A Sentinel incident aggregates relevant alert evidence and inherits associated entities and alert properties, giving analysts a shared investigation container."
+          }
+        ]
+      },
+      "feedback": "Keep conclusions and response actions proportionate to corroborated evidence."
+    },
+    {
+      "id": "creation-sentinel-incident-case-context-1",
+      "conceptIds": [
+        "sentinel-incident-case-context"
+      ],
+      "architecture": "creation",
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-INCIDENT",
+          "locator": "investigate-incidents#investigate-incidents"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "prompt": "Draft a synthetic incident-intake record that separates reported evidence, working hypotheses, and unknowns.",
+      "content": [
+        "Create a concise synthetic artifact. Include evidence, assumptions, authority, and review or rollback boundaries."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-incident-case-context",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the source-grounded concept without overstating evidence or authority.",
+            "weight": 1,
+            "expected": "A Sentinel incident aggregates relevant alert evidence and inherits associated entities and alert properties, giving analysts a shared investigation container."
+          }
+        ]
+      },
+      "feedback": "This is a synthetic exercise, not a production-response instruction."
+    },
+    {
+      "id": "acquisition-sentinel-incident-timeline-1",
+      "conceptIds": [
+        "sentinel-incident-timeline"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-INCIDENT",
+          "locator": "investigate-incidents#reconstruct-the-timeline-of-the-attack-story"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Order evidence in time before inferring an attack path.",
+      "content": [
+        "The Sentinel incident timeline combines alerts and hunting bookmarks to help reconstruct activity order; individual details should be pivoted into supporting evidence before conclusions are made."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "acquisition-sentinel-incident-timeline-2",
+      "conceptIds": [
+        "sentinel-incident-timeline"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-INCIDENT",
+          "locator": "investigate-incidents#reconstruct-the-timeline-of-the-attack-story"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Pivot from an alert or bookmark into its supporting details.",
+      "content": [
+        "The Sentinel incident timeline combines alerts and hunting bookmarks to help reconstruct activity order; individual details should be pivoted into supporting evidence before conclusions are made."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "comprehension-sentinel-incident-timeline-1",
+      "conceptIds": [
+        "sentinel-incident-timeline"
+      ],
+      "architecture": "comprehension",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-INCIDENT",
+          "locator": "investigate-incidents#reconstruct-the-timeline-of-the-attack-story"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "prompt": "The Sentinel incident timeline combines alerts and hunting bookmarks to help reconstruct activity order; individual details should be pivoted into supporting evidence before conclusions are made.",
+      "content": [
+        "Chronology is a testable hypothesis, not a narrative shortcut. Compare timestamps, entities, generating context, and related records to distinguish a sequence from coincidence."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "consolidation-sentinel-incident-timeline-1",
+      "conceptIds": [
+        "sentinel-incident-timeline"
+      ],
+      "architecture": "consolidation",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-INCIDENT",
+          "locator": "investigate-incidents#reconstruct-the-timeline-of-the-attack-story"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "What must be checked before a timeline is treated as an attacker sequence?",
+      "content": [
+        "Answer from memory, then compare with the cited concept."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-incident-timeline",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the source-grounded concept without overstating evidence or authority.",
+            "weight": 1,
+            "expected": "The Sentinel incident timeline combines alerts and hunting bookmarks to help reconstruct activity order; individual details should be pivoted into supporting evidence before conclusions are made."
+          }
+        ]
+      },
+      "feedback": "The Sentinel incident timeline combines alerts and hunting bookmarks to help reconstruct activity order; individual details should be pivoted into supporting evidence before conclusions are made."
+    },
+    {
+      "id": "application-sentinel-incident-timeline-1",
+      "conceptIds": [
+        "sentinel-incident-timeline"
+      ],
+      "architecture": "application",
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-INCIDENT",
+          "locator": "investigate-incidents#reconstruct-the-timeline-of-the-attack-story"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "Two alerts share a device but occur hours apart. How would you decide whether they form one chain?",
+      "content": [
+        "State a decision, evidence needed to validate it, and one boundary or uncertainty."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-incident-timeline",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the source-grounded concept without overstating evidence or authority.",
+            "weight": 1,
+            "expected": "The Sentinel incident timeline combines alerts and hunting bookmarks to help reconstruct activity order; individual details should be pivoted into supporting evidence before conclusions are made."
+          }
+        ]
+      },
+      "feedback": "Keep conclusions and response actions proportionate to corroborated evidence."
+    },
+    {
+      "id": "creation-sentinel-incident-timeline-1",
+      "conceptIds": [
+        "sentinel-incident-timeline"
+      ],
+      "architecture": "creation",
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-INCIDENT",
+          "locator": "investigate-incidents#reconstruct-the-timeline-of-the-attack-story"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "prompt": "Create a synthetic timeline worksheet with event time, source, entity, corroboration, and uncertainty fields.",
+      "content": [
+        "Create a concise synthetic artifact. Include evidence, assumptions, authority, and review or rollback boundaries."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-incident-timeline",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the source-grounded concept without overstating evidence or authority.",
+            "weight": 1,
+            "expected": "The Sentinel incident timeline combines alerts and hunting bookmarks to help reconstruct activity order; individual details should be pivoted into supporting evidence before conclusions are made."
+          }
+        ]
+      },
+      "feedback": "This is a synthetic exercise, not a production-response instruction."
+    },
+    {
+      "id": "acquisition-sentinel-entity-pivot-1",
+      "conceptIds": [
+        "sentinel-entity-pivot"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-INCIDENT",
+          "locator": "investigate-incidents#explore-the-incidents-entities"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Entities turn an alert into pivots for scope investigation.",
+      "content": [
+        "Incident entities can be reviewed as users, devices, addresses, files, and other supported types; their details, timelines, and insights guide bounded pivots beyond the initial alert."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "acquisition-sentinel-entity-pivot-2",
+      "conceptIds": [
+        "sentinel-entity-pivot"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-INCIDENT",
+          "locator": "investigate-incidents#explore-the-incidents-entities"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Record which entity evidence supports or weakens each hypothesis.",
+      "content": [
+        "Incident entities can be reviewed as users, devices, addresses, files, and other supported types; their details, timelines, and insights guide bounded pivots beyond the initial alert."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "comprehension-sentinel-entity-pivot-1",
+      "conceptIds": [
+        "sentinel-entity-pivot"
+      ],
+      "architecture": "comprehension",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-INCIDENT",
+          "locator": "investigate-incidents#explore-the-incidents-entities"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "prompt": "Incident entities can be reviewed as users, devices, addresses, files, and other supported types; their details, timelines, and insights guide bounded pivots beyond the initial alert.",
+      "content": [
+        "Use entity data to widen or narrow scope deliberately. Entity timelines can contain related activity beyond the incident, so time range and relevance must be stated when using them as evidence."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "consolidation-sentinel-entity-pivot-1",
+      "conceptIds": [
+        "sentinel-entity-pivot"
+      ],
+      "architecture": "consolidation",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-INCIDENT",
+          "locator": "investigate-incidents#explore-the-incidents-entities"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "Why should an analyst record the time range used for an entity pivot?",
+      "content": [
+        "Answer from memory, then compare with the cited concept."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-entity-pivot",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the source-grounded concept without overstating evidence or authority.",
+            "weight": 1,
+            "expected": "Incident entities can be reviewed as users, devices, addresses, files, and other supported types; their details, timelines, and insights guide bounded pivots beyond the initial alert."
+          }
+        ]
+      },
+      "feedback": "Incident entities can be reviewed as users, devices, addresses, files, and other supported types; their details, timelines, and insights guide bounded pivots beyond the initial alert."
+    },
+    {
+      "id": "application-sentinel-entity-pivot-1",
+      "conceptIds": [
+        "sentinel-entity-pivot"
+      ],
+      "architecture": "application",
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-INCIDENT",
+          "locator": "investigate-incidents#explore-the-incidents-entities"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "A suspicious account appears in one alert. Which entity pivots would establish whether its activity is isolated?",
+      "content": [
+        "State a decision, evidence needed to validate it, and one boundary or uncertainty."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-entity-pivot",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the source-grounded concept without overstating evidence or authority.",
+            "weight": 1,
+            "expected": "Incident entities can be reviewed as users, devices, addresses, files, and other supported types; their details, timelines, and insights guide bounded pivots beyond the initial alert."
+          }
+        ]
+      },
+      "feedback": "Keep conclusions and response actions proportionate to corroborated evidence."
+    },
+    {
+      "id": "creation-sentinel-entity-pivot-1",
+      "conceptIds": [
+        "sentinel-entity-pivot"
+      ],
+      "architecture": "creation",
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-INCIDENT",
+          "locator": "investigate-incidents#explore-the-incidents-entities"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "prompt": "Design a synthetic entity-pivot plan with an initial entity, two evidence sources, a time boundary, and stop criteria.",
+      "content": [
+        "Create a concise synthetic artifact. Include evidence, assumptions, authority, and review or rollback boundaries."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-entity-pivot",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the source-grounded concept without overstating evidence or authority.",
+            "weight": 1,
+            "expected": "Incident entities can be reviewed as users, devices, addresses, files, and other supported types; their details, timelines, and insights guide bounded pivots beyond the initial alert."
+          }
+        ]
+      },
+      "feedback": "This is a synthetic exercise, not a production-response instruction."
+    },
+    {
+      "id": "acquisition-sentinel-incident-actions-boundary-1",
+      "conceptIds": [
+        "sentinel-incident-actions-boundary"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-INCIDENT",
+          "locator": "investigate-incidents#prepare-the-ground-properly"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "An available action is not automatically an appropriate action.",
+      "content": [
+        "Sentinel incident actions can run playbooks or create future automation, but response action should be chosen only after confirming scope, authorization, compatibility, and the effect on evidence."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "acquisition-sentinel-incident-actions-boundary-2",
+      "conceptIds": [
+        "sentinel-incident-actions-boundary"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-INCIDENT",
+          "locator": "investigate-incidents#prepare-the-ground-properly"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Confirm authority, scope, and evidence preservation before response orchestration.",
+      "content": [
+        "Sentinel incident actions can run playbooks or create future automation, but response action should be chosen only after confirming scope, authorization, compatibility, and the effect on evidence."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "comprehension-sentinel-incident-actions-boundary-1",
+      "conceptIds": [
+        "sentinel-incident-actions-boundary"
+      ],
+      "architecture": "comprehension",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-INCIDENT",
+          "locator": "investigate-incidents#prepare-the-ground-properly"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "prompt": "Sentinel incident actions can run playbooks or create future automation, but response action should be chosen only after confirming scope, authorization, compatibility, and the effect on evidence.",
+      "content": [
+        "Investigation and response are related but distinct. Use documented tasks and activity history to avoid duplicate or unsafe action, then select a reversible, authorized response when the evidence threshold is met."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "consolidation-sentinel-incident-actions-boundary-1",
+      "conceptIds": [
+        "sentinel-incident-actions-boundary"
+      ],
+      "architecture": "consolidation",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-INCIDENT",
+          "locator": "investigate-incidents#prepare-the-ground-properly"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "What checks should precede an incident response action?",
+      "content": [
+        "Answer from memory, then compare with the cited concept."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-incident-actions-boundary",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the source-grounded concept without overstating evidence or authority.",
+            "weight": 1,
+            "expected": "Sentinel incident actions can run playbooks or create future automation, but response action should be chosen only after confirming scope, authorization, compatibility, and the effect on evidence."
+          }
+        ]
+      },
+      "feedback": "Sentinel incident actions can run playbooks or create future automation, but response action should be chosen only after confirming scope, authorization, compatibility, and the effect on evidence."
+    },
+    {
+      "id": "application-sentinel-incident-actions-boundary-1",
+      "conceptIds": [
+        "sentinel-incident-actions-boundary"
+      ],
+      "architecture": "application",
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-INCIDENT",
+          "locator": "investigate-incidents#prepare-the-ground-properly"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "A playbook can isolate an entity, but the alert is unconfirmed. What decision boundary should govern its use?",
+      "content": [
+        "State a decision, evidence needed to validate it, and one boundary or uncertainty."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-incident-actions-boundary",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the source-grounded concept without overstating evidence or authority.",
+            "weight": 1,
+            "expected": "Sentinel incident actions can run playbooks or create future automation, but response action should be chosen only after confirming scope, authorization, compatibility, and the effect on evidence."
+          }
+        ]
+      },
+      "feedback": "Keep conclusions and response actions proportionate to corroborated evidence."
+    },
+    {
+      "id": "creation-sentinel-incident-actions-boundary-1",
+      "conceptIds": [
+        "sentinel-incident-actions-boundary"
+      ],
+      "architecture": "creation",
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-INCIDENT",
+          "locator": "investigate-incidents#prepare-the-ground-properly"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "prompt": "Write a synthetic response-approval record covering evidence, authorization, expected effect, rollback, and owner.",
+      "content": [
+        "Create a concise synthetic artifact. Include evidence, assumptions, authority, and review or rollback boundaries."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-incident-actions-boundary",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the source-grounded concept without overstating evidence or authority.",
+            "weight": 1,
+            "expected": "Sentinel incident actions can run playbooks or create future automation, but response action should be chosen only after confirming scope, authorization, compatibility, and the effect on evidence."
+          }
+        ]
+      },
+      "feedback": "This is a synthetic exercise, not a production-response instruction."
+    },
+    {
+      "id": "acquisition-sentinel-case-record-1",
+      "conceptIds": [
+        "sentinel-case-record"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-INCIDENT",
+          "locator": "investigate-incidents#prepare-the-ground-properly"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Tasks make the next work explicit.",
+      "content": [
+        "Incident tasks, activity logs, and comments provide investigation continuity by recording work already performed, planned actions, and analyst decisions."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "acquisition-sentinel-case-record-2",
+      "conceptIds": [
+        "sentinel-case-record"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-INCIDENT",
+          "locator": "investigate-incidents#prepare-the-ground-properly"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Activity logs and comments preserve action history and reasoning.",
+      "content": [
+        "Incident tasks, activity logs, and comments provide investigation continuity by recording work already performed, planned actions, and analyst decisions."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "comprehension-sentinel-case-record-1",
+      "conceptIds": [
+        "sentinel-case-record"
+      ],
+      "architecture": "comprehension",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-INCIDENT",
+          "locator": "investigate-incidents#prepare-the-ground-properly"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "prompt": "Incident tasks, activity logs, and comments provide investigation continuity by recording work already performed, planned actions, and analyst decisions.",
+      "content": [
+        "Case documentation is operational evidence. Capture what was observed, what was done, why it was done, and what remains uncertain so that handoffs and later review do not depend on memory."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "consolidation-sentinel-case-record-1",
+      "conceptIds": [
+        "sentinel-case-record"
+      ],
+      "architecture": "consolidation",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-INCIDENT",
+          "locator": "investigate-incidents#prepare-the-ground-properly"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "What makes an incident note useful for a handoff?",
+      "content": [
+        "Answer from memory, then compare with the cited concept."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-case-record",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the source-grounded concept without overstating evidence or authority.",
+            "weight": 1,
+            "expected": "Incident tasks, activity logs, and comments provide investigation continuity by recording work already performed, planned actions, and analyst decisions."
+          }
+        ]
+      },
+      "feedback": "Incident tasks, activity logs, and comments provide investigation continuity by recording work already performed, planned actions, and analyst decisions."
+    },
+    {
+      "id": "application-sentinel-case-record-1",
+      "conceptIds": [
+        "sentinel-case-record"
+      ],
+      "architecture": "application",
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-INCIDENT",
+          "locator": "investigate-incidents#prepare-the-ground-properly"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "An analyst changes severity after new evidence. What should the case record contain?",
+      "content": [
+        "State a decision, evidence needed to validate it, and one boundary or uncertainty."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-case-record",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the source-grounded concept without overstating evidence or authority.",
+            "weight": 1,
+            "expected": "Incident tasks, activity logs, and comments provide investigation continuity by recording work already performed, planned actions, and analyst decisions."
+          }
+        ]
+      },
+      "feedback": "Keep conclusions and response actions proportionate to corroborated evidence."
+    },
+    {
+      "id": "creation-sentinel-case-record-1",
+      "conceptIds": [
+        "sentinel-case-record"
+      ],
+      "architecture": "creation",
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-INCIDENT",
+          "locator": "investigate-incidents#prepare-the-ground-properly"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "prompt": "Produce a synthetic handoff note with evidence, scope, actions, decision, follow-up, and uncertainty.",
+      "content": [
+        "Create a concise synthetic artifact. Include evidence, assumptions, authority, and review or rollback boundaries."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-case-record",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the source-grounded concept without overstating evidence or authority.",
+            "weight": 1,
+            "expected": "Incident tasks, activity logs, and comments provide investigation continuity by recording work already performed, planned actions, and analyst decisions."
+          }
+        ]
+      },
+      "feedback": "This is a synthetic exercise, not a production-response instruction."
+    }
+  ],
+  "coverage": [
+    {
+      "id": "IR-XDR-07",
+      "objective": "Investigate and remediate Sentinel alerts and incidents",
+      "conceptIds": [
+        "sentinel-incident-case-context",
+        "sentinel-incident-timeline",
+        "sentinel-entity-pivot",
+        "sentinel-incident-actions-boundary",
+        "sentinel-case-record"
+      ],
+      "notes": "Covers incident context, timeline, entity pivots, controlled actions, and case records. Product-specific remediation, permissions, and authorized hands-on validation remain.",
+      "status": "partial",
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "IR-XDR-07"
+      }
+    },
+    {
+      "id": "IR-XDR-10",
+      "objective": "Manage security incidents with case management",
+      "conceptIds": [
+        "sentinel-case-record",
+        "sentinel-incident-case-context"
+      ],
+      "notes": "Covers case continuity foundations. Cross-product case-management configuration and authorized operational validation remain.",
+      "status": "partial",
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "IR-XDR-10"
+      }
+    }
+  ]
+}

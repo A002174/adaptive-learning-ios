@@ -1,0 +1,2207 @@
+{
+  "schemaVersion": "1.0",
+  "packageId": "sc200-2027-kql-hunting-foundations",
+  "revision": "0.1.0",
+  "title": "SC-200 KQL and hunting foundations — batch 1",
+  "description": "Source-grounded prerequisite batch. It does not claim complete SC-200 or complete hunting-objective coverage.",
+  "syntheticDemo": false,
+  "sources": [
+    {
+      "id": "A01",
+      "title": "SC-200 study guide",
+      "reference": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200",
+      "origin": "public",
+      "revision": "Skills measured as of January 19, 2027",
+      "rightsNote": "Objectives and short locators only; original paraphrases in this package."
+    },
+    {
+      "id": "A03-KQL",
+      "title": "SC-200T00 KQL and hunting learning units",
+      "reference": "https://learn.microsoft.com/en-us/training/courses/sc-200t00",
+      "origin": "public",
+      "revision": "retrieved 2026-12-22",
+      "rightsNote": "Original paraphrases with unit locators; no Microsoft Learn text mirror."
+    },
+    {
+      "id": "B13",
+      "title": "Kusto Query Language reference",
+      "reference": "https://learn.microsoft.com/en-us/kusto/query/",
+      "origin": "public",
+      "revision": "2026-07-23",
+      "rightsNote": "Original paraphrases with official locator."
+    },
+    {
+      "id": "B14",
+      "title": "Defender advanced hunting schema",
+      "reference": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-schema-tables",
+      "origin": "public",
+      "revision": "2026-12-16",
+      "rightsNote": "Original paraphrases with official locator."
+    },
+    {
+      "id": "B16",
+      "title": "Advanced hunting in unified Defender portal",
+      "reference": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-microsoft-defender",
+      "origin": "public",
+      "revision": "2026-12-05",
+      "rightsNote": "Original paraphrases with official locator."
+    }
+  ],
+  "topics": [
+    {
+      "id": "sc200-kql",
+      "title": "KQL and hunting foundations",
+      "parentId": null,
+      "weight": 1
+    }
+  ],
+  "concepts": [
+    {
+      "id": "kql-pipeline",
+      "revision": "0.1.0",
+      "statement": "A KQL tabular query begins with a data source and passes its result through ordered operators using the pipe character.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-kql"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "A03-KQL",
+          "locator": "construct-kusto-query-language-statements/2-understand-kusto-query-language-statement-structure"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "kql-where",
+      "revision": "0.1.0",
+      "statement": "The where operator keeps only rows whose predicate evaluates to true; time filtering should normally be applied early to reduce the investigation scope.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-kql"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "A03-KQL",
+          "locator": "construct-kusto-query-language-statements/4-use-where-operator"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "kql-shape",
+      "revision": "0.1.0",
+      "statement": "project selects, reorders, renames, or removes columns, while extend adds a calculated column without removing existing columns.",
+      "type": "relationship",
+      "topicIds": [
+        "sc200-kql"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "A03-KQL",
+          "locator": "construct-kusto-query-language-statements/6-use-extend-operator; construct-kusto-query-language-statements/8-use-project-operators"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "kql-let",
+      "revision": "0.1.0",
+      "statement": "A let statement binds a name to an expression so a query can reuse a value, table expression, or function-like definition consistently.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-kql"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "A03-KQL",
+          "locator": "construct-kusto-query-language-statements/5-use-let-statement"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "kql-aggregate-render",
+      "revision": "0.1.0",
+      "statement": "summarize aggregates rows, optionally by grouping keys; render visualizes a query result but does not change the underlying evidence.",
+      "type": "relationship",
+      "topicIds": [
+        "sc200-kql"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "A03-KQL",
+          "locator": "analyze-results-kusto-query-language/2-use-summarize-operator; analyze-results-kusto-query-language/5-use-render-operator-to-create-visualizations"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "kql-multitable",
+      "revision": "0.1.0",
+      "statement": "union combines compatible result sets from multiple tables, while join combines rows from two inputs using a relationship key and a selected join kind.",
+      "type": "relationship",
+      "topicIds": [
+        "sc200-kql"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "A03-KQL",
+          "locator": "build-multi-table-statements-kusto-query-language/2-use-union-operator; build-multi-table-statements-kusto-query-language/3-use-join-operator"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "kql-extract-functions",
+      "revision": "0.1.0",
+      "statement": "KQL can extract values from unstructured or structured strings and package repeated parsing logic into functions; parsing assumptions must be validated against the actual data shape.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-kql"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "A03-KQL",
+          "locator": "work-with-data-kusto-query-language/2-extract-data-from-unstructured-string-fields; work-with-data-kusto-query-language/3-extract-data-from-structured-string-data; work-with-data-kusto-query-language/5-create-parsers-functions"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "hunt-table-selection",
+      "revision": "0.1.0",
+      "statement": "Advanced hunting table selection starts with the security question and required entities or events; table schemas, field types, and available data determine whether a query can answer it.",
+      "type": "skill",
+      "topicIds": [
+        "sc200-kql"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B14",
+          "locator": "advanced-hunting-schema-tables"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "hunt-query-interpretation",
+      "revision": "0.1.0",
+      "statement": "A hunting query tests a stated hypothesis against available data; a result is evidence to investigate, not automatic proof of malicious activity.",
+      "type": "metacognitive",
+      "topicIds": [
+        "sc200-kql"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B16",
+          "locator": "advanced-hunting-microsoft-defender"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    }
+  ],
+  "relationships": [
+    {
+      "from": "kql-pipeline",
+      "to": "kql-where",
+      "kind": "prerequisite",
+      "strength": 1,
+      "explanation": "Filtering operates on a selected source in a pipeline."
+    },
+    {
+      "from": "kql-where",
+      "to": "kql-shape",
+      "kind": "prerequisite",
+      "strength": 0.8,
+      "explanation": "Filter before shaping review output."
+    },
+    {
+      "from": "kql-pipeline",
+      "to": "kql-aggregate-render",
+      "kind": "prerequisite",
+      "strength": 0.8,
+      "explanation": "Aggregation and visualization are pipeline stages."
+    },
+    {
+      "from": "kql-pipeline",
+      "to": "kql-multitable",
+      "kind": "prerequisite",
+      "strength": 0.8,
+      "explanation": "Combining inputs requires query-pipeline basics."
+    },
+    {
+      "from": "hunt-table-selection",
+      "to": "hunt-query-interpretation",
+      "kind": "prerequisite",
+      "strength": 1,
+      "explanation": "A hunting conclusion depends on appropriate source selection."
+    }
+  ],
+  "activities": [
+    {
+      "id": "acquisition-kql-pipeline-1",
+      "conceptIds": [
+        "kql-pipeline"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-KQL",
+          "locator": "construct-kusto-query-language-statements/2-understand-kusto-query-language-statement-structure"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Start with the table that contains the evidence.",
+      "content": [
+        "A KQL tabular query begins with a data source and passes its result through ordered operators using the pipe character."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "acquisition-kql-pipeline-2",
+      "conceptIds": [
+        "kql-pipeline"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-KQL",
+          "locator": "construct-kusto-query-language-statements/2-understand-kusto-query-language-statement-structure"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Each | operator transforms the rows produced before it.",
+      "content": [
+        "A KQL tabular query begins with a data source and passes its result through ordered operators using the pipe character."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "comprehension-kql-pipeline-1",
+      "conceptIds": [
+        "kql-pipeline"
+      ],
+      "architecture": "comprehension",
+      "estimatedSeconds": 55,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-KQL",
+          "locator": "construct-kusto-query-language-statements/2-understand-kusto-query-language-statement-structure"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "prompt": "A KQL tabular query begins with a data source and passes its result through ordered operators using the pipe character.",
+      "content": [
+        "Read a KQL query left to right: choose evidence first, then narrow, shape, combine, or aggregate it."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "consolidation-kql-pipeline-1",
+      "conceptIds": [
+        "kql-pipeline"
+      ],
+      "architecture": "consolidation",
+      "estimatedSeconds": 40,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-KQL",
+          "locator": "construct-kusto-query-language-statements/2-understand-kusto-query-language-statement-structure"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "What does the pipe connect in a KQL tabular query?",
+      "content": [
+        "Answer from memory, then compare your reasoning with the source-linked concept."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "kql-pipeline",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "accurate-core",
+            "description": "States the source-grounded core distinction.",
+            "weight": 1,
+            "expected": "A KQL tabular query begins with a data source and passes its result through ordered operators using the pipe character."
+          }
+        ]
+      },
+      "feedback": "A KQL tabular query begins with a data source and passes its result through ordered operators using the pipe character."
+    },
+    {
+      "id": "application-kql-pipeline-1",
+      "conceptIds": [
+        "kql-pipeline"
+      ],
+      "architecture": "application",
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-KQL",
+          "locator": "construct-kusto-query-language-statements/2-understand-kusto-query-language-statement-structure"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "You need failed sign-ins only. What must be chosen before adding filters?",
+      "content": [
+        "State the decision, why it fits the available evidence, and one limitation or validation step."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "kql-pipeline",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "evidence-decision",
+            "description": "Uses the concept to make an evidence-bounded decision.",
+            "weight": 1,
+            "expected": "A KQL tabular query begins with a data source and passes its result through ordered operators using the pipe character."
+          }
+        ]
+      },
+      "feedback": "A strong response applies the concept and names a validation limit."
+    },
+    {
+      "id": "creation-kql-pipeline-1",
+      "conceptIds": [
+        "kql-pipeline"
+      ],
+      "architecture": "creation",
+      "estimatedSeconds": 180,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-KQL",
+          "locator": "construct-kusto-query-language-statements/2-understand-kusto-query-language-statement-structure"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "prompt": "Sketch a three-stage pipeline for a sign-in investigation: source, filter, and output columns.",
+      "content": [
+        "Produce a concise artifact. Do not use production data or credentials."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "kql-pipeline",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-alignment",
+            "description": "Design reflects the concept and includes an evidence or validation boundary.",
+            "weight": 1,
+            "expected": "A KQL tabular query begins with a data source and passes its result through ordered operators using the pipe character."
+          }
+        ]
+      },
+      "feedback": "Review against the stated source-grounded principle and document assumptions."
+    },
+    {
+      "id": "acquisition-kql-where-1",
+      "conceptIds": [
+        "kql-where"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-KQL",
+          "locator": "construct-kusto-query-language-statements/4-use-where-operator"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "where keeps rows that satisfy its predicate.",
+      "content": [
+        "The where operator keeps only rows whose predicate evaluates to true; time filtering should normally be applied early to reduce the investigation scope."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "acquisition-kql-where-2",
+      "conceptIds": [
+        "kql-where"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-KQL",
+          "locator": "construct-kusto-query-language-statements/4-use-where-operator"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Scope time early; then add event, entity, or value conditions.",
+      "content": [
+        "The where operator keeps only rows whose predicate evaluates to true; time filtering should normally be applied early to reduce the investigation scope."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "comprehension-kql-where-1",
+      "conceptIds": [
+        "kql-where"
+      ],
+      "architecture": "comprehension",
+      "estimatedSeconds": 55,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-KQL",
+          "locator": "construct-kusto-query-language-statements/4-use-where-operator"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "prompt": "The where operator keeps only rows whose predicate evaluates to true; time filtering should normally be applied early to reduce the investigation scope.",
+      "content": [
+        "Filtering is evidence scoping, not proof of compromise. A predicate reduces the candidate rows; an analyst still interprets the result."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "consolidation-kql-where-1",
+      "conceptIds": [
+        "kql-where"
+      ],
+      "architecture": "consolidation",
+      "estimatedSeconds": 40,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-KQL",
+          "locator": "construct-kusto-query-language-statements/4-use-where-operator"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "Does where keep matching rows or remove matching rows?",
+      "content": [
+        "Answer from memory, then compare your reasoning with the source-linked concept."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "kql-where",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "accurate-core",
+            "description": "States the source-grounded core distinction.",
+            "weight": 1,
+            "expected": "The where operator keeps only rows whose predicate evaluates to true; time filtering should normally be applied early to reduce the investigation scope."
+          }
+        ]
+      },
+      "feedback": "The where operator keeps only rows whose predicate evaluates to true; time filtering should normally be applied early to reduce the investigation scope."
+    },
+    {
+      "id": "application-kql-where-1",
+      "conceptIds": [
+        "kql-where"
+      ],
+      "architecture": "application",
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-KQL",
+          "locator": "construct-kusto-query-language-statements/4-use-where-operator"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "A query returns months of events when the request is “the last day.” Which operator and condition establish the time boundary?",
+      "content": [
+        "State the decision, why it fits the available evidence, and one limitation or validation step."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "kql-where",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "evidence-decision",
+            "description": "Uses the concept to make an evidence-bounded decision.",
+            "weight": 1,
+            "expected": "The where operator keeps only rows whose predicate evaluates to true; time filtering should normally be applied early to reduce the investigation scope."
+          }
+        ]
+      },
+      "feedback": "A strong response applies the concept and names a validation limit."
+    },
+    {
+      "id": "creation-kql-where-1",
+      "conceptIds": [
+        "kql-where"
+      ],
+      "architecture": "creation",
+      "estimatedSeconds": 180,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-KQL",
+          "locator": "construct-kusto-query-language-statements/4-use-where-operator"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "prompt": "Write a safe filter plan for successful non-US sign-ins without treating location alone as compromise.",
+      "content": [
+        "Produce a concise artifact. Do not use production data or credentials."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "kql-where",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-alignment",
+            "description": "Design reflects the concept and includes an evidence or validation boundary.",
+            "weight": 1,
+            "expected": "The where operator keeps only rows whose predicate evaluates to true; time filtering should normally be applied early to reduce the investigation scope."
+          }
+        ]
+      },
+      "feedback": "Review against the stated source-grounded principle and document assumptions."
+    },
+    {
+      "id": "acquisition-kql-shape-1",
+      "conceptIds": [
+        "kql-shape"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-KQL",
+          "locator": "construct-kusto-query-language-statements/6-use-extend-operator; construct-kusto-query-language-statements/8-use-project-operators"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "project shapes the returned columns.",
+      "content": [
+        "project selects, reorders, renames, or removes columns, while extend adds a calculated column without removing existing columns."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "acquisition-kql-shape-2",
+      "conceptIds": [
+        "kql-shape"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-KQL",
+          "locator": "construct-kusto-query-language-statements/6-use-extend-operator; construct-kusto-query-language-statements/8-use-project-operators"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "extend calculates a new column and retains existing columns.",
+      "content": [
+        "project selects, reorders, renames, or removes columns, while extend adds a calculated column without removing existing columns."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "comprehension-kql-shape-1",
+      "conceptIds": [
+        "kql-shape"
+      ],
+      "architecture": "comprehension",
+      "estimatedSeconds": 55,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-KQL",
+          "locator": "construct-kusto-query-language-statements/6-use-extend-operator; construct-kusto-query-language-statements/8-use-project-operators"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "prompt": "project selects, reorders, renames, or removes columns, while extend adds a calculated column without removing existing columns.",
+      "content": [
+        "Use extend when later operators still need the original data; use project when the output should expose only the fields needed for review."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "consolidation-kql-shape-1",
+      "conceptIds": [
+        "kql-shape"
+      ],
+      "architecture": "consolidation",
+      "estimatedSeconds": 40,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-KQL",
+          "locator": "construct-kusto-query-language-statements/6-use-extend-operator; construct-kusto-query-language-statements/8-use-project-operators"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "Which operator adds a calculated field while retaining the original fields?",
+      "content": [
+        "Answer from memory, then compare your reasoning with the source-linked concept."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "kql-shape",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "accurate-core",
+            "description": "States the source-grounded core distinction.",
+            "weight": 1,
+            "expected": "project selects, reorders, renames, or removes columns, while extend adds a calculated column without removing existing columns."
+          }
+        ]
+      },
+      "feedback": "project selects, reorders, renames, or removes columns, while extend adds a calculated column without removing existing columns."
+    },
+    {
+      "id": "application-kql-shape-1",
+      "conceptIds": [
+        "kql-shape"
+      ],
+      "architecture": "application",
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-KQL",
+          "locator": "construct-kusto-query-language-statements/6-use-extend-operator; construct-kusto-query-language-statements/8-use-project-operators"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "You normalize a derived username but still need the original account field for later comparison. Which operator fits?",
+      "content": [
+        "State the decision, why it fits the available evidence, and one limitation or validation step."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "kql-shape",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "evidence-decision",
+            "description": "Uses the concept to make an evidence-bounded decision.",
+            "weight": 1,
+            "expected": "project selects, reorders, renames, or removes columns, while extend adds a calculated column without removing existing columns."
+          }
+        ]
+      },
+      "feedback": "A strong response applies the concept and names a validation limit."
+    },
+    {
+      "id": "creation-kql-shape-1",
+      "conceptIds": [
+        "kql-shape"
+      ],
+      "architecture": "creation",
+      "estimatedSeconds": 180,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-KQL",
+          "locator": "construct-kusto-query-language-statements/6-use-extend-operator; construct-kusto-query-language-statements/8-use-project-operators"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "prompt": "Design an output column set for a human reviewing a suspicious sign-in result.",
+      "content": [
+        "Produce a concise artifact. Do not use production data or credentials."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "kql-shape",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-alignment",
+            "description": "Design reflects the concept and includes an evidence or validation boundary.",
+            "weight": 1,
+            "expected": "project selects, reorders, renames, or removes columns, while extend adds a calculated column without removing existing columns."
+          }
+        ]
+      },
+      "feedback": "Review against the stated source-grounded principle and document assumptions."
+    },
+    {
+      "id": "acquisition-kql-let-1",
+      "conceptIds": [
+        "kql-let"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-KQL",
+          "locator": "construct-kusto-query-language-statements/5-use-let-statement"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "let gives an expression a reusable name.",
+      "content": [
+        "A let statement binds a name to an expression so a query can reuse a value, table expression, or function-like definition consistently."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "acquisition-kql-let-2",
+      "conceptIds": [
+        "kql-let"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-KQL",
+          "locator": "construct-kusto-query-language-statements/5-use-let-statement"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Use it to make repeated scope or logic explicit and consistent.",
+      "content": [
+        "A let statement binds a name to an expression so a query can reuse a value, table expression, or function-like definition consistently."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "comprehension-kql-let-1",
+      "conceptIds": [
+        "kql-let"
+      ],
+      "architecture": "comprehension",
+      "estimatedSeconds": 55,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-KQL",
+          "locator": "construct-kusto-query-language-statements/5-use-let-statement"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "prompt": "A let statement binds a name to an expression so a query can reuse a value, table expression, or function-like definition consistently.",
+      "content": [
+        "A named time window or subquery reduces duplication and makes a hunt easier to inspect and change safely."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "consolidation-kql-let-1",
+      "conceptIds": [
+        "kql-let"
+      ],
+      "architecture": "consolidation",
+      "estimatedSeconds": 40,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-KQL",
+          "locator": "construct-kusto-query-language-statements/5-use-let-statement"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "Why use let instead of repeating the same expression?",
+      "content": [
+        "Answer from memory, then compare your reasoning with the source-linked concept."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "kql-let",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "accurate-core",
+            "description": "States the source-grounded core distinction.",
+            "weight": 1,
+            "expected": "A let statement binds a name to an expression so a query can reuse a value, table expression, or function-like definition consistently."
+          }
+        ]
+      },
+      "feedback": "A let statement binds a name to an expression so a query can reuse a value, table expression, or function-like definition consistently."
+    },
+    {
+      "id": "application-kql-let-1",
+      "conceptIds": [
+        "kql-let"
+      ],
+      "architecture": "application",
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-KQL",
+          "locator": "construct-kusto-query-language-statements/5-use-let-statement"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "Two branches of a hunt must use the exact same time window. What construct reduces accidental drift?",
+      "content": [
+        "State the decision, why it fits the available evidence, and one limitation or validation step."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "kql-let",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "evidence-decision",
+            "description": "Uses the concept to make an evidence-bounded decision.",
+            "weight": 1,
+            "expected": "A let statement binds a name to an expression so a query can reuse a value, table expression, or function-like definition consistently."
+          }
+        ]
+      },
+      "feedback": "A strong response applies the concept and names a validation limit."
+    },
+    {
+      "id": "creation-kql-let-1",
+      "conceptIds": [
+        "kql-let"
+      ],
+      "architecture": "creation",
+      "estimatedSeconds": 180,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-KQL",
+          "locator": "construct-kusto-query-language-statements/5-use-let-statement"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "prompt": "Name the variables you would define before correlating sign-in and endpoint data.",
+      "content": [
+        "Produce a concise artifact. Do not use production data or credentials."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "kql-let",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-alignment",
+            "description": "Design reflects the concept and includes an evidence or validation boundary.",
+            "weight": 1,
+            "expected": "A let statement binds a name to an expression so a query can reuse a value, table expression, or function-like definition consistently."
+          }
+        ]
+      },
+      "feedback": "Review against the stated source-grounded principle and document assumptions."
+    },
+    {
+      "id": "acquisition-kql-aggregate-render-1",
+      "conceptIds": [
+        "kql-aggregate-render"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-KQL",
+          "locator": "analyze-results-kusto-query-language/2-use-summarize-operator; analyze-results-kusto-query-language/5-use-render-operator-to-create-visualizations"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "summarize turns many rows into aggregate results.",
+      "content": [
+        "summarize aggregates rows, optionally by grouping keys; render visualizes a query result but does not change the underlying evidence."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "acquisition-kql-aggregate-render-2",
+      "conceptIds": [
+        "kql-aggregate-render"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-KQL",
+          "locator": "analyze-results-kusto-query-language/2-use-summarize-operator; analyze-results-kusto-query-language/5-use-render-operator-to-create-visualizations"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "render displays results; it does not establish causation.",
+      "content": [
+        "summarize aggregates rows, optionally by grouping keys; render visualizes a query result but does not change the underlying evidence."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "comprehension-kql-aggregate-render-1",
+      "conceptIds": [
+        "kql-aggregate-render"
+      ],
+      "architecture": "comprehension",
+      "estimatedSeconds": 55,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-KQL",
+          "locator": "analyze-results-kusto-query-language/2-use-summarize-operator; analyze-results-kusto-query-language/5-use-render-operator-to-create-visualizations"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "prompt": "summarize aggregates rows, optionally by grouping keys; render visualizes a query result but does not change the underlying evidence.",
+      "content": [
+        "Aggregation can expose frequency, distinct counts, or trends; visualization helps inspect a pattern but must be checked against the underlying rows."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "consolidation-kql-aggregate-render-1",
+      "conceptIds": [
+        "kql-aggregate-render"
+      ],
+      "architecture": "consolidation",
+      "estimatedSeconds": 40,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-KQL",
+          "locator": "analyze-results-kusto-query-language/2-use-summarize-operator; analyze-results-kusto-query-language/5-use-render-operator-to-create-visualizations"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "Which operator groups and aggregates rows?",
+      "content": [
+        "Answer from memory, then compare your reasoning with the source-linked concept."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "kql-aggregate-render",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "accurate-core",
+            "description": "States the source-grounded core distinction.",
+            "weight": 1,
+            "expected": "summarize aggregates rows, optionally by grouping keys; render visualizes a query result but does not change the underlying evidence."
+          }
+        ]
+      },
+      "feedback": "summarize aggregates rows, optionally by grouping keys; render visualizes a query result but does not change the underlying evidence."
+    },
+    {
+      "id": "application-kql-aggregate-render-1",
+      "conceptIds": [
+        "kql-aggregate-render"
+      ],
+      "architecture": "application",
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-KQL",
+          "locator": "analyze-results-kusto-query-language/2-use-summarize-operator; analyze-results-kusto-query-language/5-use-render-operator-to-create-visualizations"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "You need failed sign-ins per user per hour, then a trend chart. What two stages are needed?",
+      "content": [
+        "State the decision, why it fits the available evidence, and one limitation or validation step."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "kql-aggregate-render",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "evidence-decision",
+            "description": "Uses the concept to make an evidence-bounded decision.",
+            "weight": 1,
+            "expected": "summarize aggregates rows, optionally by grouping keys; render visualizes a query result but does not change the underlying evidence."
+          }
+        ]
+      },
+      "feedback": "A strong response applies the concept and names a validation limit."
+    },
+    {
+      "id": "creation-kql-aggregate-render-1",
+      "conceptIds": [
+        "kql-aggregate-render"
+      ],
+      "architecture": "creation",
+      "estimatedSeconds": 180,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-KQL",
+          "locator": "analyze-results-kusto-query-language/2-use-summarize-operator; analyze-results-kusto-query-language/5-use-render-operator-to-create-visualizations"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "prompt": "Specify the grouping keys and aggregate you would use to look for an unusual authentication burst.",
+      "content": [
+        "Produce a concise artifact. Do not use production data or credentials."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "kql-aggregate-render",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-alignment",
+            "description": "Design reflects the concept and includes an evidence or validation boundary.",
+            "weight": 1,
+            "expected": "summarize aggregates rows, optionally by grouping keys; render visualizes a query result but does not change the underlying evidence."
+          }
+        ]
+      },
+      "feedback": "Review against the stated source-grounded principle and document assumptions."
+    },
+    {
+      "id": "acquisition-kql-multitable-1",
+      "conceptIds": [
+        "kql-multitable"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-KQL",
+          "locator": "build-multi-table-statements-kusto-query-language/2-use-union-operator; build-multi-table-statements-kusto-query-language/3-use-join-operator"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "union appends results from multiple inputs.",
+      "content": [
+        "union combines compatible result sets from multiple tables, while join combines rows from two inputs using a relationship key and a selected join kind."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "acquisition-kql-multitable-2",
+      "conceptIds": [
+        "kql-multitable"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-KQL",
+          "locator": "build-multi-table-statements-kusto-query-language/2-use-union-operator; build-multi-table-statements-kusto-query-language/3-use-join-operator"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "join correlates inputs through a key and join kind.",
+      "content": [
+        "union combines compatible result sets from multiple tables, while join combines rows from two inputs using a relationship key and a selected join kind."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "comprehension-kql-multitable-1",
+      "conceptIds": [
+        "kql-multitable"
+      ],
+      "architecture": "comprehension",
+      "estimatedSeconds": 55,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-KQL",
+          "locator": "build-multi-table-statements-kusto-query-language/2-use-union-operator; build-multi-table-statements-kusto-query-language/3-use-join-operator"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "prompt": "union combines compatible result sets from multiple tables, while join combines rows from two inputs using a relationship key and a selected join kind.",
+      "content": [
+        "Use union when sources represent the same question across datasets; use join when one dataset enriches or correlates the other. Join flavor controls which unmatched rows remain."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "consolidation-kql-multitable-1",
+      "conceptIds": [
+        "kql-multitable"
+      ],
+      "architecture": "consolidation",
+      "estimatedSeconds": 40,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-KQL",
+          "locator": "build-multi-table-statements-kusto-query-language/2-use-union-operator; build-multi-table-statements-kusto-query-language/3-use-join-operator"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "Which operator correlates records using a key?",
+      "content": [
+        "Answer from memory, then compare your reasoning with the source-linked concept."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "kql-multitable",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "accurate-core",
+            "description": "States the source-grounded core distinction.",
+            "weight": 1,
+            "expected": "union combines compatible result sets from multiple tables, while join combines rows from two inputs using a relationship key and a selected join kind."
+          }
+        ]
+      },
+      "feedback": "union combines compatible result sets from multiple tables, while join combines rows from two inputs using a relationship key and a selected join kind."
+    },
+    {
+      "id": "application-kql-multitable-1",
+      "conceptIds": [
+        "kql-multitable"
+      ],
+      "architecture": "application",
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-KQL",
+          "locator": "build-multi-table-statements-kusto-query-language/2-use-union-operator; build-multi-table-statements-kusto-query-language/3-use-join-operator"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "You want every sign-in row retained even when there is no matching device event. Which join behavior is required?",
+      "content": [
+        "State the decision, why it fits the available evidence, and one limitation or validation step."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "kql-multitable",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "evidence-decision",
+            "description": "Uses the concept to make an evidence-bounded decision.",
+            "weight": 1,
+            "expected": "union combines compatible result sets from multiple tables, while join combines rows from two inputs using a relationship key and a selected join kind."
+          }
+        ]
+      },
+      "feedback": "A strong response applies the concept and names a validation limit."
+    },
+    {
+      "id": "creation-kql-multitable-1",
+      "conceptIds": [
+        "kql-multitable"
+      ],
+      "architecture": "creation",
+      "estimatedSeconds": 180,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-KQL",
+          "locator": "build-multi-table-statements-kusto-query-language/2-use-union-operator; build-multi-table-statements-kusto-query-language/3-use-join-operator"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "prompt": "Describe the keys and expected unmatched-row behavior for correlating identity and endpoint evidence.",
+      "content": [
+        "Produce a concise artifact. Do not use production data or credentials."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "kql-multitable",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-alignment",
+            "description": "Design reflects the concept and includes an evidence or validation boundary.",
+            "weight": 1,
+            "expected": "union combines compatible result sets from multiple tables, while join combines rows from two inputs using a relationship key and a selected join kind."
+          }
+        ]
+      },
+      "feedback": "Review against the stated source-grounded principle and document assumptions."
+    },
+    {
+      "id": "acquisition-kql-extract-functions-1",
+      "conceptIds": [
+        "kql-extract-functions"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-KQL",
+          "locator": "work-with-data-kusto-query-language/2-extract-data-from-unstructured-string-fields; work-with-data-kusto-query-language/3-extract-data-from-structured-string-data; work-with-data-kusto-query-language/5-create-parsers-functions"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Extract only after inspecting the string’s real structure.",
+      "content": [
+        "KQL can extract values from unstructured or structured strings and package repeated parsing logic into functions; parsing assumptions must be validated against the actual data shape."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "acquisition-kql-extract-functions-2",
+      "conceptIds": [
+        "kql-extract-functions"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-KQL",
+          "locator": "work-with-data-kusto-query-language/2-extract-data-from-unstructured-string-fields; work-with-data-kusto-query-language/3-extract-data-from-structured-string-data; work-with-data-kusto-query-language/5-create-parsers-functions"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "A function can standardize repeated parsing logic.",
+      "content": [
+        "KQL can extract values from unstructured or structured strings and package repeated parsing logic into functions; parsing assumptions must be validated against the actual data shape."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "comprehension-kql-extract-functions-1",
+      "conceptIds": [
+        "kql-extract-functions"
+      ],
+      "architecture": "comprehension",
+      "estimatedSeconds": 55,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-KQL",
+          "locator": "work-with-data-kusto-query-language/2-extract-data-from-unstructured-string-fields; work-with-data-kusto-query-language/3-extract-data-from-structured-string-data; work-with-data-kusto-query-language/5-create-parsers-functions"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "prompt": "KQL can extract values from unstructured or structured strings and package repeated parsing logic into functions; parsing assumptions must be validated against the actual data shape.",
+      "content": [
+        "A parser that assumes a field format can silently misclassify data when formats vary. Test it on representative synthetic or authorized rows before reuse."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "consolidation-kql-extract-functions-1",
+      "conceptIds": [
+        "kql-extract-functions"
+      ],
+      "architecture": "consolidation",
+      "estimatedSeconds": 40,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-KQL",
+          "locator": "work-with-data-kusto-query-language/2-extract-data-from-unstructured-string-fields; work-with-data-kusto-query-language/3-extract-data-from-structured-string-data; work-with-data-kusto-query-language/5-create-parsers-functions"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "What must be checked before relying on a parser?",
+      "content": [
+        "Answer from memory, then compare your reasoning with the source-linked concept."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "kql-extract-functions",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "accurate-core",
+            "description": "States the source-grounded core distinction.",
+            "weight": 1,
+            "expected": "KQL can extract values from unstructured or structured strings and package repeated parsing logic into functions; parsing assumptions must be validated against the actual data shape."
+          }
+        ]
+      },
+      "feedback": "KQL can extract values from unstructured or structured strings and package repeated parsing logic into functions; parsing assumptions must be validated against the actual data shape."
+    },
+    {
+      "id": "application-kql-extract-functions-1",
+      "conceptIds": [
+        "kql-extract-functions"
+      ],
+      "architecture": "application",
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-KQL",
+          "locator": "work-with-data-kusto-query-language/2-extract-data-from-unstructured-string-fields; work-with-data-kusto-query-language/3-extract-data-from-structured-string-data; work-with-data-kusto-query-language/5-create-parsers-functions"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "A field sometimes contains JSON and sometimes plain text. What risk exists if one extraction rule is applied blindly?",
+      "content": [
+        "State the decision, why it fits the available evidence, and one limitation or validation step."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "kql-extract-functions",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "evidence-decision",
+            "description": "Uses the concept to make an evidence-bounded decision.",
+            "weight": 1,
+            "expected": "KQL can extract values from unstructured or structured strings and package repeated parsing logic into functions; parsing assumptions must be validated against the actual data shape."
+          }
+        ]
+      },
+      "feedback": "A strong response applies the concept and names a validation limit."
+    },
+    {
+      "id": "creation-kql-extract-functions-1",
+      "conceptIds": [
+        "kql-extract-functions"
+      ],
+      "architecture": "creation",
+      "estimatedSeconds": 180,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-KQL",
+          "locator": "work-with-data-kusto-query-language/2-extract-data-from-unstructured-string-fields; work-with-data-kusto-query-language/3-extract-data-from-structured-string-data; work-with-data-kusto-query-language/5-create-parsers-functions"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "prompt": "Define a validation plan before publishing a reusable parser.",
+      "content": [
+        "Produce a concise artifact. Do not use production data or credentials."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "kql-extract-functions",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-alignment",
+            "description": "Design reflects the concept and includes an evidence or validation boundary.",
+            "weight": 1,
+            "expected": "KQL can extract values from unstructured or structured strings and package repeated parsing logic into functions; parsing assumptions must be validated against the actual data shape."
+          }
+        ]
+      },
+      "feedback": "Review against the stated source-grounded principle and document assumptions."
+    },
+    {
+      "id": "acquisition-hunt-table-selection-1",
+      "conceptIds": [
+        "hunt-table-selection"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B14",
+          "locator": "advanced-hunting-schema-tables"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Question first: which event or entity would answer it?",
+      "content": [
+        "Advanced hunting table selection starts with the security question and required entities or events; table schemas, field types, and available data determine whether a query can answer it."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "acquisition-hunt-table-selection-2",
+      "conceptIds": [
+        "hunt-table-selection"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B14",
+          "locator": "advanced-hunting-schema-tables"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Then select a table whose documented fields contain that evidence.",
+      "content": [
+        "Advanced hunting table selection starts with the security question and required entities or events; table schemas, field types, and available data determine whether a query can answer it."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "comprehension-hunt-table-selection-1",
+      "conceptIds": [
+        "hunt-table-selection"
+      ],
+      "architecture": "comprehension",
+      "estimatedSeconds": 55,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B14",
+          "locator": "advanced-hunting-schema-tables"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "prompt": "Advanced hunting table selection starts with the security question and required entities or events; table schemas, field types, and available data determine whether a query can answer it.",
+      "content": [
+        "Do not begin from a familiar table. Choose tables by the signal needed, validate the schema and retention/availability, then adapt the query to the portal and connected data."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "consolidation-hunt-table-selection-1",
+      "conceptIds": [
+        "hunt-table-selection"
+      ],
+      "architecture": "consolidation",
+      "estimatedSeconds": 40,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B14",
+          "locator": "advanced-hunting-schema-tables"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "What should determine advanced-hunting table selection?",
+      "content": [
+        "Answer from memory, then compare your reasoning with the source-linked concept."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-table-selection",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "accurate-core",
+            "description": "States the source-grounded core distinction.",
+            "weight": 1,
+            "expected": "Advanced hunting table selection starts with the security question and required entities or events; table schemas, field types, and available data determine whether a query can answer it."
+          }
+        ]
+      },
+      "feedback": "Advanced hunting table selection starts with the security question and required entities or events; table schemas, field types, and available data determine whether a query can answer it."
+    },
+    {
+      "id": "application-hunt-table-selection-1",
+      "conceptIds": [
+        "hunt-table-selection"
+      ],
+      "architecture": "application",
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B14",
+          "locator": "advanced-hunting-schema-tables"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "You need endpoint process execution details, not alert summaries. What table-selection reasoning should you use?",
+      "content": [
+        "State the decision, why it fits the available evidence, and one limitation or validation step."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-table-selection",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "evidence-decision",
+            "description": "Uses the concept to make an evidence-bounded decision.",
+            "weight": 1,
+            "expected": "Advanced hunting table selection starts with the security question and required entities or events; table schemas, field types, and available data determine whether a query can answer it."
+          }
+        ]
+      },
+      "feedback": "A strong response applies the concept and names a validation limit."
+    },
+    {
+      "id": "creation-hunt-table-selection-1",
+      "conceptIds": [
+        "hunt-table-selection"
+      ],
+      "architecture": "creation",
+      "estimatedSeconds": 180,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B14",
+          "locator": "advanced-hunting-schema-tables"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "prompt": "Create a table-selection checklist for an investigation that begins with a user sign-in and may pivot to a device.",
+      "content": [
+        "Produce a concise artifact. Do not use production data or credentials."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-table-selection",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-alignment",
+            "description": "Design reflects the concept and includes an evidence or validation boundary.",
+            "weight": 1,
+            "expected": "Advanced hunting table selection starts with the security question and required entities or events; table schemas, field types, and available data determine whether a query can answer it."
+          }
+        ]
+      },
+      "feedback": "Review against the stated source-grounded principle and document assumptions."
+    },
+    {
+      "id": "acquisition-hunt-query-interpretation-1",
+      "conceptIds": [
+        "hunt-query-interpretation"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B16",
+          "locator": "advanced-hunting-microsoft-defender"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "A hunt begins with a falsifiable hypothesis.",
+      "content": [
+        "A hunting query tests a stated hypothesis against available data; a result is evidence to investigate, not automatic proof of malicious activity."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "acquisition-hunt-query-interpretation-2",
+      "conceptIds": [
+        "hunt-query-interpretation"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 8,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B16",
+          "locator": "advanced-hunting-microsoft-defender"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "A match is a lead: validate context, scope, and limitations.",
+      "content": [
+        "A hunting query tests a stated hypothesis against available data; a result is evidence to investigate, not automatic proof of malicious activity."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "comprehension-hunt-query-interpretation-1",
+      "conceptIds": [
+        "hunt-query-interpretation"
+      ],
+      "architecture": "comprehension",
+      "estimatedSeconds": 55,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B16",
+          "locator": "advanced-hunting-microsoft-defender"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "prompt": "A hunting query tests a stated hypothesis against available data; a result is evidence to investigate, not automatic proof of malicious activity.",
+      "content": [
+        "Good hunting records the hypothesis, data source, time range, filters, result interpretation, false-positive checks, and follow-up action. Portal unification does not make different data sources equivalent."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "consolidation-hunt-query-interpretation-1",
+      "conceptIds": [
+        "hunt-query-interpretation"
+      ],
+      "architecture": "consolidation",
+      "estimatedSeconds": 40,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B16",
+          "locator": "advanced-hunting-microsoft-defender"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "Does a hunting-query match by itself prove compromise?",
+      "content": [
+        "Answer from memory, then compare your reasoning with the source-linked concept."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-query-interpretation",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "accurate-core",
+            "description": "States the source-grounded core distinction.",
+            "weight": 1,
+            "expected": "A hunting query tests a stated hypothesis against available data; a result is evidence to investigate, not automatic proof of malicious activity."
+          }
+        ]
+      },
+      "feedback": "A hunting query tests a stated hypothesis against available data; a result is evidence to investigate, not automatic proof of malicious activity."
+    },
+    {
+      "id": "application-hunt-query-interpretation-1",
+      "conceptIds": [
+        "hunt-query-interpretation"
+      ],
+      "architecture": "application",
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B16",
+          "locator": "advanced-hunting-microsoft-defender"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "A query finds one foreign sign-in. What evidence should be checked before escalating it as compromise?",
+      "content": [
+        "State the decision, why it fits the available evidence, and one limitation or validation step."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-query-interpretation",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "evidence-decision",
+            "description": "Uses the concept to make an evidence-bounded decision.",
+            "weight": 1,
+            "expected": "A hunting query tests a stated hypothesis against available data; a result is evidence to investigate, not automatic proof of malicious activity."
+          }
+        ]
+      },
+      "feedback": "A strong response applies the concept and names a validation limit."
+    },
+    {
+      "id": "creation-hunt-query-interpretation-1",
+      "conceptIds": [
+        "hunt-query-interpretation"
+      ],
+      "architecture": "creation",
+      "estimatedSeconds": 180,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B16",
+          "locator": "advanced-hunting-microsoft-defender"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "prompt": "Write the headings for a repeatable hunt record that another analyst can reproduce.",
+      "content": [
+        "Produce a concise artifact. Do not use production data or credentials."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "hunt-query-interpretation",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-alignment",
+            "description": "Design reflects the concept and includes an evidence or validation boundary.",
+            "weight": 1,
+            "expected": "A hunting query tests a stated hypothesis against available data; a result is evidence to investigate, not automatic proof of malicious activity."
+          }
+        ]
+      },
+      "feedback": "Review against the stated source-grounded principle and document assumptions."
+    }
+  ],
+  "coverage": [
+    {
+      "id": "HUNT-XDR-01",
+      "objective": "Select an appropriate KQL table",
+      "status": "partial",
+      "conceptIds": [
+        "hunt-table-selection",
+        "kql-pipeline"
+      ],
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "HUNT-XDR-01"
+      },
+      "notes": "Foundation batch covers question-to-table reasoning. Product-specific table families and all schema constraints remain to be decomposed."
+    },
+    {
+      "id": "HUNT-XDR-02",
+      "objective": "Identify threats with KQL",
+      "status": "partial",
+      "conceptIds": [
+        "kql-where",
+        "kql-aggregate-render",
+        "hunt-query-interpretation"
+      ],
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "HUNT-XDR-02"
+      },
+      "notes": "KQL primitives and evidence interpretation are covered; objective remains partial until scenario corpus and table-specific hunts are complete."
+    },
+    {
+      "id": "HUNT-XDR-03",
+      "objective": "Create Advanced Hunting queries",
+      "status": "partial",
+      "conceptIds": [
+        "kql-pipeline",
+        "kql-multitable",
+        "hunt-table-selection",
+        "hunt-query-interpretation"
+      ],
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "HUNT-XDR-03"
+      },
+      "notes": "Prerequisite query design is covered; independently executable synthetic query scenarios and portal limitations remain."
+    }
+  ]
+}

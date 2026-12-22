@@ -1,0 +1,64 @@
+{
+  "manifestVersion": "1.0",
+  "curriculumRevision": "SC200-2027-01",
+  "sourceId": "A03",
+  "retrievedAt": "2026-12-22",
+  "purpose": "Exact Microsoft Learn unit locators retrieved for the Defender for Endpoint investigation/response slice. This inventory is not a lesson mirror or an objective-completion claim.",
+  "modules": [
+    {
+      "slug": "perform-device-investigations-microsoft-defender-for-endpoints",
+      "title": "Perform device investigations in Microsoft Defender for Endpoint",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/perform-device-investigations-microsoft-defender-for-endpoints/",
+      "updatedAt": "2026-10-28",
+      "objectivesSupported": ["IR-ENDPOINT-01"],
+      "units": [
+        ["1-introduction", "Introduction"],
+        ["2-use-device-inventory-list", "Use the device inventory list"],
+        ["3-investigate-device", "Investigate the device"],
+        ["4-use-behavioral-blocking", "Use behavioral blocking"],
+        ["5-detect-devices-with-device-discovery", "Detect devices with device discovery"],
+        ["6-knowledge-check", "Module assessment"],
+        ["7-summary-resources", "Summary and resources"]
+      ]
+    },
+    {
+      "slug": "perform-actions-device-microsoft-defender-for-endpoint",
+      "title": "Perform actions on a device using Microsoft Defender for Endpoint",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/perform-actions-device-microsoft-defender-for-endpoint/",
+      "updatedAt": "2026-10-28",
+      "objectivesSupported": ["IR-ENDPOINT-02"],
+      "units": [
+        ["1-introduction", "Introduction"],
+        ["2-understand-device-actions", "Explain device actions"],
+        ["3-run-microsoft-defender-antivirus-scan-on-devices", "Run Microsoft Defender antivirus scan on devices"],
+        ["4-collect-investigation-package-from-devices", "Collect investigation package from devices"],
+        ["5-initiate-live-response-session", "Initiate live response session"],
+        ["6-knowledge-check", "Module assessment"],
+        ["7-summary-resources", "Summary and resources"]
+      ]
+    },
+    {
+      "slug": "perform-evidence-entities-investigations-microsoft-defender-for-endpoint",
+      "title": "Perform evidence and entities investigations using Microsoft Defender for Endpoint",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/perform-evidence-entities-investigations-microsoft-defender-for-endpoint/",
+      "updatedAt": "2026-10-28",
+      "objectivesSupported": ["IR-ENDPOINT-03"],
+      "units": [
+        ["1-introduction", "Introduction"],
+        ["2-investigate-file", "Investigate a file"],
+        ["3-investigate-user-account", "Investigate a user account"],
+        ["4-investigate-ip-addresses", "Investigate an IP address"],
+        ["5-investigate-domain", "Investigate a domain"],
+        ["6-knowledge-check", "Module assessment"],
+        ["7-summary-resources", "Summary and resources"]
+      ]
+    }
+  ],
+  "unitUrlRule": "Append each unit slug to the module reference, followed by a trailing slash.",
+  "semanticReviewStatus": "partial_source_inventory_only",
+  "remainingGaps": [
+    "Review device timeline evidence, supported response actions, role/license boundaries, and platform differences in current product documentation.",
+    "Map the remaining Defender for Endpoint operational modules to their objective slices.",
+    "Perform only authorized synthetic or lab-based response validation."
+  ]
+}

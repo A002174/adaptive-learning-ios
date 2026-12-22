@@ -1,0 +1,73 @@
+{
+  "revision": "SC200-2027-01",
+  "status": "partial_source_grounded_decomposition",
+  "retrievedAt": "2026-12-22",
+  "objectiveGroups": {
+    "OPS-INGEST": ["connect-data-to-azure-sentinel-with-data-connectors"],
+    "OPS-DETECT": ["analyze-data-in-sentinel"],
+    "OPS-AUTO": ["automation-microsoft-sentinel", "threat-response-sentinel-playbooks"],
+    "IR-XDR": ["incident-management-sentinel"]
+  },
+  "sources": [
+    "https://learn.microsoft.com/en-us/training/modules/connect-data-to-azure-sentinel-with-data-connectors/",
+    "https://learn.microsoft.com/en-us/training/modules/analyze-data-in-sentinel/",
+    "https://learn.microsoft.com/en-us/training/modules/automation-microsoft-sentinel/",
+    "https://learn.microsoft.com/en-us/training/modules/threat-response-sentinel-playbooks/",
+    "https://learn.microsoft.com/en-us/training/modules/incident-management-sentinel/",
+    "https://learn.microsoft.com/en-us/azure/sentinel/automation/automation",
+    "https://learn.microsoft.com/en-us/azure/sentinel/automate-incident-handling-with-automation-rules",
+    "https://learn.microsoft.com/en-us/azure/sentinel/automation/run-playbooks",
+    "https://learn.microsoft.com/en-us/azure/sentinel/connect-data-sources",
+    "https://learn.microsoft.com/en-us/azure/sentinel/data-connectors-reference",
+    "https://learn.microsoft.com/en-us/azure/sentinel/connect-threat-intelligence-tip",
+    "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/create-custom-table"
+  ],
+  "generatedBatches": [
+    {
+      "packageId": "sc200-2027-sentinel-ingestion-foundations",
+      "revision": "0.1.0",
+      "path": "batches/sc200-2027-sentinel-ingestion-foundations.v0.1.0.json",
+      "conceptCount": 9,
+      "activityCount": 54,
+      "routeCoverage": "Each of the five architectures contains every concept in this batch; the Glance route has two ordered glances per concept.",
+      "objectiveStates": {
+        "OPS-INGEST-01": "partial",
+        "OPS-INGEST-02": "partial",
+        "OPS-INGEST-03": "partial",
+        "OPS-INGEST-04": "partial",
+        "OPS-INGEST-05": "partial",
+        "OPS-INGEST-06": "partial",
+        "OPS-INGEST-07": "partial"
+      },
+      "remainingGap": "No listed objective is complete: connector-specific procedures, product/version constraints, and authorized hands-on validation still require source-backed decomposition."
+    },
+    {
+      "packageId": "sc200-2027-sentinel-detection-foundations",
+      "revision": "0.1.0",
+      "path": "batches/sc200-2027-sentinel-detection-foundations.v0.1.0.json",
+      "conceptCount": 5,
+      "activityCount": 30,
+      "routeCoverage": "Each of the five architectures contains every concept in this batch; the Glance route has two ordered glances per concept.",
+      "objectiveStates": {
+        "OPS-DETECT-03": "partial",
+        "OPS-DETECT-05": "partial",
+        "IR-XDR-07": "partial"
+      },
+      "remainingGap": "No listed objective is complete: type-specific configuration, current portal/permission constraints, and authorized hands-on validation still require source-backed decomposition."
+    },
+    {
+      "packageId": "sc200-2027-sentinel-automation-foundations",
+      "revision": "0.1.0",
+      "path": "batches/sc200-2027-sentinel-automation-foundations.v0.1.0.json",
+      "conceptCount": 6,
+      "activityCount": 36,
+      "routeCoverage": "Each of the five architectures contains every concept in this batch; the Glance route has two ordered glances per concept.",
+      "objectiveStates": {
+        "OPS-AUTO-10": "partial",
+        "OPS-AUTO-11": "partial"
+      },
+      "remainingGap": "No listed objective is complete: connector-specific logic, current portal and role details, cost review, and authorized hands-on validation still require source-backed decomposition."
+    }
+  ],
+  "boundary": "This source slice contains partial source-grounded Sentinel ingestion, detection, and automation batches. It is not a completed learning package, a completed objective claim, or a claim of complete SC-200 coverage."
+}

@@ -1,0 +1,2801 @@
+{
+  "schemaVersion": "1.0",
+  "packageId": "sc200-2027-sentinel-ingestion-foundations",
+  "revision": "0.1.0",
+  "title": "SC-200 Microsoft Sentinel ingestion foundations — batch 2",
+  "description": "Original, source-grounded prerequisites for Sentinel ingestion. It is not complete coverage of any SC-200 objective or curriculum revision.",
+  "syntheticDemo": false,
+  "sources": [
+    {
+      "id": "A01",
+      "title": "SC-200 study guide",
+      "reference": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200",
+      "origin": "public",
+      "revision": "Skills measured as of January 19, 2027",
+      "rightsNote": "Objective locators only; this package contains original paraphrases."
+    },
+    {
+      "id": "A03-CONNECT",
+      "title": "SC-200T00 Sentinel data-connectivity learning units",
+      "reference": "https://learn.microsoft.com/en-us/training/courses/sc-200t00",
+      "origin": "public",
+      "revision": "retrieved 2026-12-22",
+      "rightsNote": "Original paraphrases with module/unit locators; no course-text mirror."
+    },
+    {
+      "id": "B01",
+      "title": "Microsoft Sentinel data connectors",
+      "reference": "https://learn.microsoft.com/en-us/azure/sentinel/connect-data-sources",
+      "origin": "public",
+      "revision": "retrieved 2026-12-22",
+      "rightsNote": "Original paraphrases with official locators."
+    },
+    {
+      "id": "B01-TI",
+      "title": "Microsoft Sentinel threat intelligence platform connection",
+      "reference": "https://learn.microsoft.com/en-us/azure/sentinel/connect-threat-intelligence-tip",
+      "origin": "public",
+      "revision": "retrieved 2026-12-22",
+      "rightsNote": "Original paraphrases with official locators."
+    },
+    {
+      "id": "B15",
+      "title": "Azure Monitor custom Log Analytics tables",
+      "reference": "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/create-custom-table",
+      "origin": "public",
+      "revision": "retrieved 2026-12-22",
+      "rightsNote": "Original paraphrases with official locators."
+    }
+  ],
+  "topics": [
+    {
+      "id": "sc200-sentinel-ingestion",
+      "title": "Microsoft Sentinel ingestion foundations",
+      "parentId": null,
+      "weight": 1
+    }
+  ],
+  "concepts": [
+    {
+      "id": "ingest-source-fit",
+      "revision": "0.1.0",
+      "statement": "Choose a Sentinel connector by matching the required security signal, source system, collection method, destination table, and operational prerequisites—not by connector name alone.",
+      "type": "conditional",
+      "topicIds": [
+        "sc200-sentinel-ingestion"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "A03-CONNECT",
+          "locator": "connect-data-to-azure-sentinel-with-data-connectors/select-data-connectors"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "ingest-solution-bundle",
+      "revision": "0.1.0",
+      "statement": "A Sentinel solution can package a connector with related security content such as analytics, workbooks, or playbooks; deploying it does not prove that data is arriving or usable.",
+      "type": "relationship",
+      "topicIds": [
+        "sc200-sentinel-ingestion"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "A03-CONNECT",
+          "locator": "connect-data-sources#find-and-manage-data-connectors"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "ingest-access-prerequisites",
+      "revision": "0.1.0",
+      "statement": "Connector setup depends on documented prerequisites, including the right Azure or product roles, a supported source configuration, and any required agent, endpoint, or network preparation.",
+      "type": "conditional",
+      "topicIds": [
+        "sc200-sentinel-ingestion"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "A03-CONNECT",
+          "locator": "data-connectors-reference#prerequisites"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "ingest-windows-ama-dcr",
+      "revision": "0.1.0",
+      "statement": "Windows Security Events collection through Azure Monitor Agent is governed by a data collection rule that defines the event stream and associates collection with targeted resources.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-sentinel-ingestion"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "A03-CONNECT",
+          "locator": "connect-windows-hosts-to-azure-sentinel/collect-windows-security-events-with-ama"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "ingest-wef-design",
+      "revision": "0.1.0",
+      "statement": "Windows Event Forwarding requires a designed source-to-collector flow and a defined subscription scope; forwarding is not a substitute for deciding which events are needed and how they will be validated.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-sentinel-ingestion"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "A03-CONNECT",
+          "locator": "connect-windows-hosts-to-azure-sentinel/plan-windows-event-forwarding"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "ingest-syslog-cef-ama",
+      "revision": "0.1.0",
+      "statement": "Syslog and CEF via AMA use a supported collection path to deliver Linux or appliance telemetry; CEF normalization and source-specific device configuration must be validated before detections rely on the data.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-sentinel-ingestion"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "A03-CONNECT",
+          "locator": "connect-data-sources#syslog-and-common-event-format-cef; data-connectors-reference#syslog-and-common-event-format-cef-connectors"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "ingest-azure-diagnostics",
+      "revision": "0.1.0",
+      "statement": "Azure service logs reach Sentinel through the service’s supported diagnostic or policy-driven configuration; collection scope and destination must match the investigation or detection requirement.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-sentinel-ingestion"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "A03-CONNECT",
+          "locator": "connect-data-sources#connect-microsoft-sentinel-to-azure-windows-microsoft-and-amazon-services"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "ingest-threat-intelligence",
+      "revision": "0.1.0",
+      "statement": "Threat-intelligence ingestion requires an authorized platform-to-Sentinel flow, appropriate permissions, and validation that indicators are current, interpretable, and suitable for the intended matching or investigation use.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-sentinel-ingestion"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B01-TI",
+          "locator": "connect-threat-intelligence-tip#prerequisites; connect-threat-intelligence-tip#connect-your-tip-with-the-upload-api"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "ingest-custom-tables",
+      "revision": "0.1.0",
+      "statement": "A custom Log Analytics table is a schema and ingestion-design decision for data not served by a suitable built-in table; define fields and validation before consuming it in detections.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-sentinel-ingestion"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B15",
+          "locator": "azure-monitor/logs/create-custom-table"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    }
+  ],
+  "relationships": [
+    {
+      "from": "ingest-source-fit",
+      "to": "ingest-access-prerequisites",
+      "kind": "prerequisite",
+      "strength": 1,
+      "explanation": "A selected collection path must have its required access and source preparation."
+    },
+    {
+      "from": "ingest-access-prerequisites",
+      "to": "ingest-windows-ama-dcr",
+      "kind": "prerequisite",
+      "strength": 0.8,
+      "explanation": "Windows collection needs both access and a supported agent/rule path."
+    },
+    {
+      "from": "ingest-source-fit",
+      "to": "ingest-syslog-cef-ama",
+      "kind": "prerequisite",
+      "strength": 0.8,
+      "explanation": "Network-device format and connector selection precede collection validation."
+    },
+    {
+      "from": "ingest-source-fit",
+      "to": "ingest-custom-tables",
+      "kind": "contrasts",
+      "strength": 0.7,
+      "explanation": "A custom table is considered only when a suitable supported data path is absent."
+    },
+    {
+      "from": "ingest-solution-bundle",
+      "to": "ingest-access-prerequisites",
+      "kind": "related",
+      "strength": 0.7,
+      "explanation": "A packaged solution still depends on its connector prerequisites."
+    }
+  ],
+  "activities": [
+    {
+      "id": "acquisition-ingest-source-fit-1",
+      "conceptIds": [
+        "ingest-source-fit"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-CONNECT",
+          "locator": "connect-data-to-azure-sentinel-with-data-connectors/select-data-connectors"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Begin with the security question and the evidence it needs.",
+      "content": [
+        "Choose a Sentinel connector by matching the required security signal, source system, collection method, destination table, and operational prerequisites—not by connector name alone."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ingest-source-fit",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-boundary",
+            "description": "States the cited ingestion boundary and what must be validated.",
+            "weight": 1,
+            "expected": "Choose a Sentinel connector by matching the required security signal, source system, collection method, destination table, and operational prerequisites—not by connector name alone."
+          }
+        ]
+      },
+      "feedback": "Choose a Sentinel connector by matching the required security signal, source system, collection method, destination table, and operational prerequisites—not by connector name alone."
+    },
+    {
+      "id": "acquisition-ingest-source-fit-2",
+      "conceptIds": [
+        "ingest-source-fit"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-CONNECT",
+          "locator": "connect-data-to-azure-sentinel-with-data-connectors/select-data-connectors"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Confirm the connector delivers that signal into a usable destination table.",
+      "content": [
+        "Choose a Sentinel connector by matching the required security signal, source system, collection method, destination table, and operational prerequisites—not by connector name alone."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ingest-source-fit",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-boundary",
+            "description": "States the cited ingestion boundary and what must be validated.",
+            "weight": 1,
+            "expected": "Choose a Sentinel connector by matching the required security signal, source system, collection method, destination table, and operational prerequisites—not by connector name alone."
+          }
+        ]
+      },
+      "feedback": "Choose a Sentinel connector by matching the required security signal, source system, collection method, destination table, and operational prerequisites—not by connector name alone."
+    },
+    {
+      "id": "comprehension-ingest-source-fit-1",
+      "conceptIds": [
+        "ingest-source-fit"
+      ],
+      "architecture": "comprehension",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-CONNECT",
+          "locator": "connect-data-to-azure-sentinel-with-data-connectors/select-data-connectors"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "prompt": "Choose a Sentinel connector by matching the required security signal, source system, collection method, destination table, and operational prerequisites—not by connector name alone.",
+      "content": [
+        "A connector is useful only when its emitted records can answer the intended detection or investigation question. Verify source ownership, supported collection path, and destination before rollout."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ingest-source-fit",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-boundary",
+            "description": "Explains source, collection, evidence, and validation boundaries.",
+            "weight": 1,
+            "expected": "Choose a Sentinel connector by matching the required security signal, source system, collection method, destination table, and operational prerequisites—not by connector name alone."
+          }
+        ]
+      },
+      "feedback": "Choose a Sentinel connector by matching the required security signal, source system, collection method, destination table, and operational prerequisites—not by connector name alone."
+    },
+    {
+      "id": "consolidation-ingest-source-fit-1",
+      "conceptIds": [
+        "ingest-source-fit"
+      ],
+      "architecture": "consolidation",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-CONNECT",
+          "locator": "connect-data-to-azure-sentinel-with-data-connectors/select-data-connectors"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "Name the five checks that make a connector fit a requirement.",
+      "content": [
+        "Answer from memory, then compare against the source-linked principle."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ingest-source-fit",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "core-distinction",
+            "description": "States the source-grounded operational distinction.",
+            "weight": 1,
+            "expected": "Choose a Sentinel connector by matching the required security signal, source system, collection method, destination table, and operational prerequisites—not by connector name alone."
+          }
+        ]
+      },
+      "feedback": "Choose a Sentinel connector by matching the required security signal, source system, collection method, destination table, and operational prerequisites—not by connector name alone."
+    },
+    {
+      "id": "application-ingest-source-fit-1",
+      "conceptIds": [
+        "ingest-source-fit"
+      ],
+      "architecture": "application",
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-CONNECT",
+          "locator": "connect-data-to-azure-sentinel-with-data-connectors/select-data-connectors"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "A team wants firewall investigation data but finds several similarly named connectors. What should it compare before enabling one?",
+      "content": [
+        "State the decision, the evidence needed to validate it, and one limitation. Do not use production data or credentials."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ingest-source-fit",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "evidence-bounded-decision",
+            "description": "Chooses a defensible next step and names its validation evidence.",
+            "weight": 1,
+            "expected": "Choose a Sentinel connector by matching the required security signal, source system, collection method, destination table, and operational prerequisites—not by connector name alone."
+          }
+        ]
+      },
+      "feedback": "A strong response separates configuration success from evidence that the intended telemetry is usable."
+    },
+    {
+      "id": "creation-ingest-source-fit-1",
+      "conceptIds": [
+        "ingest-source-fit"
+      ],
+      "architecture": "creation",
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-CONNECT",
+          "locator": "connect-data-to-azure-sentinel-with-data-connectors/select-data-connectors"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "prompt": "Draft a connector-selection checklist for a new network telemetry source.",
+      "content": [
+        "Produce a concise synthetic design artifact with assumptions, validation evidence, and rollback or review boundaries."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ingest-source-fit",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-design",
+            "description": "Design applies the concept and includes an evidence boundary.",
+            "weight": 1,
+            "expected": "Choose a Sentinel connector by matching the required security signal, source system, collection method, destination table, and operational prerequisites—not by connector name alone."
+          }
+        ]
+      },
+      "feedback": "Review the artifact against the cited concept; this is synthetic planning, not a production change."
+    },
+    {
+      "id": "acquisition-ingest-solution-bundle-1",
+      "conceptIds": [
+        "ingest-solution-bundle"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-CONNECT",
+          "locator": "connect-data-sources#find-and-manage-data-connectors"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "A solution can deliver connector and related content together.",
+      "content": [
+        "A Sentinel solution can package a connector with related security content such as analytics, workbooks, or playbooks; deploying it does not prove that data is arriving or usable."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ingest-solution-bundle",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-boundary",
+            "description": "States the cited ingestion boundary and what must be validated.",
+            "weight": 1,
+            "expected": "A Sentinel solution can package a connector with related security content such as analytics, workbooks, or playbooks; deploying it does not prove that data is arriving or usable."
+          }
+        ]
+      },
+      "feedback": "A Sentinel solution can package a connector with related security content such as analytics, workbooks, or playbooks; deploying it does not prove that data is arriving or usable."
+    },
+    {
+      "id": "acquisition-ingest-solution-bundle-2",
+      "conceptIds": [
+        "ingest-solution-bundle"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-CONNECT",
+          "locator": "connect-data-sources#find-and-manage-data-connectors"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Deployment is a starting condition; validate arriving records separately.",
+      "content": [
+        "A Sentinel solution can package a connector with related security content such as analytics, workbooks, or playbooks; deploying it does not prove that data is arriving or usable."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ingest-solution-bundle",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-boundary",
+            "description": "States the cited ingestion boundary and what must be validated.",
+            "weight": 1,
+            "expected": "A Sentinel solution can package a connector with related security content such as analytics, workbooks, or playbooks; deploying it does not prove that data is arriving or usable."
+          }
+        ]
+      },
+      "feedback": "A Sentinel solution can package a connector with related security content such as analytics, workbooks, or playbooks; deploying it does not prove that data is arriving or usable."
+    },
+    {
+      "id": "comprehension-ingest-solution-bundle-1",
+      "conceptIds": [
+        "ingest-solution-bundle"
+      ],
+      "architecture": "comprehension",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-CONNECT",
+          "locator": "connect-data-sources#find-and-manage-data-connectors"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "prompt": "A Sentinel solution can package a connector with related security content such as analytics, workbooks, or playbooks; deploying it does not prove that data is arriving or usable.",
+      "content": [
+        "Packaged content speeds consistent deployment, but every workspace still needs evidence that records land, parse, and support the intended use case."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ingest-solution-bundle",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-boundary",
+            "description": "Explains source, collection, evidence, and validation boundaries.",
+            "weight": 1,
+            "expected": "A Sentinel solution can package a connector with related security content such as analytics, workbooks, or playbooks; deploying it does not prove that data is arriving or usable."
+          }
+        ]
+      },
+      "feedback": "A Sentinel solution can package a connector with related security content such as analytics, workbooks, or playbooks; deploying it does not prove that data is arriving or usable."
+    },
+    {
+      "id": "consolidation-ingest-solution-bundle-1",
+      "conceptIds": [
+        "ingest-solution-bundle"
+      ],
+      "architecture": "consolidation",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-CONNECT",
+          "locator": "connect-data-sources#find-and-manage-data-connectors"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "Why is a deployed solution not evidence of usable telemetry?",
+      "content": [
+        "Answer from memory, then compare against the source-linked principle."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ingest-solution-bundle",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "core-distinction",
+            "description": "States the source-grounded operational distinction.",
+            "weight": 1,
+            "expected": "A Sentinel solution can package a connector with related security content such as analytics, workbooks, or playbooks; deploying it does not prove that data is arriving or usable."
+          }
+        ]
+      },
+      "feedback": "A Sentinel solution can package a connector with related security content such as analytics, workbooks, or playbooks; deploying it does not prove that data is arriving or usable."
+    },
+    {
+      "id": "application-ingest-solution-bundle-1",
+      "conceptIds": [
+        "ingest-solution-bundle"
+      ],
+      "architecture": "application",
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-CONNECT",
+          "locator": "connect-data-sources#find-and-manage-data-connectors"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "A solution installation reports success but analysts cannot find recent events. What must be validated next?",
+      "content": [
+        "State the decision, the evidence needed to validate it, and one limitation. Do not use production data or credentials."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ingest-solution-bundle",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "evidence-bounded-decision",
+            "description": "Chooses a defensible next step and names its validation evidence.",
+            "weight": 1,
+            "expected": "A Sentinel solution can package a connector with related security content such as analytics, workbooks, or playbooks; deploying it does not prove that data is arriving or usable."
+          }
+        ]
+      },
+      "feedback": "A strong response separates configuration success from evidence that the intended telemetry is usable."
+    },
+    {
+      "id": "creation-ingest-solution-bundle-1",
+      "conceptIds": [
+        "ingest-solution-bundle"
+      ],
+      "architecture": "creation",
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-CONNECT",
+          "locator": "connect-data-sources#find-and-manage-data-connectors"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "prompt": "Design a post-deployment acceptance record for a connector solution.",
+      "content": [
+        "Produce a concise synthetic design artifact with assumptions, validation evidence, and rollback or review boundaries."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ingest-solution-bundle",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-design",
+            "description": "Design applies the concept and includes an evidence boundary.",
+            "weight": 1,
+            "expected": "A Sentinel solution can package a connector with related security content such as analytics, workbooks, or playbooks; deploying it does not prove that data is arriving or usable."
+          }
+        ]
+      },
+      "feedback": "Review the artifact against the cited concept; this is synthetic planning, not a production change."
+    },
+    {
+      "id": "acquisition-ingest-access-prerequisites-1",
+      "conceptIds": [
+        "ingest-access-prerequisites"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-CONNECT",
+          "locator": "data-connectors-reference#prerequisites"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Read the connector-specific prerequisites before configuration.",
+      "content": [
+        "Connector setup depends on documented prerequisites, including the right Azure or product roles, a supported source configuration, and any required agent, endpoint, or network preparation."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ingest-access-prerequisites",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-boundary",
+            "description": "States the cited ingestion boundary and what must be validated.",
+            "weight": 1,
+            "expected": "Connector setup depends on documented prerequisites, including the right Azure or product roles, a supported source configuration, and any required agent, endpoint, or network preparation."
+          }
+        ]
+      },
+      "feedback": "Connector setup depends on documented prerequisites, including the right Azure or product roles, a supported source configuration, and any required agent, endpoint, or network preparation."
+    },
+    {
+      "id": "acquisition-ingest-access-prerequisites-2",
+      "conceptIds": [
+        "ingest-access-prerequisites"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-CONNECT",
+          "locator": "data-connectors-reference#prerequisites"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Separate permission failure, source failure, and transport failure during troubleshooting.",
+      "content": [
+        "Connector setup depends on documented prerequisites, including the right Azure or product roles, a supported source configuration, and any required agent, endpoint, or network preparation."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ingest-access-prerequisites",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-boundary",
+            "description": "States the cited ingestion boundary and what must be validated.",
+            "weight": 1,
+            "expected": "Connector setup depends on documented prerequisites, including the right Azure or product roles, a supported source configuration, and any required agent, endpoint, or network preparation."
+          }
+        ]
+      },
+      "feedback": "Connector setup depends on documented prerequisites, including the right Azure or product roles, a supported source configuration, and any required agent, endpoint, or network preparation."
+    },
+    {
+      "id": "comprehension-ingest-access-prerequisites-1",
+      "conceptIds": [
+        "ingest-access-prerequisites"
+      ],
+      "architecture": "comprehension",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-CONNECT",
+          "locator": "data-connectors-reference#prerequisites"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "prompt": "Connector setup depends on documented prerequisites, including the right Azure or product roles, a supported source configuration, and any required agent, endpoint, or network preparation.",
+      "content": [
+        "A missing role or unsupported source setting can resemble a connector failure. Record who owns each prerequisite and verify it before changing collection settings."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ingest-access-prerequisites",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-boundary",
+            "description": "Explains source, collection, evidence, and validation boundaries.",
+            "weight": 1,
+            "expected": "Connector setup depends on documented prerequisites, including the right Azure or product roles, a supported source configuration, and any required agent, endpoint, or network preparation."
+          }
+        ]
+      },
+      "feedback": "Connector setup depends on documented prerequisites, including the right Azure or product roles, a supported source configuration, and any required agent, endpoint, or network preparation."
+    },
+    {
+      "id": "consolidation-ingest-access-prerequisites-1",
+      "conceptIds": [
+        "ingest-access-prerequisites"
+      ],
+      "architecture": "consolidation",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-CONNECT",
+          "locator": "data-connectors-reference#prerequisites"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "What three failure categories should be separated during connector troubleshooting?",
+      "content": [
+        "Answer from memory, then compare against the source-linked principle."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ingest-access-prerequisites",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "core-distinction",
+            "description": "States the source-grounded operational distinction.",
+            "weight": 1,
+            "expected": "Connector setup depends on documented prerequisites, including the right Azure or product roles, a supported source configuration, and any required agent, endpoint, or network preparation."
+          }
+        ]
+      },
+      "feedback": "Connector setup depends on documented prerequisites, including the right Azure or product roles, a supported source configuration, and any required agent, endpoint, or network preparation."
+    },
+    {
+      "id": "application-ingest-access-prerequisites-1",
+      "conceptIds": [
+        "ingest-access-prerequisites"
+      ],
+      "architecture": "application",
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-CONNECT",
+          "locator": "data-connectors-reference#prerequisites"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "An administrator can open Sentinel but cannot complete a connector configuration step. What should be checked before retrying?",
+      "content": [
+        "State the decision, the evidence needed to validate it, and one limitation. Do not use production data or credentials."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ingest-access-prerequisites",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "evidence-bounded-decision",
+            "description": "Chooses a defensible next step and names its validation evidence.",
+            "weight": 1,
+            "expected": "Connector setup depends on documented prerequisites, including the right Azure or product roles, a supported source configuration, and any required agent, endpoint, or network preparation."
+          }
+        ]
+      },
+      "feedback": "A strong response separates configuration success from evidence that the intended telemetry is usable."
+    },
+    {
+      "id": "creation-ingest-access-prerequisites-1",
+      "conceptIds": [
+        "ingest-access-prerequisites"
+      ],
+      "architecture": "creation",
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-CONNECT",
+          "locator": "data-connectors-reference#prerequisites"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "prompt": "Create a responsibility matrix for a connector’s access, source, and network prerequisites.",
+      "content": [
+        "Produce a concise synthetic design artifact with assumptions, validation evidence, and rollback or review boundaries."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ingest-access-prerequisites",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-design",
+            "description": "Design applies the concept and includes an evidence boundary.",
+            "weight": 1,
+            "expected": "Connector setup depends on documented prerequisites, including the right Azure or product roles, a supported source configuration, and any required agent, endpoint, or network preparation."
+          }
+        ]
+      },
+      "feedback": "Review the artifact against the cited concept; this is synthetic planning, not a production change."
+    },
+    {
+      "id": "acquisition-ingest-windows-ama-dcr-1",
+      "conceptIds": [
+        "ingest-windows-ama-dcr"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-CONNECT",
+          "locator": "connect-windows-hosts-to-azure-sentinel/collect-windows-security-events-with-ama"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "AMA is the collection agent; the DCR defines the collection intent.",
+      "content": [
+        "Windows Security Events collection through Azure Monitor Agent is governed by a data collection rule that defines the event stream and associates collection with targeted resources."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ingest-windows-ama-dcr",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-boundary",
+            "description": "States the cited ingestion boundary and what must be validated.",
+            "weight": 1,
+            "expected": "Windows Security Events collection through Azure Monitor Agent is governed by a data collection rule that defines the event stream and associates collection with targeted resources."
+          }
+        ]
+      },
+      "feedback": "Windows Security Events collection through Azure Monitor Agent is governed by a data collection rule that defines the event stream and associates collection with targeted resources."
+    },
+    {
+      "id": "acquisition-ingest-windows-ama-dcr-2",
+      "conceptIds": [
+        "ingest-windows-ama-dcr"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-CONNECT",
+          "locator": "connect-windows-hosts-to-azure-sentinel/collect-windows-security-events-with-ama"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Target the DCR deliberately and verify the expected security-event stream appears.",
+      "content": [
+        "Windows Security Events collection through Azure Monitor Agent is governed by a data collection rule that defines the event stream and associates collection with targeted resources."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ingest-windows-ama-dcr",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-boundary",
+            "description": "States the cited ingestion boundary and what must be validated.",
+            "weight": 1,
+            "expected": "Windows Security Events collection through Azure Monitor Agent is governed by a data collection rule that defines the event stream and associates collection with targeted resources."
+          }
+        ]
+      },
+      "feedback": "Windows Security Events collection through Azure Monitor Agent is governed by a data collection rule that defines the event stream and associates collection with targeted resources."
+    },
+    {
+      "id": "comprehension-ingest-windows-ama-dcr-1",
+      "conceptIds": [
+        "ingest-windows-ama-dcr"
+      ],
+      "architecture": "comprehension",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-CONNECT",
+          "locator": "connect-windows-hosts-to-azure-sentinel/collect-windows-security-events-with-ama"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "prompt": "Windows Security Events collection through Azure Monitor Agent is governed by a data collection rule that defines the event stream and associates collection with targeted resources.",
+      "content": [
+        "Treat agent deployment, DCR content, and DCR association as separate controls. A correct rule that is not associated with the intended machines cannot supply their events."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ingest-windows-ama-dcr",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-boundary",
+            "description": "Explains source, collection, evidence, and validation boundaries.",
+            "weight": 1,
+            "expected": "Windows Security Events collection through Azure Monitor Agent is governed by a data collection rule that defines the event stream and associates collection with targeted resources."
+          }
+        ]
+      },
+      "feedback": "Windows Security Events collection through Azure Monitor Agent is governed by a data collection rule that defines the event stream and associates collection with targeted resources."
+    },
+    {
+      "id": "consolidation-ingest-windows-ama-dcr-1",
+      "conceptIds": [
+        "ingest-windows-ama-dcr"
+      ],
+      "architecture": "consolidation",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-CONNECT",
+          "locator": "connect-windows-hosts-to-azure-sentinel/collect-windows-security-events-with-ama"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "What are the three distinct controls in an AMA-based Windows collection path?",
+      "content": [
+        "Answer from memory, then compare against the source-linked principle."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ingest-windows-ama-dcr",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "core-distinction",
+            "description": "States the source-grounded operational distinction.",
+            "weight": 1,
+            "expected": "Windows Security Events collection through Azure Monitor Agent is governed by a data collection rule that defines the event stream and associates collection with targeted resources."
+          }
+        ]
+      },
+      "feedback": "Windows Security Events collection through Azure Monitor Agent is governed by a data collection rule that defines the event stream and associates collection with targeted resources."
+    },
+    {
+      "id": "application-ingest-windows-ama-dcr-1",
+      "conceptIds": [
+        "ingest-windows-ama-dcr"
+      ],
+      "architecture": "application",
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-CONNECT",
+          "locator": "connect-windows-hosts-to-azure-sentinel/collect-windows-security-events-with-ama"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "A DCR exists and an agent is installed, but a server has no SecurityEvent records. What relationship needs inspection?",
+      "content": [
+        "State the decision, the evidence needed to validate it, and one limitation. Do not use production data or credentials."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ingest-windows-ama-dcr",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "evidence-bounded-decision",
+            "description": "Chooses a defensible next step and names its validation evidence.",
+            "weight": 1,
+            "expected": "Windows Security Events collection through Azure Monitor Agent is governed by a data collection rule that defines the event stream and associates collection with targeted resources."
+          }
+        ]
+      },
+      "feedback": "A strong response separates configuration success from evidence that the intended telemetry is usable."
+    },
+    {
+      "id": "creation-ingest-windows-ama-dcr-1",
+      "conceptIds": [
+        "ingest-windows-ama-dcr"
+      ],
+      "architecture": "creation",
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-CONNECT",
+          "locator": "connect-windows-hosts-to-azure-sentinel/collect-windows-security-events-with-ama"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "prompt": "Sketch a change plan that validates Windows event collection without widening collection accidentally.",
+      "content": [
+        "Produce a concise synthetic design artifact with assumptions, validation evidence, and rollback or review boundaries."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ingest-windows-ama-dcr",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-design",
+            "description": "Design applies the concept and includes an evidence boundary.",
+            "weight": 1,
+            "expected": "Windows Security Events collection through Azure Monitor Agent is governed by a data collection rule that defines the event stream and associates collection with targeted resources."
+          }
+        ]
+      },
+      "feedback": "Review the artifact against the cited concept; this is synthetic planning, not a production change."
+    },
+    {
+      "id": "acquisition-ingest-wef-design-1",
+      "conceptIds": [
+        "ingest-wef-design"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-CONNECT",
+          "locator": "connect-windows-hosts-to-azure-sentinel/plan-windows-event-forwarding"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Define which endpoints forward which event classes.",
+      "content": [
+        "Windows Event Forwarding requires a designed source-to-collector flow and a defined subscription scope; forwarding is not a substitute for deciding which events are needed and how they will be validated."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ingest-wef-design",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-boundary",
+            "description": "States the cited ingestion boundary and what must be validated.",
+            "weight": 1,
+            "expected": "Windows Event Forwarding requires a designed source-to-collector flow and a defined subscription scope; forwarding is not a substitute for deciding which events are needed and how they will be validated."
+          }
+        ]
+      },
+      "feedback": "Windows Event Forwarding requires a designed source-to-collector flow and a defined subscription scope; forwarding is not a substitute for deciding which events are needed and how they will be validated."
+    },
+    {
+      "id": "acquisition-ingest-wef-design-2",
+      "conceptIds": [
+        "ingest-wef-design"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-CONNECT",
+          "locator": "connect-windows-hosts-to-azure-sentinel/plan-windows-event-forwarding"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Validate the forwarding path and the downstream records independently.",
+      "content": [
+        "Windows Event Forwarding requires a designed source-to-collector flow and a defined subscription scope; forwarding is not a substitute for deciding which events are needed and how they will be validated."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ingest-wef-design",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-boundary",
+            "description": "States the cited ingestion boundary and what must be validated.",
+            "weight": 1,
+            "expected": "Windows Event Forwarding requires a designed source-to-collector flow and a defined subscription scope; forwarding is not a substitute for deciding which events are needed and how they will be validated."
+          }
+        ]
+      },
+      "feedback": "Windows Event Forwarding requires a designed source-to-collector flow and a defined subscription scope; forwarding is not a substitute for deciding which events are needed and how they will be validated."
+    },
+    {
+      "id": "comprehension-ingest-wef-design-1",
+      "conceptIds": [
+        "ingest-wef-design"
+      ],
+      "architecture": "comprehension",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-CONNECT",
+          "locator": "connect-windows-hosts-to-azure-sentinel/plan-windows-event-forwarding"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "prompt": "Windows Event Forwarding requires a designed source-to-collector flow and a defined subscription scope; forwarding is not a substitute for deciding which events are needed and how they will be validated.",
+      "content": [
+        "WEF design includes source endpoints, collectors, subscriptions, transport, and downstream verification. Narrow scope makes volume, ownership, and troubleshooting more manageable."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ingest-wef-design",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-boundary",
+            "description": "Explains source, collection, evidence, and validation boundaries.",
+            "weight": 1,
+            "expected": "Windows Event Forwarding requires a designed source-to-collector flow and a defined subscription scope; forwarding is not a substitute for deciding which events are needed and how they will be validated."
+          }
+        ]
+      },
+      "feedback": "Windows Event Forwarding requires a designed source-to-collector flow and a defined subscription scope; forwarding is not a substitute for deciding which events are needed and how they will be validated."
+    },
+    {
+      "id": "consolidation-ingest-wef-design-1",
+      "conceptIds": [
+        "ingest-wef-design"
+      ],
+      "architecture": "consolidation",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-CONNECT",
+          "locator": "connect-windows-hosts-to-azure-sentinel/plan-windows-event-forwarding"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "What must be designed in addition to selecting a Windows event ID?",
+      "content": [
+        "Answer from memory, then compare against the source-linked principle."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ingest-wef-design",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "core-distinction",
+            "description": "States the source-grounded operational distinction.",
+            "weight": 1,
+            "expected": "Windows Event Forwarding requires a designed source-to-collector flow and a defined subscription scope; forwarding is not a substitute for deciding which events are needed and how they will be validated."
+          }
+        ]
+      },
+      "feedback": "Windows Event Forwarding requires a designed source-to-collector flow and a defined subscription scope; forwarding is not a substitute for deciding which events are needed and how they will be validated."
+    },
+    {
+      "id": "application-ingest-wef-design-1",
+      "conceptIds": [
+        "ingest-wef-design"
+      ],
+      "architecture": "application",
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-CONNECT",
+          "locator": "connect-windows-hosts-to-azure-sentinel/plan-windows-event-forwarding"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "A broad WEF subscription creates too much noise. Which design decision should be revisited first?",
+      "content": [
+        "State the decision, the evidence needed to validate it, and one limitation. Do not use production data or credentials."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ingest-wef-design",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "evidence-bounded-decision",
+            "description": "Chooses a defensible next step and names its validation evidence.",
+            "weight": 1,
+            "expected": "Windows Event Forwarding requires a designed source-to-collector flow and a defined subscription scope; forwarding is not a substitute for deciding which events are needed and how they will be validated."
+          }
+        ]
+      },
+      "feedback": "A strong response separates configuration success from evidence that the intended telemetry is usable."
+    },
+    {
+      "id": "creation-ingest-wef-design-1",
+      "conceptIds": [
+        "ingest-wef-design"
+      ],
+      "architecture": "creation",
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-CONNECT",
+          "locator": "connect-windows-hosts-to-azure-sentinel/plan-windows-event-forwarding"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "prompt": "Propose a staged WEF rollout with success and rollback evidence.",
+      "content": [
+        "Produce a concise synthetic design artifact with assumptions, validation evidence, and rollback or review boundaries."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ingest-wef-design",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-design",
+            "description": "Design applies the concept and includes an evidence boundary.",
+            "weight": 1,
+            "expected": "Windows Event Forwarding requires a designed source-to-collector flow and a defined subscription scope; forwarding is not a substitute for deciding which events are needed and how they will be validated."
+          }
+        ]
+      },
+      "feedback": "Review the artifact against the cited concept; this is synthetic planning, not a production change."
+    },
+    {
+      "id": "acquisition-ingest-syslog-cef-ama-1",
+      "conceptIds": [
+        "ingest-syslog-cef-ama"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-CONNECT",
+          "locator": "connect-data-sources#syslog-and-common-event-format-cef; data-connectors-reference#syslog-and-common-event-format-cef-connectors"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Syslog and CEF are collection formats, not proof of normalized analytics-ready fields.",
+      "content": [
+        "Syslog and CEF via AMA use a supported collection path to deliver Linux or appliance telemetry; CEF normalization and source-specific device configuration must be validated before detections rely on the data."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ingest-syslog-cef-ama",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-boundary",
+            "description": "States the cited ingestion boundary and what must be validated.",
+            "weight": 1,
+            "expected": "Syslog and CEF via AMA use a supported collection path to deliver Linux or appliance telemetry; CEF normalization and source-specific device configuration must be validated before detections rely on the data."
+          }
+        ]
+      },
+      "feedback": "Syslog and CEF via AMA use a supported collection path to deliver Linux or appliance telemetry; CEF normalization and source-specific device configuration must be validated before detections rely on the data."
+    },
+    {
+      "id": "acquisition-ingest-syslog-cef-ama-2",
+      "conceptIds": [
+        "ingest-syslog-cef-ama"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-CONNECT",
+          "locator": "connect-data-sources#syslog-and-common-event-format-cef; data-connectors-reference#syslog-and-common-event-format-cef-connectors"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Verify device output, collector reception, and destination records as separate hops.",
+      "content": [
+        "Syslog and CEF via AMA use a supported collection path to deliver Linux or appliance telemetry; CEF normalization and source-specific device configuration must be validated before detections rely on the data."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ingest-syslog-cef-ama",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-boundary",
+            "description": "States the cited ingestion boundary and what must be validated.",
+            "weight": 1,
+            "expected": "Syslog and CEF via AMA use a supported collection path to deliver Linux or appliance telemetry; CEF normalization and source-specific device configuration must be validated before detections rely on the data."
+          }
+        ]
+      },
+      "feedback": "Syslog and CEF via AMA use a supported collection path to deliver Linux or appliance telemetry; CEF normalization and source-specific device configuration must be validated before detections rely on the data."
+    },
+    {
+      "id": "comprehension-ingest-syslog-cef-ama-1",
+      "conceptIds": [
+        "ingest-syslog-cef-ama"
+      ],
+      "architecture": "comprehension",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-CONNECT",
+          "locator": "connect-data-sources#syslog-and-common-event-format-cef; data-connectors-reference#syslog-and-common-event-format-cef-connectors"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "prompt": "Syslog and CEF via AMA use a supported collection path to deliver Linux or appliance telemetry; CEF normalization and source-specific device configuration must be validated before detections rely on the data.",
+      "content": [
+        "Network-device telemetry can fail at the appliance, forwarder, agent, or workspace. Check the record shape and mapped fields against the planned detection before treating connectivity as finished."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ingest-syslog-cef-ama",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-boundary",
+            "description": "Explains source, collection, evidence, and validation boundaries.",
+            "weight": 1,
+            "expected": "Syslog and CEF via AMA use a supported collection path to deliver Linux or appliance telemetry; CEF normalization and source-specific device configuration must be validated before detections rely on the data."
+          }
+        ]
+      },
+      "feedback": "Syslog and CEF via AMA use a supported collection path to deliver Linux or appliance telemetry; CEF normalization and source-specific device configuration must be validated before detections rely on the data."
+    },
+    {
+      "id": "consolidation-ingest-syslog-cef-ama-1",
+      "conceptIds": [
+        "ingest-syslog-cef-ama"
+      ],
+      "architecture": "consolidation",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-CONNECT",
+          "locator": "connect-data-sources#syslog-and-common-event-format-cef; data-connectors-reference#syslog-and-common-event-format-cef-connectors"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "Which three hops should be checked for Syslog or CEF ingestion?",
+      "content": [
+        "Answer from memory, then compare against the source-linked principle."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ingest-syslog-cef-ama",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "core-distinction",
+            "description": "States the source-grounded operational distinction.",
+            "weight": 1,
+            "expected": "Syslog and CEF via AMA use a supported collection path to deliver Linux or appliance telemetry; CEF normalization and source-specific device configuration must be validated before detections rely on the data."
+          }
+        ]
+      },
+      "feedback": "Syslog and CEF via AMA use a supported collection path to deliver Linux or appliance telemetry; CEF normalization and source-specific device configuration must be validated before detections rely on the data."
+    },
+    {
+      "id": "application-ingest-syslog-cef-ama-1",
+      "conceptIds": [
+        "ingest-syslog-cef-ama"
+      ],
+      "architecture": "application",
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-CONNECT",
+          "locator": "connect-data-sources#syslog-and-common-event-format-cef; data-connectors-reference#syslog-and-common-event-format-cef-connectors"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "Logs reach a collector but expected CEF fields are empty in Sentinel. Which layer is most likely to need investigation?",
+      "content": [
+        "State the decision, the evidence needed to validate it, and one limitation. Do not use production data or credentials."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ingest-syslog-cef-ama",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "evidence-bounded-decision",
+            "description": "Chooses a defensible next step and names its validation evidence.",
+            "weight": 1,
+            "expected": "Syslog and CEF via AMA use a supported collection path to deliver Linux or appliance telemetry; CEF normalization and source-specific device configuration must be validated before detections rely on the data."
+          }
+        ]
+      },
+      "feedback": "A strong response separates configuration success from evidence that the intended telemetry is usable."
+    },
+    {
+      "id": "creation-ingest-syslog-cef-ama-1",
+      "conceptIds": [
+        "ingest-syslog-cef-ama"
+      ],
+      "architecture": "creation",
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-CONNECT",
+          "locator": "connect-data-sources#syslog-and-common-event-format-cef; data-connectors-reference#syslog-and-common-event-format-cef-connectors"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "prompt": "Write a safe validation plan for a firewall CEF connector.",
+      "content": [
+        "Produce a concise synthetic design artifact with assumptions, validation evidence, and rollback or review boundaries."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ingest-syslog-cef-ama",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-design",
+            "description": "Design applies the concept and includes an evidence boundary.",
+            "weight": 1,
+            "expected": "Syslog and CEF via AMA use a supported collection path to deliver Linux or appliance telemetry; CEF normalization and source-specific device configuration must be validated before detections rely on the data."
+          }
+        ]
+      },
+      "feedback": "Review the artifact against the cited concept; this is synthetic planning, not a production change."
+    },
+    {
+      "id": "acquisition-ingest-azure-diagnostics-1",
+      "conceptIds": [
+        "ingest-azure-diagnostics"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-CONNECT",
+          "locator": "connect-data-sources#connect-microsoft-sentinel-to-azure-windows-microsoft-and-amazon-services"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Identify the Azure resource signal first.",
+      "content": [
+        "Azure service logs reach Sentinel through the service’s supported diagnostic or policy-driven configuration; collection scope and destination must match the investigation or detection requirement."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ingest-azure-diagnostics",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-boundary",
+            "description": "States the cited ingestion boundary and what must be validated.",
+            "weight": 1,
+            "expected": "Azure service logs reach Sentinel through the service’s supported diagnostic or policy-driven configuration; collection scope and destination must match the investigation or detection requirement."
+          }
+        ]
+      },
+      "feedback": "Azure service logs reach Sentinel through the service’s supported diagnostic or policy-driven configuration; collection scope and destination must match the investigation or detection requirement."
+    },
+    {
+      "id": "acquisition-ingest-azure-diagnostics-2",
+      "conceptIds": [
+        "ingest-azure-diagnostics"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-CONNECT",
+          "locator": "connect-data-sources#connect-microsoft-sentinel-to-azure-windows-microsoft-and-amazon-services"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Configure its supported diagnostic or policy path to the intended workspace.",
+      "content": [
+        "Azure service logs reach Sentinel through the service’s supported diagnostic or policy-driven configuration; collection scope and destination must match the investigation or detection requirement."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ingest-azure-diagnostics",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-boundary",
+            "description": "States the cited ingestion boundary and what must be validated.",
+            "weight": 1,
+            "expected": "Azure service logs reach Sentinel through the service’s supported diagnostic or policy-driven configuration; collection scope and destination must match the investigation or detection requirement."
+          }
+        ]
+      },
+      "feedback": "Azure service logs reach Sentinel through the service’s supported diagnostic or policy-driven configuration; collection scope and destination must match the investigation or detection requirement."
+    },
+    {
+      "id": "comprehension-ingest-azure-diagnostics-1",
+      "conceptIds": [
+        "ingest-azure-diagnostics"
+      ],
+      "architecture": "comprehension",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-CONNECT",
+          "locator": "connect-data-sources#connect-microsoft-sentinel-to-azure-windows-microsoft-and-amazon-services"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "prompt": "Azure service logs reach Sentinel through the service’s supported diagnostic or policy-driven configuration; collection scope and destination must match the investigation or detection requirement.",
+      "content": [
+        "Azure resource telemetry is configured at the resource or policy layer, not inferred from a Sentinel workspace. Validation should prove that the selected categories arrive in the expected table."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ingest-azure-diagnostics",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-boundary",
+            "description": "Explains source, collection, evidence, and validation boundaries.",
+            "weight": 1,
+            "expected": "Azure service logs reach Sentinel through the service’s supported diagnostic or policy-driven configuration; collection scope and destination must match the investigation or detection requirement."
+          }
+        ]
+      },
+      "feedback": "Azure service logs reach Sentinel through the service’s supported diagnostic or policy-driven configuration; collection scope and destination must match the investigation or detection requirement."
+    },
+    {
+      "id": "consolidation-ingest-azure-diagnostics-1",
+      "conceptIds": [
+        "ingest-azure-diagnostics"
+      ],
+      "architecture": "consolidation",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-CONNECT",
+          "locator": "connect-data-sources#connect-microsoft-sentinel-to-azure-windows-microsoft-and-amazon-services"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "Where is Azure service-log collection scope defined?",
+      "content": [
+        "Answer from memory, then compare against the source-linked principle."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ingest-azure-diagnostics",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "core-distinction",
+            "description": "States the source-grounded operational distinction.",
+            "weight": 1,
+            "expected": "Azure service logs reach Sentinel through the service’s supported diagnostic or policy-driven configuration; collection scope and destination must match the investigation or detection requirement."
+          }
+        ]
+      },
+      "feedback": "Azure service logs reach Sentinel through the service’s supported diagnostic or policy-driven configuration; collection scope and destination must match the investigation or detection requirement."
+    },
+    {
+      "id": "application-ingest-azure-diagnostics-1",
+      "conceptIds": [
+        "ingest-azure-diagnostics"
+      ],
+      "architecture": "application",
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-CONNECT",
+          "locator": "connect-data-sources#connect-microsoft-sentinel-to-azure-windows-microsoft-and-amazon-services"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "A workspace exists but Activity Log records are absent for a subscription. What configuration boundary should be checked?",
+      "content": [
+        "State the decision, the evidence needed to validate it, and one limitation. Do not use production data or credentials."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ingest-azure-diagnostics",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "evidence-bounded-decision",
+            "description": "Chooses a defensible next step and names its validation evidence.",
+            "weight": 1,
+            "expected": "Azure service logs reach Sentinel through the service’s supported diagnostic or policy-driven configuration; collection scope and destination must match the investigation or detection requirement."
+          }
+        ]
+      },
+      "feedback": "A strong response separates configuration success from evidence that the intended telemetry is usable."
+    },
+    {
+      "id": "creation-ingest-azure-diagnostics-1",
+      "conceptIds": [
+        "ingest-azure-diagnostics"
+      ],
+      "architecture": "creation",
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "A03-CONNECT",
+          "locator": "connect-data-sources#connect-microsoft-sentinel-to-azure-windows-microsoft-and-amazon-services"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "prompt": "Design an evidence-based rollout for Azure Activity Log collection across subscriptions.",
+      "content": [
+        "Produce a concise synthetic design artifact with assumptions, validation evidence, and rollback or review boundaries."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ingest-azure-diagnostics",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-design",
+            "description": "Design applies the concept and includes an evidence boundary.",
+            "weight": 1,
+            "expected": "Azure service logs reach Sentinel through the service’s supported diagnostic or policy-driven configuration; collection scope and destination must match the investigation or detection requirement."
+          }
+        ]
+      },
+      "feedback": "Review the artifact against the cited concept; this is synthetic planning, not a production change."
+    },
+    {
+      "id": "acquisition-ingest-threat-intelligence-1",
+      "conceptIds": [
+        "ingest-threat-intelligence"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-TI",
+          "locator": "connect-threat-intelligence-tip#prerequisites; connect-threat-intelligence-tip#connect-your-tip-with-the-upload-api"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Treat indicator access and update ownership as security controls.",
+      "content": [
+        "Threat-intelligence ingestion requires an authorized platform-to-Sentinel flow, appropriate permissions, and validation that indicators are current, interpretable, and suitable for the intended matching or investigation use."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ingest-threat-intelligence",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-boundary",
+            "description": "States the cited ingestion boundary and what must be validated.",
+            "weight": 1,
+            "expected": "Threat-intelligence ingestion requires an authorized platform-to-Sentinel flow, appropriate permissions, and validation that indicators are current, interpretable, and suitable for the intended matching or investigation use."
+          }
+        ]
+      },
+      "feedback": "Threat-intelligence ingestion requires an authorized platform-to-Sentinel flow, appropriate permissions, and validation that indicators are current, interpretable, and suitable for the intended matching or investigation use."
+    },
+    {
+      "id": "acquisition-ingest-threat-intelligence-2",
+      "conceptIds": [
+        "ingest-threat-intelligence"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-TI",
+          "locator": "connect-threat-intelligence-tip#prerequisites; connect-threat-intelligence-tip#connect-your-tip-with-the-upload-api"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Validate freshness and usable fields before relying on indicators in detections.",
+      "content": [
+        "Threat-intelligence ingestion requires an authorized platform-to-Sentinel flow, appropriate permissions, and validation that indicators are current, interpretable, and suitable for the intended matching or investigation use."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ingest-threat-intelligence",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-boundary",
+            "description": "States the cited ingestion boundary and what must be validated.",
+            "weight": 1,
+            "expected": "Threat-intelligence ingestion requires an authorized platform-to-Sentinel flow, appropriate permissions, and validation that indicators are current, interpretable, and suitable for the intended matching or investigation use."
+          }
+        ]
+      },
+      "feedback": "Threat-intelligence ingestion requires an authorized platform-to-Sentinel flow, appropriate permissions, and validation that indicators are current, interpretable, and suitable for the intended matching or investigation use."
+    },
+    {
+      "id": "comprehension-ingest-threat-intelligence-1",
+      "conceptIds": [
+        "ingest-threat-intelligence"
+      ],
+      "architecture": "comprehension",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-TI",
+          "locator": "connect-threat-intelligence-tip#prerequisites; connect-threat-intelligence-tip#connect-your-tip-with-the-upload-api"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "prompt": "Threat-intelligence ingestion requires an authorized platform-to-Sentinel flow, appropriate permissions, and validation that indicators are current, interpretable, and suitable for the intended matching or investigation use.",
+      "content": [
+        "An indicator feed is operational data with access, expiration, quality, and relevance concerns. Ingestion alone does not establish that a stale or overly broad indicator should drive an alert."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ingest-threat-intelligence",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-boundary",
+            "description": "Explains source, collection, evidence, and validation boundaries.",
+            "weight": 1,
+            "expected": "Threat-intelligence ingestion requires an authorized platform-to-Sentinel flow, appropriate permissions, and validation that indicators are current, interpretable, and suitable for the intended matching or investigation use."
+          }
+        ]
+      },
+      "feedback": "Threat-intelligence ingestion requires an authorized platform-to-Sentinel flow, appropriate permissions, and validation that indicators are current, interpretable, and suitable for the intended matching or investigation use."
+    },
+    {
+      "id": "consolidation-ingest-threat-intelligence-1",
+      "conceptIds": [
+        "ingest-threat-intelligence"
+      ],
+      "architecture": "consolidation",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-TI",
+          "locator": "connect-threat-intelligence-tip#prerequisites; connect-threat-intelligence-tip#connect-your-tip-with-the-upload-api"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "What two qualities must be checked beyond successful threat-intelligence upload?",
+      "content": [
+        "Answer from memory, then compare against the source-linked principle."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ingest-threat-intelligence",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "core-distinction",
+            "description": "States the source-grounded operational distinction.",
+            "weight": 1,
+            "expected": "Threat-intelligence ingestion requires an authorized platform-to-Sentinel flow, appropriate permissions, and validation that indicators are current, interpretable, and suitable for the intended matching or investigation use."
+          }
+        ]
+      },
+      "feedback": "Threat-intelligence ingestion requires an authorized platform-to-Sentinel flow, appropriate permissions, and validation that indicators are current, interpretable, and suitable for the intended matching or investigation use."
+    },
+    {
+      "id": "application-ingest-threat-intelligence-1",
+      "conceptIds": [
+        "ingest-threat-intelligence"
+      ],
+      "architecture": "application",
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-TI",
+          "locator": "connect-threat-intelligence-tip#prerequisites; connect-threat-intelligence-tip#connect-your-tip-with-the-upload-api"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "A feed upload succeeds, but analysts see outdated indicators. What operational control is missing?",
+      "content": [
+        "State the decision, the evidence needed to validate it, and one limitation. Do not use production data or credentials."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ingest-threat-intelligence",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "evidence-bounded-decision",
+            "description": "Chooses a defensible next step and names its validation evidence.",
+            "weight": 1,
+            "expected": "Threat-intelligence ingestion requires an authorized platform-to-Sentinel flow, appropriate permissions, and validation that indicators are current, interpretable, and suitable for the intended matching or investigation use."
+          }
+        ]
+      },
+      "feedback": "A strong response separates configuration success from evidence that the intended telemetry is usable."
+    },
+    {
+      "id": "creation-ingest-threat-intelligence-1",
+      "conceptIds": [
+        "ingest-threat-intelligence"
+      ],
+      "architecture": "creation",
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-TI",
+          "locator": "connect-threat-intelligence-tip#prerequisites; connect-threat-intelligence-tip#connect-your-tip-with-the-upload-api"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "prompt": "Create a threat-intelligence intake review that includes freshness, ownership, and detection-use checks.",
+      "content": [
+        "Produce a concise synthetic design artifact with assumptions, validation evidence, and rollback or review boundaries."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ingest-threat-intelligence",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-design",
+            "description": "Design applies the concept and includes an evidence boundary.",
+            "weight": 1,
+            "expected": "Threat-intelligence ingestion requires an authorized platform-to-Sentinel flow, appropriate permissions, and validation that indicators are current, interpretable, and suitable for the intended matching or investigation use."
+          }
+        ]
+      },
+      "feedback": "Review the artifact against the cited concept; this is synthetic planning, not a production change."
+    },
+    {
+      "id": "acquisition-ingest-custom-tables-1",
+      "conceptIds": [
+        "ingest-custom-tables"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B15",
+          "locator": "azure-monitor/logs/create-custom-table"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Prefer a suitable supported connector and table when one exists.",
+      "content": [
+        "A custom Log Analytics table is a schema and ingestion-design decision for data not served by a suitable built-in table; define fields and validation before consuming it in detections."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ingest-custom-tables",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-boundary",
+            "description": "States the cited ingestion boundary and what must be validated.",
+            "weight": 1,
+            "expected": "A custom Log Analytics table is a schema and ingestion-design decision for data not served by a suitable built-in table; define fields and validation before consuming it in detections."
+          }
+        ]
+      },
+      "feedback": "A custom Log Analytics table is a schema and ingestion-design decision for data not served by a suitable built-in table; define fields and validation before consuming it in detections."
+    },
+    {
+      "id": "acquisition-ingest-custom-tables-2",
+      "conceptIds": [
+        "ingest-custom-tables"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B15",
+          "locator": "azure-monitor/logs/create-custom-table"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "When designing a custom table, define its schema and validation evidence before analytics depend on it.",
+      "content": [
+        "A custom Log Analytics table is a schema and ingestion-design decision for data not served by a suitable built-in table; define fields and validation before consuming it in detections."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ingest-custom-tables",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-boundary",
+            "description": "States the cited ingestion boundary and what must be validated.",
+            "weight": 1,
+            "expected": "A custom Log Analytics table is a schema and ingestion-design decision for data not served by a suitable built-in table; define fields and validation before consuming it in detections."
+          }
+        ]
+      },
+      "feedback": "A custom Log Analytics table is a schema and ingestion-design decision for data not served by a suitable built-in table; define fields and validation before consuming it in detections."
+    },
+    {
+      "id": "comprehension-ingest-custom-tables-1",
+      "conceptIds": [
+        "ingest-custom-tables"
+      ],
+      "architecture": "comprehension",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B15",
+          "locator": "azure-monitor/logs/create-custom-table"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "prompt": "A custom Log Analytics table is a schema and ingestion-design decision for data not served by a suitable built-in table; define fields and validation before consuming it in detections.",
+      "content": [
+        "Custom tables create a lasting data contract. Field names, types, parsing, retention considerations, and test records should be reviewed before a rule depends on them."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ingest-custom-tables",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "operational-boundary",
+            "description": "Explains source, collection, evidence, and validation boundaries.",
+            "weight": 1,
+            "expected": "A custom Log Analytics table is a schema and ingestion-design decision for data not served by a suitable built-in table; define fields and validation before consuming it in detections."
+          }
+        ]
+      },
+      "feedback": "A custom Log Analytics table is a schema and ingestion-design decision for data not served by a suitable built-in table; define fields and validation before consuming it in detections."
+    },
+    {
+      "id": "consolidation-ingest-custom-tables-1",
+      "conceptIds": [
+        "ingest-custom-tables"
+      ],
+      "architecture": "consolidation",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B15",
+          "locator": "azure-monitor/logs/create-custom-table"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "Why is a custom table more than a place to store raw text?",
+      "content": [
+        "Answer from memory, then compare against the source-linked principle."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ingest-custom-tables",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "core-distinction",
+            "description": "States the source-grounded operational distinction.",
+            "weight": 1,
+            "expected": "A custom Log Analytics table is a schema and ingestion-design decision for data not served by a suitable built-in table; define fields and validation before consuming it in detections."
+          }
+        ]
+      },
+      "feedback": "A custom Log Analytics table is a schema and ingestion-design decision for data not served by a suitable built-in table; define fields and validation before consuming it in detections."
+    },
+    {
+      "id": "application-ingest-custom-tables-1",
+      "conceptIds": [
+        "ingest-custom-tables"
+      ],
+      "architecture": "application",
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B15",
+          "locator": "azure-monitor/logs/create-custom-table"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "A proprietary service emits JSON with no supported connector. What must be designed before an analytic rule is built?",
+      "content": [
+        "State the decision, the evidence needed to validate it, and one limitation. Do not use production data or credentials."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ingest-custom-tables",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "evidence-bounded-decision",
+            "description": "Chooses a defensible next step and names its validation evidence.",
+            "weight": 1,
+            "expected": "A custom Log Analytics table is a schema and ingestion-design decision for data not served by a suitable built-in table; define fields and validation before consuming it in detections."
+          }
+        ]
+      },
+      "feedback": "A strong response separates configuration success from evidence that the intended telemetry is usable."
+    },
+    {
+      "id": "creation-ingest-custom-tables-1",
+      "conceptIds": [
+        "ingest-custom-tables"
+      ],
+      "architecture": "creation",
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B15",
+          "locator": "azure-monitor/logs/create-custom-table"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "prompt": "Specify a minimal custom-table contract and validation case for a proprietary authentication feed.",
+      "content": [
+        "Produce a concise synthetic design artifact with assumptions, validation evidence, and rollback or review boundaries."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ingest-custom-tables",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-design",
+            "description": "Design applies the concept and includes an evidence boundary.",
+            "weight": 1,
+            "expected": "A custom Log Analytics table is a schema and ingestion-design decision for data not served by a suitable built-in table; define fields and validation before consuming it in detections."
+          }
+        ]
+      },
+      "feedback": "Review the artifact against the cited concept; this is synthetic planning, not a production change."
+    }
+  ],
+  "coverage": [
+    {
+      "id": "OPS-INGEST-01",
+      "objective": "Select data connectors from source requirements, including Windows logs and security events",
+      "status": "partial",
+      "conceptIds": [
+        "ingest-source-fit",
+        "ingest-solution-bundle",
+        "ingest-access-prerequisites"
+      ],
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "OPS-INGEST-01"
+      },
+      "notes": "Covers selection and prerequisite reasoning. Connector-specific source matrix and complete validation scenarios remain."
+    },
+    {
+      "id": "OPS-INGEST-02",
+      "objective": "Configure Windows Security Events via AMA, including data collection rules",
+      "status": "partial",
+      "conceptIds": [
+        "ingest-windows-ama-dcr",
+        "ingest-access-prerequisites"
+      ],
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "OPS-INGEST-02"
+      },
+      "notes": "Covers the AMA/DCR control model. Exact stream choices, permissions, and executable lab validation remain."
+    },
+    {
+      "id": "OPS-INGEST-03",
+      "objective": "Plan and configure Windows Event Forwarding",
+      "status": "partial",
+      "conceptIds": [
+        "ingest-wef-design",
+        "ingest-access-prerequisites"
+      ],
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "OPS-INGEST-03"
+      },
+      "notes": "Covers design and validation boundaries. Subscription configuration and authorized hands-on validation remain."
+    },
+    {
+      "id": "OPS-INGEST-04",
+      "objective": "Plan and configure Syslog and CEF via AMA",
+      "status": "partial",
+      "conceptIds": [
+        "ingest-syslog-cef-ama",
+        "ingest-source-fit"
+      ],
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "OPS-INGEST-04"
+      },
+      "notes": "Covers collection-path and field-validation reasoning. Device-specific configurations and lab proof remain."
+    },
+    {
+      "id": "OPS-INGEST-05",
+      "objective": "Configure Azure activity-log collection by Azure Policy and diagnostic settings",
+      "status": "partial",
+      "conceptIds": [
+        "ingest-azure-diagnostics",
+        "ingest-access-prerequisites"
+      ],
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "OPS-INGEST-05"
+      },
+      "notes": "Covers scope and destination reasoning. Policy assignment detail and authorized validation remain."
+    },
+    {
+      "id": "OPS-INGEST-06",
+      "objective": "Ingest threat indicators into Sentinel",
+      "status": "partial",
+      "conceptIds": [
+        "ingest-threat-intelligence",
+        "ingest-source-fit"
+      ],
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "OPS-INGEST-06"
+      },
+      "notes": "Covers platform flow, permissions, freshness, and operational quality. Connector-specific lifecycle details remain."
+    },
+    {
+      "id": "OPS-INGEST-07",
+      "objective": "Create custom workspace log tables",
+      "status": "partial",
+      "conceptIds": [
+        "ingest-custom-tables",
+        "ingest-source-fit"
+      ],
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "OPS-INGEST-07"
+      },
+      "notes": "Covers schema-design and validation decisions. Custom table implementation and lab validation remain."
+    }
+  ]
+}

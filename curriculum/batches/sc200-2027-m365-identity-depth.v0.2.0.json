@@ -1,0 +1,1592 @@
+{
+  "schemaVersion": "1.0",
+  "packageId": "sc200-2027-m365-identity-depth",
+  "revision": "0.2.0",
+  "title": "SC-200 Microsoft 365 and identity response — semantic-depth batch",
+  "description": "Original source-grounded M365/identity depth. It intentionally remains partial.",
+  "syntheticDemo": false,
+  "sources": [
+    {
+      "id": "A01",
+      "title": "SC-200 study guide",
+      "reference": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200",
+      "origin": "public",
+      "revision": "Skills measured as of January 19, 2027",
+      "rightsNote": "Objective locators only; original instructional content."
+    },
+    {
+      "id": "B08",
+      "title": "Investigate risk with Microsoft Entra ID Protection",
+      "reference": "https://learn.microsoft.com/en-us/entra/id-protection/howto-identity-protection-investigate-risk",
+      "origin": "public",
+      "revision": "2026-11-17",
+      "rightsNote": "Original paraphrases and synthetic investigation exercises."
+    },
+    {
+      "id": "B09",
+      "title": "Search the audit log",
+      "reference": "https://learn.microsoft.com/en-us/purview/audit-search",
+      "origin": "public",
+      "revision": "2026-12-08",
+      "rightsNote": "Original search-scope and retention guidance."
+    },
+    {
+      "id": "B10",
+      "title": "Get started with Content search",
+      "reference": "https://learn.microsoft.com/en-us/purview/ediscovery-content-search",
+      "origin": "public",
+      "revision": "2026-12-08",
+      "rightsNote": "Original scope/permission guidance; legacy and regional caveat retained."
+    },
+    {
+      "id": "B11",
+      "title": "Microsoft Graph activity logs",
+      "reference": "https://learn.microsoft.com/en-us/graph/microsoft-graph-activity-logs-overview",
+      "origin": "public",
+      "revision": "2026-11-25",
+      "rightsNote": "Original paraphrases and synthetic telemetry scenarios."
+    }
+  ],
+  "topics": [
+    {
+      "id": "sc200-m365-identity-depth",
+      "title": "Microsoft 365 and identity response depth",
+      "parentId": null,
+      "weight": 1
+    }
+  ],
+  "concepts": [
+    {
+      "id": "entra-risk-corroboration",
+      "revision": "0.2.0",
+      "statement": "Entra risk reports are investigation inputs. Corroborate risky users, sign-ins, detections, sign-in characteristics, and potential resource impact before concluding that an identity is compromised.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-m365-identity-depth"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B08",
+          "locator": "howto-identity-protection-investigate-risk"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "entra-remediation-authority",
+      "revision": "0.2.0",
+      "statement": "Identity remediation can include password reset, MFA re-registration, blocking the user, or revoking sessions, but the action must match confirmed risk, authority, and business impact.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-m365-identity-depth"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B08",
+          "locator": "howto-identity-protection-investigate-risk"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "purview-audit-search-contract",
+      "revision": "0.2.0",
+      "statement": "An audit investigation defines its time range, activities, users, and expected records, then checks permissions, ingestion status, retention, and search-job limits before interpreting missing results.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-m365-identity-depth"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B09",
+          "locator": "audit-search"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "ediscovery-content-scope",
+      "revision": "0.2.0",
+      "statement": "eDiscovery Content Search is scoped to supported cloud locations and authorized roles. Search results, preview, and export are investigative artifacts that require documented scope and appropriate handling.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-m365-identity-depth"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B10",
+          "locator": "ediscovery-content-search"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "graph-activity-log-boundary",
+      "revision": "0.2.0",
+      "statement": "Microsoft Graph activity logs record API-request activity after collection is enabled and routed to a destination. They can expose request metadata, so sensitive values must not be placed in auditable request or directory fields.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-m365-identity-depth"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B11",
+          "locator": "microsoft-graph-activity-logs-overview"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    }
+  ],
+  "relationships": [
+    {
+      "from": "entra-risk-corroboration",
+      "to": "entra-remediation-authority",
+      "kind": "prerequisite",
+      "strength": 0.8,
+      "explanation": "Evidence-scope and authorization decisions constrain the subsequent investigation or response choice."
+    },
+    {
+      "from": "entra-remediation-authority",
+      "to": "purview-audit-search-contract",
+      "kind": "prerequisite",
+      "strength": 0.8,
+      "explanation": "Evidence-scope and authorization decisions constrain the subsequent investigation or response choice."
+    },
+    {
+      "from": "purview-audit-search-contract",
+      "to": "ediscovery-content-scope",
+      "kind": "prerequisite",
+      "strength": 0.8,
+      "explanation": "Evidence-scope and authorization decisions constrain the subsequent investigation or response choice."
+    },
+    {
+      "from": "ediscovery-content-scope",
+      "to": "graph-activity-log-boundary",
+      "kind": "prerequisite",
+      "strength": 0.8,
+      "explanation": "Evidence-scope and authorization decisions constrain the subsequent investigation or response choice."
+    }
+  ],
+  "activities": [
+    {
+      "id": "acquisition-entra-risk-corroboration-1",
+      "conceptIds": [
+        "entra-risk-corroboration"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B08",
+          "locator": "howto-identity-protection-investigate-risk"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "glance_check",
+      "prompt": "Risk is a signal for investigation.",
+      "content": [
+        "Entra risk reports are investigation inputs. Corroborate risky users, sign-ins, detections, sign-in characteristics, and potential resource impact before concluding that an identity is compromised."
+      ],
+      "estimatedSeconds": 14,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "entra-risk-corroboration",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Uses the cited evidence source with explicit scope, authorization, and limitation boundaries.",
+            "weight": 1,
+            "expected": "Entra risk reports are investigation inputs. Corroborate risky users, sign-ins, detections, sign-in characteristics, and potential resource impact before concluding that an identity is compromised."
+          }
+        ]
+      },
+      "feedback": "Entra risk reports are investigation inputs. Corroborate risky users, sign-ins, detections, sign-in characteristics, and potential resource impact before concluding that an identity is compromised."
+    },
+    {
+      "id": "acquisition-entra-risk-corroboration-2",
+      "conceptIds": [
+        "entra-risk-corroboration"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B08",
+          "locator": "howto-identity-protection-investigate-risk"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "glance_check",
+      "prompt": "Corroborate identity risk with sign-in and resource context.",
+      "content": [
+        "Entra risk reports are investigation inputs. Corroborate risky users, sign-ins, detections, sign-in characteristics, and potential resource impact before concluding that an identity is compromised."
+      ],
+      "estimatedSeconds": 14,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "entra-risk-corroboration",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Uses the cited evidence source with explicit scope, authorization, and limitation boundaries.",
+            "weight": 1,
+            "expected": "Entra risk reports are investigation inputs. Corroborate risky users, sign-ins, detections, sign-in characteristics, and potential resource impact before concluding that an identity is compromised."
+          }
+        ]
+      },
+      "feedback": "Entra risk reports are investigation inputs. Corroborate risky users, sign-ins, detections, sign-in characteristics, and potential resource impact before concluding that an identity is compromised."
+    },
+    {
+      "id": "comprehension-entra-risk-corroboration-1",
+      "conceptIds": [
+        "entra-risk-corroboration"
+      ],
+      "architecture": "comprehension",
+      "sourceRefs": [
+        {
+          "sourceId": "B08",
+          "locator": "howto-identity-protection-investigate-risk"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "explanation_check",
+      "prompt": "Entra risk reports are investigation inputs. Corroborate risky users, sign-ins, detections, sign-in characteristics, and potential resource impact before concluding that an identity is compromised.",
+      "content": [
+        "Explain the evidence source, scope, and authority boundary in your own words."
+      ],
+      "estimatedSeconds": 70,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "entra-risk-corroboration",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Uses the cited evidence source with explicit scope, authorization, and limitation boundaries.",
+            "weight": 1,
+            "expected": "Entra risk reports are investigation inputs. Corroborate risky users, sign-ins, detections, sign-in characteristics, and potential resource impact before concluding that an identity is compromised."
+          }
+        ]
+      },
+      "feedback": "Entra risk reports are investigation inputs. Corroborate risky users, sign-ins, detections, sign-in characteristics, and potential resource impact before concluding that an identity is compromised."
+    },
+    {
+      "id": "consolidation-entra-risk-corroboration-1",
+      "conceptIds": [
+        "entra-risk-corroboration"
+      ],
+      "architecture": "consolidation",
+      "sourceRefs": [
+        {
+          "sourceId": "B08",
+          "locator": "howto-identity-protection-investigate-risk"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "open_response",
+      "prompt": "Why is a risk report not by itself proof of compromise?",
+      "content": [
+        "Answer from memory, then self-review against the source-linked principle."
+      ],
+      "estimatedSeconds": 65,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "entra-risk-corroboration",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Uses the cited evidence source with explicit scope, authorization, and limitation boundaries.",
+            "weight": 1,
+            "expected": "Entra risk reports are investigation inputs. Corroborate risky users, sign-ins, detections, sign-in characteristics, and potential resource impact before concluding that an identity is compromised."
+          }
+        ]
+      },
+      "feedback": "Entra risk reports are investigation inputs. Corroborate risky users, sign-ins, detections, sign-in characteristics, and potential resource impact before concluding that an identity is compromised."
+    },
+    {
+      "id": "application-entra-risk-corroboration-1",
+      "conceptIds": [
+        "entra-risk-corroboration"
+      ],
+      "architecture": "application",
+      "sourceRefs": [
+        {
+          "sourceId": "B08",
+          "locator": "howto-identity-protection-investigate-risk"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "synthetic_scenario",
+      "prompt": "A risky sign-in is from an unfamiliar country. What evidence should be checked before containment?",
+      "content": [
+        "Use only synthetic evidence. State the decision, validation, and one limitation."
+      ],
+      "estimatedSeconds": 150,
+      "effort": 2,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "entra-risk-corroboration",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Uses the cited evidence source with explicit scope, authorization, and limitation boundaries.",
+            "weight": 1,
+            "expected": "Entra risk reports are investigation inputs. Corroborate risky users, sign-ins, detections, sign-in characteristics, and potential resource impact before concluding that an identity is compromised."
+          }
+        ]
+      },
+      "feedback": "Do not perform tenant actions from this exercise."
+    },
+    {
+      "id": "creation-entra-risk-corroboration-1",
+      "conceptIds": [
+        "entra-risk-corroboration"
+      ],
+      "architecture": "creation",
+      "sourceRefs": [
+        {
+          "sourceId": "B08",
+          "locator": "howto-identity-protection-investigate-risk"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "design_challenge",
+      "prompt": "Create a synthetic identity-risk case note with evidence, confidence, scope, and next review.",
+      "content": [
+        "Produce a concise synthetic artifact with evidence, scope, authorization, and retention/handling boundaries."
+      ],
+      "estimatedSeconds": 220,
+      "effort": 3,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "entra-risk-corroboration",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Uses the cited evidence source with explicit scope, authorization, and limitation boundaries.",
+            "weight": 1,
+            "expected": "Entra risk reports are investigation inputs. Corroborate risky users, sign-ins, detections, sign-in characteristics, and potential resource impact before concluding that an identity is compromised."
+          }
+        ]
+      },
+      "feedback": "This is synthetic practice, not production instruction."
+    },
+    {
+      "id": "acquisition-entra-remediation-authority-1",
+      "conceptIds": [
+        "entra-remediation-authority"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B08",
+          "locator": "howto-identity-protection-investigate-risk"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "glance_check",
+      "prompt": "Containment should match evidenced risk.",
+      "content": [
+        "Identity remediation can include password reset, MFA re-registration, blocking the user, or revoking sessions, but the action must match confirmed risk, authority, and business impact."
+      ],
+      "estimatedSeconds": 14,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "entra-remediation-authority",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Uses the cited evidence source with explicit scope, authorization, and limitation boundaries.",
+            "weight": 1,
+            "expected": "Identity remediation can include password reset, MFA re-registration, blocking the user, or revoking sessions, but the action must match confirmed risk, authority, and business impact."
+          }
+        ]
+      },
+      "feedback": "Identity remediation can include password reset, MFA re-registration, blocking the user, or revoking sessions, but the action must match confirmed risk, authority, and business impact."
+    },
+    {
+      "id": "acquisition-entra-remediation-authority-2",
+      "conceptIds": [
+        "entra-remediation-authority"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B08",
+          "locator": "howto-identity-protection-investigate-risk"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "glance_check",
+      "prompt": "Document authority and expected user impact before changing access.",
+      "content": [
+        "Identity remediation can include password reset, MFA re-registration, blocking the user, or revoking sessions, but the action must match confirmed risk, authority, and business impact."
+      ],
+      "estimatedSeconds": 14,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "entra-remediation-authority",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Uses the cited evidence source with explicit scope, authorization, and limitation boundaries.",
+            "weight": 1,
+            "expected": "Identity remediation can include password reset, MFA re-registration, blocking the user, or revoking sessions, but the action must match confirmed risk, authority, and business impact."
+          }
+        ]
+      },
+      "feedback": "Identity remediation can include password reset, MFA re-registration, blocking the user, or revoking sessions, but the action must match confirmed risk, authority, and business impact."
+    },
+    {
+      "id": "comprehension-entra-remediation-authority-1",
+      "conceptIds": [
+        "entra-remediation-authority"
+      ],
+      "architecture": "comprehension",
+      "sourceRefs": [
+        {
+          "sourceId": "B08",
+          "locator": "howto-identity-protection-investigate-risk"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "explanation_check",
+      "prompt": "Identity remediation can include password reset, MFA re-registration, blocking the user, or revoking sessions, but the action must match confirmed risk, authority, and business impact.",
+      "content": [
+        "Explain the evidence source, scope, and authority boundary in your own words."
+      ],
+      "estimatedSeconds": 70,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "entra-remediation-authority",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Uses the cited evidence source with explicit scope, authorization, and limitation boundaries.",
+            "weight": 1,
+            "expected": "Identity remediation can include password reset, MFA re-registration, blocking the user, or revoking sessions, but the action must match confirmed risk, authority, and business impact."
+          }
+        ]
+      },
+      "feedback": "Identity remediation can include password reset, MFA re-registration, blocking the user, or revoking sessions, but the action must match confirmed risk, authority, and business impact."
+    },
+    {
+      "id": "consolidation-entra-remediation-authority-1",
+      "conceptIds": [
+        "entra-remediation-authority"
+      ],
+      "architecture": "consolidation",
+      "sourceRefs": [
+        {
+          "sourceId": "B08",
+          "locator": "howto-identity-protection-investigate-risk"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "open_response",
+      "prompt": "What must bound an identity-remediation choice?",
+      "content": [
+        "Answer from memory, then self-review against the source-linked principle."
+      ],
+      "estimatedSeconds": 65,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "entra-remediation-authority",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Uses the cited evidence source with explicit scope, authorization, and limitation boundaries.",
+            "weight": 1,
+            "expected": "Identity remediation can include password reset, MFA re-registration, blocking the user, or revoking sessions, but the action must match confirmed risk, authority, and business impact."
+          }
+        ]
+      },
+      "feedback": "Identity remediation can include password reset, MFA re-registration, blocking the user, or revoking sessions, but the action must match confirmed risk, authority, and business impact."
+    },
+    {
+      "id": "application-entra-remediation-authority-1",
+      "conceptIds": [
+        "entra-remediation-authority"
+      ],
+      "architecture": "application",
+      "sourceRefs": [
+        {
+          "sourceId": "B08",
+          "locator": "howto-identity-protection-investigate-risk"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "synthetic_scenario",
+      "prompt": "A suspected attacker may have active tokens. What facts and authority should be documented before session revocation?",
+      "content": [
+        "Use only synthetic evidence. State the decision, validation, and one limitation."
+      ],
+      "estimatedSeconds": 150,
+      "effort": 2,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "entra-remediation-authority",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Uses the cited evidence source with explicit scope, authorization, and limitation boundaries.",
+            "weight": 1,
+            "expected": "Identity remediation can include password reset, MFA re-registration, blocking the user, or revoking sessions, but the action must match confirmed risk, authority, and business impact."
+          }
+        ]
+      },
+      "feedback": "Do not perform tenant actions from this exercise."
+    },
+    {
+      "id": "creation-entra-remediation-authority-1",
+      "conceptIds": [
+        "entra-remediation-authority"
+      ],
+      "architecture": "creation",
+      "sourceRefs": [
+        {
+          "sourceId": "B08",
+          "locator": "howto-identity-protection-investigate-risk"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "design_challenge",
+      "prompt": "Design a synthetic identity-containment decision record with action, authority, user impact, validation, and recovery.",
+      "content": [
+        "Produce a concise synthetic artifact with evidence, scope, authorization, and retention/handling boundaries."
+      ],
+      "estimatedSeconds": 220,
+      "effort": 3,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "entra-remediation-authority",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Uses the cited evidence source with explicit scope, authorization, and limitation boundaries.",
+            "weight": 1,
+            "expected": "Identity remediation can include password reset, MFA re-registration, blocking the user, or revoking sessions, but the action must match confirmed risk, authority, and business impact."
+          }
+        ]
+      },
+      "feedback": "This is synthetic practice, not production instruction."
+    },
+    {
+      "id": "acquisition-purview-audit-search-contract-1",
+      "conceptIds": [
+        "purview-audit-search-contract"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B09",
+          "locator": "audit-search"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "glance_check",
+      "prompt": "Search scope defines the claim.",
+      "content": [
+        "An audit investigation defines its time range, activities, users, and expected records, then checks permissions, ingestion status, retention, and search-job limits before interpreting missing results."
+      ],
+      "estimatedSeconds": 14,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "purview-audit-search-contract",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Uses the cited evidence source with explicit scope, authorization, and limitation boundaries.",
+            "weight": 1,
+            "expected": "An audit investigation defines its time range, activities, users, and expected records, then checks permissions, ingestion status, retention, and search-job limits before interpreting missing results."
+          }
+        ]
+      },
+      "feedback": "An audit investigation defines its time range, activities, users, and expected records, then checks permissions, ingestion status, retention, and search-job limits before interpreting missing results."
+    },
+    {
+      "id": "acquisition-purview-audit-search-contract-2",
+      "conceptIds": [
+        "purview-audit-search-contract"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B09",
+          "locator": "audit-search"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "glance_check",
+      "prompt": "No result can reflect retention, permissions, ingestion, or filters.",
+      "content": [
+        "An audit investigation defines its time range, activities, users, and expected records, then checks permissions, ingestion status, retention, and search-job limits before interpreting missing results."
+      ],
+      "estimatedSeconds": 14,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "purview-audit-search-contract",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Uses the cited evidence source with explicit scope, authorization, and limitation boundaries.",
+            "weight": 1,
+            "expected": "An audit investigation defines its time range, activities, users, and expected records, then checks permissions, ingestion status, retention, and search-job limits before interpreting missing results."
+          }
+        ]
+      },
+      "feedback": "An audit investigation defines its time range, activities, users, and expected records, then checks permissions, ingestion status, retention, and search-job limits before interpreting missing results."
+    },
+    {
+      "id": "comprehension-purview-audit-search-contract-1",
+      "conceptIds": [
+        "purview-audit-search-contract"
+      ],
+      "architecture": "comprehension",
+      "sourceRefs": [
+        {
+          "sourceId": "B09",
+          "locator": "audit-search"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "explanation_check",
+      "prompt": "An audit investigation defines its time range, activities, users, and expected records, then checks permissions, ingestion status, retention, and search-job limits before interpreting missing results.",
+      "content": [
+        "Explain the evidence source, scope, and authority boundary in your own words."
+      ],
+      "estimatedSeconds": 70,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "purview-audit-search-contract",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Uses the cited evidence source with explicit scope, authorization, and limitation boundaries.",
+            "weight": 1,
+            "expected": "An audit investigation defines its time range, activities, users, and expected records, then checks permissions, ingestion status, retention, and search-job limits before interpreting missing results."
+          }
+        ]
+      },
+      "feedback": "An audit investigation defines its time range, activities, users, and expected records, then checks permissions, ingestion status, retention, and search-job limits before interpreting missing results."
+    },
+    {
+      "id": "consolidation-purview-audit-search-contract-1",
+      "conceptIds": [
+        "purview-audit-search-contract"
+      ],
+      "architecture": "consolidation",
+      "sourceRefs": [
+        {
+          "sourceId": "B09",
+          "locator": "audit-search"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "open_response",
+      "prompt": "What checks are required before treating an empty audit search as meaningful?",
+      "content": [
+        "Answer from memory, then self-review against the source-linked principle."
+      ],
+      "estimatedSeconds": 65,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "purview-audit-search-contract",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Uses the cited evidence source with explicit scope, authorization, and limitation boundaries.",
+            "weight": 1,
+            "expected": "An audit investigation defines its time range, activities, users, and expected records, then checks permissions, ingestion status, retention, and search-job limits before interpreting missing results."
+          }
+        ]
+      },
+      "feedback": "An audit investigation defines its time range, activities, users, and expected records, then checks permissions, ingestion status, retention, and search-job limits before interpreting missing results."
+    },
+    {
+      "id": "application-purview-audit-search-contract-1",
+      "conceptIds": [
+        "purview-audit-search-contract"
+      ],
+      "architecture": "application",
+      "sourceRefs": [
+        {
+          "sourceId": "B09",
+          "locator": "audit-search"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "synthetic_scenario",
+      "prompt": "A user activity is missing from an audit search. What scope and service conditions must be reviewed?",
+      "content": [
+        "Use only synthetic evidence. State the decision, validation, and one limitation."
+      ],
+      "estimatedSeconds": 150,
+      "effort": 2,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "purview-audit-search-contract",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Uses the cited evidence source with explicit scope, authorization, and limitation boundaries.",
+            "weight": 1,
+            "expected": "An audit investigation defines its time range, activities, users, and expected records, then checks permissions, ingestion status, retention, and search-job limits before interpreting missing results."
+          }
+        ]
+      },
+      "feedback": "Do not perform tenant actions from this exercise."
+    },
+    {
+      "id": "creation-purview-audit-search-contract-1",
+      "conceptIds": [
+        "purview-audit-search-contract"
+      ],
+      "architecture": "creation",
+      "sourceRefs": [
+        {
+          "sourceId": "B09",
+          "locator": "audit-search"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "design_challenge",
+      "prompt": "Create a synthetic audit-search record with query scope, role, retention assumption, result count, and limitations.",
+      "content": [
+        "Produce a concise synthetic artifact with evidence, scope, authorization, and retention/handling boundaries."
+      ],
+      "estimatedSeconds": 220,
+      "effort": 3,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "purview-audit-search-contract",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Uses the cited evidence source with explicit scope, authorization, and limitation boundaries.",
+            "weight": 1,
+            "expected": "An audit investigation defines its time range, activities, users, and expected records, then checks permissions, ingestion status, retention, and search-job limits before interpreting missing results."
+          }
+        ]
+      },
+      "feedback": "This is synthetic practice, not production instruction."
+    },
+    {
+      "id": "acquisition-ediscovery-content-scope-1",
+      "conceptIds": [
+        "ediscovery-content-scope"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B10",
+          "locator": "ediscovery-content-search"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "glance_check",
+      "prompt": "Choose supported content locations deliberately.",
+      "content": [
+        "eDiscovery Content Search is scoped to supported cloud locations and authorized roles. Search results, preview, and export are investigative artifacts that require documented scope and appropriate handling."
+      ],
+      "estimatedSeconds": 14,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ediscovery-content-scope",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Uses the cited evidence source with explicit scope, authorization, and limitation boundaries.",
+            "weight": 1,
+            "expected": "eDiscovery Content Search is scoped to supported cloud locations and authorized roles. Search results, preview, and export are investigative artifacts that require documented scope and appropriate handling."
+          }
+        ]
+      },
+      "feedback": "eDiscovery Content Search is scoped to supported cloud locations and authorized roles. Search results, preview, and export are investigative artifacts that require documented scope and appropriate handling."
+    },
+    {
+      "id": "acquisition-ediscovery-content-scope-2",
+      "conceptIds": [
+        "ediscovery-content-scope"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B10",
+          "locator": "ediscovery-content-search"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "glance_check",
+      "prompt": "Scope and permissions determine what a search can establish.",
+      "content": [
+        "eDiscovery Content Search is scoped to supported cloud locations and authorized roles. Search results, preview, and export are investigative artifacts that require documented scope and appropriate handling."
+      ],
+      "estimatedSeconds": 14,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ediscovery-content-scope",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Uses the cited evidence source with explicit scope, authorization, and limitation boundaries.",
+            "weight": 1,
+            "expected": "eDiscovery Content Search is scoped to supported cloud locations and authorized roles. Search results, preview, and export are investigative artifacts that require documented scope and appropriate handling."
+          }
+        ]
+      },
+      "feedback": "eDiscovery Content Search is scoped to supported cloud locations and authorized roles. Search results, preview, and export are investigative artifacts that require documented scope and appropriate handling."
+    },
+    {
+      "id": "comprehension-ediscovery-content-scope-1",
+      "conceptIds": [
+        "ediscovery-content-scope"
+      ],
+      "architecture": "comprehension",
+      "sourceRefs": [
+        {
+          "sourceId": "B10",
+          "locator": "ediscovery-content-search"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "explanation_check",
+      "prompt": "eDiscovery Content Search is scoped to supported cloud locations and authorized roles. Search results, preview, and export are investigative artifacts that require documented scope and appropriate handling.",
+      "content": [
+        "Explain the evidence source, scope, and authority boundary in your own words."
+      ],
+      "estimatedSeconds": 70,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ediscovery-content-scope",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Uses the cited evidence source with explicit scope, authorization, and limitation boundaries.",
+            "weight": 1,
+            "expected": "eDiscovery Content Search is scoped to supported cloud locations and authorized roles. Search results, preview, and export are investigative artifacts that require documented scope and appropriate handling."
+          }
+        ]
+      },
+      "feedback": "eDiscovery Content Search is scoped to supported cloud locations and authorized roles. Search results, preview, and export are investigative artifacts that require documented scope and appropriate handling."
+    },
+    {
+      "id": "consolidation-ediscovery-content-scope-1",
+      "conceptIds": [
+        "ediscovery-content-scope"
+      ],
+      "architecture": "consolidation",
+      "sourceRefs": [
+        {
+          "sourceId": "B10",
+          "locator": "ediscovery-content-search"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "open_response",
+      "prompt": "What two boundaries determine whether Content Search can answer an investigation question?",
+      "content": [
+        "Answer from memory, then self-review against the source-linked principle."
+      ],
+      "estimatedSeconds": 65,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ediscovery-content-scope",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Uses the cited evidence source with explicit scope, authorization, and limitation boundaries.",
+            "weight": 1,
+            "expected": "eDiscovery Content Search is scoped to supported cloud locations and authorized roles. Search results, preview, and export are investigative artifacts that require documented scope and appropriate handling."
+          }
+        ]
+      },
+      "feedback": "eDiscovery Content Search is scoped to supported cloud locations and authorized roles. Search results, preview, and export are investigative artifacts that require documented scope and appropriate handling."
+    },
+    {
+      "id": "application-ediscovery-content-scope-1",
+      "conceptIds": [
+        "ediscovery-content-scope"
+      ],
+      "architecture": "application",
+      "sourceRefs": [
+        {
+          "sourceId": "B10",
+          "locator": "ediscovery-content-search"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "synthetic_scenario",
+      "prompt": "An investigation needs mail and SharePoint evidence but includes an on-premises mailbox. What limitation must be recorded?",
+      "content": [
+        "Use only synthetic evidence. State the decision, validation, and one limitation."
+      ],
+      "estimatedSeconds": 150,
+      "effort": 2,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ediscovery-content-scope",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Uses the cited evidence source with explicit scope, authorization, and limitation boundaries.",
+            "weight": 1,
+            "expected": "eDiscovery Content Search is scoped to supported cloud locations and authorized roles. Search results, preview, and export are investigative artifacts that require documented scope and appropriate handling."
+          }
+        ]
+      },
+      "feedback": "Do not perform tenant actions from this exercise."
+    },
+    {
+      "id": "creation-ediscovery-content-scope-1",
+      "conceptIds": [
+        "ediscovery-content-scope"
+      ],
+      "architecture": "creation",
+      "sourceRefs": [
+        {
+          "sourceId": "B10",
+          "locator": "ediscovery-content-search"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "design_challenge",
+      "prompt": "Design a synthetic content-search plan with custodians/locations, query terms, authority, preservation need, and result-review steps.",
+      "content": [
+        "Produce a concise synthetic artifact with evidence, scope, authorization, and retention/handling boundaries."
+      ],
+      "estimatedSeconds": 220,
+      "effort": 3,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "ediscovery-content-scope",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Uses the cited evidence source with explicit scope, authorization, and limitation boundaries.",
+            "weight": 1,
+            "expected": "eDiscovery Content Search is scoped to supported cloud locations and authorized roles. Search results, preview, and export are investigative artifacts that require documented scope and appropriate handling."
+          }
+        ]
+      },
+      "feedback": "This is synthetic practice, not production instruction."
+    },
+    {
+      "id": "acquisition-graph-activity-log-boundary-1",
+      "conceptIds": [
+        "graph-activity-log-boundary"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B11",
+          "locator": "microsoft-graph-activity-logs-overview"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "glance_check",
+      "prompt": "Graph activity logs show API-request activity.",
+      "content": [
+        "Microsoft Graph activity logs record API-request activity after collection is enabled and routed to a destination. They can expose request metadata, so sensitive values must not be placed in auditable request or directory fields."
+      ],
+      "estimatedSeconds": 14,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "graph-activity-log-boundary",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Uses the cited evidence source with explicit scope, authorization, and limitation boundaries.",
+            "weight": 1,
+            "expected": "Microsoft Graph activity logs record API-request activity after collection is enabled and routed to a destination. They can expose request metadata, so sensitive values must not be placed in auditable request or directory fields."
+          }
+        ]
+      },
+      "feedback": "Microsoft Graph activity logs record API-request activity after collection is enabled and routed to a destination. They can expose request metadata, so sensitive values must not be placed in auditable request or directory fields."
+    },
+    {
+      "id": "acquisition-graph-activity-log-boundary-2",
+      "conceptIds": [
+        "graph-activity-log-boundary"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B11",
+          "locator": "microsoft-graph-activity-logs-overview"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "glance_check",
+      "prompt": "Auditable fields are not a secret store.",
+      "content": [
+        "Microsoft Graph activity logs record API-request activity after collection is enabled and routed to a destination. They can expose request metadata, so sensitive values must not be placed in auditable request or directory fields."
+      ],
+      "estimatedSeconds": 14,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "graph-activity-log-boundary",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Uses the cited evidence source with explicit scope, authorization, and limitation boundaries.",
+            "weight": 1,
+            "expected": "Microsoft Graph activity logs record API-request activity after collection is enabled and routed to a destination. They can expose request metadata, so sensitive values must not be placed in auditable request or directory fields."
+          }
+        ]
+      },
+      "feedback": "Microsoft Graph activity logs record API-request activity after collection is enabled and routed to a destination. They can expose request metadata, so sensitive values must not be placed in auditable request or directory fields."
+    },
+    {
+      "id": "comprehension-graph-activity-log-boundary-1",
+      "conceptIds": [
+        "graph-activity-log-boundary"
+      ],
+      "architecture": "comprehension",
+      "sourceRefs": [
+        {
+          "sourceId": "B11",
+          "locator": "microsoft-graph-activity-logs-overview"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "explanation_check",
+      "prompt": "Microsoft Graph activity logs record API-request activity after collection is enabled and routed to a destination. They can expose request metadata, so sensitive values must not be placed in auditable request or directory fields.",
+      "content": [
+        "Explain the evidence source, scope, and authority boundary in your own words."
+      ],
+      "estimatedSeconds": 70,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "graph-activity-log-boundary",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Uses the cited evidence source with explicit scope, authorization, and limitation boundaries.",
+            "weight": 1,
+            "expected": "Microsoft Graph activity logs record API-request activity after collection is enabled and routed to a destination. They can expose request metadata, so sensitive values must not be placed in auditable request or directory fields."
+          }
+        ]
+      },
+      "feedback": "Microsoft Graph activity logs record API-request activity after collection is enabled and routed to a destination. They can expose request metadata, so sensitive values must not be placed in auditable request or directory fields."
+    },
+    {
+      "id": "consolidation-graph-activity-log-boundary-1",
+      "conceptIds": [
+        "graph-activity-log-boundary"
+      ],
+      "architecture": "consolidation",
+      "sourceRefs": [
+        {
+          "sourceId": "B11",
+          "locator": "microsoft-graph-activity-logs-overview"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "open_response",
+      "prompt": "What configuration and data-handling boundaries apply to Graph activity logs?",
+      "content": [
+        "Answer from memory, then self-review against the source-linked principle."
+      ],
+      "estimatedSeconds": 65,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "graph-activity-log-boundary",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Uses the cited evidence source with explicit scope, authorization, and limitation boundaries.",
+            "weight": 1,
+            "expected": "Microsoft Graph activity logs record API-request activity after collection is enabled and routed to a destination. They can expose request metadata, so sensitive values must not be placed in auditable request or directory fields."
+          }
+        ]
+      },
+      "feedback": "Microsoft Graph activity logs record API-request activity after collection is enabled and routed to a destination. They can expose request metadata, so sensitive values must not be placed in auditable request or directory fields."
+    },
+    {
+      "id": "application-graph-activity-log-boundary-1",
+      "conceptIds": [
+        "graph-activity-log-boundary"
+      ],
+      "architecture": "application",
+      "sourceRefs": [
+        {
+          "sourceId": "B11",
+          "locator": "microsoft-graph-activity-logs-overview"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "synthetic_scenario",
+      "prompt": "A hunt needs API-client activity. What collection destination and privilege prerequisites should be confirmed first?",
+      "content": [
+        "Use only synthetic evidence. State the decision, validation, and one limitation."
+      ],
+      "estimatedSeconds": 150,
+      "effort": 2,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "graph-activity-log-boundary",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Uses the cited evidence source with explicit scope, authorization, and limitation boundaries.",
+            "weight": 1,
+            "expected": "Microsoft Graph activity logs record API-request activity after collection is enabled and routed to a destination. They can expose request metadata, so sensitive values must not be placed in auditable request or directory fields."
+          }
+        ]
+      },
+      "feedback": "Do not perform tenant actions from this exercise."
+    },
+    {
+      "id": "creation-graph-activity-log-boundary-1",
+      "conceptIds": [
+        "graph-activity-log-boundary"
+      ],
+      "architecture": "creation",
+      "sourceRefs": [
+        {
+          "sourceId": "B11",
+          "locator": "microsoft-graph-activity-logs-overview"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "design_challenge",
+      "prompt": "Create a synthetic Graph-log investigation plan: enabled collection, destination, fields, query scope, sensitive-data boundary, and retention.",
+      "content": [
+        "Produce a concise synthetic artifact with evidence, scope, authorization, and retention/handling boundaries."
+      ],
+      "estimatedSeconds": 220,
+      "effort": 3,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "graph-activity-log-boundary",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Uses the cited evidence source with explicit scope, authorization, and limitation boundaries.",
+            "weight": 1,
+            "expected": "Microsoft Graph activity logs record API-request activity after collection is enabled and routed to a destination. They can expose request metadata, so sensitive values must not be placed in auditable request or directory fields."
+          }
+        ]
+      },
+      "feedback": "This is synthetic practice, not production instruction."
+    }
+  ],
+  "coverage": [
+    {
+      "id": "IR-XDR-05",
+      "objective": "Semantic-depth expansion for IR-XDR-05",
+      "status": "partial",
+      "conceptIds": [
+        "entra-risk-corroboration",
+        "entra-remediation-authority"
+      ],
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "IR-XDR-05"
+      },
+      "notes": "Adds investigation source, scope, authority, retention, and sensitive-data boundaries with architecture-specific assessment. Full product workflows and authorized hands-on validation remain."
+    },
+    {
+      "id": "IR-M365-01",
+      "objective": "Semantic-depth expansion for IR-M365-01",
+      "status": "partial",
+      "conceptIds": [
+        "purview-audit-search-contract"
+      ],
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "IR-M365-01"
+      },
+      "notes": "Adds investigation source, scope, authority, retention, and sensitive-data boundaries with architecture-specific assessment. Full product workflows and authorized hands-on validation remain."
+    },
+    {
+      "id": "IR-M365-02",
+      "objective": "Semantic-depth expansion for IR-M365-02",
+      "status": "partial",
+      "conceptIds": [
+        "ediscovery-content-scope"
+      ],
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "IR-M365-02"
+      },
+      "notes": "Adds investigation source, scope, authority, retention, and sensitive-data boundaries with architecture-specific assessment. Full product workflows and authorized hands-on validation remain."
+    },
+    {
+      "id": "IR-M365-03",
+      "objective": "Semantic-depth expansion for IR-M365-03",
+      "status": "partial",
+      "conceptIds": [
+        "graph-activity-log-boundary"
+      ],
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "IR-M365-03"
+      },
+      "notes": "Adds investigation source, scope, authority, retention, and sensitive-data boundaries with architecture-specific assessment. Full product workflows and authorized hands-on validation remain."
+    }
+  ]
+}

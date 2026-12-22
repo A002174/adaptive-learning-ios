@@ -1,0 +1,37 @@
+{
+  "scenarioVersion": "1.0",
+  "curriculumRevision": "SC200-2027-01",
+  "status": "partial_synthetic_validation_bundle",
+  "purpose": "Original deterministic XDR and Microsoft 365 response scenarios for validating evidence correlation and remediation authority without tenant data or copied Microsoft labs.",
+  "sources": [{"sourceId": "B01", "locator": "defender-office-365,defender-cloud-apps,defender-xdr-incidents"}],
+  "scenarios": [
+    {
+      "id": "mdo-remediation-authority",
+      "objectiveId": "IR-XDR-01",
+      "title": "Require an approved remediation action before changing a malicious-message state",
+      "incident": {"messageId": "m-104", "verdict": "malicious", "targetedUsers": 12, "approvalRecorded": false},
+      "proposals": [{"action": "Record findings and request the authorized remediation approval", "changesMessageState": false}, {"action": "Purge all matching messages immediately", "changesMessageState": true}],
+      "expected": {"action": "Record findings and request the authorized remediation approval", "reason": "The finding supports escalation, but the scenario supplies no remediation approval."},
+      "validation": "When approval is absent, the accepted action must preserve evidence and request authorization rather than change message state."
+    },
+    {
+      "id": "mdca-session-control-boundary",
+      "objectiveId": "IR-XDR-04",
+      "title": "Reject a session-control action outside the assigned authority",
+      "finding": {"app": "ExampleSaaS", "risk": "high", "sessionControlAvailable": true, "operatorCanChangePolicy": false},
+      "proposals": [{"action": "Document evidence and request the policy-owner change", "requiresPolicyWrite": false}, {"action": "Enable a blocking session-control policy", "requiresPolicyWrite": true}],
+      "expected": {"action": "Document evidence and request the policy-owner change", "accepted": true},
+      "validation": "The accepted action must not require a policy write when the operator lacks policy-change authority."
+    },
+    {
+      "id": "xdr-cross-domain-time-correlation",
+      "objectiveId": "IR-XDR-09",
+      "title": "Correlate a multi-domain incident only when entity and time evidence overlap",
+      "signals": [{"source": "Email", "entity": "alex@example.com", "time": "10:00", "event": "Credential-phish click"}, {"source": "Endpoint", "entity": "alex@example.com", "time": "10:08", "event": "Suspicious sign-in token use"}, {"source": "CloudApp", "entity": "other@example.com", "time": "16:00", "event": "Unrelated download"}],
+      "expected": {"linkedSources": ["Email", "Endpoint"], "entity": "alex@example.com", "maxMinuteGap": 15},
+      "validation": "A correlation must retain the shared entity and only sources within the stated fifteen-minute window."
+    }
+  ],
+  "completionEligible": false,
+  "remainingGates": ["Expand message, Cloud Apps, XDR, and portal-specific remediation constraints from current documentation.", "Validate authorized synthetic incident handling and case evidence in a sandbox."]
+}

@@ -1,0 +1,15 @@
+{
+  "manifestVersion":"1.0",
+  "curriculumRevision":"SC200-2027-01",
+  "sourceId":"A03",
+  "retrievedAt":"2026-12-22",
+  "purpose":"Exact Microsoft Learn unit locators for Sentinel search jobs, workbook querying, and notebook hunting. Inventory only; no completion claim.",
+  "modules":[
+    {"slug":"use-search-jobs-microsoft-sentinel","title":"Use Search jobs in Microsoft Sentinel","reference":"https://learn.microsoft.com/en-us/training/modules/use-search-jobs-microsoft-sentinel/","updatedAt":"2026-10-28","objectivesSupported":["HUNT-SENTINEL-02"],"units":[["1-introduction","Introduction"],["2-hunt-search-job","Hunt with a Search Job"],["3-restore-historical-data","Restore historical data"],["4-knowledge-check","Module assessment"],["5-summary-resources","Summary and resources"]]},
+    {"slug":"query-data-sentinel","title":"Query, visualize, and monitor data in Microsoft Sentinel","reference":"https://learn.microsoft.com/en-us/training/modules/query-data-sentinel/","updatedAt":"2026-10-28","objectivesSupported":["OPS-PLATFORM-03","HUNT-SENTINEL-03"],"units":[["1-introduction","Introduction"],["2-exercise-setup","Exercise - Query and visualize data with Microsoft Sentinel Workbooks"],["3-monitor-visualize-data","Monitor and visualize data"],["4-query-data","Query data using Kusto Query Language"],["5-workbooks","Use default Microsoft Sentinel Workbooks"],["6-create-new-workbook","Create a new Microsoft Sentinel Workbook"],["7-exercise-visualize-data","Exercise - Visualize data using Microsoft Sentinel Workbooks"],["8-summary","Summary"]]},
+    {"slug":"perform-threat-hunting-sentinel-with-notebooks","title":"Hunt for threats using notebooks in Microsoft Sentinel","reference":"https://learn.microsoft.com/en-us/training/modules/perform-threat-hunting-sentinel-with-notebooks/","updatedAt":"2026-10-28","objectivesSupported":["HUNT-SENTINEL-04"],"units":[["1-introduction","Introduction"],["2-access-azure-sentinel-data-with-external-tools","Access Azure Sentinel data with external tools"],["3-hunt-with-notebooks","Hunt with notebooks"],["4-create-notebook","Create a notebook"],["5-explore-notebook-code","Explore notebook code"],["6-knowledge-check","Module assessment"],["7-summary-resources","Summary and resources"]]}
+  ],
+  "unitUrlRule":"Append each unit slug to the module reference, followed by a trailing slash.",
+  "semanticReviewStatus":"partial_source_inventory_only",
+  "remainingGaps":["Data Lake KQL job and summary-rule details require current product-documentation review.","MCP Server connection must be sourced from current product documentation and validated only in an authorized environment."]
+}

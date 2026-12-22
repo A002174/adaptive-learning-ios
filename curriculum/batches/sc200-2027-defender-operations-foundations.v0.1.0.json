@@ -1,0 +1,2882 @@
+{
+  "schemaVersion": "1.0",
+  "packageId": "sc200-2027-defender-operations-foundations",
+  "revision": "0.1.0",
+  "title": "SC-200 Defender XDR and Endpoint operations foundations — partial batch",
+  "description": "Original source-grounded operations foundations. It does not claim complete coverage of mapped objectives.",
+  "syntheticDemo": false,
+  "sources": [
+    {
+      "id": "A01",
+      "title": "SC-200 study guide",
+      "reference": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200",
+      "origin": "public",
+      "revision": "Skills measured as of January 19, 2027",
+      "rightsNote": "Objective locator only; package uses original paraphrases."
+    },
+    {
+      "id": "B02-NOTIFY",
+      "title": "Configure email alert notifications in Microsoft Defender XDR",
+      "reference": "https://learn.microsoft.com/en-us/defender-xdr/configure-email-notifications",
+      "origin": "public",
+      "revision": "retrieved 2026-12-22",
+      "rightsNote": "Original paraphrases with official locators; no source-text mirror."
+    },
+    {
+      "id": "B02-ALERTS",
+      "title": "Investigate alerts in Microsoft Defender XDR",
+      "reference": "https://learn.microsoft.com/en-us/defender-xdr/investigate-alerts",
+      "origin": "public",
+      "revision": "retrieved 2026-12-22",
+      "rightsNote": "Original paraphrases with official locators; no source-text mirror."
+    },
+    {
+      "id": "B03-ADVANCED",
+      "title": "Configure advanced features in Defender for Endpoint",
+      "reference": "https://learn.microsoft.com/en-us/defender-endpoint/advanced-features",
+      "origin": "public",
+      "revision": "retrieved 2026-12-22",
+      "rightsNote": "Original paraphrases with official locators; no source-text mirror."
+    },
+    {
+      "id": "B03-ASR",
+      "title": "Configure attack surface reduction rules and exclusions",
+      "reference": "https://learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-rules-configure",
+      "origin": "public",
+      "revision": "retrieved 2026-12-22",
+      "rightsNote": "Original paraphrases with official locators; no source-text mirror."
+    },
+    {
+      "id": "B03-AIR",
+      "title": "Configure automated investigations and remediation",
+      "reference": "https://learn.microsoft.com/en-us/defender-endpoint/configure-automated-investigations-remediation",
+      "origin": "public",
+      "revision": "retrieved 2026-12-22",
+      "rightsNote": "Original paraphrases with official locators; no source-text mirror."
+    },
+    {
+      "id": "B02-AAD",
+      "title": "Configure automatic attack disruption",
+      "reference": "https://learn.microsoft.com/en-us/defender-xdr/configure-attack-disruption",
+      "origin": "public",
+      "revision": "retrieved 2026-12-22",
+      "rightsNote": "Original paraphrases with official locators; no source-text mirror."
+    },
+    {
+      "id": "B03-GROUPS",
+      "title": "Create and manage device groups in Defender for Endpoint",
+      "reference": "https://learn.microsoft.com/en-us/defender-endpoint/machine-groups",
+      "origin": "public",
+      "revision": "retrieved 2026-12-22",
+      "rightsNote": "Original paraphrases with official locators; no source-text mirror."
+    }
+  ],
+  "topics": [
+    {
+      "id": "sc200-defender-operations-foundations",
+      "title": "Defender XDR and Endpoint operations",
+      "parentId": null,
+      "weight": 1
+    }
+  ],
+  "concepts": [
+    {
+      "id": "defender-notification-scope",
+      "revision": "0.1.0",
+      "statement": "Defender XDR notification design must define recipients, event categories, and device-group scope so that a useful operational signal reaches an accountable audience without creating uncontrolled alert noise.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-defender-operations-foundations"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B02-NOTIFY",
+          "locator": "configure-email-notifications"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "defender-alert-tuning-boundary",
+      "revision": "0.1.0",
+      "statement": "Alert tuning and suppression require a documented benign condition, a narrow scope, an owner, and a review point; hiding or suppressing an alert does not make the underlying behavior benign.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-defender-operations-foundations"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B02-ALERTS",
+          "locator": "investigate-alerts#tune-alerts"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "mde-advanced-feature-boundary",
+      "revision": "0.1.0",
+      "statement": "Defender for Endpoint advanced features alter available telemetry or workflow behavior, so enablement should be selected for a stated operational use case and validated against role, privacy, and data-volume constraints.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-defender-operations-foundations"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ADVANCED",
+          "locator": "advanced-features"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "mde-rule-deployment-boundary",
+      "revision": "0.1.0",
+      "statement": "Endpoint rule configuration should begin with the intended protection outcome, supported platforms, deployment scope, exclusions, and a validation plan rather than enabling controls broadly without impact review.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-defender-operations-foundations"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ASR",
+          "locator": "attack-surface-reduction-rules-configure"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "mde-custom-collection-boundary",
+      "revision": "0.1.0",
+      "statement": "Custom collection should specify what evidence is needed, which devices are in scope, how collection affects privacy and resource use, and how the resulting data will support a bounded investigation.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-defender-operations-foundations"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ADVANCED",
+          "locator": "advanced-features"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "mde-asr-policy-validation",
+      "revision": "0.1.0",
+      "statement": "ASR and endpoint security-policy changes require staged scope, exclusions only when justified, validation against intended behavior, and monitoring for business impact before wider enforcement.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-defender-operations-foundations"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ASR",
+          "locator": "attack-surface-reduction-rules-configure"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "mde-air-remediation-authority",
+      "revision": "0.1.0",
+      "statement": "Automated investigation and remediation settings determine whether suggested remediation awaits approval or can proceed automatically; the selected level must match device-group risk, authority, and recovery expectations.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-defender-operations-foundations"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B03-AIR",
+          "locator": "configure-automated-investigations-remediation"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "xdr-attack-disruption-governance",
+      "revision": "0.1.0",
+      "statement": "Automatic attack disruption uses correlated high-confidence signals for containment, but operations teams must understand prerequisites, device-group automation settings, protected scope, and how to review actions taken.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-defender-operations-foundations"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B02-AAD",
+          "locator": "configure-attack-disruption"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "mde-device-group-governance",
+      "revision": "0.1.0",
+      "statement": "Device groups connect device membership, role visibility, and automation levels; changes should use stable grouping criteria and least privilege so response authority matches the correct device population.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-defender-operations-foundations"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B03-GROUPS",
+          "locator": "machine-groups"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    }
+  ],
+  "relationships": [
+    {
+      "from": "defender-notification-scope",
+      "to": "defender-alert-tuning-boundary",
+      "kind": "prerequisite",
+      "strength": 0.7,
+      "explanation": "The preceding control boundary informs the next operational decision."
+    },
+    {
+      "from": "defender-alert-tuning-boundary",
+      "to": "mde-advanced-feature-boundary",
+      "kind": "prerequisite",
+      "strength": 0.7,
+      "explanation": "The preceding control boundary informs the next operational decision."
+    },
+    {
+      "from": "mde-advanced-feature-boundary",
+      "to": "mde-rule-deployment-boundary",
+      "kind": "prerequisite",
+      "strength": 0.7,
+      "explanation": "The preceding control boundary informs the next operational decision."
+    },
+    {
+      "from": "mde-rule-deployment-boundary",
+      "to": "mde-custom-collection-boundary",
+      "kind": "prerequisite",
+      "strength": 0.7,
+      "explanation": "The preceding control boundary informs the next operational decision."
+    },
+    {
+      "from": "mde-custom-collection-boundary",
+      "to": "mde-asr-policy-validation",
+      "kind": "prerequisite",
+      "strength": 0.7,
+      "explanation": "The preceding control boundary informs the next operational decision."
+    },
+    {
+      "from": "mde-asr-policy-validation",
+      "to": "mde-air-remediation-authority",
+      "kind": "prerequisite",
+      "strength": 0.7,
+      "explanation": "The preceding control boundary informs the next operational decision."
+    },
+    {
+      "from": "mde-air-remediation-authority",
+      "to": "xdr-attack-disruption-governance",
+      "kind": "prerequisite",
+      "strength": 0.7,
+      "explanation": "The preceding control boundary informs the next operational decision."
+    },
+    {
+      "from": "xdr-attack-disruption-governance",
+      "to": "mde-device-group-governance",
+      "kind": "prerequisite",
+      "strength": 0.7,
+      "explanation": "The preceding control boundary informs the next operational decision."
+    }
+  ],
+  "activities": [
+    {
+      "id": "acquisition-defender-notification-scope-1",
+      "conceptIds": [
+        "defender-notification-scope"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the operational claim and retain the decision boundary.",
+      "content": [
+        "Defender XDR notification design must define recipients, event categories, and device-group scope so that a useful operational signal reaches an accountable audience without creating uncontrolled alert noise.",
+        "This is original training content. Do not treat it as authorization to change a production tenant."
+      ],
+      "estimatedSeconds": 22,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B02-NOTIFY",
+          "locator": "configure-email-notifications"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "defender-notification-scope",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "change-control-reasoning",
+            "description": "Explains the cited operational boundary with a stated scope, validation method, authority, and review/rollback constraint.",
+            "weight": 1,
+            "expected": "Defender XDR notification design must define recipients, event categories, and device-group scope so that a useful operational signal reaches an accountable audience without creating uncontrolled alert noise."
+          }
+        ]
+      },
+      "feedback": "Defender XDR notification design must define recipients, event categories, and device-group scope so that a useful operational signal reaches an accountable audience without creating uncontrolled alert noise."
+    },
+    {
+      "id": "acquisition-defender-notification-scope-2",
+      "conceptIds": [
+        "defender-notification-scope"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the companion qualifier; identify what must be validated before a configuration change.",
+      "content": [
+        "Defender XDR notification design must define recipients, event categories, and device-group scope so that a useful operational signal reaches an accountable audience without creating uncontrolled alert noise.",
+        "This is original training content. Do not treat it as authorization to change a production tenant."
+      ],
+      "estimatedSeconds": 22,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B02-NOTIFY",
+          "locator": "configure-email-notifications"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "defender-notification-scope",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "change-control-reasoning",
+            "description": "Explains the cited operational boundary with a stated scope, validation method, authority, and review/rollback constraint.",
+            "weight": 1,
+            "expected": "Defender XDR notification design must define recipients, event categories, and device-group scope so that a useful operational signal reaches an accountable audience without creating uncontrolled alert noise."
+          }
+        ]
+      },
+      "feedback": "Defender XDR notification design must define recipients, event categories, and device-group scope so that a useful operational signal reaches an accountable audience without creating uncontrolled alert noise."
+    },
+    {
+      "id": "comprehension-defender-notification-scope-1",
+      "conceptIds": [
+        "defender-notification-scope"
+      ],
+      "architecture": "comprehension",
+      "prompt": "Explain how this control changes detection, evidence, authority, or operational risk.",
+      "content": [
+        "Separate the desired security outcome from the deployment scope and validation evidence."
+      ],
+      "estimatedSeconds": 100,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B02-NOTIFY",
+          "locator": "configure-email-notifications"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "defender-notification-scope",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "change-control-reasoning",
+            "description": "Explains the cited operational boundary with a stated scope, validation method, authority, and review/rollback constraint.",
+            "weight": 1,
+            "expected": "Defender XDR notification design must define recipients, event categories, and device-group scope so that a useful operational signal reaches an accountable audience without creating uncontrolled alert noise."
+          }
+        ]
+      },
+      "feedback": "Defender XDR notification design must define recipients, event categories, and device-group scope so that a useful operational signal reaches an accountable audience without creating uncontrolled alert noise."
+    },
+    {
+      "id": "consolidation-defender-notification-scope-1",
+      "conceptIds": [
+        "defender-notification-scope"
+      ],
+      "architecture": "consolidation",
+      "prompt": "From memory, state the claim and the specific constraint that prevents unsafe or overly broad operation.",
+      "content": [
+        "Compare your response with the source-grounded paraphrase."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B02-NOTIFY",
+          "locator": "configure-email-notifications"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "defender-notification-scope",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "change-control-reasoning",
+            "description": "Explains the cited operational boundary with a stated scope, validation method, authority, and review/rollback constraint.",
+            "weight": 1,
+            "expected": "Defender XDR notification design must define recipients, event categories, and device-group scope so that a useful operational signal reaches an accountable audience without creating uncontrolled alert noise."
+          }
+        ]
+      },
+      "feedback": "Defender XDR notification design must define recipients, event categories, and device-group scope so that a useful operational signal reaches an accountable audience without creating uncontrolled alert noise."
+    },
+    {
+      "id": "application-defender-notification-scope-1",
+      "conceptIds": [
+        "defender-notification-scope"
+      ],
+      "architecture": "application",
+      "prompt": "In a synthetic tenant case, identify the evidence, scope, safe next action, and approval or rollback boundary.",
+      "content": [
+        "This activity is not a production configuration procedure."
+      ],
+      "estimatedSeconds": 140,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B02-NOTIFY",
+          "locator": "configure-email-notifications"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "scenario",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "defender-notification-scope",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "change-control-reasoning",
+            "description": "Explains the cited operational boundary with a stated scope, validation method, authority, and review/rollback constraint.",
+            "weight": 1,
+            "expected": "Defender XDR notification design must define recipients, event categories, and device-group scope so that a useful operational signal reaches an accountable audience without creating uncontrolled alert noise."
+          }
+        ]
+      },
+      "feedback": "Keep response authority, change scope, and validation evidence explicit."
+    },
+    {
+      "id": "creation-defender-notification-scope-1",
+      "conceptIds": [
+        "defender-notification-scope"
+      ],
+      "architecture": "creation",
+      "prompt": "Design a concise synthetic change record with objective, scope, owner, validation, monitoring, exception, and rollback plan.",
+      "content": [
+        "Use authorized change management for real systems."
+      ],
+      "estimatedSeconds": 240,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B02-NOTIFY",
+          "locator": "configure-email-notifications"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "defender-notification-scope",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "change-control-reasoning",
+            "description": "Explains the cited operational boundary with a stated scope, validation method, authority, and review/rollback constraint.",
+            "weight": 1,
+            "expected": "Defender XDR notification design must define recipients, event categories, and device-group scope so that a useful operational signal reaches an accountable audience without creating uncontrolled alert noise."
+          }
+        ]
+      },
+      "feedback": "Keep response authority, change scope, and validation evidence explicit."
+    },
+    {
+      "id": "acquisition-defender-alert-tuning-boundary-1",
+      "conceptIds": [
+        "defender-alert-tuning-boundary"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the operational claim and retain the decision boundary.",
+      "content": [
+        "Alert tuning and suppression require a documented benign condition, a narrow scope, an owner, and a review point; hiding or suppressing an alert does not make the underlying behavior benign.",
+        "This is original training content. Do not treat it as authorization to change a production tenant."
+      ],
+      "estimatedSeconds": 22,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B02-ALERTS",
+          "locator": "investigate-alerts#tune-alerts"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "defender-alert-tuning-boundary",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "change-control-reasoning",
+            "description": "Explains the cited operational boundary with a stated scope, validation method, authority, and review/rollback constraint.",
+            "weight": 1,
+            "expected": "Alert tuning and suppression require a documented benign condition, a narrow scope, an owner, and a review point; hiding or suppressing an alert does not make the underlying behavior benign."
+          }
+        ]
+      },
+      "feedback": "Alert tuning and suppression require a documented benign condition, a narrow scope, an owner, and a review point; hiding or suppressing an alert does not make the underlying behavior benign."
+    },
+    {
+      "id": "acquisition-defender-alert-tuning-boundary-2",
+      "conceptIds": [
+        "defender-alert-tuning-boundary"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the companion qualifier; identify what must be validated before a configuration change.",
+      "content": [
+        "Alert tuning and suppression require a documented benign condition, a narrow scope, an owner, and a review point; hiding or suppressing an alert does not make the underlying behavior benign.",
+        "This is original training content. Do not treat it as authorization to change a production tenant."
+      ],
+      "estimatedSeconds": 22,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B02-ALERTS",
+          "locator": "investigate-alerts#tune-alerts"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "defender-alert-tuning-boundary",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "change-control-reasoning",
+            "description": "Explains the cited operational boundary with a stated scope, validation method, authority, and review/rollback constraint.",
+            "weight": 1,
+            "expected": "Alert tuning and suppression require a documented benign condition, a narrow scope, an owner, and a review point; hiding or suppressing an alert does not make the underlying behavior benign."
+          }
+        ]
+      },
+      "feedback": "Alert tuning and suppression require a documented benign condition, a narrow scope, an owner, and a review point; hiding or suppressing an alert does not make the underlying behavior benign."
+    },
+    {
+      "id": "comprehension-defender-alert-tuning-boundary-1",
+      "conceptIds": [
+        "defender-alert-tuning-boundary"
+      ],
+      "architecture": "comprehension",
+      "prompt": "Explain how this control changes detection, evidence, authority, or operational risk.",
+      "content": [
+        "Separate the desired security outcome from the deployment scope and validation evidence."
+      ],
+      "estimatedSeconds": 100,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B02-ALERTS",
+          "locator": "investigate-alerts#tune-alerts"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "defender-alert-tuning-boundary",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "change-control-reasoning",
+            "description": "Explains the cited operational boundary with a stated scope, validation method, authority, and review/rollback constraint.",
+            "weight": 1,
+            "expected": "Alert tuning and suppression require a documented benign condition, a narrow scope, an owner, and a review point; hiding or suppressing an alert does not make the underlying behavior benign."
+          }
+        ]
+      },
+      "feedback": "Alert tuning and suppression require a documented benign condition, a narrow scope, an owner, and a review point; hiding or suppressing an alert does not make the underlying behavior benign."
+    },
+    {
+      "id": "consolidation-defender-alert-tuning-boundary-1",
+      "conceptIds": [
+        "defender-alert-tuning-boundary"
+      ],
+      "architecture": "consolidation",
+      "prompt": "From memory, state the claim and the specific constraint that prevents unsafe or overly broad operation.",
+      "content": [
+        "Compare your response with the source-grounded paraphrase."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B02-ALERTS",
+          "locator": "investigate-alerts#tune-alerts"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "defender-alert-tuning-boundary",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "change-control-reasoning",
+            "description": "Explains the cited operational boundary with a stated scope, validation method, authority, and review/rollback constraint.",
+            "weight": 1,
+            "expected": "Alert tuning and suppression require a documented benign condition, a narrow scope, an owner, and a review point; hiding or suppressing an alert does not make the underlying behavior benign."
+          }
+        ]
+      },
+      "feedback": "Alert tuning and suppression require a documented benign condition, a narrow scope, an owner, and a review point; hiding or suppressing an alert does not make the underlying behavior benign."
+    },
+    {
+      "id": "application-defender-alert-tuning-boundary-1",
+      "conceptIds": [
+        "defender-alert-tuning-boundary"
+      ],
+      "architecture": "application",
+      "prompt": "In a synthetic tenant case, identify the evidence, scope, safe next action, and approval or rollback boundary.",
+      "content": [
+        "This activity is not a production configuration procedure."
+      ],
+      "estimatedSeconds": 140,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B02-ALERTS",
+          "locator": "investigate-alerts#tune-alerts"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "scenario",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "defender-alert-tuning-boundary",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "change-control-reasoning",
+            "description": "Explains the cited operational boundary with a stated scope, validation method, authority, and review/rollback constraint.",
+            "weight": 1,
+            "expected": "Alert tuning and suppression require a documented benign condition, a narrow scope, an owner, and a review point; hiding or suppressing an alert does not make the underlying behavior benign."
+          }
+        ]
+      },
+      "feedback": "Keep response authority, change scope, and validation evidence explicit."
+    },
+    {
+      "id": "creation-defender-alert-tuning-boundary-1",
+      "conceptIds": [
+        "defender-alert-tuning-boundary"
+      ],
+      "architecture": "creation",
+      "prompt": "Design a concise synthetic change record with objective, scope, owner, validation, monitoring, exception, and rollback plan.",
+      "content": [
+        "Use authorized change management for real systems."
+      ],
+      "estimatedSeconds": 240,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B02-ALERTS",
+          "locator": "investigate-alerts#tune-alerts"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "defender-alert-tuning-boundary",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "change-control-reasoning",
+            "description": "Explains the cited operational boundary with a stated scope, validation method, authority, and review/rollback constraint.",
+            "weight": 1,
+            "expected": "Alert tuning and suppression require a documented benign condition, a narrow scope, an owner, and a review point; hiding or suppressing an alert does not make the underlying behavior benign."
+          }
+        ]
+      },
+      "feedback": "Keep response authority, change scope, and validation evidence explicit."
+    },
+    {
+      "id": "acquisition-mde-advanced-feature-boundary-1",
+      "conceptIds": [
+        "mde-advanced-feature-boundary"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the operational claim and retain the decision boundary.",
+      "content": [
+        "Defender for Endpoint advanced features alter available telemetry or workflow behavior, so enablement should be selected for a stated operational use case and validated against role, privacy, and data-volume constraints.",
+        "This is original training content. Do not treat it as authorization to change a production tenant."
+      ],
+      "estimatedSeconds": 22,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ADVANCED",
+          "locator": "advanced-features"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mde-advanced-feature-boundary",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "change-control-reasoning",
+            "description": "Explains the cited operational boundary with a stated scope, validation method, authority, and review/rollback constraint.",
+            "weight": 1,
+            "expected": "Defender for Endpoint advanced features alter available telemetry or workflow behavior, so enablement should be selected for a stated operational use case and validated against role, privacy, and data-volume constraints."
+          }
+        ]
+      },
+      "feedback": "Defender for Endpoint advanced features alter available telemetry or workflow behavior, so enablement should be selected for a stated operational use case and validated against role, privacy, and data-volume constraints."
+    },
+    {
+      "id": "acquisition-mde-advanced-feature-boundary-2",
+      "conceptIds": [
+        "mde-advanced-feature-boundary"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the companion qualifier; identify what must be validated before a configuration change.",
+      "content": [
+        "Defender for Endpoint advanced features alter available telemetry or workflow behavior, so enablement should be selected for a stated operational use case and validated against role, privacy, and data-volume constraints.",
+        "This is original training content. Do not treat it as authorization to change a production tenant."
+      ],
+      "estimatedSeconds": 22,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ADVANCED",
+          "locator": "advanced-features"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mde-advanced-feature-boundary",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "change-control-reasoning",
+            "description": "Explains the cited operational boundary with a stated scope, validation method, authority, and review/rollback constraint.",
+            "weight": 1,
+            "expected": "Defender for Endpoint advanced features alter available telemetry or workflow behavior, so enablement should be selected for a stated operational use case and validated against role, privacy, and data-volume constraints."
+          }
+        ]
+      },
+      "feedback": "Defender for Endpoint advanced features alter available telemetry or workflow behavior, so enablement should be selected for a stated operational use case and validated against role, privacy, and data-volume constraints."
+    },
+    {
+      "id": "comprehension-mde-advanced-feature-boundary-1",
+      "conceptIds": [
+        "mde-advanced-feature-boundary"
+      ],
+      "architecture": "comprehension",
+      "prompt": "Explain how this control changes detection, evidence, authority, or operational risk.",
+      "content": [
+        "Separate the desired security outcome from the deployment scope and validation evidence."
+      ],
+      "estimatedSeconds": 100,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ADVANCED",
+          "locator": "advanced-features"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mde-advanced-feature-boundary",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "change-control-reasoning",
+            "description": "Explains the cited operational boundary with a stated scope, validation method, authority, and review/rollback constraint.",
+            "weight": 1,
+            "expected": "Defender for Endpoint advanced features alter available telemetry or workflow behavior, so enablement should be selected for a stated operational use case and validated against role, privacy, and data-volume constraints."
+          }
+        ]
+      },
+      "feedback": "Defender for Endpoint advanced features alter available telemetry or workflow behavior, so enablement should be selected for a stated operational use case and validated against role, privacy, and data-volume constraints."
+    },
+    {
+      "id": "consolidation-mde-advanced-feature-boundary-1",
+      "conceptIds": [
+        "mde-advanced-feature-boundary"
+      ],
+      "architecture": "consolidation",
+      "prompt": "From memory, state the claim and the specific constraint that prevents unsafe or overly broad operation.",
+      "content": [
+        "Compare your response with the source-grounded paraphrase."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ADVANCED",
+          "locator": "advanced-features"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mde-advanced-feature-boundary",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "change-control-reasoning",
+            "description": "Explains the cited operational boundary with a stated scope, validation method, authority, and review/rollback constraint.",
+            "weight": 1,
+            "expected": "Defender for Endpoint advanced features alter available telemetry or workflow behavior, so enablement should be selected for a stated operational use case and validated against role, privacy, and data-volume constraints."
+          }
+        ]
+      },
+      "feedback": "Defender for Endpoint advanced features alter available telemetry or workflow behavior, so enablement should be selected for a stated operational use case and validated against role, privacy, and data-volume constraints."
+    },
+    {
+      "id": "application-mde-advanced-feature-boundary-1",
+      "conceptIds": [
+        "mde-advanced-feature-boundary"
+      ],
+      "architecture": "application",
+      "prompt": "In a synthetic tenant case, identify the evidence, scope, safe next action, and approval or rollback boundary.",
+      "content": [
+        "This activity is not a production configuration procedure."
+      ],
+      "estimatedSeconds": 140,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ADVANCED",
+          "locator": "advanced-features"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "scenario",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mde-advanced-feature-boundary",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "change-control-reasoning",
+            "description": "Explains the cited operational boundary with a stated scope, validation method, authority, and review/rollback constraint.",
+            "weight": 1,
+            "expected": "Defender for Endpoint advanced features alter available telemetry or workflow behavior, so enablement should be selected for a stated operational use case and validated against role, privacy, and data-volume constraints."
+          }
+        ]
+      },
+      "feedback": "Keep response authority, change scope, and validation evidence explicit."
+    },
+    {
+      "id": "creation-mde-advanced-feature-boundary-1",
+      "conceptIds": [
+        "mde-advanced-feature-boundary"
+      ],
+      "architecture": "creation",
+      "prompt": "Design a concise synthetic change record with objective, scope, owner, validation, monitoring, exception, and rollback plan.",
+      "content": [
+        "Use authorized change management for real systems."
+      ],
+      "estimatedSeconds": 240,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ADVANCED",
+          "locator": "advanced-features"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mde-advanced-feature-boundary",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "change-control-reasoning",
+            "description": "Explains the cited operational boundary with a stated scope, validation method, authority, and review/rollback constraint.",
+            "weight": 1,
+            "expected": "Defender for Endpoint advanced features alter available telemetry or workflow behavior, so enablement should be selected for a stated operational use case and validated against role, privacy, and data-volume constraints."
+          }
+        ]
+      },
+      "feedback": "Keep response authority, change scope, and validation evidence explicit."
+    },
+    {
+      "id": "acquisition-mde-rule-deployment-boundary-1",
+      "conceptIds": [
+        "mde-rule-deployment-boundary"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the operational claim and retain the decision boundary.",
+      "content": [
+        "Endpoint rule configuration should begin with the intended protection outcome, supported platforms, deployment scope, exclusions, and a validation plan rather than enabling controls broadly without impact review.",
+        "This is original training content. Do not treat it as authorization to change a production tenant."
+      ],
+      "estimatedSeconds": 22,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ASR",
+          "locator": "attack-surface-reduction-rules-configure"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mde-rule-deployment-boundary",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "change-control-reasoning",
+            "description": "Explains the cited operational boundary with a stated scope, validation method, authority, and review/rollback constraint.",
+            "weight": 1,
+            "expected": "Endpoint rule configuration should begin with the intended protection outcome, supported platforms, deployment scope, exclusions, and a validation plan rather than enabling controls broadly without impact review."
+          }
+        ]
+      },
+      "feedback": "Endpoint rule configuration should begin with the intended protection outcome, supported platforms, deployment scope, exclusions, and a validation plan rather than enabling controls broadly without impact review."
+    },
+    {
+      "id": "acquisition-mde-rule-deployment-boundary-2",
+      "conceptIds": [
+        "mde-rule-deployment-boundary"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the companion qualifier; identify what must be validated before a configuration change.",
+      "content": [
+        "Endpoint rule configuration should begin with the intended protection outcome, supported platforms, deployment scope, exclusions, and a validation plan rather than enabling controls broadly without impact review.",
+        "This is original training content. Do not treat it as authorization to change a production tenant."
+      ],
+      "estimatedSeconds": 22,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ASR",
+          "locator": "attack-surface-reduction-rules-configure"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mde-rule-deployment-boundary",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "change-control-reasoning",
+            "description": "Explains the cited operational boundary with a stated scope, validation method, authority, and review/rollback constraint.",
+            "weight": 1,
+            "expected": "Endpoint rule configuration should begin with the intended protection outcome, supported platforms, deployment scope, exclusions, and a validation plan rather than enabling controls broadly without impact review."
+          }
+        ]
+      },
+      "feedback": "Endpoint rule configuration should begin with the intended protection outcome, supported platforms, deployment scope, exclusions, and a validation plan rather than enabling controls broadly without impact review."
+    },
+    {
+      "id": "comprehension-mde-rule-deployment-boundary-1",
+      "conceptIds": [
+        "mde-rule-deployment-boundary"
+      ],
+      "architecture": "comprehension",
+      "prompt": "Explain how this control changes detection, evidence, authority, or operational risk.",
+      "content": [
+        "Separate the desired security outcome from the deployment scope and validation evidence."
+      ],
+      "estimatedSeconds": 100,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ASR",
+          "locator": "attack-surface-reduction-rules-configure"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mde-rule-deployment-boundary",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "change-control-reasoning",
+            "description": "Explains the cited operational boundary with a stated scope, validation method, authority, and review/rollback constraint.",
+            "weight": 1,
+            "expected": "Endpoint rule configuration should begin with the intended protection outcome, supported platforms, deployment scope, exclusions, and a validation plan rather than enabling controls broadly without impact review."
+          }
+        ]
+      },
+      "feedback": "Endpoint rule configuration should begin with the intended protection outcome, supported platforms, deployment scope, exclusions, and a validation plan rather than enabling controls broadly without impact review."
+    },
+    {
+      "id": "consolidation-mde-rule-deployment-boundary-1",
+      "conceptIds": [
+        "mde-rule-deployment-boundary"
+      ],
+      "architecture": "consolidation",
+      "prompt": "From memory, state the claim and the specific constraint that prevents unsafe or overly broad operation.",
+      "content": [
+        "Compare your response with the source-grounded paraphrase."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ASR",
+          "locator": "attack-surface-reduction-rules-configure"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mde-rule-deployment-boundary",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "change-control-reasoning",
+            "description": "Explains the cited operational boundary with a stated scope, validation method, authority, and review/rollback constraint.",
+            "weight": 1,
+            "expected": "Endpoint rule configuration should begin with the intended protection outcome, supported platforms, deployment scope, exclusions, and a validation plan rather than enabling controls broadly without impact review."
+          }
+        ]
+      },
+      "feedback": "Endpoint rule configuration should begin with the intended protection outcome, supported platforms, deployment scope, exclusions, and a validation plan rather than enabling controls broadly without impact review."
+    },
+    {
+      "id": "application-mde-rule-deployment-boundary-1",
+      "conceptIds": [
+        "mde-rule-deployment-boundary"
+      ],
+      "architecture": "application",
+      "prompt": "In a synthetic tenant case, identify the evidence, scope, safe next action, and approval or rollback boundary.",
+      "content": [
+        "This activity is not a production configuration procedure."
+      ],
+      "estimatedSeconds": 140,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ASR",
+          "locator": "attack-surface-reduction-rules-configure"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "scenario",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mde-rule-deployment-boundary",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "change-control-reasoning",
+            "description": "Explains the cited operational boundary with a stated scope, validation method, authority, and review/rollback constraint.",
+            "weight": 1,
+            "expected": "Endpoint rule configuration should begin with the intended protection outcome, supported platforms, deployment scope, exclusions, and a validation plan rather than enabling controls broadly without impact review."
+          }
+        ]
+      },
+      "feedback": "Keep response authority, change scope, and validation evidence explicit."
+    },
+    {
+      "id": "creation-mde-rule-deployment-boundary-1",
+      "conceptIds": [
+        "mde-rule-deployment-boundary"
+      ],
+      "architecture": "creation",
+      "prompt": "Design a concise synthetic change record with objective, scope, owner, validation, monitoring, exception, and rollback plan.",
+      "content": [
+        "Use authorized change management for real systems."
+      ],
+      "estimatedSeconds": 240,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ASR",
+          "locator": "attack-surface-reduction-rules-configure"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mde-rule-deployment-boundary",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "change-control-reasoning",
+            "description": "Explains the cited operational boundary with a stated scope, validation method, authority, and review/rollback constraint.",
+            "weight": 1,
+            "expected": "Endpoint rule configuration should begin with the intended protection outcome, supported platforms, deployment scope, exclusions, and a validation plan rather than enabling controls broadly without impact review."
+          }
+        ]
+      },
+      "feedback": "Keep response authority, change scope, and validation evidence explicit."
+    },
+    {
+      "id": "acquisition-mde-custom-collection-boundary-1",
+      "conceptIds": [
+        "mde-custom-collection-boundary"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the operational claim and retain the decision boundary.",
+      "content": [
+        "Custom collection should specify what evidence is needed, which devices are in scope, how collection affects privacy and resource use, and how the resulting data will support a bounded investigation.",
+        "This is original training content. Do not treat it as authorization to change a production tenant."
+      ],
+      "estimatedSeconds": 22,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ADVANCED",
+          "locator": "advanced-features"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mde-custom-collection-boundary",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "change-control-reasoning",
+            "description": "Explains the cited operational boundary with a stated scope, validation method, authority, and review/rollback constraint.",
+            "weight": 1,
+            "expected": "Custom collection should specify what evidence is needed, which devices are in scope, how collection affects privacy and resource use, and how the resulting data will support a bounded investigation."
+          }
+        ]
+      },
+      "feedback": "Custom collection should specify what evidence is needed, which devices are in scope, how collection affects privacy and resource use, and how the resulting data will support a bounded investigation."
+    },
+    {
+      "id": "acquisition-mde-custom-collection-boundary-2",
+      "conceptIds": [
+        "mde-custom-collection-boundary"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the companion qualifier; identify what must be validated before a configuration change.",
+      "content": [
+        "Custom collection should specify what evidence is needed, which devices are in scope, how collection affects privacy and resource use, and how the resulting data will support a bounded investigation.",
+        "This is original training content. Do not treat it as authorization to change a production tenant."
+      ],
+      "estimatedSeconds": 22,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ADVANCED",
+          "locator": "advanced-features"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mde-custom-collection-boundary",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "change-control-reasoning",
+            "description": "Explains the cited operational boundary with a stated scope, validation method, authority, and review/rollback constraint.",
+            "weight": 1,
+            "expected": "Custom collection should specify what evidence is needed, which devices are in scope, how collection affects privacy and resource use, and how the resulting data will support a bounded investigation."
+          }
+        ]
+      },
+      "feedback": "Custom collection should specify what evidence is needed, which devices are in scope, how collection affects privacy and resource use, and how the resulting data will support a bounded investigation."
+    },
+    {
+      "id": "comprehension-mde-custom-collection-boundary-1",
+      "conceptIds": [
+        "mde-custom-collection-boundary"
+      ],
+      "architecture": "comprehension",
+      "prompt": "Explain how this control changes detection, evidence, authority, or operational risk.",
+      "content": [
+        "Separate the desired security outcome from the deployment scope and validation evidence."
+      ],
+      "estimatedSeconds": 100,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ADVANCED",
+          "locator": "advanced-features"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mde-custom-collection-boundary",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "change-control-reasoning",
+            "description": "Explains the cited operational boundary with a stated scope, validation method, authority, and review/rollback constraint.",
+            "weight": 1,
+            "expected": "Custom collection should specify what evidence is needed, which devices are in scope, how collection affects privacy and resource use, and how the resulting data will support a bounded investigation."
+          }
+        ]
+      },
+      "feedback": "Custom collection should specify what evidence is needed, which devices are in scope, how collection affects privacy and resource use, and how the resulting data will support a bounded investigation."
+    },
+    {
+      "id": "consolidation-mde-custom-collection-boundary-1",
+      "conceptIds": [
+        "mde-custom-collection-boundary"
+      ],
+      "architecture": "consolidation",
+      "prompt": "From memory, state the claim and the specific constraint that prevents unsafe or overly broad operation.",
+      "content": [
+        "Compare your response with the source-grounded paraphrase."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ADVANCED",
+          "locator": "advanced-features"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mde-custom-collection-boundary",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "change-control-reasoning",
+            "description": "Explains the cited operational boundary with a stated scope, validation method, authority, and review/rollback constraint.",
+            "weight": 1,
+            "expected": "Custom collection should specify what evidence is needed, which devices are in scope, how collection affects privacy and resource use, and how the resulting data will support a bounded investigation."
+          }
+        ]
+      },
+      "feedback": "Custom collection should specify what evidence is needed, which devices are in scope, how collection affects privacy and resource use, and how the resulting data will support a bounded investigation."
+    },
+    {
+      "id": "application-mde-custom-collection-boundary-1",
+      "conceptIds": [
+        "mde-custom-collection-boundary"
+      ],
+      "architecture": "application",
+      "prompt": "In a synthetic tenant case, identify the evidence, scope, safe next action, and approval or rollback boundary.",
+      "content": [
+        "This activity is not a production configuration procedure."
+      ],
+      "estimatedSeconds": 140,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ADVANCED",
+          "locator": "advanced-features"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "scenario",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mde-custom-collection-boundary",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "change-control-reasoning",
+            "description": "Explains the cited operational boundary with a stated scope, validation method, authority, and review/rollback constraint.",
+            "weight": 1,
+            "expected": "Custom collection should specify what evidence is needed, which devices are in scope, how collection affects privacy and resource use, and how the resulting data will support a bounded investigation."
+          }
+        ]
+      },
+      "feedback": "Keep response authority, change scope, and validation evidence explicit."
+    },
+    {
+      "id": "creation-mde-custom-collection-boundary-1",
+      "conceptIds": [
+        "mde-custom-collection-boundary"
+      ],
+      "architecture": "creation",
+      "prompt": "Design a concise synthetic change record with objective, scope, owner, validation, monitoring, exception, and rollback plan.",
+      "content": [
+        "Use authorized change management for real systems."
+      ],
+      "estimatedSeconds": 240,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ADVANCED",
+          "locator": "advanced-features"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mde-custom-collection-boundary",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "change-control-reasoning",
+            "description": "Explains the cited operational boundary with a stated scope, validation method, authority, and review/rollback constraint.",
+            "weight": 1,
+            "expected": "Custom collection should specify what evidence is needed, which devices are in scope, how collection affects privacy and resource use, and how the resulting data will support a bounded investigation."
+          }
+        ]
+      },
+      "feedback": "Keep response authority, change scope, and validation evidence explicit."
+    },
+    {
+      "id": "acquisition-mde-asr-policy-validation-1",
+      "conceptIds": [
+        "mde-asr-policy-validation"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the operational claim and retain the decision boundary.",
+      "content": [
+        "ASR and endpoint security-policy changes require staged scope, exclusions only when justified, validation against intended behavior, and monitoring for business impact before wider enforcement.",
+        "This is original training content. Do not treat it as authorization to change a production tenant."
+      ],
+      "estimatedSeconds": 22,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ASR",
+          "locator": "attack-surface-reduction-rules-configure"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mde-asr-policy-validation",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "change-control-reasoning",
+            "description": "Explains the cited operational boundary with a stated scope, validation method, authority, and review/rollback constraint.",
+            "weight": 1,
+            "expected": "ASR and endpoint security-policy changes require staged scope, exclusions only when justified, validation against intended behavior, and monitoring for business impact before wider enforcement."
+          }
+        ]
+      },
+      "feedback": "ASR and endpoint security-policy changes require staged scope, exclusions only when justified, validation against intended behavior, and monitoring for business impact before wider enforcement."
+    },
+    {
+      "id": "acquisition-mde-asr-policy-validation-2",
+      "conceptIds": [
+        "mde-asr-policy-validation"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the companion qualifier; identify what must be validated before a configuration change.",
+      "content": [
+        "ASR and endpoint security-policy changes require staged scope, exclusions only when justified, validation against intended behavior, and monitoring for business impact before wider enforcement.",
+        "This is original training content. Do not treat it as authorization to change a production tenant."
+      ],
+      "estimatedSeconds": 22,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ASR",
+          "locator": "attack-surface-reduction-rules-configure"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mde-asr-policy-validation",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "change-control-reasoning",
+            "description": "Explains the cited operational boundary with a stated scope, validation method, authority, and review/rollback constraint.",
+            "weight": 1,
+            "expected": "ASR and endpoint security-policy changes require staged scope, exclusions only when justified, validation against intended behavior, and monitoring for business impact before wider enforcement."
+          }
+        ]
+      },
+      "feedback": "ASR and endpoint security-policy changes require staged scope, exclusions only when justified, validation against intended behavior, and monitoring for business impact before wider enforcement."
+    },
+    {
+      "id": "comprehension-mde-asr-policy-validation-1",
+      "conceptIds": [
+        "mde-asr-policy-validation"
+      ],
+      "architecture": "comprehension",
+      "prompt": "Explain how this control changes detection, evidence, authority, or operational risk.",
+      "content": [
+        "Separate the desired security outcome from the deployment scope and validation evidence."
+      ],
+      "estimatedSeconds": 100,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ASR",
+          "locator": "attack-surface-reduction-rules-configure"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mde-asr-policy-validation",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "change-control-reasoning",
+            "description": "Explains the cited operational boundary with a stated scope, validation method, authority, and review/rollback constraint.",
+            "weight": 1,
+            "expected": "ASR and endpoint security-policy changes require staged scope, exclusions only when justified, validation against intended behavior, and monitoring for business impact before wider enforcement."
+          }
+        ]
+      },
+      "feedback": "ASR and endpoint security-policy changes require staged scope, exclusions only when justified, validation against intended behavior, and monitoring for business impact before wider enforcement."
+    },
+    {
+      "id": "consolidation-mde-asr-policy-validation-1",
+      "conceptIds": [
+        "mde-asr-policy-validation"
+      ],
+      "architecture": "consolidation",
+      "prompt": "From memory, state the claim and the specific constraint that prevents unsafe or overly broad operation.",
+      "content": [
+        "Compare your response with the source-grounded paraphrase."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ASR",
+          "locator": "attack-surface-reduction-rules-configure"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mde-asr-policy-validation",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "change-control-reasoning",
+            "description": "Explains the cited operational boundary with a stated scope, validation method, authority, and review/rollback constraint.",
+            "weight": 1,
+            "expected": "ASR and endpoint security-policy changes require staged scope, exclusions only when justified, validation against intended behavior, and monitoring for business impact before wider enforcement."
+          }
+        ]
+      },
+      "feedback": "ASR and endpoint security-policy changes require staged scope, exclusions only when justified, validation against intended behavior, and monitoring for business impact before wider enforcement."
+    },
+    {
+      "id": "application-mde-asr-policy-validation-1",
+      "conceptIds": [
+        "mde-asr-policy-validation"
+      ],
+      "architecture": "application",
+      "prompt": "In a synthetic tenant case, identify the evidence, scope, safe next action, and approval or rollback boundary.",
+      "content": [
+        "This activity is not a production configuration procedure."
+      ],
+      "estimatedSeconds": 140,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ASR",
+          "locator": "attack-surface-reduction-rules-configure"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "scenario",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mde-asr-policy-validation",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "change-control-reasoning",
+            "description": "Explains the cited operational boundary with a stated scope, validation method, authority, and review/rollback constraint.",
+            "weight": 1,
+            "expected": "ASR and endpoint security-policy changes require staged scope, exclusions only when justified, validation against intended behavior, and monitoring for business impact before wider enforcement."
+          }
+        ]
+      },
+      "feedback": "Keep response authority, change scope, and validation evidence explicit."
+    },
+    {
+      "id": "creation-mde-asr-policy-validation-1",
+      "conceptIds": [
+        "mde-asr-policy-validation"
+      ],
+      "architecture": "creation",
+      "prompt": "Design a concise synthetic change record with objective, scope, owner, validation, monitoring, exception, and rollback plan.",
+      "content": [
+        "Use authorized change management for real systems."
+      ],
+      "estimatedSeconds": 240,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ASR",
+          "locator": "attack-surface-reduction-rules-configure"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mde-asr-policy-validation",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "change-control-reasoning",
+            "description": "Explains the cited operational boundary with a stated scope, validation method, authority, and review/rollback constraint.",
+            "weight": 1,
+            "expected": "ASR and endpoint security-policy changes require staged scope, exclusions only when justified, validation against intended behavior, and monitoring for business impact before wider enforcement."
+          }
+        ]
+      },
+      "feedback": "Keep response authority, change scope, and validation evidence explicit."
+    },
+    {
+      "id": "acquisition-mde-air-remediation-authority-1",
+      "conceptIds": [
+        "mde-air-remediation-authority"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the operational claim and retain the decision boundary.",
+      "content": [
+        "Automated investigation and remediation settings determine whether suggested remediation awaits approval or can proceed automatically; the selected level must match device-group risk, authority, and recovery expectations.",
+        "This is original training content. Do not treat it as authorization to change a production tenant."
+      ],
+      "estimatedSeconds": 22,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-AIR",
+          "locator": "configure-automated-investigations-remediation"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mde-air-remediation-authority",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "change-control-reasoning",
+            "description": "Explains the cited operational boundary with a stated scope, validation method, authority, and review/rollback constraint.",
+            "weight": 1,
+            "expected": "Automated investigation and remediation settings determine whether suggested remediation awaits approval or can proceed automatically; the selected level must match device-group risk, authority, and recovery expectations."
+          }
+        ]
+      },
+      "feedback": "Automated investigation and remediation settings determine whether suggested remediation awaits approval or can proceed automatically; the selected level must match device-group risk, authority, and recovery expectations."
+    },
+    {
+      "id": "acquisition-mde-air-remediation-authority-2",
+      "conceptIds": [
+        "mde-air-remediation-authority"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the companion qualifier; identify what must be validated before a configuration change.",
+      "content": [
+        "Automated investigation and remediation settings determine whether suggested remediation awaits approval or can proceed automatically; the selected level must match device-group risk, authority, and recovery expectations.",
+        "This is original training content. Do not treat it as authorization to change a production tenant."
+      ],
+      "estimatedSeconds": 22,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-AIR",
+          "locator": "configure-automated-investigations-remediation"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mde-air-remediation-authority",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "change-control-reasoning",
+            "description": "Explains the cited operational boundary with a stated scope, validation method, authority, and review/rollback constraint.",
+            "weight": 1,
+            "expected": "Automated investigation and remediation settings determine whether suggested remediation awaits approval or can proceed automatically; the selected level must match device-group risk, authority, and recovery expectations."
+          }
+        ]
+      },
+      "feedback": "Automated investigation and remediation settings determine whether suggested remediation awaits approval or can proceed automatically; the selected level must match device-group risk, authority, and recovery expectations."
+    },
+    {
+      "id": "comprehension-mde-air-remediation-authority-1",
+      "conceptIds": [
+        "mde-air-remediation-authority"
+      ],
+      "architecture": "comprehension",
+      "prompt": "Explain how this control changes detection, evidence, authority, or operational risk.",
+      "content": [
+        "Separate the desired security outcome from the deployment scope and validation evidence."
+      ],
+      "estimatedSeconds": 100,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-AIR",
+          "locator": "configure-automated-investigations-remediation"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mde-air-remediation-authority",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "change-control-reasoning",
+            "description": "Explains the cited operational boundary with a stated scope, validation method, authority, and review/rollback constraint.",
+            "weight": 1,
+            "expected": "Automated investigation and remediation settings determine whether suggested remediation awaits approval or can proceed automatically; the selected level must match device-group risk, authority, and recovery expectations."
+          }
+        ]
+      },
+      "feedback": "Automated investigation and remediation settings determine whether suggested remediation awaits approval or can proceed automatically; the selected level must match device-group risk, authority, and recovery expectations."
+    },
+    {
+      "id": "consolidation-mde-air-remediation-authority-1",
+      "conceptIds": [
+        "mde-air-remediation-authority"
+      ],
+      "architecture": "consolidation",
+      "prompt": "From memory, state the claim and the specific constraint that prevents unsafe or overly broad operation.",
+      "content": [
+        "Compare your response with the source-grounded paraphrase."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-AIR",
+          "locator": "configure-automated-investigations-remediation"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mde-air-remediation-authority",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "change-control-reasoning",
+            "description": "Explains the cited operational boundary with a stated scope, validation method, authority, and review/rollback constraint.",
+            "weight": 1,
+            "expected": "Automated investigation and remediation settings determine whether suggested remediation awaits approval or can proceed automatically; the selected level must match device-group risk, authority, and recovery expectations."
+          }
+        ]
+      },
+      "feedback": "Automated investigation and remediation settings determine whether suggested remediation awaits approval or can proceed automatically; the selected level must match device-group risk, authority, and recovery expectations."
+    },
+    {
+      "id": "application-mde-air-remediation-authority-1",
+      "conceptIds": [
+        "mde-air-remediation-authority"
+      ],
+      "architecture": "application",
+      "prompt": "In a synthetic tenant case, identify the evidence, scope, safe next action, and approval or rollback boundary.",
+      "content": [
+        "This activity is not a production configuration procedure."
+      ],
+      "estimatedSeconds": 140,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-AIR",
+          "locator": "configure-automated-investigations-remediation"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "scenario",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mde-air-remediation-authority",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "change-control-reasoning",
+            "description": "Explains the cited operational boundary with a stated scope, validation method, authority, and review/rollback constraint.",
+            "weight": 1,
+            "expected": "Automated investigation and remediation settings determine whether suggested remediation awaits approval or can proceed automatically; the selected level must match device-group risk, authority, and recovery expectations."
+          }
+        ]
+      },
+      "feedback": "Keep response authority, change scope, and validation evidence explicit."
+    },
+    {
+      "id": "creation-mde-air-remediation-authority-1",
+      "conceptIds": [
+        "mde-air-remediation-authority"
+      ],
+      "architecture": "creation",
+      "prompt": "Design a concise synthetic change record with objective, scope, owner, validation, monitoring, exception, and rollback plan.",
+      "content": [
+        "Use authorized change management for real systems."
+      ],
+      "estimatedSeconds": 240,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-AIR",
+          "locator": "configure-automated-investigations-remediation"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mde-air-remediation-authority",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "change-control-reasoning",
+            "description": "Explains the cited operational boundary with a stated scope, validation method, authority, and review/rollback constraint.",
+            "weight": 1,
+            "expected": "Automated investigation and remediation settings determine whether suggested remediation awaits approval or can proceed automatically; the selected level must match device-group risk, authority, and recovery expectations."
+          }
+        ]
+      },
+      "feedback": "Keep response authority, change scope, and validation evidence explicit."
+    },
+    {
+      "id": "acquisition-xdr-attack-disruption-governance-1",
+      "conceptIds": [
+        "xdr-attack-disruption-governance"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the operational claim and retain the decision boundary.",
+      "content": [
+        "Automatic attack disruption uses correlated high-confidence signals for containment, but operations teams must understand prerequisites, device-group automation settings, protected scope, and how to review actions taken.",
+        "This is original training content. Do not treat it as authorization to change a production tenant."
+      ],
+      "estimatedSeconds": 22,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B02-AAD",
+          "locator": "configure-attack-disruption"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "xdr-attack-disruption-governance",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "change-control-reasoning",
+            "description": "Explains the cited operational boundary with a stated scope, validation method, authority, and review/rollback constraint.",
+            "weight": 1,
+            "expected": "Automatic attack disruption uses correlated high-confidence signals for containment, but operations teams must understand prerequisites, device-group automation settings, protected scope, and how to review actions taken."
+          }
+        ]
+      },
+      "feedback": "Automatic attack disruption uses correlated high-confidence signals for containment, but operations teams must understand prerequisites, device-group automation settings, protected scope, and how to review actions taken."
+    },
+    {
+      "id": "acquisition-xdr-attack-disruption-governance-2",
+      "conceptIds": [
+        "xdr-attack-disruption-governance"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the companion qualifier; identify what must be validated before a configuration change.",
+      "content": [
+        "Automatic attack disruption uses correlated high-confidence signals for containment, but operations teams must understand prerequisites, device-group automation settings, protected scope, and how to review actions taken.",
+        "This is original training content. Do not treat it as authorization to change a production tenant."
+      ],
+      "estimatedSeconds": 22,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B02-AAD",
+          "locator": "configure-attack-disruption"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "xdr-attack-disruption-governance",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "change-control-reasoning",
+            "description": "Explains the cited operational boundary with a stated scope, validation method, authority, and review/rollback constraint.",
+            "weight": 1,
+            "expected": "Automatic attack disruption uses correlated high-confidence signals for containment, but operations teams must understand prerequisites, device-group automation settings, protected scope, and how to review actions taken."
+          }
+        ]
+      },
+      "feedback": "Automatic attack disruption uses correlated high-confidence signals for containment, but operations teams must understand prerequisites, device-group automation settings, protected scope, and how to review actions taken."
+    },
+    {
+      "id": "comprehension-xdr-attack-disruption-governance-1",
+      "conceptIds": [
+        "xdr-attack-disruption-governance"
+      ],
+      "architecture": "comprehension",
+      "prompt": "Explain how this control changes detection, evidence, authority, or operational risk.",
+      "content": [
+        "Separate the desired security outcome from the deployment scope and validation evidence."
+      ],
+      "estimatedSeconds": 100,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B02-AAD",
+          "locator": "configure-attack-disruption"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "xdr-attack-disruption-governance",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "change-control-reasoning",
+            "description": "Explains the cited operational boundary with a stated scope, validation method, authority, and review/rollback constraint.",
+            "weight": 1,
+            "expected": "Automatic attack disruption uses correlated high-confidence signals for containment, but operations teams must understand prerequisites, device-group automation settings, protected scope, and how to review actions taken."
+          }
+        ]
+      },
+      "feedback": "Automatic attack disruption uses correlated high-confidence signals for containment, but operations teams must understand prerequisites, device-group automation settings, protected scope, and how to review actions taken."
+    },
+    {
+      "id": "consolidation-xdr-attack-disruption-governance-1",
+      "conceptIds": [
+        "xdr-attack-disruption-governance"
+      ],
+      "architecture": "consolidation",
+      "prompt": "From memory, state the claim and the specific constraint that prevents unsafe or overly broad operation.",
+      "content": [
+        "Compare your response with the source-grounded paraphrase."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B02-AAD",
+          "locator": "configure-attack-disruption"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "xdr-attack-disruption-governance",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "change-control-reasoning",
+            "description": "Explains the cited operational boundary with a stated scope, validation method, authority, and review/rollback constraint.",
+            "weight": 1,
+            "expected": "Automatic attack disruption uses correlated high-confidence signals for containment, but operations teams must understand prerequisites, device-group automation settings, protected scope, and how to review actions taken."
+          }
+        ]
+      },
+      "feedback": "Automatic attack disruption uses correlated high-confidence signals for containment, but operations teams must understand prerequisites, device-group automation settings, protected scope, and how to review actions taken."
+    },
+    {
+      "id": "application-xdr-attack-disruption-governance-1",
+      "conceptIds": [
+        "xdr-attack-disruption-governance"
+      ],
+      "architecture": "application",
+      "prompt": "In a synthetic tenant case, identify the evidence, scope, safe next action, and approval or rollback boundary.",
+      "content": [
+        "This activity is not a production configuration procedure."
+      ],
+      "estimatedSeconds": 140,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B02-AAD",
+          "locator": "configure-attack-disruption"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "scenario",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "xdr-attack-disruption-governance",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "change-control-reasoning",
+            "description": "Explains the cited operational boundary with a stated scope, validation method, authority, and review/rollback constraint.",
+            "weight": 1,
+            "expected": "Automatic attack disruption uses correlated high-confidence signals for containment, but operations teams must understand prerequisites, device-group automation settings, protected scope, and how to review actions taken."
+          }
+        ]
+      },
+      "feedback": "Keep response authority, change scope, and validation evidence explicit."
+    },
+    {
+      "id": "creation-xdr-attack-disruption-governance-1",
+      "conceptIds": [
+        "xdr-attack-disruption-governance"
+      ],
+      "architecture": "creation",
+      "prompt": "Design a concise synthetic change record with objective, scope, owner, validation, monitoring, exception, and rollback plan.",
+      "content": [
+        "Use authorized change management for real systems."
+      ],
+      "estimatedSeconds": 240,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B02-AAD",
+          "locator": "configure-attack-disruption"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "xdr-attack-disruption-governance",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "change-control-reasoning",
+            "description": "Explains the cited operational boundary with a stated scope, validation method, authority, and review/rollback constraint.",
+            "weight": 1,
+            "expected": "Automatic attack disruption uses correlated high-confidence signals for containment, but operations teams must understand prerequisites, device-group automation settings, protected scope, and how to review actions taken."
+          }
+        ]
+      },
+      "feedback": "Keep response authority, change scope, and validation evidence explicit."
+    },
+    {
+      "id": "acquisition-mde-device-group-governance-1",
+      "conceptIds": [
+        "mde-device-group-governance"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the operational claim and retain the decision boundary.",
+      "content": [
+        "Device groups connect device membership, role visibility, and automation levels; changes should use stable grouping criteria and least privilege so response authority matches the correct device population.",
+        "This is original training content. Do not treat it as authorization to change a production tenant."
+      ],
+      "estimatedSeconds": 22,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-GROUPS",
+          "locator": "machine-groups"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mde-device-group-governance",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "change-control-reasoning",
+            "description": "Explains the cited operational boundary with a stated scope, validation method, authority, and review/rollback constraint.",
+            "weight": 1,
+            "expected": "Device groups connect device membership, role visibility, and automation levels; changes should use stable grouping criteria and least privilege so response authority matches the correct device population."
+          }
+        ]
+      },
+      "feedback": "Device groups connect device membership, role visibility, and automation levels; changes should use stable grouping criteria and least privilege so response authority matches the correct device population."
+    },
+    {
+      "id": "acquisition-mde-device-group-governance-2",
+      "conceptIds": [
+        "mde-device-group-governance"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the companion qualifier; identify what must be validated before a configuration change.",
+      "content": [
+        "Device groups connect device membership, role visibility, and automation levels; changes should use stable grouping criteria and least privilege so response authority matches the correct device population.",
+        "This is original training content. Do not treat it as authorization to change a production tenant."
+      ],
+      "estimatedSeconds": 22,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-GROUPS",
+          "locator": "machine-groups"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mde-device-group-governance",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "change-control-reasoning",
+            "description": "Explains the cited operational boundary with a stated scope, validation method, authority, and review/rollback constraint.",
+            "weight": 1,
+            "expected": "Device groups connect device membership, role visibility, and automation levels; changes should use stable grouping criteria and least privilege so response authority matches the correct device population."
+          }
+        ]
+      },
+      "feedback": "Device groups connect device membership, role visibility, and automation levels; changes should use stable grouping criteria and least privilege so response authority matches the correct device population."
+    },
+    {
+      "id": "comprehension-mde-device-group-governance-1",
+      "conceptIds": [
+        "mde-device-group-governance"
+      ],
+      "architecture": "comprehension",
+      "prompt": "Explain how this control changes detection, evidence, authority, or operational risk.",
+      "content": [
+        "Separate the desired security outcome from the deployment scope and validation evidence."
+      ],
+      "estimatedSeconds": 100,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-GROUPS",
+          "locator": "machine-groups"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mde-device-group-governance",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "change-control-reasoning",
+            "description": "Explains the cited operational boundary with a stated scope, validation method, authority, and review/rollback constraint.",
+            "weight": 1,
+            "expected": "Device groups connect device membership, role visibility, and automation levels; changes should use stable grouping criteria and least privilege so response authority matches the correct device population."
+          }
+        ]
+      },
+      "feedback": "Device groups connect device membership, role visibility, and automation levels; changes should use stable grouping criteria and least privilege so response authority matches the correct device population."
+    },
+    {
+      "id": "consolidation-mde-device-group-governance-1",
+      "conceptIds": [
+        "mde-device-group-governance"
+      ],
+      "architecture": "consolidation",
+      "prompt": "From memory, state the claim and the specific constraint that prevents unsafe or overly broad operation.",
+      "content": [
+        "Compare your response with the source-grounded paraphrase."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-GROUPS",
+          "locator": "machine-groups"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mde-device-group-governance",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "change-control-reasoning",
+            "description": "Explains the cited operational boundary with a stated scope, validation method, authority, and review/rollback constraint.",
+            "weight": 1,
+            "expected": "Device groups connect device membership, role visibility, and automation levels; changes should use stable grouping criteria and least privilege so response authority matches the correct device population."
+          }
+        ]
+      },
+      "feedback": "Device groups connect device membership, role visibility, and automation levels; changes should use stable grouping criteria and least privilege so response authority matches the correct device population."
+    },
+    {
+      "id": "application-mde-device-group-governance-1",
+      "conceptIds": [
+        "mde-device-group-governance"
+      ],
+      "architecture": "application",
+      "prompt": "In a synthetic tenant case, identify the evidence, scope, safe next action, and approval or rollback boundary.",
+      "content": [
+        "This activity is not a production configuration procedure."
+      ],
+      "estimatedSeconds": 140,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-GROUPS",
+          "locator": "machine-groups"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "scenario",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mde-device-group-governance",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "change-control-reasoning",
+            "description": "Explains the cited operational boundary with a stated scope, validation method, authority, and review/rollback constraint.",
+            "weight": 1,
+            "expected": "Device groups connect device membership, role visibility, and automation levels; changes should use stable grouping criteria and least privilege so response authority matches the correct device population."
+          }
+        ]
+      },
+      "feedback": "Keep response authority, change scope, and validation evidence explicit."
+    },
+    {
+      "id": "creation-mde-device-group-governance-1",
+      "conceptIds": [
+        "mde-device-group-governance"
+      ],
+      "architecture": "creation",
+      "prompt": "Design a concise synthetic change record with objective, scope, owner, validation, monitoring, exception, and rollback plan.",
+      "content": [
+        "Use authorized change management for real systems."
+      ],
+      "estimatedSeconds": 240,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-GROUPS",
+          "locator": "machine-groups"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "mde-device-group-governance",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "change-control-reasoning",
+            "description": "Explains the cited operational boundary with a stated scope, validation method, authority, and review/rollback constraint.",
+            "weight": 1,
+            "expected": "Device groups connect device membership, role visibility, and automation levels; changes should use stable grouping criteria and least privilege so response authority matches the correct device population."
+          }
+        ]
+      },
+      "feedback": "Keep response authority, change scope, and validation evidence explicit."
+    }
+  ],
+  "coverage": [
+    {
+      "id": "OPS-AUTO-01",
+      "objective": "Foundation route for OPS-AUTO-01",
+      "status": "partial",
+      "conceptIds": [
+        "defender-notification-scope"
+      ],
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "OPS-AUTO-01"
+      },
+      "notes": "Partial source-grounded foundations only. Detailed product prerequisites, portal workflow, platform-specific constraints, and authorized hands-on validation remain."
+    },
+    {
+      "id": "OPS-AUTO-02",
+      "objective": "Foundation route for OPS-AUTO-02",
+      "status": "partial",
+      "conceptIds": [
+        "defender-alert-tuning-boundary"
+      ],
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "OPS-AUTO-02"
+      },
+      "notes": "Partial source-grounded foundations only. Detailed product prerequisites, portal workflow, platform-specific constraints, and authorized hands-on validation remain."
+    },
+    {
+      "id": "OPS-AUTO-03",
+      "objective": "Foundation route for OPS-AUTO-03",
+      "status": "partial",
+      "conceptIds": [
+        "mde-advanced-feature-boundary"
+      ],
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "OPS-AUTO-03"
+      },
+      "notes": "Partial source-grounded foundations only. Detailed product prerequisites, portal workflow, platform-specific constraints, and authorized hands-on validation remain."
+    },
+    {
+      "id": "OPS-AUTO-04",
+      "objective": "Foundation route for OPS-AUTO-04",
+      "status": "partial",
+      "conceptIds": [
+        "mde-rule-deployment-boundary"
+      ],
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "OPS-AUTO-04"
+      },
+      "notes": "Partial source-grounded foundations only. Detailed product prerequisites, portal workflow, platform-specific constraints, and authorized hands-on validation remain."
+    },
+    {
+      "id": "OPS-AUTO-05",
+      "objective": "Foundation route for OPS-AUTO-05",
+      "status": "partial",
+      "conceptIds": [
+        "mde-custom-collection-boundary"
+      ],
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "OPS-AUTO-05"
+      },
+      "notes": "Partial source-grounded foundations only. Detailed product prerequisites, portal workflow, platform-specific constraints, and authorized hands-on validation remain."
+    },
+    {
+      "id": "OPS-AUTO-06",
+      "objective": "Foundation route for OPS-AUTO-06",
+      "status": "partial",
+      "conceptIds": [
+        "mde-asr-policy-validation"
+      ],
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "OPS-AUTO-06"
+      },
+      "notes": "Partial source-grounded foundations only. Detailed product prerequisites, portal workflow, platform-specific constraints, and authorized hands-on validation remain."
+    },
+    {
+      "id": "OPS-AUTO-07",
+      "objective": "Foundation route for OPS-AUTO-07",
+      "status": "partial",
+      "conceptIds": [
+        "mde-air-remediation-authority"
+      ],
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "OPS-AUTO-07"
+      },
+      "notes": "Partial source-grounded foundations only. Detailed product prerequisites, portal workflow, platform-specific constraints, and authorized hands-on validation remain."
+    },
+    {
+      "id": "OPS-AUTO-08",
+      "objective": "Foundation route for OPS-AUTO-08",
+      "status": "partial",
+      "conceptIds": [
+        "xdr-attack-disruption-governance"
+      ],
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "OPS-AUTO-08"
+      },
+      "notes": "Partial source-grounded foundations only. Detailed product prerequisites, portal workflow, platform-specific constraints, and authorized hands-on validation remain."
+    },
+    {
+      "id": "OPS-AUTO-09",
+      "objective": "Foundation route for OPS-AUTO-09",
+      "status": "partial",
+      "conceptIds": [
+        "mde-device-group-governance"
+      ],
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "OPS-AUTO-09"
+      },
+      "notes": "Partial source-grounded foundations only. Detailed product prerequisites, portal workflow, platform-specific constraints, and authorized hands-on validation remain."
+    }
+  ]
+}

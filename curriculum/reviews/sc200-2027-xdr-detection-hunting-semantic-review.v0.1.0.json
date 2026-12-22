@@ -1,0 +1,72 @@
+{
+  "reviewVersion": "0.1.0",
+  "curriculumRevision": "SC200-2027-01",
+  "reviewedAt": "2026-12-22",
+  "reviewRule": "Traceability and content-depth review only; no partial route is promoted by this file.",
+  "objectives": [
+    {
+      "objectiveId": "OPS-AUTO-08",
+      "objective": "Configure Defender XDR automatic attack disruption",
+      "exactCourseUnits": ["mitigate-incidents-microsoft-365-defender/6-manage-automated-investigations", "mitigate-incidents-microsoft-365-defender/7-use-action-center"],
+      "productLocators": ["defender-xdr/configure-attack-disruption"],
+      "generatedConcepts": ["xdr-attack-disruption-governance"],
+      "status": "partial_semantically_reviewed",
+      "remainingGates": ["Verify current feature prerequisites, protected workload coverage, roles, and licensing in product documentation.", "Run an authorized synthetic incident/action review that distinguishes automatic disruption from AIR."]
+    },
+    {
+      "objectiveId": "OPS-DETECT-01",
+      "objective": "Create custom detections with Defender XDR Advanced Hunting",
+      "exactCourseUnits": ["mitigate-incidents-microsoft-365-defender/8-explore-advanced-hunting"],
+      "productLocators": ["defender-xdr/custom-detection-rules"],
+      "generatedConcepts": ["xdr-custom-detection-lifecycle"],
+      "status": "partial_semantically_reviewed",
+      "remainingGates": ["Expand current custom-detection query, entity, schedule, alert, and retention constraints.", "Create and validate a deterministic synthetic custom-detection scenario in an authorized tenant."]
+    },
+    {
+      "objectiveId": "OPS-DETECT-02",
+      "objective": "Manage Defender XDR custom detections",
+      "exactCourseUnits": ["mitigate-incidents-microsoft-365-defender/8-explore-advanced-hunting", "mitigate-incidents-microsoft-365-defender/13-configure-microsoft-365-defender-portal"],
+      "productLocators": ["defender-xdr/custom-detection-rules"],
+      "generatedConcepts": ["xdr-custom-detection-governance"],
+      "status": "partial_semantically_reviewed",
+      "remainingGates": ["Expand lifecycle operations for change, disablement, ownership, review cadence, and noise management.", "Validate a synthetic detection change with evidence of intended alert behavior."]
+    },
+    {
+      "objectiveId": "OPS-DETECT-04",
+      "objective": "Analyze Defender XDR MITRE ATT&CK coverage",
+      "exactCourseUnits": ["mitigate-incidents-microsoft-365-defender/8-explore-advanced-hunting"],
+      "productLocators": ["defender-xdr/advanced-hunting-overview"],
+      "generatedConcepts": ["xdr-mitre-coverage-interpretation"],
+      "status": "partial_semantically_reviewed",
+      "remainingGates": ["Map coverage claims to current telemetry, queries, alerts, and technique versions.", "Validate a synthetic coverage assertion against the underlying detection evidence."]
+    },
+    {
+      "objectiveId": "IR-ENDPOINT-04",
+      "objective": "Investigate and remediate incidents identified by automatic attack disruption",
+      "exactCourseUnits": ["mitigate-incidents-microsoft-365-defender/3-manage-incidents", "mitigate-incidents-microsoft-365-defender/4-investigate-incidents", "mitigate-incidents-microsoft-365-defender/6-manage-automated-investigations", "mitigate-incidents-microsoft-365-defender/7-use-action-center"],
+      "productLocators": ["defender-xdr/configure-attack-disruption"],
+      "generatedConcepts": ["xdr-attack-disruption-review"],
+      "status": "partial_semantically_reviewed",
+      "remainingGates": ["Verify affected identity/device actions and recovery constraints for current product behavior.", "Run an authorized synthetic disruption incident through investigation, remediation approval, and closure evidence."]
+    },
+    {
+      "objectiveId": "HUNT-XDR-04",
+      "objective": "Identify threats using Defender threat intelligence and threat analytics",
+      "exactCourseUnits": ["mitigate-incidents-microsoft-365-defender/11-analyze-threat-analytics"],
+      "productLocators": ["defender-xdr/threat-analytics"],
+      "generatedConcepts": ["xdr-threat-intelligence-context"],
+      "status": "partial_semantically_reviewed",
+      "remainingGates": ["Expand indicator lifecycle, source credibility, expiry, and tenant-corroboration constraints.", "Validate an authorized synthetic intelligence-to-hunt workflow with documented benign alternatives."]
+    },
+    {
+      "objectiveId": "HUNT-XDR-05",
+      "objective": "Analyze entities and relationships using Defender XDR hunting graph",
+      "exactCourseUnits": ["introduction-microsoft-365-threat-protection/4-explore-microsoft-security-graph", "mitigate-incidents-microsoft-365-defender/8-explore-advanced-hunting"],
+      "productLocators": ["defender-xdr/advanced-hunting-overview"],
+      "generatedConcepts": ["xdr-hunting-graph-scope"],
+      "status": "partial_semantically_reviewed",
+      "remainingGates": ["Verify current graph availability, entity support, and relationship semantics.", "Validate an authorized synthetic entity pivot against the underlying event records before attribution."]
+    }
+  ],
+  "completionEligible": false
+}

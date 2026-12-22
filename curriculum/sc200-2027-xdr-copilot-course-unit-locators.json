@@ -1,0 +1,44 @@
+{
+  "manifestVersion": "1.0",
+  "curriculumRevision": "SC200-2027-01",
+  "sourceId": "A03",
+  "retrievedAt": "2026-12-22",
+  "purpose": "Exact Microsoft Learn unit locators for the Defender XDR, Entra Identity Protection, and Security Copilot investigation slice. Inventory only; no objective-completion claim.",
+  "modules": [
+    {
+      "slug": "mitigate-incidents-microsoft-365-defender",
+      "title": "Mitigate incidents using Microsoft Defender",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/mitigate-incidents-microsoft-365-defender/",
+      "updatedAt": "2026-10-28",
+      "objectivesSupported": ["IR-XDR-09", "IR-XDR-10", "HUNT-XDR-02", "HUNT-XDR-03"],
+      "units": [["1-introduction", "Introduction"], ["2-use-microsoft-security-center-portal", "Use the Microsoft Defender portal"], ["3-manage-incidents", "Manage incidents"], ["4-investigate-incidents", "Investigate incidents"], ["5-manage-investigate-alerts", "Manage and investigate alerts"], ["6-manage-automated-investigations", "Manage automated investigations"], ["7-use-action-center", "Use the action center"], ["8-explore-advanced-hunting", "Explore advanced hunting"], ["9-investigate-azure-ad-sign-in-logs", "Investigate Microsoft Entra sign-in logs"], ["10-understand-microsoft-secure-score", "Understand Microsoft Secure Score"], ["11-analyze-threat-analytics", "Analyze threat analytics with the Security Copilot Threat Intelligence Briefing Agent"], ["12-analyze-reports", "Analyze reports"], ["13-configure-microsoft-365-defender-portal", "Configure the Microsoft Defender portal"], ["14-knowledge-check", "Module assessment"], ["15-summary-resources", "Summary and resources"]]
+    },
+    {
+      "slug": "manage-azure-active-directory-identity-protection",
+      "title": "Manage Microsoft Entra Identity Protection",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/manage-azure-active-directory-identity-protection/",
+      "updatedAt": "2026-10-28",
+      "objectivesSupported": ["IR-XDR-05", "IR-XDR-06"],
+      "units": [["1-introduction", "Introduction"], ["2-review-identity-protection-basics", "Review identity protection basics"], ["3-implement-manage-user-risk-policy", "Implement and manage user risk policy"], ["4-exercise-enable-sign-risk-policy", "Exercise enable sign-in risk policy"], ["5-exercise-configure-multi-factor-authentication-registration-policy", "Exercise configure Microsoft Entra multifactor authentication registration policy"], ["6-monitor-investigate-remediate-elevated-risky-users", "Monitor, investigate, and remediate elevated risky users"], ["7-implement-security-workload-identities", "Implement security for workload identities"], ["8-explore-microsoft-defender-identity", "Explore Microsoft Defender for Identity"], ["8a-identity-risk-management-agent", "Explore the Identity Risk Management Agent"], ["9-knowledge-check", "Module assessment"], ["10-summary-resources", "Summary and resources"]]
+    },
+    {
+      "slug": "security-copilot-embedded-experiences",
+      "title": "Describe the embedded experiences of Microsoft Security Copilot",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/security-copilot-embedded-experiences/",
+      "updatedAt": "2026-10-28",
+      "objectivesSupported": ["IR-XDR-08"],
+      "units": [["1-introduction", "Introduction"], ["2-copilot-for-defender", "Describe Copilot in Microsoft Defender XDR"], ["3-copilot-for-purview", "Copilot in Microsoft Purview"], ["4-copilot-for-entra", "Copilot in Microsoft Entra"], ["5-copilot-for-intune", "Copilot in Microsoft Intune"], ["5a-copilot-for-defender-cloud", "Copilot in Microsoft Defender for Cloud"], ["6-knowledge-check", "Module assessment"], ["7-summary", "Summary and resources"]]
+    },
+    {
+      "slug": "security-copilot-interactive-guides",
+      "title": "Experience Security Copilot through guided simulations",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/security-copilot-interactive-guides/",
+      "updatedAt": "2026-10-28",
+      "objectivesSupported": ["IR-XDR-08"],
+      "units": [["1-introduction", "Introduction"], ["2-explore-owner-settings-security-copilot", "Explore owner settings in Security Copilot"], ["3-use-prompts-promptbooks-security-copilot", "Use prompts and promptbooks in Security Copilot"], ["4-create-custom-promptbook-security-copilot", "Create a custom promptbook in Security Copilot"], ["5-investigate-data-protection-activity-purview", "Investigate data protection activity in Microsoft Purview"], ["6-investigate-insider-risks-compliance-purview", "Investigate insider risks and compliance in Microsoft Purview"], ["7-investigate-security-incidents-defender-xdr", "Investigate security incidents in Microsoft Defender XDR"], ["8-explore-create-agent-security-copilot", "Explore and create an agent in Security Copilot"], ["9-explore-conditional-access-agent", "Explore the Conditional Access Optimization Agent"], ["10-knowledge-check", "Module assessment"], ["11-summary", "Summary"]]
+    }
+  ],
+  "unitUrlRule": "Append each unit slug to the module reference, followed by a trailing slash.",
+  "semanticReviewStatus": "partial_source_inventory_only",
+  "remainingGaps": ["Review current feature availability, roles, licensing, data-handling boundaries, and portal-specific constraints against product documentation.", "Perform only authorized synthetic or lab-based validation."]
+}

@@ -1,0 +1,32 @@
+{
+  "sourceId": "A03",
+  "retrievedAt": "2026-12-22",
+  "moduleCount": 55,
+  "unitCount": 417,
+  "unitCountsByPath": {
+    "PATH-XDR": 32,
+    "PATH-COPILOT": 38,
+    "PATH-PURVIEW": 42,
+    "PATH-ENDPOINT": 56,
+    "PATH-CLOUD": 48,
+    "PATH-KQL": 29,
+    "PATH-SENTINEL-ENV": 42,
+    "PATH-CONNECT": 49,
+    "PATH-DETECT": 56,
+    "PATH-HUNT": 25
+  },
+  "note": "The owner manifest noted 59 modules at an earlier check. The live path pages retrieved on this date enumerate 55; this discrepancy is retained as a revision signal, not normalized away. All 55 module landing pages were traversed on 2026-12-22; the 417-unit count includes introduction, assessment, and summary units and is an inventory count, not a claim that every unit's content has been semantically decomposed.",
+  "paths": {
+    "PATH-XDR": ["introduction-microsoft-365-threat-protection", "mitigate-incidents-microsoft-365-defender", "manage-azure-active-directory-identity-protection"],
+    "PATH-COPILOT": ["fundamentals-generative-ai", "security-copilot-getting-started", "security-copilot-describe-core-features", "security-copilot-embedded-experiences", "security-copilot-interactive-guides"],
+    "PATH-PURVIEW": ["purview-data-loss-prevention-alerts", "purview-insider-risk-investigate-alerts", "purview-audit-search-investigate", "purview-ediscovery-search"],
+    "PATH-ENDPOINT": ["deploy-microsoft-defender-for-endpoints-environment", "implement-windows-10-security-enhancements-with-microsoft-defender-for-endpoint", "perform-device-investigations-microsoft-defender-for-endpoints", "perform-actions-device-microsoft-defender-for-endpoint", "perform-evidence-entities-investigations-microsoft-defender-for-endpoint", "configure-manage-automation-microsoft-defender-for-endpoint", "configure-settings-for-alerts-detections-microsoft-defender-for-endpoint", "use-threat-vulnerability-management-microsoft-defender-for-endpoint"],
+    "PATH-CLOUD": ["what-is-azure-defender", "connect-azure-assets-to-azure-defender", "connect-non-azure-machines-to-azure-defender", "manage-cloud-security-posture-management", "understand-azure-defender-cloud-workload-protection", "remediate-azure-defender-security-alerts"],
+    "PATH-KQL": ["construct-kusto-query-language-statements", "analyze-results-kusto-query-language", "build-multi-table-statements-kusto-query-language", "work-with-data-kusto-query-language"],
+    "PATH-SENTINEL-ENV": ["intro-to-azure-sentinel", "create-manage-azure-sentinel-workspaces", "query-logs-azure-sentinel", "use-watchlists-azure-sentinel", "utilize-threat-intelligence-azure-sentinel", "integrate-microsoft-defender-xdr-with-microsoft-sentinel"],
+    "PATH-CONNECT": ["connect-data-to-azure-sentinel-with-data-connectors", "connect-microsoft-services-to-azure-sentinel", "connect-microsoft-defender-365-to-azure-sentinel", "connect-windows-hosts-to-azure-sentinel", "connect-common-event-format-logs-to-azure-sentinel", "connect-syslog-data-sources-to-azure-sentinel", "connect-threat-indicators-to-azure-sentinel"],
+    "PATH-DETECT": ["analyze-data-in-sentinel", "automation-microsoft-sentinel", "threat-response-sentinel-playbooks", "incident-management-sentinel", "use-entity-behavior-analytics-azure-sentinel", "data-normalization-microsoft-sentinel", "query-data-sentinel", "manage-content-microsoft-sentinel"],
+    "PATH-HUNT": ["what-is-threat-hunting-azure-sentinel", "hunt-threats-sentinel", "use-search-jobs-microsoft-sentinel", "perform-threat-hunting-sentinel-with-notebooks"]
+  },
+  "moduleUrlTemplate": "https://learn.microsoft.com/en-us/training/modules/{slug}/"
+}

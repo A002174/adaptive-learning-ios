@@ -1,0 +1,44 @@
+{
+  "manifestVersion": "1.0",
+  "curriculumRevision": "SC200-2027-01",
+  "sourceId": "A03",
+  "retrievedAt": "2026-12-22",
+  "purpose": "Exact Microsoft Learn unit locators for the Defender for Cloud and Purview evidence-review slice. This is source inventory, not mirrored courseware or objective completion evidence.",
+  "modules": [
+    {
+      "slug": "remediate-azure-defender-security-alerts",
+      "title": "Remediate security alerts using Microsoft Defender for Cloud",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/remediate-azure-defender-security-alerts/",
+      "updatedAt": "2026-10-28",
+      "objectivesSupported": ["IR-XDR-03"],
+      "units": [["1-introduction", "Introduction"], ["2-understand-security-alerts", "Understand security alerts"], ["3-remediate-alerts", "Remediate alerts and automate responses"], ["4-suppress-alerts-from-azure-defender", "Suppress alerts from Defender for Cloud"], ["5-manage-security-incidents", "Generate threat intelligence reports"], ["6-respond-alerts-from-azure-resources", "Respond to alerts from Azure resources"], ["7-knowledge-check", "Module assessment"], ["8-summary-resources", "Summary and resources"]]
+    },
+    {
+      "slug": "understand-azure-defender-cloud-workload-protection",
+      "title": "Explain cloud workload protections in Microsoft Defender for Cloud",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/understand-azure-defender-cloud-workload-protection/",
+      "updatedAt": "2026-10-28",
+      "objectivesSupported": ["IR-XDR-03"],
+      "units": [["1-introduction", "Introduction"], ["2-understand-azure-defender-for-servers", "Understand Microsoft Defender for servers"], ["3-understand-azure-defender-for-app-service", "Understand Microsoft Defender for App Service"], ["4-understand-azure-defender-for-storage", "Understand Microsoft Defender for Storage"], ["5-understand-azure-defender-for-sql", "Understand Microsoft Defender for SQL"], ["6-understand-azure-defender-for-open-source-databases", "Understand Microsoft Defender for open-source databases"], ["7-understand-azure-defender-for-key-vault", "Understand Microsoft Defender for Key Vault"], ["8-understand-azure-defender-for-resource-manager", "Understand Microsoft Defender for Resource Manager"], ["9-understand-azure-defender-for-dns", "Understand Microsoft Defender for DNS"], ["11-understand-azure-defender-for-container-registries", "Understand Microsoft Defender for Containers"], ["12-understand-azure-defender-additional-protection", "Understand Microsoft Defender additional protections"], ["13-knowledge-check", "Module assessment"], ["14-summary-resources", "Summary and resources"]]
+    },
+    {
+      "slug": "purview-audit-search-investigate",
+      "title": "Conduct investigations with Microsoft Purview Audit",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/purview-audit-search-investigate/",
+      "updatedAt": "2026-10-28",
+      "objectivesSupported": ["IR-M365-01"],
+      "units": [["introduction", "Introduction"], ["audit-overview", "Understand how Microsoft Purview Audit works"], ["audit-configure-manage", "Configure and manage Microsoft Purview Audit"], ["audit-premium-retention", "Configure audit retention with Audit (Premium)"], ["audit-standard-search", "Run audit searches with Audit (Standard)"], ["audit-premium-investigate", "Investigate activities with Audit (Premium)"], ["audit-copilot", "Search for Copilot and AI app activities"], ["audit-export", "Analyze and report on audit results"], ["knowledge-check", "Module assessment"], ["summary", "Summary"]]
+    },
+    {
+      "slug": "purview-ediscovery-search",
+      "title": "Search for content with Microsoft Purview eDiscovery",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/purview-ediscovery-search/",
+      "updatedAt": "2026-10-28",
+      "objectivesSupported": ["IR-XDR-02", "IR-M365-02"],
+      "units": [["introduction", "Introduction"], ["understand-ediscovery", "Understand eDiscovery and content search capabilities"], ["ediscovery-prerequisites", "Prerequisites for using eDiscovery in Microsoft Purview"], ["create-ediscovery-search", "Create an eDiscovery search"], ["conduct-ediscovery-search", "Conduct an eDiscovery search"], ["export-results", "Export eDiscovery search results"], ["knowledge-check", "Module assessment"], ["summary", "Summary and resources"]]
+    }
+  ],
+  "unitUrlRule": "Append each unit slug to the module reference, followed by a trailing slash.",
+  "semanticReviewStatus": "partial_source_inventory_only",
+  "remainingGaps": ["Review service-specific roles, licensing, retention, regional availability, and response authority in current product documentation.", "Perform only authorized synthetic or lab-based validation."]
+}

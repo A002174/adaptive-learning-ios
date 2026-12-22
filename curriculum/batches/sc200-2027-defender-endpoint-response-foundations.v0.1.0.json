@@ -1,0 +1,1259 @@
+{
+  "schemaVersion": "1.0",
+  "packageId": "sc200-2027-defender-endpoint-response-foundations",
+  "revision": "0.1.0",
+  "title": "SC-200 Defender for Endpoint response foundations — batch 7",
+  "description": "Original, source-grounded Defender for Endpoint incident-response foundations. It does not claim complete coverage of mapped objectives.",
+  "syntheticDemo": false,
+  "sources": [
+    {
+      "id": "A01",
+      "title": "SC-200 study guide",
+      "reference": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200",
+      "origin": "public",
+      "revision": "Skills measured as of January 19, 2027",
+      "rightsNote": "Objective locators only; this package contains original paraphrases."
+    },
+    {
+      "id": "B03-ENDPOINT",
+      "title": "Investigate devices and take response actions in Microsoft Defender for Endpoint",
+      "reference": "https://learn.microsoft.com/en-us/defender-endpoint/investigate-machines",
+      "origin": "public",
+      "revision": "retrieved 2026-12-22",
+      "rightsNote": "Original paraphrases with official locators; no source-text mirror."
+    }
+  ],
+  "topics": [
+    {
+      "id": "sc200-defender-endpoint-response",
+      "title": "Microsoft Defender for Endpoint response foundations",
+      "parentId": null,
+      "weight": 1
+    }
+  ],
+  "concepts": [
+    {
+      "id": "endpoint-device-context",
+      "revision": "0.1.0",
+      "statement": "A Defender for Endpoint device investigation combines device details, alerts, timeline, posture, network exposure, and authorized response options to establish risk and scope.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-defender-endpoint-response"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ENDPOINT",
+          "locator": "investigate-machines#overview-of-device-investigation"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "endpoint-timeline-process",
+      "revision": "0.1.0",
+      "statement": "The device timeline is a chronological view of observed events and associated alerts; filters, event details, MITRE context, and process trees support investigation of suspicious behavior.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-defender-endpoint-response"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ENDPOINT",
+          "locator": "investigate-machines#investigate-device-timeline"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "endpoint-authorized-response",
+      "revision": "0.1.0",
+      "statement": "Defender for Endpoint response actions vary by licensing, device support, assigned roles, device-group access, and high-value-asset restrictions; availability must be checked before execution.",
+      "type": "conditional",
+      "topicIds": [
+        "sc200-defender-endpoint-response"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ENDPOINT",
+          "locator": "respond-machine-alerts#take-response-actions-on-a-device"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "endpoint-isolation-boundary",
+      "revision": "0.1.0",
+      "statement": "Device isolation can limit attacker control, lateral movement, and exfiltration while retaining Defender service connectivity, but operating environment, proxy or VPN behavior, and business impact must inform the containment decision.",
+      "type": "conditional",
+      "topicIds": [
+        "sc200-defender-endpoint-response"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ENDPOINT",
+          "locator": "respond-machine-alerts#isolate-devices-from-the-network"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "endpoint-investigation-package",
+      "revision": "0.1.0",
+      "statement": "An investigation package captures device state for later analysis; analysts should record the request reason, collection result, package completeness, and any collection limitation before relying on it.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-defender-endpoint-response"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ENDPOINT",
+          "locator": "respond-machine-alerts#collect-investigation-package-from-devices"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    }
+  ],
+  "relationships": [
+    {
+      "from": "endpoint-device-context",
+      "to": "endpoint-timeline-process",
+      "kind": "prerequisite",
+      "strength": 0.8,
+      "explanation": "The preceding investigation concept provides context for the next response decision."
+    },
+    {
+      "from": "endpoint-timeline-process",
+      "to": "endpoint-authorized-response",
+      "kind": "prerequisite",
+      "strength": 0.8,
+      "explanation": "The preceding investigation concept provides context for the next response decision."
+    },
+    {
+      "from": "endpoint-authorized-response",
+      "to": "endpoint-isolation-boundary",
+      "kind": "prerequisite",
+      "strength": 0.8,
+      "explanation": "The preceding investigation concept provides context for the next response decision."
+    },
+    {
+      "from": "endpoint-isolation-boundary",
+      "to": "endpoint-investigation-package",
+      "kind": "prerequisite",
+      "strength": 0.8,
+      "explanation": "The preceding investigation concept provides context for the next response decision."
+    }
+  ],
+  "activities": [
+    {
+      "id": "acquisition-endpoint-device-context-1",
+      "conceptIds": [
+        "endpoint-device-context"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ENDPOINT",
+          "locator": "investigate-machines#overview-of-device-investigation"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Build device scope from multiple evidence views.",
+      "content": [
+        "A Defender for Endpoint device investigation combines device details, alerts, timeline, posture, network exposure, and authorized response options to establish risk and scope."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "acquisition-endpoint-device-context-2",
+      "conceptIds": [
+        "endpoint-device-context"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ENDPOINT",
+          "locator": "investigate-machines#overview-of-device-investigation"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Do not mistake one device-page field for the complete evidentiary record.",
+      "content": [
+        "A Defender for Endpoint device investigation combines device details, alerts, timeline, posture, network exposure, and authorized response options to establish risk and scope."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "comprehension-endpoint-device-context-1",
+      "conceptIds": [
+        "endpoint-device-context"
+      ],
+      "architecture": "comprehension",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ENDPOINT",
+          "locator": "investigate-machines#overview-of-device-investigation"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "prompt": "A Defender for Endpoint device investigation combines device details, alerts, timeline, posture, network exposure, and authorized response options to establish risk and scope.",
+      "content": [
+        "Explain how the cited capability supports an evidence-bounded endpoint investigation."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "consolidation-endpoint-device-context-1",
+      "conceptIds": [
+        "endpoint-device-context"
+      ],
+      "architecture": "consolidation",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ENDPOINT",
+          "locator": "investigate-machines#overview-of-device-investigation"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "Why should a device investigation use more than its active-alert list?",
+      "content": [
+        "Answer from memory, then compare with the cited concept."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "endpoint-device-context",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence and authorization limits.",
+            "weight": 1,
+            "expected": "A Defender for Endpoint device investigation combines device details, alerts, timeline, posture, network exposure, and authorized response options to establish risk and scope."
+          }
+        ]
+      },
+      "feedback": "A Defender for Endpoint device investigation combines device details, alerts, timeline, posture, network exposure, and authorized response options to establish risk and scope."
+    },
+    {
+      "id": "application-endpoint-device-context-1",
+      "conceptIds": [
+        "endpoint-device-context"
+      ],
+      "architecture": "application",
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ENDPOINT",
+          "locator": "investigate-machines#overview-of-device-investigation"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "A device has one malware alert and recent external connections. What evidence areas should be reviewed before containment?",
+      "content": [
+        "State the decision, evidence required, and one operational boundary."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "endpoint-device-context",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence and authorization limits.",
+            "weight": 1,
+            "expected": "A Defender for Endpoint device investigation combines device details, alerts, timeline, posture, network exposure, and authorized response options to establish risk and scope."
+          }
+        ]
+      },
+      "feedback": "Use only authorized response actions and record uncertainty."
+    },
+    {
+      "id": "creation-endpoint-device-context-1",
+      "conceptIds": [
+        "endpoint-device-context"
+      ],
+      "architecture": "creation",
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ENDPOINT",
+          "locator": "investigate-machines#overview-of-device-investigation"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "prompt": "Draft a synthetic device-investigation checklist with evidence source, time range, and finding.",
+      "content": [
+        "Produce a concise synthetic artifact with evidence, authority, and review boundaries."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "endpoint-device-context",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence and authorization limits.",
+            "weight": 1,
+            "expected": "A Defender for Endpoint device investigation combines device details, alerts, timeline, posture, network exposure, and authorized response options to establish risk and scope."
+          }
+        ]
+      },
+      "feedback": "This is a synthetic exercise, not a production-response instruction."
+    },
+    {
+      "id": "acquisition-endpoint-timeline-process-1",
+      "conceptIds": [
+        "endpoint-timeline-process"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ENDPOINT",
+          "locator": "investigate-machines#investigate-device-timeline"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Use chronology to test a hypothesis, not merely to collect events.",
+      "content": [
+        "The device timeline is a chronological view of observed events and associated alerts; filters, event details, MITRE context, and process trees support investigation of suspicious behavior."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "acquisition-endpoint-timeline-process-2",
+      "conceptIds": [
+        "endpoint-timeline-process"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ENDPOINT",
+          "locator": "investigate-machines#investigate-device-timeline"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Connect processes, alerts, and related entities before asserting a causal chain.",
+      "content": [
+        "The device timeline is a chronological view of observed events and associated alerts; filters, event details, MITRE context, and process trees support investigation of suspicious behavior."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "comprehension-endpoint-timeline-process-1",
+      "conceptIds": [
+        "endpoint-timeline-process"
+      ],
+      "architecture": "comprehension",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ENDPOINT",
+          "locator": "investigate-machines#investigate-device-timeline"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "prompt": "The device timeline is a chronological view of observed events and associated alerts; filters, event details, MITRE context, and process trees support investigation of suspicious behavior.",
+      "content": [
+        "Explain how the cited capability supports an evidence-bounded endpoint investigation."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "consolidation-endpoint-timeline-process-1",
+      "conceptIds": [
+        "endpoint-timeline-process"
+      ],
+      "architecture": "consolidation",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ENDPOINT",
+          "locator": "investigate-machines#investigate-device-timeline"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "What additional context is needed before a timeline event is treated as malicious activity?",
+      "content": [
+        "Answer from memory, then compare with the cited concept."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "endpoint-timeline-process",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence and authorization limits.",
+            "weight": 1,
+            "expected": "The device timeline is a chronological view of observed events and associated alerts; filters, event details, MITRE context, and process trees support investigation of suspicious behavior."
+          }
+        ]
+      },
+      "feedback": "The device timeline is a chronological view of observed events and associated alerts; filters, event details, MITRE context, and process trees support investigation of suspicious behavior."
+    },
+    {
+      "id": "application-endpoint-timeline-process-1",
+      "conceptIds": [
+        "endpoint-timeline-process"
+      ],
+      "architecture": "application",
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ENDPOINT",
+          "locator": "investigate-machines#investigate-device-timeline"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "A suspicious process appears before a network connection. Which timeline pivots can confirm or weaken the suspected chain?",
+      "content": [
+        "State the decision, evidence required, and one operational boundary."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "endpoint-timeline-process",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence and authorization limits.",
+            "weight": 1,
+            "expected": "The device timeline is a chronological view of observed events and associated alerts; filters, event details, MITRE context, and process trees support investigation of suspicious behavior."
+          }
+        ]
+      },
+      "feedback": "Use only authorized response actions and record uncertainty."
+    },
+    {
+      "id": "creation-endpoint-timeline-process-1",
+      "conceptIds": [
+        "endpoint-timeline-process"
+      ],
+      "architecture": "creation",
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ENDPOINT",
+          "locator": "investigate-machines#investigate-device-timeline"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "prompt": "Create a synthetic timeline-analysis record with process, parent, network, alert, and confidence fields.",
+      "content": [
+        "Produce a concise synthetic artifact with evidence, authority, and review boundaries."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "endpoint-timeline-process",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence and authorization limits.",
+            "weight": 1,
+            "expected": "The device timeline is a chronological view of observed events and associated alerts; filters, event details, MITRE context, and process trees support investigation of suspicious behavior."
+          }
+        ]
+      },
+      "feedback": "This is a synthetic exercise, not a production-response instruction."
+    },
+    {
+      "id": "acquisition-endpoint-authorized-response-1",
+      "conceptIds": [
+        "endpoint-authorized-response"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ENDPOINT",
+          "locator": "respond-machine-alerts#take-response-actions-on-a-device"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "A visible action may still be unavailable or inappropriate for the device.",
+      "content": [
+        "Defender for Endpoint response actions vary by licensing, device support, assigned roles, device-group access, and high-value-asset restrictions; availability must be checked before execution."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "acquisition-endpoint-authorized-response-2",
+      "conceptIds": [
+        "endpoint-authorized-response"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ENDPOINT",
+          "locator": "respond-machine-alerts#take-response-actions-on-a-device"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Validate authorization and operational prerequisites before a high-impact response.",
+      "content": [
+        "Defender for Endpoint response actions vary by licensing, device support, assigned roles, device-group access, and high-value-asset restrictions; availability must be checked before execution."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "comprehension-endpoint-authorized-response-1",
+      "conceptIds": [
+        "endpoint-authorized-response"
+      ],
+      "architecture": "comprehension",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ENDPOINT",
+          "locator": "respond-machine-alerts#take-response-actions-on-a-device"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "prompt": "Defender for Endpoint response actions vary by licensing, device support, assigned roles, device-group access, and high-value-asset restrictions; availability must be checked before execution.",
+      "content": [
+        "Explain how the cited capability supports an evidence-bounded endpoint investigation."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "consolidation-endpoint-authorized-response-1",
+      "conceptIds": [
+        "endpoint-authorized-response"
+      ],
+      "architecture": "consolidation",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ENDPOINT",
+          "locator": "respond-machine-alerts#take-response-actions-on-a-device"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "Why is availability not proof that a response action should be taken?",
+      "content": [
+        "Answer from memory, then compare with the cited concept."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "endpoint-authorized-response",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence and authorization limits.",
+            "weight": 1,
+            "expected": "Defender for Endpoint response actions vary by licensing, device support, assigned roles, device-group access, and high-value-asset restrictions; availability must be checked before execution."
+          }
+        ]
+      },
+      "feedback": "Defender for Endpoint response actions vary by licensing, device support, assigned roles, device-group access, and high-value-asset restrictions; availability must be checked before execution."
+    },
+    {
+      "id": "application-endpoint-authorized-response-1",
+      "conceptIds": [
+        "endpoint-authorized-response"
+      ],
+      "architecture": "application",
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ENDPOINT",
+          "locator": "respond-machine-alerts#take-response-actions-on-a-device"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "A responder wants live response on a high-value device but the option is unavailable. What should be checked before escalating?",
+      "content": [
+        "State the decision, evidence required, and one operational boundary."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "endpoint-authorized-response",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence and authorization limits.",
+            "weight": 1,
+            "expected": "Defender for Endpoint response actions vary by licensing, device support, assigned roles, device-group access, and high-value-asset restrictions; availability must be checked before execution."
+          }
+        ]
+      },
+      "feedback": "Use only authorized response actions and record uncertainty."
+    },
+    {
+      "id": "creation-endpoint-authorized-response-1",
+      "conceptIds": [
+        "endpoint-authorized-response"
+      ],
+      "architecture": "creation",
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ENDPOINT",
+          "locator": "respond-machine-alerts#take-response-actions-on-a-device"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "prompt": "Write a synthetic response authorization record covering device scope, role, support, expected impact, and approver.",
+      "content": [
+        "Produce a concise synthetic artifact with evidence, authority, and review boundaries."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "endpoint-authorized-response",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence and authorization limits.",
+            "weight": 1,
+            "expected": "Defender for Endpoint response actions vary by licensing, device support, assigned roles, device-group access, and high-value-asset restrictions; availability must be checked before execution."
+          }
+        ]
+      },
+      "feedback": "This is a synthetic exercise, not a production-response instruction."
+    },
+    {
+      "id": "acquisition-endpoint-isolation-boundary-1",
+      "conceptIds": [
+        "endpoint-isolation-boundary"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ENDPOINT",
+          "locator": "respond-machine-alerts#isolate-devices-from-the-network"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Isolation can reduce spread while creating operational impact.",
+      "content": [
+        "Device isolation can limit attacker control, lateral movement, and exfiltration while retaining Defender service connectivity, but operating environment, proxy or VPN behavior, and business impact must inform the containment decision."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "acquisition-endpoint-isolation-boundary-2",
+      "conceptIds": [
+        "endpoint-isolation-boundary"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ENDPOINT",
+          "locator": "respond-machine-alerts#isolate-devices-from-the-network"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Consider network architecture and recovery before isolating a device.",
+      "content": [
+        "Device isolation can limit attacker control, lateral movement, and exfiltration while retaining Defender service connectivity, but operating environment, proxy or VPN behavior, and business impact must inform the containment decision."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "comprehension-endpoint-isolation-boundary-1",
+      "conceptIds": [
+        "endpoint-isolation-boundary"
+      ],
+      "architecture": "comprehension",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ENDPOINT",
+          "locator": "respond-machine-alerts#isolate-devices-from-the-network"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "prompt": "Device isolation can limit attacker control, lateral movement, and exfiltration while retaining Defender service connectivity, but operating environment, proxy or VPN behavior, and business impact must inform the containment decision.",
+      "content": [
+        "Explain how the cited capability supports an evidence-bounded endpoint investigation."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "consolidation-endpoint-isolation-boundary-1",
+      "conceptIds": [
+        "endpoint-isolation-boundary"
+      ],
+      "architecture": "consolidation",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ENDPOINT",
+          "locator": "respond-machine-alerts#isolate-devices-from-the-network"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "Which environmental constraints can change an isolation decision?",
+      "content": [
+        "Answer from memory, then compare with the cited concept."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "endpoint-isolation-boundary",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence and authorization limits.",
+            "weight": 1,
+            "expected": "Device isolation can limit attacker control, lateral movement, and exfiltration while retaining Defender service connectivity, but operating environment, proxy or VPN behavior, and business impact must inform the containment decision."
+          }
+        ]
+      },
+      "feedback": "Device isolation can limit attacker control, lateral movement, and exfiltration while retaining Defender service connectivity, but operating environment, proxy or VPN behavior, and business impact must inform the containment decision."
+    },
+    {
+      "id": "application-endpoint-isolation-boundary-1",
+      "conceptIds": [
+        "endpoint-isolation-boundary"
+      ],
+      "architecture": "application",
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ENDPOINT",
+          "locator": "respond-machine-alerts#isolate-devices-from-the-network"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "A suspected device is behind a full-tunnel VPN and supports critical work. What evidence and safeguards should precede isolation?",
+      "content": [
+        "State the decision, evidence required, and one operational boundary."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "endpoint-isolation-boundary",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence and authorization limits.",
+            "weight": 1,
+            "expected": "Device isolation can limit attacker control, lateral movement, and exfiltration while retaining Defender service connectivity, but operating environment, proxy or VPN behavior, and business impact must inform the containment decision."
+          }
+        ]
+      },
+      "feedback": "Use only authorized response actions and record uncertainty."
+    },
+    {
+      "id": "creation-endpoint-isolation-boundary-1",
+      "conceptIds": [
+        "endpoint-isolation-boundary"
+      ],
+      "architecture": "creation",
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ENDPOINT",
+          "locator": "respond-machine-alerts#isolate-devices-from-the-network"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "prompt": "Create a synthetic isolation plan with trigger, business check, network constraint, success evidence, and release criteria.",
+      "content": [
+        "Produce a concise synthetic artifact with evidence, authority, and review boundaries."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "endpoint-isolation-boundary",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence and authorization limits.",
+            "weight": 1,
+            "expected": "Device isolation can limit attacker control, lateral movement, and exfiltration while retaining Defender service connectivity, but operating environment, proxy or VPN behavior, and business impact must inform the containment decision."
+          }
+        ]
+      },
+      "feedback": "This is a synthetic exercise, not a production-response instruction."
+    },
+    {
+      "id": "acquisition-endpoint-investigation-package-1",
+      "conceptIds": [
+        "endpoint-investigation-package"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ENDPOINT",
+          "locator": "respond-machine-alerts#collect-investigation-package-from-devices"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Collection creates evidence, but collection success must be verified.",
+      "content": [
+        "An investigation package captures device state for later analysis; analysts should record the request reason, collection result, package completeness, and any collection limitation before relying on it."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "acquisition-endpoint-investigation-package-2",
+      "conceptIds": [
+        "endpoint-investigation-package"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ENDPOINT",
+          "locator": "respond-machine-alerts#collect-investigation-package-from-devices"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Use the package to support investigation, not as a substitute for scoping.",
+      "content": [
+        "An investigation package captures device state for later analysis; analysts should record the request reason, collection result, package completeness, and any collection limitation before relying on it."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "comprehension-endpoint-investigation-package-1",
+      "conceptIds": [
+        "endpoint-investigation-package"
+      ],
+      "architecture": "comprehension",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ENDPOINT",
+          "locator": "respond-machine-alerts#collect-investigation-package-from-devices"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "prompt": "An investigation package captures device state for later analysis; analysts should record the request reason, collection result, package completeness, and any collection limitation before relying on it.",
+      "content": [
+        "Explain how the cited capability supports an evidence-bounded endpoint investigation."
+      ],
+      "options": [],
+      "assessment": null,
+      "feedback": ""
+    },
+    {
+      "id": "consolidation-endpoint-investigation-package-1",
+      "conceptIds": [
+        "endpoint-investigation-package"
+      ],
+      "architecture": "consolidation",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ENDPOINT",
+          "locator": "respond-machine-alerts#collect-investigation-package-from-devices"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "What should be recorded when an investigation package is requested and received?",
+      "content": [
+        "Answer from memory, then compare with the cited concept."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "endpoint-investigation-package",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence and authorization limits.",
+            "weight": 1,
+            "expected": "An investigation package captures device state for later analysis; analysts should record the request reason, collection result, package completeness, and any collection limitation before relying on it."
+          }
+        ]
+      },
+      "feedback": "An investigation package captures device state for later analysis; analysts should record the request reason, collection result, package completeness, and any collection limitation before relying on it."
+    },
+    {
+      "id": "application-endpoint-investigation-package-1",
+      "conceptIds": [
+        "endpoint-investigation-package"
+      ],
+      "architecture": "application",
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ENDPOINT",
+          "locator": "respond-machine-alerts#collect-investigation-package-from-devices"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "A collection job completes while the device is on a metered connection. What validation is required before claiming the package is complete?",
+      "content": [
+        "State the decision, evidence required, and one operational boundary."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "endpoint-investigation-package",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence and authorization limits.",
+            "weight": 1,
+            "expected": "An investigation package captures device state for later analysis; analysts should record the request reason, collection result, package completeness, and any collection limitation before relying on it."
+          }
+        ]
+      },
+      "feedback": "Use only authorized response actions and record uncertainty."
+    },
+    {
+      "id": "creation-endpoint-investigation-package-1",
+      "conceptIds": [
+        "endpoint-investigation-package"
+      ],
+      "architecture": "creation",
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B03-ENDPOINT",
+          "locator": "respond-machine-alerts#collect-investigation-package-from-devices"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "prompt": "Design a synthetic evidence-custody note with reason, collection status, contents check, limitations, and reviewer.",
+      "content": [
+        "Produce a concise synthetic artifact with evidence, authority, and review boundaries."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "endpoint-investigation-package",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence and authorization limits.",
+            "weight": 1,
+            "expected": "An investigation package captures device state for later analysis; analysts should record the request reason, collection result, package completeness, and any collection limitation before relying on it."
+          }
+        ]
+      },
+      "feedback": "This is a synthetic exercise, not a production-response instruction."
+    }
+  ],
+  "coverage": [
+    {
+      "id": "IR-ENDPOINT-01",
+      "objective": "Investigate device timelines",
+      "status": "partial",
+      "conceptIds": [
+        "endpoint-device-context",
+        "endpoint-timeline-process"
+      ],
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "IR-ENDPOINT-01"
+      },
+      "notes": "Covers timeline and evidence-context foundations. Product-specific event interpretation and authorized validation remain."
+    },
+    {
+      "id": "IR-ENDPOINT-02",
+      "objective": "Perform authorized device actions, including live response and investigation-package collection",
+      "status": "partial",
+      "conceptIds": [
+        "endpoint-authorized-response",
+        "endpoint-isolation-boundary",
+        "endpoint-investigation-package"
+      ],
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "IR-ENDPOINT-02"
+      },
+      "notes": "Covers action authorization, isolation constraints, and evidence-package foundations. Live-response procedure, all action types, and authorized hands-on validation remain."
+    },
+    {
+      "id": "IR-ENDPOINT-03",
+      "objective": "Perform evidence and entity investigation",
+      "status": "partial",
+      "conceptIds": [
+        "endpoint-device-context",
+        "endpoint-timeline-process",
+        "endpoint-investigation-package"
+      ],
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "IR-ENDPOINT-03"
+      },
+      "notes": "Covers evidence-bounded endpoint investigation foundations. Entity-specific procedures and authorized validation remain."
+    }
+  ]
+}

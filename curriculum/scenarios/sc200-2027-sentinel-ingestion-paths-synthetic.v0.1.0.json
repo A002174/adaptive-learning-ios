@@ -1,0 +1,36 @@
+{
+  "scenarioVersion": "1.0",
+  "curriculumRevision": "SC200-2027-01",
+  "status": "partial_synthetic_validation_bundle",
+  "purpose": "Original deterministic Sentinel ingestion scenarios for validating forwarding, Linux collection, and Azure activity-log paths without tenant data or copied Microsoft labs.",
+  "sources": [{"sourceId": "B01", "locator": "sentinel-data-connectors,azure-monitor-agent,azure-activity-log"}],
+  "scenarios": [
+    {
+      "id": "sentinel-wef-forwarding-path",
+      "objectiveId": "OPS-INGEST-03",
+      "title": "Reject Windows Event Forwarding when the collector has no receiving subscription",
+      "path": {"sourceChannel": "Security", "collectorConfigured": true, "subscriptionEnabled": false, "workspaceEvidence": false},
+      "expected": {"accepted": false, "missing": ["enabled collector subscription", "workspace arrival evidence"], "repair": "Enable the authorized subscription and verify source-to-workspace event arrival."},
+      "validation": "A forwarding path is rejected unless its collector subscription is enabled and event arrival evidence exists."
+    },
+    {
+      "id": "sentinel-syslog-cef-normalization",
+      "objectiveId": "OPS-INGEST-04",
+      "title": "Reject a CEF path that has transport but no normalized security fields",
+      "candidate": {"agentHealthy": true, "transportReachable": true, "normalizedFields": ["TimeGenerated", "Computer"]},
+      "requiredFields": ["TimeGenerated", "Computer", "DeviceVendor", "DeviceProduct", "Severity"],
+      "expected": {"accepted": false, "missingFields": ["DeviceVendor", "DeviceProduct", "Severity"], "repair": "Validate parser and connector mapping before accepting the ingestion path."},
+      "validation": "Transport health alone is insufficient; required normalized security fields must be present."
+    },
+    {
+      "id": "sentinel-activity-log-single-path",
+      "objectiveId": "OPS-INGEST-05",
+      "title": "Reject duplicate Azure activity-log collection paths for the same scope",
+      "scope": "subscription-a", "paths": [{"method": "Azure Policy", "enabled": true}, {"method": "diagnostic setting", "enabled": true}],
+      "expected": {"accepted": false, "reason": "Two enabled paths at the same scope risk duplicate collection.", "repair": "Retain the approved path and disable or redesign the duplicate."},
+      "validation": "The ingestion design is rejected when more than one enabled collection path targets the same scope without an explicit deduplication design."
+    }
+  ],
+  "completionEligible": false,
+  "remainingGates": ["Expand WEF, Syslog/CEF, policy, diagnostic-setting, and connector constraints from current documentation.", "Validate authorized source-to-workspace ingestion in a sandbox."]
+}

@@ -1,0 +1,13 @@
+{
+  "reviewVersion":"0.1.0",
+  "curriculumRevision":"SC200-2027-01",
+  "reviewedAt":"2026-12-22",
+  "reviewRule":"Traceability and depth review only; no route is promoted by this file.",
+  "objectives":[
+    {"objectiveId":"IR-XDR-05","objective":"Investigate and remediate compromised Entra identities","exactCourseUnits":["manage-azure-active-directory-identity-protection/2-review-identity-protection-basics","manage-azure-active-directory-identity-protection/6-monitor-investigate-remediate-elevated-risky-users"],"generatedConcepts":["identity-risk-corroboration","identity-remediation-authority"],"status":"partial_semantically_reviewed","remainingGates":["Current role/license and user-vs-sign-in-risk decision boundaries.","Authorized synthetic or lab remediation validation."]},
+    {"objectiveId":"IR-M365-01","objective":"Investigate threats with Purview Audit","exactCourseUnits":["purview-audit-search-investigate/audit-overview","purview-audit-search-investigate/audit-standard-search","purview-audit-search-investigate/audit-premium-investigate","purview-audit-search-investigate/audit-export"],"generatedConcepts":["audit-search-contract","audit-evidence-interpretation"],"status":"partial_semantically_reviewed","remainingGates":["Current retention/license and search-result limitations.","Authorized audit search validation with synthetic records."]},
+    {"objectiveId":"IR-M365-02","objective":"Investigate threats with Purview eDiscovery Content Search","exactCourseUnits":["purview-ediscovery-search/ediscovery-prerequisites","purview-ediscovery-search/create-ediscovery-search","purview-ediscovery-search/conduct-ediscovery-search","purview-ediscovery-search/export-results"],"generatedConcepts":["ediscovery-scope-authority","ediscovery-result-validation"],"status":"partial_semantically_reviewed","remainingGates":["Current case, hold, export, and regional limitations.","Authorized eDiscovery workflow validation."]},
+    {"objectiveId":"IR-M365-03","objective":"Investigate threats with Microsoft Graph activity logs","exactCourseUnits":[],"productLocators":["graph/api/resources/microsoft-graph-activity-logs-overview"],"generatedConcepts":["graph-log-destination","graph-activity-evidence"],"status":"partial_semantically_reviewed","remainingGates":["No directly mapped SC-200T00 unit; primary evidence is the official Graph activity-log documentation.","Authorized collection and query validation."]}
+  ],
+  "completionEligible":false
+}

@@ -1,0 +1,1271 @@
+{
+  "schemaVersion": "1.0",
+  "packageId": "sc200-2027-sentinel-graph-mcp-foundations",
+  "revision": "0.1.0",
+  "title": "SC-200 Sentinel graph and MCP hunting foundations — partial batch",
+  "description": "Original source-grounded foundations. It does not claim complete coverage of mapped objectives.",
+  "syntheticDemo": false,
+  "sources": [
+    {
+      "id": "A01",
+      "title": "SC-200 study guide",
+      "reference": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200",
+      "origin": "public",
+      "revision": "Skills measured as of January 19, 2027",
+      "rightsNote": "Objective locator only; original paraphrases."
+    },
+    {
+      "id": "B01-GRAPH",
+      "title": "What is Microsoft Sentinel graph?",
+      "reference": "https://learn.microsoft.com/en-us/azure/sentinel/datalake/sentinel-graph-overview",
+      "origin": "public",
+      "revision": "retrieved 2026-12-22",
+      "rightsNote": "Original paraphrases with official locators."
+    },
+    {
+      "id": "B01-MCP",
+      "title": "Microsoft Sentinel MCP overview",
+      "reference": "https://learn.microsoft.com/en-us/azure/sentinel/datalake/sentinel-mcp-overview",
+      "origin": "public",
+      "revision": "retrieved 2026-12-22",
+      "rightsNote": "Original paraphrases with official locators."
+    },
+    {
+      "id": "B01-HUNT",
+      "title": "Hunting capabilities in Microsoft Sentinel",
+      "reference": "https://learn.microsoft.com/en-us/azure/sentinel/hunting",
+      "origin": "public",
+      "revision": "retrieved 2026-12-22",
+      "rightsNote": "Original paraphrases with official locators."
+    }
+  ],
+  "topics": [
+    {
+      "id": "sc200-sentinel-graph-mcp-foundations",
+      "title": "Sentinel graph, notebooks, and MCP hunting",
+      "parentId": null,
+      "weight": 1
+    }
+  ],
+  "concepts": [
+    {
+      "id": "sentinel-graph-relationship-evidence",
+      "revision": "0.1.0",
+      "statement": "Microsoft Sentinel graph relationships support investigation and visualization, but analysts must identify the graph schema, data scope, and underlying records before treating an observed edge as evidence of a causal attack path.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-sentinel-graph-mcp-foundations"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B01-GRAPH",
+          "locator": "sentinel-graph-overview"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "sentinel-graph-hypothesis-boundary",
+      "revision": "0.1.0",
+      "statement": "Graph exploration should begin with an entity/hypothesis and end with validation against telemetry; visual proximity or an inferred relationship is a lead, not proof of compromise.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-sentinel-graph-mcp-foundations"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B01-HUNT",
+          "locator": "hunting"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "sentinel-notebook-scope",
+      "revision": "0.1.0",
+      "statement": "A Sentinel notebook can support repeatable enrichment, analysis, and visualization, but its data access, package/code provenance, output assumptions, and execution context must be documented before findings are relied on.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-sentinel-graph-mcp-foundations"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B01-GRAPH",
+          "locator": "sentinel-graph-overview"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "sentinel-mcp-tool-boundary",
+      "revision": "0.1.0",
+      "statement": "Sentinel MCP tools can support natural-language exploration and graph/hunting workflows; analysts must understand configured tool scope, data access, cost/availability conditions, and independently validate tool output against source records.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-sentinel-graph-mcp-foundations"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B01-MCP",
+          "locator": "sentinel-mcp-overview"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    }
+  ],
+  "relationships": [
+    {
+      "from": "sentinel-graph-relationship-evidence",
+      "to": "sentinel-graph-hypothesis-boundary",
+      "kind": "prerequisite",
+      "strength": 0.7,
+      "explanation": "The preceding evidence boundary constrains the next exploration technique."
+    },
+    {
+      "from": "sentinel-graph-hypothesis-boundary",
+      "to": "sentinel-notebook-scope",
+      "kind": "prerequisite",
+      "strength": 0.7,
+      "explanation": "The preceding evidence boundary constrains the next exploration technique."
+    },
+    {
+      "from": "sentinel-notebook-scope",
+      "to": "sentinel-mcp-tool-boundary",
+      "kind": "prerequisite",
+      "strength": 0.7,
+      "explanation": "The preceding evidence boundary constrains the next exploration technique."
+    }
+  ],
+  "activities": [
+    {
+      "id": "acquisition-sentinel-graph-relationship-evidence-1",
+      "conceptIds": [
+        "sentinel-graph-relationship-evidence"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the claim and retain its evidence limit.",
+      "content": [
+        "Microsoft Sentinel graph relationships support investigation and visualization, but analysts must identify the graph schema, data scope, and underlying records before treating an observed edge as evidence of a causal attack path.",
+        "Original source-grounded training content; not a production procedure."
+      ],
+      "estimatedSeconds": 22,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-GRAPH",
+          "locator": "sentinel-graph-overview"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-graph-relationship-evidence",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "tool-output-validation",
+            "description": "Treats graph, notebook, or tool output as a lead and names the source-record validation boundary.",
+            "weight": 1,
+            "expected": "Microsoft Sentinel graph relationships support investigation and visualization, but analysts must identify the graph schema, data scope, and underlying records before treating an observed edge as evidence of a causal attack path."
+          }
+        ]
+      },
+      "feedback": "Microsoft Sentinel graph relationships support investigation and visualization, but analysts must identify the graph schema, data scope, and underlying records before treating an observed edge as evidence of a causal attack path."
+    },
+    {
+      "id": "acquisition-sentinel-graph-relationship-evidence-2",
+      "conceptIds": [
+        "sentinel-graph-relationship-evidence"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the companion qualifier; distinguish a graph/tool result from a validated finding.",
+      "content": [
+        "Microsoft Sentinel graph relationships support investigation and visualization, but analysts must identify the graph schema, data scope, and underlying records before treating an observed edge as evidence of a causal attack path.",
+        "Original source-grounded training content; not a production procedure."
+      ],
+      "estimatedSeconds": 22,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-GRAPH",
+          "locator": "sentinel-graph-overview"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-graph-relationship-evidence",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "tool-output-validation",
+            "description": "Treats graph, notebook, or tool output as a lead and names the source-record validation boundary.",
+            "weight": 1,
+            "expected": "Microsoft Sentinel graph relationships support investigation and visualization, but analysts must identify the graph schema, data scope, and underlying records before treating an observed edge as evidence of a causal attack path."
+          }
+        ]
+      },
+      "feedback": "Microsoft Sentinel graph relationships support investigation and visualization, but analysts must identify the graph schema, data scope, and underlying records before treating an observed edge as evidence of a causal attack path."
+    },
+    {
+      "id": "comprehension-sentinel-graph-relationship-evidence-1",
+      "conceptIds": [
+        "sentinel-graph-relationship-evidence"
+      ],
+      "architecture": "comprehension",
+      "prompt": "Explain how this capability supports, but does not replace, evidence-driven hunting.",
+      "content": [
+        "Name the entity/hypothesis, source evidence, and validation boundary."
+      ],
+      "estimatedSeconds": 100,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-GRAPH",
+          "locator": "sentinel-graph-overview"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-graph-relationship-evidence",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "tool-output-validation",
+            "description": "Treats graph, notebook, or tool output as a lead and names the source-record validation boundary.",
+            "weight": 1,
+            "expected": "Microsoft Sentinel graph relationships support investigation and visualization, but analysts must identify the graph schema, data scope, and underlying records before treating an observed edge as evidence of a causal attack path."
+          }
+        ]
+      },
+      "feedback": "Microsoft Sentinel graph relationships support investigation and visualization, but analysts must identify the graph schema, data scope, and underlying records before treating an observed edge as evidence of a causal attack path."
+    },
+    {
+      "id": "consolidation-sentinel-graph-relationship-evidence-1",
+      "conceptIds": [
+        "sentinel-graph-relationship-evidence"
+      ],
+      "architecture": "consolidation",
+      "prompt": "From memory, state the claim and one constraint that prevents overinterpretation.",
+      "content": [
+        "Compare with the cited original paraphrase."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-GRAPH",
+          "locator": "sentinel-graph-overview"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-graph-relationship-evidence",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "tool-output-validation",
+            "description": "Treats graph, notebook, or tool output as a lead and names the source-record validation boundary.",
+            "weight": 1,
+            "expected": "Microsoft Sentinel graph relationships support investigation and visualization, but analysts must identify the graph schema, data scope, and underlying records before treating an observed edge as evidence of a causal attack path."
+          }
+        ]
+      },
+      "feedback": "Microsoft Sentinel graph relationships support investigation and visualization, but analysts must identify the graph schema, data scope, and underlying records before treating an observed edge as evidence of a causal attack path."
+    },
+    {
+      "id": "application-sentinel-graph-relationship-evidence-1",
+      "conceptIds": [
+        "sentinel-graph-relationship-evidence"
+      ],
+      "architecture": "application",
+      "prompt": "In a synthetic hunt, identify the entity/hypothesis, graph or notebook/MCP output, underlying records to verify, and next safe step.",
+      "content": [
+        "Do not connect tools to production data from this exercise."
+      ],
+      "estimatedSeconds": 140,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-GRAPH",
+          "locator": "sentinel-graph-overview"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "scenario",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-graph-relationship-evidence",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "tool-output-validation",
+            "description": "Treats graph, notebook, or tool output as a lead and names the source-record validation boundary.",
+            "weight": 1,
+            "expected": "Microsoft Sentinel graph relationships support investigation and visualization, but analysts must identify the graph schema, data scope, and underlying records before treating an observed edge as evidence of a causal attack path."
+          }
+        ]
+      },
+      "feedback": "Validate every conclusion against available source telemetry and approved authority."
+    },
+    {
+      "id": "creation-sentinel-graph-relationship-evidence-1",
+      "conceptIds": [
+        "sentinel-graph-relationship-evidence"
+      ],
+      "architecture": "creation",
+      "prompt": "Design a synthetic hunt record documenting inputs, tool/data scope, output, evidence validation, authority, and review follow-up.",
+      "content": [
+        "Real deployments require approved access and change control."
+      ],
+      "estimatedSeconds": 240,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-GRAPH",
+          "locator": "sentinel-graph-overview"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-graph-relationship-evidence",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "tool-output-validation",
+            "description": "Treats graph, notebook, or tool output as a lead and names the source-record validation boundary.",
+            "weight": 1,
+            "expected": "Microsoft Sentinel graph relationships support investigation and visualization, but analysts must identify the graph schema, data scope, and underlying records before treating an observed edge as evidence of a causal attack path."
+          }
+        ]
+      },
+      "feedback": "Validate every conclusion against available source telemetry and approved authority."
+    },
+    {
+      "id": "acquisition-sentinel-graph-hypothesis-boundary-1",
+      "conceptIds": [
+        "sentinel-graph-hypothesis-boundary"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the claim and retain its evidence limit.",
+      "content": [
+        "Graph exploration should begin with an entity/hypothesis and end with validation against telemetry; visual proximity or an inferred relationship is a lead, not proof of compromise.",
+        "Original source-grounded training content; not a production procedure."
+      ],
+      "estimatedSeconds": 22,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-HUNT",
+          "locator": "hunting"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-graph-hypothesis-boundary",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "tool-output-validation",
+            "description": "Treats graph, notebook, or tool output as a lead and names the source-record validation boundary.",
+            "weight": 1,
+            "expected": "Graph exploration should begin with an entity/hypothesis and end with validation against telemetry; visual proximity or an inferred relationship is a lead, not proof of compromise."
+          }
+        ]
+      },
+      "feedback": "Graph exploration should begin with an entity/hypothesis and end with validation against telemetry; visual proximity or an inferred relationship is a lead, not proof of compromise."
+    },
+    {
+      "id": "acquisition-sentinel-graph-hypothesis-boundary-2",
+      "conceptIds": [
+        "sentinel-graph-hypothesis-boundary"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the companion qualifier; distinguish a graph/tool result from a validated finding.",
+      "content": [
+        "Graph exploration should begin with an entity/hypothesis and end with validation against telemetry; visual proximity or an inferred relationship is a lead, not proof of compromise.",
+        "Original source-grounded training content; not a production procedure."
+      ],
+      "estimatedSeconds": 22,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-HUNT",
+          "locator": "hunting"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-graph-hypothesis-boundary",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "tool-output-validation",
+            "description": "Treats graph, notebook, or tool output as a lead and names the source-record validation boundary.",
+            "weight": 1,
+            "expected": "Graph exploration should begin with an entity/hypothesis and end with validation against telemetry; visual proximity or an inferred relationship is a lead, not proof of compromise."
+          }
+        ]
+      },
+      "feedback": "Graph exploration should begin with an entity/hypothesis and end with validation against telemetry; visual proximity or an inferred relationship is a lead, not proof of compromise."
+    },
+    {
+      "id": "comprehension-sentinel-graph-hypothesis-boundary-1",
+      "conceptIds": [
+        "sentinel-graph-hypothesis-boundary"
+      ],
+      "architecture": "comprehension",
+      "prompt": "Explain how this capability supports, but does not replace, evidence-driven hunting.",
+      "content": [
+        "Name the entity/hypothesis, source evidence, and validation boundary."
+      ],
+      "estimatedSeconds": 100,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-HUNT",
+          "locator": "hunting"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-graph-hypothesis-boundary",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "tool-output-validation",
+            "description": "Treats graph, notebook, or tool output as a lead and names the source-record validation boundary.",
+            "weight": 1,
+            "expected": "Graph exploration should begin with an entity/hypothesis and end with validation against telemetry; visual proximity or an inferred relationship is a lead, not proof of compromise."
+          }
+        ]
+      },
+      "feedback": "Graph exploration should begin with an entity/hypothesis and end with validation against telemetry; visual proximity or an inferred relationship is a lead, not proof of compromise."
+    },
+    {
+      "id": "consolidation-sentinel-graph-hypothesis-boundary-1",
+      "conceptIds": [
+        "sentinel-graph-hypothesis-boundary"
+      ],
+      "architecture": "consolidation",
+      "prompt": "From memory, state the claim and one constraint that prevents overinterpretation.",
+      "content": [
+        "Compare with the cited original paraphrase."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-HUNT",
+          "locator": "hunting"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-graph-hypothesis-boundary",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "tool-output-validation",
+            "description": "Treats graph, notebook, or tool output as a lead and names the source-record validation boundary.",
+            "weight": 1,
+            "expected": "Graph exploration should begin with an entity/hypothesis and end with validation against telemetry; visual proximity or an inferred relationship is a lead, not proof of compromise."
+          }
+        ]
+      },
+      "feedback": "Graph exploration should begin with an entity/hypothesis and end with validation against telemetry; visual proximity or an inferred relationship is a lead, not proof of compromise."
+    },
+    {
+      "id": "application-sentinel-graph-hypothesis-boundary-1",
+      "conceptIds": [
+        "sentinel-graph-hypothesis-boundary"
+      ],
+      "architecture": "application",
+      "prompt": "In a synthetic hunt, identify the entity/hypothesis, graph or notebook/MCP output, underlying records to verify, and next safe step.",
+      "content": [
+        "Do not connect tools to production data from this exercise."
+      ],
+      "estimatedSeconds": 140,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-HUNT",
+          "locator": "hunting"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "scenario",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-graph-hypothesis-boundary",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "tool-output-validation",
+            "description": "Treats graph, notebook, or tool output as a lead and names the source-record validation boundary.",
+            "weight": 1,
+            "expected": "Graph exploration should begin with an entity/hypothesis and end with validation against telemetry; visual proximity or an inferred relationship is a lead, not proof of compromise."
+          }
+        ]
+      },
+      "feedback": "Validate every conclusion against available source telemetry and approved authority."
+    },
+    {
+      "id": "creation-sentinel-graph-hypothesis-boundary-1",
+      "conceptIds": [
+        "sentinel-graph-hypothesis-boundary"
+      ],
+      "architecture": "creation",
+      "prompt": "Design a synthetic hunt record documenting inputs, tool/data scope, output, evidence validation, authority, and review follow-up.",
+      "content": [
+        "Real deployments require approved access and change control."
+      ],
+      "estimatedSeconds": 240,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-HUNT",
+          "locator": "hunting"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-graph-hypothesis-boundary",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "tool-output-validation",
+            "description": "Treats graph, notebook, or tool output as a lead and names the source-record validation boundary.",
+            "weight": 1,
+            "expected": "Graph exploration should begin with an entity/hypothesis and end with validation against telemetry; visual proximity or an inferred relationship is a lead, not proof of compromise."
+          }
+        ]
+      },
+      "feedback": "Validate every conclusion against available source telemetry and approved authority."
+    },
+    {
+      "id": "acquisition-sentinel-notebook-scope-1",
+      "conceptIds": [
+        "sentinel-notebook-scope"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the claim and retain its evidence limit.",
+      "content": [
+        "A Sentinel notebook can support repeatable enrichment, analysis, and visualization, but its data access, package/code provenance, output assumptions, and execution context must be documented before findings are relied on.",
+        "Original source-grounded training content; not a production procedure."
+      ],
+      "estimatedSeconds": 22,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-GRAPH",
+          "locator": "sentinel-graph-overview"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-notebook-scope",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "tool-output-validation",
+            "description": "Treats graph, notebook, or tool output as a lead and names the source-record validation boundary.",
+            "weight": 1,
+            "expected": "A Sentinel notebook can support repeatable enrichment, analysis, and visualization, but its data access, package/code provenance, output assumptions, and execution context must be documented before findings are relied on."
+          }
+        ]
+      },
+      "feedback": "A Sentinel notebook can support repeatable enrichment, analysis, and visualization, but its data access, package/code provenance, output assumptions, and execution context must be documented before findings are relied on."
+    },
+    {
+      "id": "acquisition-sentinel-notebook-scope-2",
+      "conceptIds": [
+        "sentinel-notebook-scope"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the companion qualifier; distinguish a graph/tool result from a validated finding.",
+      "content": [
+        "A Sentinel notebook can support repeatable enrichment, analysis, and visualization, but its data access, package/code provenance, output assumptions, and execution context must be documented before findings are relied on.",
+        "Original source-grounded training content; not a production procedure."
+      ],
+      "estimatedSeconds": 22,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-GRAPH",
+          "locator": "sentinel-graph-overview"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-notebook-scope",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "tool-output-validation",
+            "description": "Treats graph, notebook, or tool output as a lead and names the source-record validation boundary.",
+            "weight": 1,
+            "expected": "A Sentinel notebook can support repeatable enrichment, analysis, and visualization, but its data access, package/code provenance, output assumptions, and execution context must be documented before findings are relied on."
+          }
+        ]
+      },
+      "feedback": "A Sentinel notebook can support repeatable enrichment, analysis, and visualization, but its data access, package/code provenance, output assumptions, and execution context must be documented before findings are relied on."
+    },
+    {
+      "id": "comprehension-sentinel-notebook-scope-1",
+      "conceptIds": [
+        "sentinel-notebook-scope"
+      ],
+      "architecture": "comprehension",
+      "prompt": "Explain how this capability supports, but does not replace, evidence-driven hunting.",
+      "content": [
+        "Name the entity/hypothesis, source evidence, and validation boundary."
+      ],
+      "estimatedSeconds": 100,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-GRAPH",
+          "locator": "sentinel-graph-overview"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-notebook-scope",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "tool-output-validation",
+            "description": "Treats graph, notebook, or tool output as a lead and names the source-record validation boundary.",
+            "weight": 1,
+            "expected": "A Sentinel notebook can support repeatable enrichment, analysis, and visualization, but its data access, package/code provenance, output assumptions, and execution context must be documented before findings are relied on."
+          }
+        ]
+      },
+      "feedback": "A Sentinel notebook can support repeatable enrichment, analysis, and visualization, but its data access, package/code provenance, output assumptions, and execution context must be documented before findings are relied on."
+    },
+    {
+      "id": "consolidation-sentinel-notebook-scope-1",
+      "conceptIds": [
+        "sentinel-notebook-scope"
+      ],
+      "architecture": "consolidation",
+      "prompt": "From memory, state the claim and one constraint that prevents overinterpretation.",
+      "content": [
+        "Compare with the cited original paraphrase."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-GRAPH",
+          "locator": "sentinel-graph-overview"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-notebook-scope",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "tool-output-validation",
+            "description": "Treats graph, notebook, or tool output as a lead and names the source-record validation boundary.",
+            "weight": 1,
+            "expected": "A Sentinel notebook can support repeatable enrichment, analysis, and visualization, but its data access, package/code provenance, output assumptions, and execution context must be documented before findings are relied on."
+          }
+        ]
+      },
+      "feedback": "A Sentinel notebook can support repeatable enrichment, analysis, and visualization, but its data access, package/code provenance, output assumptions, and execution context must be documented before findings are relied on."
+    },
+    {
+      "id": "application-sentinel-notebook-scope-1",
+      "conceptIds": [
+        "sentinel-notebook-scope"
+      ],
+      "architecture": "application",
+      "prompt": "In a synthetic hunt, identify the entity/hypothesis, graph or notebook/MCP output, underlying records to verify, and next safe step.",
+      "content": [
+        "Do not connect tools to production data from this exercise."
+      ],
+      "estimatedSeconds": 140,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-GRAPH",
+          "locator": "sentinel-graph-overview"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "scenario",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-notebook-scope",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "tool-output-validation",
+            "description": "Treats graph, notebook, or tool output as a lead and names the source-record validation boundary.",
+            "weight": 1,
+            "expected": "A Sentinel notebook can support repeatable enrichment, analysis, and visualization, but its data access, package/code provenance, output assumptions, and execution context must be documented before findings are relied on."
+          }
+        ]
+      },
+      "feedback": "Validate every conclusion against available source telemetry and approved authority."
+    },
+    {
+      "id": "creation-sentinel-notebook-scope-1",
+      "conceptIds": [
+        "sentinel-notebook-scope"
+      ],
+      "architecture": "creation",
+      "prompt": "Design a synthetic hunt record documenting inputs, tool/data scope, output, evidence validation, authority, and review follow-up.",
+      "content": [
+        "Real deployments require approved access and change control."
+      ],
+      "estimatedSeconds": 240,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-GRAPH",
+          "locator": "sentinel-graph-overview"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-notebook-scope",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "tool-output-validation",
+            "description": "Treats graph, notebook, or tool output as a lead and names the source-record validation boundary.",
+            "weight": 1,
+            "expected": "A Sentinel notebook can support repeatable enrichment, analysis, and visualization, but its data access, package/code provenance, output assumptions, and execution context must be documented before findings are relied on."
+          }
+        ]
+      },
+      "feedback": "Validate every conclusion against available source telemetry and approved authority."
+    },
+    {
+      "id": "acquisition-sentinel-mcp-tool-boundary-1",
+      "conceptIds": [
+        "sentinel-mcp-tool-boundary"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the claim and retain its evidence limit.",
+      "content": [
+        "Sentinel MCP tools can support natural-language exploration and graph/hunting workflows; analysts must understand configured tool scope, data access, cost/availability conditions, and independently validate tool output against source records.",
+        "Original source-grounded training content; not a production procedure."
+      ],
+      "estimatedSeconds": 22,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-MCP",
+          "locator": "sentinel-mcp-overview"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-mcp-tool-boundary",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "tool-output-validation",
+            "description": "Treats graph, notebook, or tool output as a lead and names the source-record validation boundary.",
+            "weight": 1,
+            "expected": "Sentinel MCP tools can support natural-language exploration and graph/hunting workflows; analysts must understand configured tool scope, data access, cost/availability conditions, and independently validate tool output against source records."
+          }
+        ]
+      },
+      "feedback": "Sentinel MCP tools can support natural-language exploration and graph/hunting workflows; analysts must understand configured tool scope, data access, cost/availability conditions, and independently validate tool output against source records."
+    },
+    {
+      "id": "acquisition-sentinel-mcp-tool-boundary-2",
+      "conceptIds": [
+        "sentinel-mcp-tool-boundary"
+      ],
+      "architecture": "acquisition",
+      "prompt": "Read the companion qualifier; distinguish a graph/tool result from a validated finding.",
+      "content": [
+        "Sentinel MCP tools can support natural-language exploration and graph/hunting workflows; analysts must understand configured tool scope, data access, cost/availability conditions, and independently validate tool output against source records.",
+        "Original source-grounded training content; not a production procedure."
+      ],
+      "estimatedSeconds": 22,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-MCP",
+          "locator": "sentinel-mcp-overview"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-mcp-tool-boundary",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "tool-output-validation",
+            "description": "Treats graph, notebook, or tool output as a lead and names the source-record validation boundary.",
+            "weight": 1,
+            "expected": "Sentinel MCP tools can support natural-language exploration and graph/hunting workflows; analysts must understand configured tool scope, data access, cost/availability conditions, and independently validate tool output against source records."
+          }
+        ]
+      },
+      "feedback": "Sentinel MCP tools can support natural-language exploration and graph/hunting workflows; analysts must understand configured tool scope, data access, cost/availability conditions, and independently validate tool output against source records."
+    },
+    {
+      "id": "comprehension-sentinel-mcp-tool-boundary-1",
+      "conceptIds": [
+        "sentinel-mcp-tool-boundary"
+      ],
+      "architecture": "comprehension",
+      "prompt": "Explain how this capability supports, but does not replace, evidence-driven hunting.",
+      "content": [
+        "Name the entity/hypothesis, source evidence, and validation boundary."
+      ],
+      "estimatedSeconds": 100,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-MCP",
+          "locator": "sentinel-mcp-overview"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-mcp-tool-boundary",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "tool-output-validation",
+            "description": "Treats graph, notebook, or tool output as a lead and names the source-record validation boundary.",
+            "weight": 1,
+            "expected": "Sentinel MCP tools can support natural-language exploration and graph/hunting workflows; analysts must understand configured tool scope, data access, cost/availability conditions, and independently validate tool output against source records."
+          }
+        ]
+      },
+      "feedback": "Sentinel MCP tools can support natural-language exploration and graph/hunting workflows; analysts must understand configured tool scope, data access, cost/availability conditions, and independently validate tool output against source records."
+    },
+    {
+      "id": "consolidation-sentinel-mcp-tool-boundary-1",
+      "conceptIds": [
+        "sentinel-mcp-tool-boundary"
+      ],
+      "architecture": "consolidation",
+      "prompt": "From memory, state the claim and one constraint that prevents overinterpretation.",
+      "content": [
+        "Compare with the cited original paraphrase."
+      ],
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-MCP",
+          "locator": "sentinel-mcp-overview"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-mcp-tool-boundary",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "tool-output-validation",
+            "description": "Treats graph, notebook, or tool output as a lead and names the source-record validation boundary.",
+            "weight": 1,
+            "expected": "Sentinel MCP tools can support natural-language exploration and graph/hunting workflows; analysts must understand configured tool scope, data access, cost/availability conditions, and independently validate tool output against source records."
+          }
+        ]
+      },
+      "feedback": "Sentinel MCP tools can support natural-language exploration and graph/hunting workflows; analysts must understand configured tool scope, data access, cost/availability conditions, and independently validate tool output against source records."
+    },
+    {
+      "id": "application-sentinel-mcp-tool-boundary-1",
+      "conceptIds": [
+        "sentinel-mcp-tool-boundary"
+      ],
+      "architecture": "application",
+      "prompt": "In a synthetic hunt, identify the entity/hypothesis, graph or notebook/MCP output, underlying records to verify, and next safe step.",
+      "content": [
+        "Do not connect tools to production data from this exercise."
+      ],
+      "estimatedSeconds": 140,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-MCP",
+          "locator": "sentinel-mcp-overview"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "scenario",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-mcp-tool-boundary",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "tool-output-validation",
+            "description": "Treats graph, notebook, or tool output as a lead and names the source-record validation boundary.",
+            "weight": 1,
+            "expected": "Sentinel MCP tools can support natural-language exploration and graph/hunting workflows; analysts must understand configured tool scope, data access, cost/availability conditions, and independently validate tool output against source records."
+          }
+        ]
+      },
+      "feedback": "Validate every conclusion against available source telemetry and approved authority."
+    },
+    {
+      "id": "creation-sentinel-mcp-tool-boundary-1",
+      "conceptIds": [
+        "sentinel-mcp-tool-boundary"
+      ],
+      "architecture": "creation",
+      "prompt": "Design a synthetic hunt record documenting inputs, tool/data scope, output, evidence validation, authority, and review follow-up.",
+      "content": [
+        "Real deployments require approved access and change control."
+      ],
+      "estimatedSeconds": 240,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-MCP",
+          "locator": "sentinel-mcp-overview"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-mcp-tool-boundary",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "tool-output-validation",
+            "description": "Treats graph, notebook, or tool output as a lead and names the source-record validation boundary.",
+            "weight": 1,
+            "expected": "Sentinel MCP tools can support natural-language exploration and graph/hunting workflows; analysts must understand configured tool scope, data access, cost/availability conditions, and independently validate tool output against source records."
+          }
+        ]
+      },
+      "feedback": "Validate every conclusion against available source telemetry and approved authority."
+    }
+  ],
+  "coverage": [
+    {
+      "id": "HUNT-XDR-06",
+      "objective": "Analyze entity relationships with Sentinel graph",
+      "status": "partial",
+      "conceptIds": [
+        "sentinel-graph-relationship-evidence",
+        "sentinel-graph-hypothesis-boundary"
+      ],
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "HUNT-XDR-06"
+      },
+      "notes": "Partial source-grounded foundations only; graph schema, query/API operations, permissions, and authorized hands-on validation remain."
+    },
+    {
+      "id": "HUNT-SENTINEL-04",
+      "objective": "Hunt with notebooks, including Sentinel MCP Server connection",
+      "status": "partial",
+      "conceptIds": [
+        "sentinel-notebook-scope",
+        "sentinel-mcp-tool-boundary"
+      ],
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "HUNT-SENTINEL-04"
+      },
+      "notes": "Partial source-grounded foundations only; notebook setup, MCP tool configuration, pricing/availability, and authorized hands-on validation remain."
+    }
+  ]
+}

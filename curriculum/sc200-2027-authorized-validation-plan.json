@@ -1,0 +1,1449 @@
+{
+  "planVersion": "1.0",
+  "curriculumRevision": "SC200-2027-01",
+  "generatedAt": "2026-12-22",
+  "purpose": "Original authorization-gated plan for capturing objective-level hands-on evidence after content and semantic review.",
+  "executionPolicy": "No automatic execution. Obtain environment, role, data-handling, and action authorization before every validation.",
+  "entries": [
+    {
+      "objectiveId": "OPS-AUTO-01",
+      "objective": "Configure Defender XDR email notifications for incidents, actions, and threat intelligence",
+      "status": "planned_authorized_validation",
+      "authorizationRequired": true,
+      "executionBoundary": "Use only an approved lab or sandbox. Do not use production identities, tenant data, or unapproved response actions.",
+      "evidenceToCapture": [
+        "Authorized scope and identity/role used",
+        "Synthetic trigger or bounded configuration input",
+        "Observed product result and timestamp",
+        "Validation artifact or query/result reference",
+        "Cleanup, rollback, or closure record when applicable"
+      ],
+      "sourceInputs": {
+        "exactCourseUnits": [
+          "configure-settings-for-alerts-detections-microsoft-defender-for-endpoint/3-configure-alert-notifications"
+        ],
+        "productLocators": []
+      },
+      "objectiveSpecificChecks": [
+        "Validate recipient, event-category, and device-group scope combinations against current portal roles.",
+        "Run an authorized synthetic notification test and retain delivery evidence."
+      ],
+      "completionPolicy": "This entry cannot promote an objective. Completion requires reviewed evidence captured in an authorized environment."
+    },
+    {
+      "objectiveId": "OPS-AUTO-02",
+      "objective": "Configure Defender XDR alerts, including tuning, suppression, and correlation",
+      "status": "planned_authorized_validation",
+      "authorizationRequired": true,
+      "executionBoundary": "Use only an approved lab or sandbox. Do not use production identities, tenant data, or unapproved response actions.",
+      "evidenceToCapture": [
+        "Authorized scope and identity/role used",
+        "Synthetic trigger or bounded configuration input",
+        "Observed product result and timestamp",
+        "Validation artifact or query/result reference",
+        "Cleanup, rollback, or closure record when applicable"
+      ],
+      "sourceInputs": {
+        "exactCourseUnits": [
+          "configure-settings-for-alerts-detections-microsoft-defender-for-endpoint/4-manage-alert-suppression"
+        ],
+        "productLocators": []
+      },
+      "objectiveSpecificChecks": [
+        "Expand current suppression-rule scope, expiration, and review constraints.",
+        "Validate a narrowly scoped synthetic suppression without masking unrelated signals."
+      ],
+      "completionPolicy": "This entry cannot promote an objective. Completion requires reviewed evidence captured in an authorized environment."
+    },
+    {
+      "objectiveId": "OPS-AUTO-03",
+      "objective": "Configure Defender for Endpoint advanced features",
+      "status": "planned_authorized_validation",
+      "authorizationRequired": true,
+      "executionBoundary": "Use only an approved lab or sandbox. Do not use production identities, tenant data, or unapproved response actions.",
+      "evidenceToCapture": [
+        "Authorized scope and identity/role used",
+        "Synthetic trigger or bounded configuration input",
+        "Observed product result and timestamp",
+        "Validation artifact or query/result reference",
+        "Cleanup, rollback, or closure record when applicable"
+      ],
+      "sourceInputs": {
+        "exactCourseUnits": [
+          "configure-settings-for-alerts-detections-microsoft-defender-for-endpoint/2-configure-advanced-features",
+          "configure-manage-automation-microsoft-defender-for-endpoint/2-configure-advanced-features",
+          "deploy-microsoft-defender-for-endpoints-environment/8-configure-environment-advanced-features"
+        ],
+        "productLocators": []
+      },
+      "objectiveSpecificChecks": [
+        "Decompose feature-specific prerequisites, data handling, and platform availability.",
+        "Validate an authorized change and its observable data/workflow effect."
+      ],
+      "completionPolicy": "This entry cannot promote an objective. Completion requires reviewed evidence captured in an authorized environment."
+    },
+    {
+      "objectiveId": "OPS-AUTO-04",
+      "objective": "Configure Defender for Endpoint rule settings",
+      "status": "planned_authorized_validation",
+      "authorizationRequired": true,
+      "executionBoundary": "Use only an approved lab or sandbox. Do not use production identities, tenant data, or unapproved response actions.",
+      "evidenceToCapture": [
+        "Authorized scope and identity/role used",
+        "Synthetic trigger or bounded configuration input",
+        "Observed product result and timestamp",
+        "Validation artifact or query/result reference",
+        "Cleanup, rollback, or closure record when applicable"
+      ],
+      "sourceInputs": {
+        "exactCourseUnits": [
+          "implement-windows-10-security-enhancements-with-microsoft-defender-for-endpoint/2-understand-attack-surface-reduction",
+          "implement-windows-10-security-enhancements-with-microsoft-defender-for-endpoint/3-enable-attack-surface-reduction-rules"
+        ],
+        "productLocators": []
+      },
+      "objectiveSpecificChecks": [
+        "Expand supported-policy and deployment-channel variants.",
+        "Validate staged scope, exclusions, and business-impact checks in an authorized environment."
+      ],
+      "completionPolicy": "This entry cannot promote an objective. Completion requires reviewed evidence captured in an authorized environment."
+    },
+    {
+      "objectiveId": "OPS-AUTO-05",
+      "objective": "Configure custom data collection in Defender for Endpoint",
+      "status": "planned_authorized_validation",
+      "authorizationRequired": true,
+      "executionBoundary": "Use only an approved lab or sandbox. Do not use production identities, tenant data, or unapproved response actions.",
+      "evidenceToCapture": [
+        "Authorized scope and identity/role used",
+        "Synthetic trigger or bounded configuration input",
+        "Observed product result and timestamp",
+        "Validation artifact or query/result reference",
+        "Cleanup, rollback, or closure record when applicable"
+      ],
+      "sourceInputs": {
+        "exactCourseUnits": [
+          "configure-manage-automation-microsoft-defender-for-endpoint/3-manage-automation-upload-folder-settings"
+        ],
+        "productLocators": []
+      },
+      "objectiveSpecificChecks": [
+        "Review collection commands, device scope, privacy, and retention constraints.",
+        "Validate a bounded authorized collection and evidence handoff."
+      ],
+      "completionPolicy": "This entry cannot promote an objective. Completion requires reviewed evidence captured in an authorized environment."
+    },
+    {
+      "objectiveId": "OPS-AUTO-06",
+      "objective": "Configure Defender for Endpoint security policies, including ASR rules",
+      "status": "planned_authorized_validation",
+      "authorizationRequired": true,
+      "executionBoundary": "Use only an approved lab or sandbox. Do not use production identities, tenant data, or unapproved response actions.",
+      "evidenceToCapture": [
+        "Authorized scope and identity/role used",
+        "Synthetic trigger or bounded configuration input",
+        "Observed product result and timestamp",
+        "Validation artifact or query/result reference",
+        "Cleanup, rollback, or closure record when applicable"
+      ],
+      "sourceInputs": {
+        "exactCourseUnits": [
+          "implement-windows-10-security-enhancements-with-microsoft-defender-for-endpoint/2-understand-attack-surface-reduction",
+          "implement-windows-10-security-enhancements-with-microsoft-defender-for-endpoint/3-enable-attack-surface-reduction-rules"
+        ],
+        "productLocators": []
+      },
+      "objectiveSpecificChecks": [
+        "Expand rule-by-rule supported-platform, exclusion, and audit-to-block constraints.",
+        "Validate a staged authorized policy rollout and rollback evidence."
+      ],
+      "completionPolicy": "This entry cannot promote an objective. Completion requires reviewed evidence captured in an authorized environment."
+    },
+    {
+      "objectiveId": "OPS-AUTO-07",
+      "objective": "Manage Defender XDR automated investigation and response",
+      "status": "planned_authorized_validation",
+      "authorizationRequired": true,
+      "executionBoundary": "Use only an approved lab or sandbox. Do not use production identities, tenant data, or unapproved response actions.",
+      "evidenceToCapture": [
+        "Authorized scope and identity/role used",
+        "Synthetic trigger or bounded configuration input",
+        "Observed product result and timestamp",
+        "Validation artifact or query/result reference",
+        "Cleanup, rollback, or closure record when applicable"
+      ],
+      "sourceInputs": {
+        "exactCourseUnits": [
+          "configure-manage-automation-microsoft-defender-for-endpoint/4-configure-automated-investigation-remediation-capabilities",
+          "configure-manage-automation-microsoft-defender-for-endpoint/5-block-risk-devices"
+        ],
+        "productLocators": []
+      },
+      "objectiveSpecificChecks": [
+        "Validate automation-level behavior and recovery authority per device group.",
+        "Run an authorized synthetic investigation through action review."
+      ],
+      "completionPolicy": "This entry cannot promote an objective. Completion requires reviewed evidence captured in an authorized environment."
+    },
+    {
+      "objectiveId": "OPS-AUTO-08",
+      "objective": "Configure Defender XDR automatic attack disruption",
+      "status": "planned_authorized_validation",
+      "authorizationRequired": true,
+      "executionBoundary": "Use only an approved lab or sandbox. Do not use production identities, tenant data, or unapproved response actions.",
+      "evidenceToCapture": [
+        "Authorized scope and identity/role used",
+        "Synthetic trigger or bounded configuration input",
+        "Observed product result and timestamp",
+        "Validation artifact or query/result reference",
+        "Cleanup, rollback, or closure record when applicable"
+      ],
+      "sourceInputs": {
+        "exactCourseUnits": [
+          "mitigate-incidents-microsoft-365-defender/6-manage-automated-investigations",
+          "mitigate-incidents-microsoft-365-defender/7-use-action-center"
+        ],
+        "productLocators": [
+          "defender-xdr/configure-attack-disruption"
+        ]
+      },
+      "objectiveSpecificChecks": [
+        "Verify current feature prerequisites, protected workload coverage, roles, and licensing in product documentation.",
+        "Run an authorized synthetic incident/action review that distinguishes automatic disruption from AIR."
+      ],
+      "completionPolicy": "This entry cannot promote an objective. Completion requires reviewed evidence captured in an authorized environment."
+    },
+    {
+      "objectiveId": "OPS-AUTO-09",
+      "objective": "Manage Defender for Endpoint device groups, permissions, and automation levels",
+      "status": "planned_authorized_validation",
+      "authorizationRequired": true,
+      "executionBoundary": "Use only an approved lab or sandbox. Do not use production identities, tenant data, or unapproved response actions.",
+      "evidenceToCapture": [
+        "Authorized scope and identity/role used",
+        "Synthetic trigger or bounded configuration input",
+        "Observed product result and timestamp",
+        "Validation artifact or query/result reference",
+        "Cleanup, rollback, or closure record when applicable"
+      ],
+      "sourceInputs": {
+        "exactCourseUnits": [
+          "deploy-microsoft-defender-for-endpoints-environment/5-manage-access",
+          "deploy-microsoft-defender-for-endpoints-environment/6-create-manage-roles-for-role-based-access-control",
+          "deploy-microsoft-defender-for-endpoints-environment/7-configure-device-groups"
+        ],
+        "productLocators": []
+      },
+      "objectiveSpecificChecks": [
+        "Expand grouping-rule, role, and automation-level interaction details.",
+        "Validate least-privilege access and device-group membership in an authorized tenant."
+      ],
+      "completionPolicy": "This entry cannot promote an objective. Completion requires reviewed evidence captured in an authorized environment."
+    },
+    {
+      "objectiveId": "OPS-AUTO-10",
+      "objective": "Create and configure Sentinel automation rules",
+      "status": "planned_authorized_validation",
+      "authorizationRequired": true,
+      "executionBoundary": "Use only an approved lab or sandbox. Do not use production identities, tenant data, or unapproved response actions.",
+      "evidenceToCapture": [
+        "Authorized scope and identity/role used",
+        "Synthetic trigger or bounded configuration input",
+        "Observed product result and timestamp",
+        "Validation artifact or query/result reference",
+        "Cleanup, rollback, or closure record when applicable"
+      ],
+      "sourceInputs": {
+        "exactCourseUnits": [
+          "automation-microsoft-sentinel/2-understand-automation-options",
+          "automation-microsoft-sentinel/3-create-automation-rules"
+        ],
+        "productLocators": []
+      },
+      "objectiveSpecificChecks": [
+        "Current portal permissions and all condition variants.",
+        "Authorized synthetic or lab automation-rule execution and evidence review."
+      ],
+      "completionPolicy": "This entry cannot promote an objective. Completion requires reviewed evidence captured in an authorized environment."
+    },
+    {
+      "objectiveId": "OPS-AUTO-11",
+      "objective": "Create and configure Sentinel playbooks",
+      "status": "planned_authorized_validation",
+      "authorizationRequired": true,
+      "executionBoundary": "Use only an approved lab or sandbox. Do not use production identities, tenant data, or unapproved response actions.",
+      "evidenceToCapture": [
+        "Authorized scope and identity/role used",
+        "Synthetic trigger or bounded configuration input",
+        "Observed product result and timestamp",
+        "Validation artifact or query/result reference",
+        "Cleanup, rollback, or closure record when applicable"
+      ],
+      "sourceInputs": {
+        "exactCourseUnits": [
+          "threat-response-sentinel-playbooks/3-playbook-overview",
+          "threat-response-sentinel-playbooks/4-playbook-trigger",
+          "threat-response-sentinel-playbooks/5-playbook-on-demand"
+        ],
+        "productLocators": []
+      },
+      "objectiveSpecificChecks": [
+        "Logic Apps/connector permissions and cost constraints.",
+        "Authorized playbook run with observable execution evidence."
+      ],
+      "completionPolicy": "This entry cannot promote an objective. Completion requires reviewed evidence captured in an authorized environment."
+    },
+    {
+      "objectiveId": "OPS-PLATFORM-01",
+      "objective": "Specify Microsoft Sentinel roles",
+      "status": "planned_authorized_validation",
+      "authorizationRequired": true,
+      "executionBoundary": "Use only an approved lab or sandbox. Do not use production identities, tenant data, or unapproved response actions.",
+      "evidenceToCapture": [
+        "Authorized scope and identity/role used",
+        "Synthetic trigger or bounded configuration input",
+        "Observed product result and timestamp",
+        "Validation artifact or query/result reference",
+        "Cleanup, rollback, or closure record when applicable"
+      ],
+      "sourceInputs": {
+        "exactCourseUnits": [
+          "create-manage-azure-sentinel-workspaces/5-understand-azure-sentinel-permissions-roles"
+        ],
+        "productLocators": []
+      },
+      "objectiveSpecificChecks": [
+        "Review current role and scope prerequisites in product documentation.",
+        "Validate least-privilege task execution in an authorized sandbox."
+      ],
+      "completionPolicy": "This entry cannot promote an objective. Completion requires reviewed evidence captured in an authorized environment."
+    },
+    {
+      "objectiveId": "OPS-PLATFORM-02",
+      "objective": "Manage retention for XDR and Sentinel table tiers",
+      "status": "planned_authorized_validation",
+      "authorizationRequired": true,
+      "executionBoundary": "Use only an approved lab or sandbox. Do not use production identities, tenant data, or unapproved response actions.",
+      "evidenceToCapture": [
+        "Authorized scope and identity/role used",
+        "Synthetic trigger or bounded configuration input",
+        "Observed product result and timestamp",
+        "Validation artifact or query/result reference",
+        "Cleanup, rollback, or closure record when applicable"
+      ],
+      "sourceInputs": {
+        "exactCourseUnits": [
+          "create-manage-azure-sentinel-workspaces/6-manage-azure-sentinel-settings",
+          "create-manage-azure-sentinel-workspaces/7-configure-logs"
+        ],
+        "productLocators": []
+      },
+      "objectiveSpecificChecks": [
+        "Expand table-plan, archive/search, and XDR-versus-Sentinel retention constraints.",
+        "Validate an authorized retention configuration and evidence of its effective scope."
+      ],
+      "completionPolicy": "This entry cannot promote an objective. Completion requires reviewed evidence captured in an authorized environment."
+    },
+    {
+      "objectiveId": "OPS-PLATFORM-03",
+      "objective": "Create and configure Sentinel workbooks",
+      "status": "planned_authorized_validation",
+      "authorizationRequired": true,
+      "executionBoundary": "Use only an approved lab or sandbox. Do not use production identities, tenant data, or unapproved response actions.",
+      "evidenceToCapture": [
+        "Authorized scope and identity/role used",
+        "Synthetic trigger or bounded configuration input",
+        "Observed product result and timestamp",
+        "Validation artifact or query/result reference",
+        "Cleanup, rollback, or closure record when applicable"
+      ],
+      "sourceInputs": {
+        "exactCourseUnits": [
+          "query-data-sentinel/3-monitor-visualize-data",
+          "query-data-sentinel/5-workbooks",
+          "query-data-sentinel/6-create-new-workbook"
+        ],
+        "productLocators": []
+      },
+      "objectiveSpecificChecks": [
+        "Expand workbook template, query, parameter, and sharing constraints.",
+        "Validate an authorized workbook with data-source and visualization evidence."
+      ],
+      "completionPolicy": "This entry cannot promote an objective. Completion requires reviewed evidence captured in an authorized environment."
+    },
+    {
+      "objectiveId": "OPS-PLATFORM-04",
+      "objective": "Optimize the Sentinel platform, including SOC optimization recommendations",
+      "status": "planned_authorized_validation",
+      "authorizationRequired": true,
+      "executionBoundary": "Use only an approved lab or sandbox. Do not use production identities, tenant data, or unapproved response actions.",
+      "evidenceToCapture": [
+        "Authorized scope and identity/role used",
+        "Synthetic trigger or bounded configuration input",
+        "Observed product result and timestamp",
+        "Validation artifact or query/result reference",
+        "Cleanup, rollback, or closure record when applicable"
+      ],
+      "sourceInputs": {
+        "exactCourseUnits": [
+          "create-manage-azure-sentinel-workspaces/2-plan-for-azure-sentinel-workspace",
+          "create-manage-azure-sentinel-workspaces/6-manage-azure-sentinel-settings"
+        ],
+        "productLocators": []
+      },
+      "objectiveSpecificChecks": [
+        "Expand cost, health, posture, and recommendation triage criteria.",
+        "Validate a bounded optimization recommendation against authorized operational evidence."
+      ],
+      "completionPolicy": "This entry cannot promote an objective. Completion requires reviewed evidence captured in an authorized environment."
+    },
+    {
+      "objectiveId": "OPS-INGEST-01",
+      "objective": "Select data connectors from source requirements, including Windows logs and security events",
+      "status": "planned_authorized_validation",
+      "authorizationRequired": true,
+      "executionBoundary": "Use only an approved lab or sandbox. Do not use production identities, tenant data, or unapproved response actions.",
+      "evidenceToCapture": [
+        "Authorized scope and identity/role used",
+        "Synthetic trigger or bounded configuration input",
+        "Observed product result and timestamp",
+        "Validation artifact or query/result reference",
+        "Cleanup, rollback, or closure record when applicable"
+      ],
+      "sourceInputs": {
+        "exactCourseUnits": [
+          "connect-data-to-azure-sentinel-with-data-connectors/2-ingest-log-data-with-data-connectors",
+          "connect-data-to-azure-sentinel-with-data-connectors/3-understand-data-connector-providers",
+          "connect-data-to-azure-sentinel-with-data-connectors/4-view-connected-hosts"
+        ],
+        "productLocators": []
+      },
+      "objectiveSpecificChecks": [
+        "Map Windows-event source-specific requirements and field acceptance criteria.",
+        "Validate connector health and required fields in an authorized synthetic or lab workspace."
+      ],
+      "completionPolicy": "This entry cannot promote an objective. Completion requires reviewed evidence captured in an authorized environment."
+    },
+    {
+      "objectiveId": "OPS-INGEST-02",
+      "objective": "Configure Windows Security Events via AMA, including data collection rules",
+      "status": "planned_authorized_validation",
+      "authorizationRequired": true,
+      "executionBoundary": "Use only an approved lab or sandbox. Do not use production identities, tenant data, or unapproved response actions.",
+      "evidenceToCapture": [
+        "Authorized scope and identity/role used",
+        "Synthetic trigger or bounded configuration input",
+        "Observed product result and timestamp",
+        "Validation artifact or query/result reference",
+        "Cleanup, rollback, or closure record when applicable"
+      ],
+      "sourceInputs": {
+        "exactCourseUnits": [
+          "connect-data-to-azure-sentinel-with-data-connectors/2-ingest-log-data-with-data-connectors",
+          "connect-data-to-azure-sentinel-with-data-connectors/4-view-connected-hosts"
+        ],
+        "productLocators": []
+      },
+      "objectiveSpecificChecks": [
+        "Expand AMA/DCR event-set, association, and health constraints.",
+        "Validate an authorized DCR collection path with ingested-event evidence."
+      ],
+      "completionPolicy": "This entry cannot promote an objective. Completion requires reviewed evidence captured in an authorized environment."
+    },
+    {
+      "objectiveId": "OPS-INGEST-03",
+      "objective": "Plan and configure Windows Event Forwarding",
+      "status": "planned_authorized_validation",
+      "authorizationRequired": true,
+      "executionBoundary": "Use only an approved lab or sandbox. Do not use production identities, tenant data, or unapproved response actions.",
+      "evidenceToCapture": [
+        "Authorized scope and identity/role used",
+        "Synthetic trigger or bounded configuration input",
+        "Observed product result and timestamp",
+        "Validation artifact or query/result reference",
+        "Cleanup, rollback, or closure record when applicable"
+      ],
+      "sourceInputs": {
+        "exactCourseUnits": [
+          "connect-data-to-azure-sentinel-with-data-connectors/2-ingest-log-data-with-data-connectors"
+        ],
+        "productLocators": []
+      },
+      "objectiveSpecificChecks": [
+        "Expand collector, subscription, channel, and forwarding-scale constraints.",
+        "Validate authorized WEF forwarding with source-to-workspace evidence."
+      ],
+      "completionPolicy": "This entry cannot promote an objective. Completion requires reviewed evidence captured in an authorized environment."
+    },
+    {
+      "objectiveId": "OPS-INGEST-04",
+      "objective": "Plan and configure Syslog and CEF via AMA",
+      "status": "planned_authorized_validation",
+      "authorizationRequired": true,
+      "executionBoundary": "Use only an approved lab or sandbox. Do not use production identities, tenant data, or unapproved response actions.",
+      "evidenceToCapture": [
+        "Authorized scope and identity/role used",
+        "Synthetic trigger or bounded configuration input",
+        "Observed product result and timestamp",
+        "Validation artifact or query/result reference",
+        "Cleanup, rollback, or closure record when applicable"
+      ],
+      "sourceInputs": {
+        "exactCourseUnits": [
+          "connect-data-to-azure-sentinel-with-data-connectors/2-ingest-log-data-with-data-connectors",
+          "connect-data-to-azure-sentinel-with-data-connectors/3-understand-data-connector-providers"
+        ],
+        "productLocators": []
+      },
+      "objectiveSpecificChecks": [
+        "Expand Linux/collector, parser, transport, and connector health constraints.",
+        "Validate authorized Syslog/CEF ingestion with normalized-event evidence."
+      ],
+      "completionPolicy": "This entry cannot promote an objective. Completion requires reviewed evidence captured in an authorized environment."
+    },
+    {
+      "objectiveId": "OPS-INGEST-05",
+      "objective": "Configure Azure activity-log collection by Azure Policy and diagnostic settings",
+      "status": "planned_authorized_validation",
+      "authorizationRequired": true,
+      "executionBoundary": "Use only an approved lab or sandbox. Do not use production identities, tenant data, or unapproved response actions.",
+      "evidenceToCapture": [
+        "Authorized scope and identity/role used",
+        "Synthetic trigger or bounded configuration input",
+        "Observed product result and timestamp",
+        "Validation artifact or query/result reference",
+        "Cleanup, rollback, or closure record when applicable"
+      ],
+      "sourceInputs": {
+        "exactCourseUnits": [
+          "connect-data-to-azure-sentinel-with-data-connectors/2-ingest-log-data-with-data-connectors"
+        ],
+        "productLocators": []
+      },
+      "objectiveSpecificChecks": [
+        "Expand policy assignment, diagnostic destination, scope, and duplication constraints.",
+        "Validate authorized activity-log ingestion through the selected policy/diagnostic path."
+      ],
+      "completionPolicy": "This entry cannot promote an objective. Completion requires reviewed evidence captured in an authorized environment."
+    },
+    {
+      "objectiveId": "OPS-INGEST-06",
+      "objective": "Ingest threat indicators into Sentinel",
+      "status": "planned_authorized_validation",
+      "authorizationRequired": true,
+      "executionBoundary": "Use only an approved lab or sandbox. Do not use production identities, tenant data, or unapproved response actions.",
+      "evidenceToCapture": [
+        "Authorized scope and identity/role used",
+        "Synthetic trigger or bounded configuration input",
+        "Observed product result and timestamp",
+        "Validation artifact or query/result reference",
+        "Cleanup, rollback, or closure record when applicable"
+      ],
+      "sourceInputs": {
+        "exactCourseUnits": [
+          "connect-data-to-azure-sentinel-with-data-connectors/2-ingest-log-data-with-data-connectors",
+          "connect-data-to-azure-sentinel-with-data-connectors/3-understand-data-connector-providers"
+        ],
+        "productLocators": []
+      },
+      "objectiveSpecificChecks": [
+        "Expand connector/API, indicator expiry, confidence, and duplicate-handling constraints.",
+        "Validate authorized indicator ingestion and downstream analytics use."
+      ],
+      "completionPolicy": "This entry cannot promote an objective. Completion requires reviewed evidence captured in an authorized environment."
+    },
+    {
+      "objectiveId": "OPS-INGEST-07",
+      "objective": "Create custom workspace log tables",
+      "status": "planned_authorized_validation",
+      "authorizationRequired": true,
+      "executionBoundary": "Use only an approved lab or sandbox. Do not use production identities, tenant data, or unapproved response actions.",
+      "evidenceToCapture": [
+        "Authorized scope and identity/role used",
+        "Synthetic trigger or bounded configuration input",
+        "Observed product result and timestamp",
+        "Validation artifact or query/result reference",
+        "Cleanup, rollback, or closure record when applicable"
+      ],
+      "sourceInputs": {
+        "exactCourseUnits": [
+          "create-manage-azure-sentinel-workspaces/7-configure-logs"
+        ],
+        "productLocators": []
+      },
+      "objectiveSpecificChecks": [
+        "Expand DCR transformation, schema, table-plan, and retention constraints.",
+        "Validate an authorized custom-table path with sample ingestion and query evidence."
+      ],
+      "completionPolicy": "This entry cannot promote an objective. Completion requires reviewed evidence captured in an authorized environment."
+    },
+    {
+      "objectiveId": "OPS-DETECT-01",
+      "objective": "Create custom detections with Defender XDR Advanced Hunting",
+      "status": "planned_authorized_validation",
+      "authorizationRequired": true,
+      "executionBoundary": "Use only an approved lab or sandbox. Do not use production identities, tenant data, or unapproved response actions.",
+      "evidenceToCapture": [
+        "Authorized scope and identity/role used",
+        "Synthetic trigger or bounded configuration input",
+        "Observed product result and timestamp",
+        "Validation artifact or query/result reference",
+        "Cleanup, rollback, or closure record when applicable"
+      ],
+      "sourceInputs": {
+        "exactCourseUnits": [
+          "mitigate-incidents-microsoft-365-defender/8-explore-advanced-hunting"
+        ],
+        "productLocators": [
+          "defender-xdr/custom-detection-rules"
+        ]
+      },
+      "objectiveSpecificChecks": [
+        "Expand current custom-detection query, entity, schedule, alert, and retention constraints.",
+        "Create and validate a deterministic synthetic custom-detection scenario in an authorized tenant."
+      ],
+      "completionPolicy": "This entry cannot promote an objective. Completion requires reviewed evidence captured in an authorized environment."
+    },
+    {
+      "objectiveId": "OPS-DETECT-02",
+      "objective": "Manage Defender XDR custom detections",
+      "status": "planned_authorized_validation",
+      "authorizationRequired": true,
+      "executionBoundary": "Use only an approved lab or sandbox. Do not use production identities, tenant data, or unapproved response actions.",
+      "evidenceToCapture": [
+        "Authorized scope and identity/role used",
+        "Synthetic trigger or bounded configuration input",
+        "Observed product result and timestamp",
+        "Validation artifact or query/result reference",
+        "Cleanup, rollback, or closure record when applicable"
+      ],
+      "sourceInputs": {
+        "exactCourseUnits": [
+          "mitigate-incidents-microsoft-365-defender/8-explore-advanced-hunting",
+          "mitigate-incidents-microsoft-365-defender/13-configure-microsoft-365-defender-portal"
+        ],
+        "productLocators": [
+          "defender-xdr/custom-detection-rules"
+        ]
+      },
+      "objectiveSpecificChecks": [
+        "Expand lifecycle operations for change, disablement, ownership, review cadence, and noise management.",
+        "Validate a synthetic detection change with evidence of intended alert behavior."
+      ],
+      "completionPolicy": "This entry cannot promote an objective. Completion requires reviewed evidence captured in an authorized environment."
+    },
+    {
+      "objectiveId": "OPS-DETECT-03",
+      "objective": "Configure Sentinel analytics rules: scheduled, NRT, threat-intelligence, and machine-learning",
+      "status": "planned_authorized_validation",
+      "authorizationRequired": true,
+      "executionBoundary": "Use only an approved lab or sandbox. Do not use production identities, tenant data, or unapproved response actions.",
+      "evidenceToCapture": [
+        "Authorized scope and identity/role used",
+        "Synthetic trigger or bounded configuration input",
+        "Observed product result and timestamp",
+        "Validation artifact or query/result reference",
+        "Cleanup, rollback, or closure record when applicable"
+      ],
+      "sourceInputs": {
+        "exactCourseUnits": [
+          "analyze-data-in-sentinel/4-analytics-rules",
+          "analyze-data-in-sentinel/5-create-rule-from-templates",
+          "analyze-data-in-sentinel/6-create-rule-from-wizard",
+          "analyze-data-in-sentinel/7-manage-analytics-rules"
+        ],
+        "productLocators": []
+      },
+      "objectiveSpecificChecks": [
+        "Expand type-specific constraints for NRT, threat-intelligence, and ML rules.",
+        "Validate query output, lookback, entity mapping, and incident behavior against authorized synthetic data."
+      ],
+      "completionPolicy": "This entry cannot promote an objective. Completion requires reviewed evidence captured in an authorized environment."
+    },
+    {
+      "objectiveId": "OPS-DETECT-04",
+      "objective": "Analyze attack-vector coverage with MITRE ATT&CK",
+      "status": "planned_authorized_validation",
+      "authorizationRequired": true,
+      "executionBoundary": "Use only an approved lab or sandbox. Do not use production identities, tenant data, or unapproved response actions.",
+      "evidenceToCapture": [
+        "Authorized scope and identity/role used",
+        "Synthetic trigger or bounded configuration input",
+        "Observed product result and timestamp",
+        "Validation artifact or query/result reference",
+        "Cleanup, rollback, or closure record when applicable"
+      ],
+      "sourceInputs": {
+        "exactCourseUnits": [
+          "mitigate-incidents-microsoft-365-defender/8-explore-advanced-hunting"
+        ],
+        "productLocators": [
+          "defender-xdr/advanced-hunting-overview"
+        ]
+      },
+      "objectiveSpecificChecks": [
+        "Map coverage claims to current telemetry, queries, alerts, and technique versions.",
+        "Validate a synthetic coverage assertion against the underlying detection evidence."
+      ],
+      "completionPolicy": "This entry cannot promote an objective. Completion requires reviewed evidence captured in an authorized environment."
+    },
+    {
+      "objectiveId": "OPS-DETECT-05",
+      "objective": "Configure Sentinel anomalies",
+      "status": "planned_authorized_validation",
+      "authorizationRequired": true,
+      "executionBoundary": "Use only an approved lab or sandbox. Do not use production identities, tenant data, or unapproved response actions.",
+      "evidenceToCapture": [
+        "Authorized scope and identity/role used",
+        "Synthetic trigger or bounded configuration input",
+        "Observed product result and timestamp",
+        "Validation artifact or query/result reference",
+        "Cleanup, rollback, or closure record when applicable"
+      ],
+      "sourceInputs": {
+        "exactCourseUnits": [
+          "analyze-data-in-sentinel/3-azure-sentinel-analytics-overview",
+          "analyze-data-in-sentinel/4-analytics-rules",
+          "analyze-data-in-sentinel/7-manage-analytics-rules"
+        ],
+        "productLocators": []
+      },
+      "objectiveSpecificChecks": [
+        "Expand anomaly-rule availability, baseline, tuning, and incident behavior constraints.",
+        "Validate a synthetic anomaly investigation in an authorized environment."
+      ],
+      "completionPolicy": "This entry cannot promote an objective. Completion requires reviewed evidence captured in an authorized environment."
+    },
+    {
+      "objectiveId": "IR-XDR-01",
+      "objective": "Investigate and remediate Defender for Office 365 threats, including automatic attack disruption",
+      "status": "planned_authorized_validation",
+      "authorizationRequired": true,
+      "executionBoundary": "Use only an approved lab or sandbox. Do not use production identities, tenant data, or unapproved response actions.",
+      "evidenceToCapture": [
+        "Authorized scope and identity/role used",
+        "Synthetic trigger or bounded configuration input",
+        "Observed product result and timestamp",
+        "Validation artifact or query/result reference",
+        "Cleanup, rollback, or closure record when applicable"
+      ],
+      "sourceInputs": {
+        "exactCourseUnits": [
+          "m365-threat-remediate/automate-investigate-remediate",
+          "m365-threat-remediate/configure-protect-detect"
+        ],
+        "productLocators": []
+      },
+      "objectiveSpecificChecks": [
+        "Expand email-threat type, remediation action, and automatic-disruption constraints.",
+        "Validate an authorized synthetic email incident through investigation and action evidence."
+      ],
+      "completionPolicy": "This entry cannot promote an objective. Completion requires reviewed evidence captured in an authorized environment."
+    },
+    {
+      "objectiveId": "IR-XDR-02",
+      "objective": "Investigate and remediate compromised entities identified by Microsoft Purview",
+      "status": "planned_authorized_validation",
+      "authorizationRequired": true,
+      "executionBoundary": "Use only an approved lab or sandbox. Do not use production identities, tenant data, or unapproved response actions.",
+      "evidenceToCapture": [
+        "Authorized scope and identity/role used",
+        "Synthetic trigger or bounded configuration input",
+        "Observed product result and timestamp",
+        "Validation artifact or query/result reference",
+        "Cleanup, rollback, or closure record when applicable"
+      ],
+      "sourceInputs": {
+        "exactCourseUnits": [
+          "purview-ediscovery-search/understand-ediscovery",
+          "purview-ediscovery-search/create-ediscovery-search",
+          "purview-ediscovery-search/conduct-ediscovery-search"
+        ],
+        "productLocators": []
+      },
+      "objectiveSpecificChecks": [
+        "Expand case, hold, collection, review, export, and role boundaries.",
+        "Validate an authorized synthetic Purview evidence workflow without altering production evidence."
+      ],
+      "completionPolicy": "This entry cannot promote an objective. Completion requires reviewed evidence captured in an authorized environment."
+    },
+    {
+      "objectiveId": "IR-XDR-03",
+      "objective": "Investigate and remediate Defender for Cloud workload-protection alerts",
+      "status": "planned_authorized_validation",
+      "authorizationRequired": true,
+      "executionBoundary": "Use only an approved lab or sandbox. Do not use production identities, tenant data, or unapproved response actions.",
+      "evidenceToCapture": [
+        "Authorized scope and identity/role used",
+        "Synthetic trigger or bounded configuration input",
+        "Observed product result and timestamp",
+        "Validation artifact or query/result reference",
+        "Cleanup, rollback, or closure record when applicable"
+      ],
+      "sourceInputs": {
+        "exactCourseUnits": [
+          "understand-azure-defender-cloud-workload-protection/2-understand-azure-defender-for-servers",
+          "remediate-azure-defender-security-alerts/2-understand-security-alerts",
+          "remediate-azure-defender-security-alerts/3-remediate-alerts"
+        ],
+        "productLocators": []
+      },
+      "objectiveSpecificChecks": [
+        "Workload-plan and resource-specific remediation boundaries.",
+        "Authorized alert-to-remediation validation."
+      ],
+      "completionPolicy": "This entry cannot promote an objective. Completion requires reviewed evidence captured in an authorized environment."
+    },
+    {
+      "objectiveId": "IR-XDR-04",
+      "objective": "Investigate and remediate Defender for Cloud Apps security risks",
+      "status": "planned_authorized_validation",
+      "authorizationRequired": true,
+      "executionBoundary": "Use only an approved lab or sandbox. Do not use production identities, tenant data, or unapproved response actions.",
+      "evidenceToCapture": [
+        "Authorized scope and identity/role used",
+        "Synthetic trigger or bounded configuration input",
+        "Observed product result and timestamp",
+        "Validation artifact or query/result reference",
+        "Cleanup, rollback, or closure record when applicable"
+      ],
+      "sourceInputs": {
+        "exactCourseUnits": [
+          "microsoft-cloud-app-security/cloud-discovery",
+          "microsoft-cloud-app-security/conditional-access-app-control",
+          "microsoft-cloud-app-security/detect-threats"
+        ],
+        "productLocators": []
+      },
+      "objectiveSpecificChecks": [
+        "Expand app-governance, session-control, policy, and remediation permission constraints.",
+        "Validate an authorized synthetic Cloud Apps alert and response path."
+      ],
+      "completionPolicy": "This entry cannot promote an objective. Completion requires reviewed evidence captured in an authorized environment."
+    },
+    {
+      "objectiveId": "IR-XDR-05",
+      "objective": "Investigate and remediate compromised Entra identities",
+      "status": "planned_authorized_validation",
+      "authorizationRequired": true,
+      "executionBoundary": "Use only an approved lab or sandbox. Do not use production identities, tenant data, or unapproved response actions.",
+      "evidenceToCapture": [
+        "Authorized scope and identity/role used",
+        "Synthetic trigger or bounded configuration input",
+        "Observed product result and timestamp",
+        "Validation artifact or query/result reference",
+        "Cleanup, rollback, or closure record when applicable"
+      ],
+      "sourceInputs": {
+        "exactCourseUnits": [
+          "manage-azure-active-directory-identity-protection/2-review-identity-protection-basics",
+          "manage-azure-active-directory-identity-protection/6-monitor-investigate-remediate-elevated-risky-users"
+        ],
+        "productLocators": []
+      },
+      "objectiveSpecificChecks": [
+        "Current role/license and user-vs-sign-in-risk decision boundaries.",
+        "Authorized synthetic or lab remediation validation."
+      ],
+      "completionPolicy": "This entry cannot promote an objective. Completion requires reviewed evidence captured in an authorized environment."
+    },
+    {
+      "objectiveId": "IR-XDR-06",
+      "objective": "Investigate and remediate Defender for Identity alerts",
+      "status": "planned_authorized_validation",
+      "authorizationRequired": true,
+      "executionBoundary": "Use only an approved lab or sandbox. Do not use production identities, tenant data, or unapproved response actions.",
+      "evidenceToCapture": [
+        "Authorized scope and identity/role used",
+        "Synthetic trigger or bounded configuration input",
+        "Observed product result and timestamp",
+        "Validation artifact or query/result reference",
+        "Cleanup, rollback, or closure record when applicable"
+      ],
+      "sourceInputs": {
+        "exactCourseUnits": [
+          "manage-azure-active-directory-identity-protection/8-explore-microsoft-defender-identity",
+          "manage-azure-active-directory-identity-protection/8a-identity-risk-management-agent"
+        ],
+        "productLocators": []
+      },
+      "objectiveSpecificChecks": [
+        "Expand sensor, alert, identity, and remediation boundaries in current product documentation.",
+        "Validate an authorized synthetic Defender for Identity alert investigation."
+      ],
+      "completionPolicy": "This entry cannot promote an objective. Completion requires reviewed evidence captured in an authorized environment."
+    },
+    {
+      "objectiveId": "IR-XDR-07",
+      "objective": "Investigate and remediate Sentinel alerts and incidents",
+      "status": "planned_authorized_validation",
+      "authorizationRequired": true,
+      "executionBoundary": "Use only an approved lab or sandbox. Do not use production identities, tenant data, or unapproved response actions.",
+      "evidenceToCapture": [
+        "Authorized scope and identity/role used",
+        "Synthetic trigger or bounded configuration input",
+        "Observed product result and timestamp",
+        "Validation artifact or query/result reference",
+        "Cleanup, rollback, or closure record when applicable"
+      ],
+      "sourceInputs": {
+        "exactCourseUnits": [
+          "incident-management-sentinel/3-describe-incident-management",
+          "incident-management-sentinel/4-understand-evidence-entities",
+          "incident-management-sentinel/5-manage-incidents"
+        ],
+        "productLocators": []
+      },
+      "objectiveSpecificChecks": [
+        "Current remediation authority and role checks.",
+        "Authorized incident investigation and response evidence."
+      ],
+      "completionPolicy": "This entry cannot promote an objective. Completion requires reviewed evidence captured in an authorized environment."
+    },
+    {
+      "objectiveId": "IR-XDR-08",
+      "objective": "Investigate with agentic AI, including embedded Security Copilot",
+      "status": "planned_authorized_validation",
+      "authorizationRequired": true,
+      "executionBoundary": "Use only an approved lab or sandbox. Do not use production identities, tenant data, or unapproved response actions.",
+      "evidenceToCapture": [
+        "Authorized scope and identity/role used",
+        "Synthetic trigger or bounded configuration input",
+        "Observed product result and timestamp",
+        "Validation artifact or query/result reference",
+        "Cleanup, rollback, or closure record when applicable"
+      ],
+      "sourceInputs": {
+        "exactCourseUnits": [
+          "security-copilot-embedded-experiences/2-copilot-for-defender",
+          "security-copilot-interactive-guides/7-investigate-security-incidents-defender-xdr",
+          "security-copilot-interactive-guides/8-explore-create-agent-security-copilot"
+        ],
+        "productLocators": []
+      },
+      "objectiveSpecificChecks": [
+        "Expand data-access, promptbook/agent, privacy, and human-verification constraints.",
+        "Validate an authorized synthetic investigation with preserved analyst evidence and review."
+      ],
+      "completionPolicy": "This entry cannot promote an objective. Completion requires reviewed evidence captured in an authorized environment."
+    },
+    {
+      "objectiveId": "IR-XDR-09",
+      "objective": "Investigate complex multi-stage, multi-domain, and lateral-movement attacks",
+      "status": "planned_authorized_validation",
+      "authorizationRequired": true,
+      "executionBoundary": "Use only an approved lab or sandbox. Do not use production identities, tenant data, or unapproved response actions.",
+      "evidenceToCapture": [
+        "Authorized scope and identity/role used",
+        "Synthetic trigger or bounded configuration input",
+        "Observed product result and timestamp",
+        "Validation artifact or query/result reference",
+        "Cleanup, rollback, or closure record when applicable"
+      ],
+      "sourceInputs": {
+        "exactCourseUnits": [
+          "introduction-microsoft-365-threat-protection/2-explore-extended-detection-response-use-cases",
+          "introduction-microsoft-365-threat-protection/4-explore-microsoft-security-graph",
+          "mitigate-incidents-microsoft-365-defender/4-investigate-incidents"
+        ],
+        "productLocators": []
+      },
+      "objectiveSpecificChecks": [
+        "Expand correlation keys, time alignment, entity confidence, and lateral-movement evidence boundaries.",
+        "Validate an authorized multi-stage synthetic incident with reproducible pivots."
+      ],
+      "completionPolicy": "This entry cannot promote an objective. Completion requires reviewed evidence captured in an authorized environment."
+    },
+    {
+      "objectiveId": "IR-XDR-10",
+      "objective": "Manage security incidents with case management",
+      "status": "planned_authorized_validation",
+      "authorizationRequired": true,
+      "executionBoundary": "Use only an approved lab or sandbox. Do not use production identities, tenant data, or unapproved response actions.",
+      "evidenceToCapture": [
+        "Authorized scope and identity/role used",
+        "Synthetic trigger or bounded configuration input",
+        "Observed product result and timestamp",
+        "Validation artifact or query/result reference",
+        "Cleanup, rollback, or closure record when applicable"
+      ],
+      "sourceInputs": {
+        "exactCourseUnits": [
+          "incident-management-sentinel/3-describe-incident-management",
+          "incident-management-sentinel/5-manage-incidents",
+          "mitigate-incidents-microsoft-365-defender/3-manage-incidents"
+        ],
+        "productLocators": []
+      },
+      "objectiveSpecificChecks": [
+        "Expand ownership, status, classification, evidence, and closure requirements for each portal.",
+        "Validate an authorized case lifecycle with audit-ready handoff evidence."
+      ],
+      "completionPolicy": "This entry cannot promote an objective. Completion requires reviewed evidence captured in an authorized environment."
+    },
+    {
+      "objectiveId": "IR-ENDPOINT-01",
+      "objective": "Investigate device timelines",
+      "status": "planned_authorized_validation",
+      "authorizationRequired": true,
+      "executionBoundary": "Use only an approved lab or sandbox. Do not use production identities, tenant data, or unapproved response actions.",
+      "evidenceToCapture": [
+        "Authorized scope and identity/role used",
+        "Synthetic trigger or bounded configuration input",
+        "Observed product result and timestamp",
+        "Validation artifact or query/result reference",
+        "Cleanup, rollback, or closure record when applicable"
+      ],
+      "sourceInputs": {
+        "exactCourseUnits": [
+          "perform-device-investigations-microsoft-defender-for-endpoints/2-use-device-inventory-list",
+          "perform-device-investigations-microsoft-defender-for-endpoints/3-investigate-device"
+        ],
+        "productLocators": []
+      },
+      "objectiveSpecificChecks": [
+        "Current timeline availability/retention and event interpretation details.",
+        "Authorized synthetic device-timeline investigation."
+      ],
+      "completionPolicy": "This entry cannot promote an objective. Completion requires reviewed evidence captured in an authorized environment."
+    },
+    {
+      "objectiveId": "IR-ENDPOINT-02",
+      "objective": "Perform authorized device actions, including live response and investigation-package collection",
+      "status": "planned_authorized_validation",
+      "authorizationRequired": true,
+      "executionBoundary": "Use only an approved lab or sandbox. Do not use production identities, tenant data, or unapproved response actions.",
+      "evidenceToCapture": [
+        "Authorized scope and identity/role used",
+        "Synthetic trigger or bounded configuration input",
+        "Observed product result and timestamp",
+        "Validation artifact or query/result reference",
+        "Cleanup, rollback, or closure record when applicable"
+      ],
+      "sourceInputs": {
+        "exactCourseUnits": [
+          "perform-actions-device-microsoft-defender-for-endpoint/2-understand-device-actions",
+          "perform-actions-device-microsoft-defender-for-endpoint/4-collect-investigation-package-from-devices",
+          "perform-actions-device-microsoft-defender-for-endpoint/5-initiate-live-response-session"
+        ],
+        "productLocators": []
+      },
+      "objectiveSpecificChecks": [
+        "Exact roles, platform support, and action-impact constraints.",
+        "Authorized sandbox execution and evidence capture."
+      ],
+      "completionPolicy": "This entry cannot promote an objective. Completion requires reviewed evidence captured in an authorized environment."
+    },
+    {
+      "objectiveId": "IR-ENDPOINT-03",
+      "objective": "Perform evidence and entity investigation",
+      "status": "planned_authorized_validation",
+      "authorizationRequired": true,
+      "executionBoundary": "Use only an approved lab or sandbox. Do not use production identities, tenant data, or unapproved response actions.",
+      "evidenceToCapture": [
+        "Authorized scope and identity/role used",
+        "Synthetic trigger or bounded configuration input",
+        "Observed product result and timestamp",
+        "Validation artifact or query/result reference",
+        "Cleanup, rollback, or closure record when applicable"
+      ],
+      "sourceInputs": {
+        "exactCourseUnits": [
+          "perform-evidence-entities-investigations-microsoft-defender-for-endpoint/2-investigate-file",
+          "perform-evidence-entities-investigations-microsoft-defender-for-endpoint/3-investigate-user-account",
+          "perform-evidence-entities-investigations-microsoft-defender-for-endpoint/4-investigate-ip-addresses",
+          "perform-evidence-entities-investigations-microsoft-defender-for-endpoint/5-investigate-domain"
+        ],
+        "productLocators": []
+      },
+      "objectiveSpecificChecks": [
+        "Cross-product entity joins and evidence limitations.",
+        "Authorized investigation scenario validation."
+      ],
+      "completionPolicy": "This entry cannot promote an objective. Completion requires reviewed evidence captured in an authorized environment."
+    },
+    {
+      "objectiveId": "IR-ENDPOINT-04",
+      "objective": "Investigate and remediate incidents identified by automatic attack disruption",
+      "status": "planned_authorized_validation",
+      "authorizationRequired": true,
+      "executionBoundary": "Use only an approved lab or sandbox. Do not use production identities, tenant data, or unapproved response actions.",
+      "evidenceToCapture": [
+        "Authorized scope and identity/role used",
+        "Synthetic trigger or bounded configuration input",
+        "Observed product result and timestamp",
+        "Validation artifact or query/result reference",
+        "Cleanup, rollback, or closure record when applicable"
+      ],
+      "sourceInputs": {
+        "exactCourseUnits": [
+          "mitigate-incidents-microsoft-365-defender/3-manage-incidents",
+          "mitigate-incidents-microsoft-365-defender/4-investigate-incidents",
+          "mitigate-incidents-microsoft-365-defender/6-manage-automated-investigations",
+          "mitigate-incidents-microsoft-365-defender/7-use-action-center"
+        ],
+        "productLocators": [
+          "defender-xdr/configure-attack-disruption"
+        ]
+      },
+      "objectiveSpecificChecks": [
+        "Verify affected identity/device actions and recovery constraints for current product behavior.",
+        "Run an authorized synthetic disruption incident through investigation, remediation approval, and closure evidence."
+      ],
+      "completionPolicy": "This entry cannot promote an objective. Completion requires reviewed evidence captured in an authorized environment."
+    },
+    {
+      "objectiveId": "IR-M365-01",
+      "objective": "Investigate threats with Purview Audit",
+      "status": "planned_authorized_validation",
+      "authorizationRequired": true,
+      "executionBoundary": "Use only an approved lab or sandbox. Do not use production identities, tenant data, or unapproved response actions.",
+      "evidenceToCapture": [
+        "Authorized scope and identity/role used",
+        "Synthetic trigger or bounded configuration input",
+        "Observed product result and timestamp",
+        "Validation artifact or query/result reference",
+        "Cleanup, rollback, or closure record when applicable"
+      ],
+      "sourceInputs": {
+        "exactCourseUnits": [
+          "purview-audit-search-investigate/audit-overview",
+          "purview-audit-search-investigate/audit-standard-search",
+          "purview-audit-search-investigate/audit-premium-investigate",
+          "purview-audit-search-investigate/audit-export"
+        ],
+        "productLocators": []
+      },
+      "objectiveSpecificChecks": [
+        "Current retention/license and search-result limitations.",
+        "Authorized audit search validation with synthetic records."
+      ],
+      "completionPolicy": "This entry cannot promote an objective. Completion requires reviewed evidence captured in an authorized environment."
+    },
+    {
+      "objectiveId": "IR-M365-02",
+      "objective": "Investigate threats with Purview eDiscovery Content Search",
+      "status": "planned_authorized_validation",
+      "authorizationRequired": true,
+      "executionBoundary": "Use only an approved lab or sandbox. Do not use production identities, tenant data, or unapproved response actions.",
+      "evidenceToCapture": [
+        "Authorized scope and identity/role used",
+        "Synthetic trigger or bounded configuration input",
+        "Observed product result and timestamp",
+        "Validation artifact or query/result reference",
+        "Cleanup, rollback, or closure record when applicable"
+      ],
+      "sourceInputs": {
+        "exactCourseUnits": [
+          "purview-ediscovery-search/ediscovery-prerequisites",
+          "purview-ediscovery-search/create-ediscovery-search",
+          "purview-ediscovery-search/conduct-ediscovery-search",
+          "purview-ediscovery-search/export-results"
+        ],
+        "productLocators": []
+      },
+      "objectiveSpecificChecks": [
+        "Current case, hold, export, and regional limitations.",
+        "Authorized eDiscovery workflow validation."
+      ],
+      "completionPolicy": "This entry cannot promote an objective. Completion requires reviewed evidence captured in an authorized environment."
+    },
+    {
+      "objectiveId": "IR-M365-03",
+      "objective": "Investigate threats with Microsoft Graph activity logs",
+      "status": "planned_authorized_validation",
+      "authorizationRequired": true,
+      "executionBoundary": "Use only an approved lab or sandbox. Do not use production identities, tenant data, or unapproved response actions.",
+      "evidenceToCapture": [
+        "Authorized scope and identity/role used",
+        "Synthetic trigger or bounded configuration input",
+        "Observed product result and timestamp",
+        "Validation artifact or query/result reference",
+        "Cleanup, rollback, or closure record when applicable"
+      ],
+      "sourceInputs": {
+        "exactCourseUnits": [],
+        "productLocators": [
+          "graph/api/resources/microsoft-graph-activity-logs-overview"
+        ]
+      },
+      "objectiveSpecificChecks": [
+        "No directly mapped SC-200T00 unit; primary evidence is the official Graph activity-log documentation.",
+        "Authorized collection and query validation."
+      ],
+      "completionPolicy": "This entry cannot promote an objective. Completion requires reviewed evidence captured in an authorized environment."
+    },
+    {
+      "objectiveId": "HUNT-XDR-01",
+      "objective": "Select an appropriate KQL table",
+      "status": "planned_authorized_validation",
+      "authorizationRequired": true,
+      "executionBoundary": "Use only an approved lab or sandbox. Do not use production identities, tenant data, or unapproved response actions.",
+      "evidenceToCapture": [
+        "Authorized scope and identity/role used",
+        "Synthetic trigger or bounded configuration input",
+        "Observed product result and timestamp",
+        "Validation artifact or query/result reference",
+        "Cleanup, rollback, or closure record when applicable"
+      ],
+      "sourceInputs": {
+        "exactCourseUnits": [
+          "construct-kusto-query-language-statements/2-understand-kusto-query-language-statement-structure",
+          "construct-kusto-query-language-statements/3-use-search-operator",
+          "construct-kusto-query-language-statements/4-use-where-operator",
+          "build-multi-table-statements-kusto-query-language/2-use-union-operator",
+          "build-multi-table-statements-kusto-query-language/3-use-join-operator"
+        ],
+        "productLocators": []
+      },
+      "objectiveSpecificChecks": [
+        "Review additional Defender table families and product-specific field behavior.",
+        "Validate selection against authorized synthetic or lab data and document expected vs actual availability."
+      ],
+      "completionPolicy": "This entry cannot promote an objective. Completion requires reviewed evidence captured in an authorized environment."
+    },
+    {
+      "objectiveId": "HUNT-XDR-02",
+      "objective": "Identify threats with KQL",
+      "status": "planned_authorized_validation",
+      "authorizationRequired": true,
+      "executionBoundary": "Use only an approved lab or sandbox. Do not use production identities, tenant data, or unapproved response actions.",
+      "evidenceToCapture": [
+        "Authorized scope and identity/role used",
+        "Synthetic trigger or bounded configuration input",
+        "Observed product result and timestamp",
+        "Validation artifact or query/result reference",
+        "Cleanup, rollback, or closure record when applicable"
+      ],
+      "sourceInputs": {
+        "exactCourseUnits": [
+          "construct-kusto-query-language-statements/4-use-where-operator",
+          "analyze-results-kusto-query-language/2-use-summarize-operator",
+          "analyze-results-kusto-query-language/3-use-summarize-operator-to-filter-results",
+          "analyze-results-kusto-query-language/4-use-summarize-operator-to-prepare-data",
+          "build-multi-table-statements-kusto-query-language/3-use-join-operator"
+        ],
+        "productLocators": []
+      },
+      "objectiveSpecificChecks": [
+        "Add table-family-specific threat scenarios and expected result sets.",
+        "Execute deterministic synthetic query tests and retain a result-validation rubric."
+      ],
+      "completionPolicy": "This entry cannot promote an objective. Completion requires reviewed evidence captured in an authorized environment."
+    },
+    {
+      "objectiveId": "HUNT-XDR-03",
+      "objective": "Create Advanced Hunting queries",
+      "status": "planned_authorized_validation",
+      "authorizationRequired": true,
+      "executionBoundary": "Use only an approved lab or sandbox. Do not use production identities, tenant data, or unapproved response actions.",
+      "evidenceToCapture": [
+        "Authorized scope and identity/role used",
+        "Synthetic trigger or bounded configuration input",
+        "Observed product result and timestamp",
+        "Validation artifact or query/result reference",
+        "Cleanup, rollback, or closure record when applicable"
+      ],
+      "sourceInputs": {
+        "exactCourseUnits": [
+          "construct-kusto-query-language-statements/2-understand-kusto-query-language-statement-structure",
+          "construct-kusto-query-language-statements/5-use-let-statement",
+          "work-with-data-kusto-query-language/5-create-parsers-functions",
+          "mitigate-incidents-microsoft-365-defender/8-explore-advanced-hunting"
+        ],
+        "productLocators": []
+      },
+      "objectiveSpecificChecks": [
+        "Review current portal permissions, retention, and query-result limits.",
+        "Run an authorized synthetic or lab query lifecycle and independently evaluate the resulting hunt record."
+      ],
+      "completionPolicy": "This entry cannot promote an objective. Completion requires reviewed evidence captured in an authorized environment."
+    },
+    {
+      "objectiveId": "HUNT-XDR-04",
+      "objective": "Interpret threat intelligence in Defender XDR",
+      "status": "planned_authorized_validation",
+      "authorizationRequired": true,
+      "executionBoundary": "Use only an approved lab or sandbox. Do not use production identities, tenant data, or unapproved response actions.",
+      "evidenceToCapture": [
+        "Authorized scope and identity/role used",
+        "Synthetic trigger or bounded configuration input",
+        "Observed product result and timestamp",
+        "Validation artifact or query/result reference",
+        "Cleanup, rollback, or closure record when applicable"
+      ],
+      "sourceInputs": {
+        "exactCourseUnits": [
+          "mitigate-incidents-microsoft-365-defender/11-analyze-threat-analytics"
+        ],
+        "productLocators": [
+          "defender-xdr/threat-analytics"
+        ]
+      },
+      "objectiveSpecificChecks": [
+        "Expand indicator lifecycle, source credibility, expiry, and tenant-corroboration constraints.",
+        "Validate an authorized synthetic intelligence-to-hunt workflow with documented benign alternatives."
+      ],
+      "completionPolicy": "This entry cannot promote an objective. Completion requires reviewed evidence captured in an authorized environment."
+    },
+    {
+      "objectiveId": "HUNT-XDR-05",
+      "objective": "Create hunting graphs, including blast radius",
+      "status": "planned_authorized_validation",
+      "authorizationRequired": true,
+      "executionBoundary": "Use only an approved lab or sandbox. Do not use production identities, tenant data, or unapproved response actions.",
+      "evidenceToCapture": [
+        "Authorized scope and identity/role used",
+        "Synthetic trigger or bounded configuration input",
+        "Observed product result and timestamp",
+        "Validation artifact or query/result reference",
+        "Cleanup, rollback, or closure record when applicable"
+      ],
+      "sourceInputs": {
+        "exactCourseUnits": [
+          "introduction-microsoft-365-threat-protection/4-explore-microsoft-security-graph",
+          "mitigate-incidents-microsoft-365-defender/8-explore-advanced-hunting"
+        ],
+        "productLocators": [
+          "defender-xdr/advanced-hunting-overview"
+        ]
+      },
+      "objectiveSpecificChecks": [
+        "Verify current graph availability, entity support, and relationship semantics.",
+        "Validate an authorized synthetic entity pivot against the underlying event records before attribution."
+      ],
+      "completionPolicy": "This entry cannot promote an objective. Completion requires reviewed evidence captured in an authorized environment."
+    },
+    {
+      "objectiveId": "HUNT-XDR-06",
+      "objective": "Analyze entity relationships with Sentinel graph",
+      "status": "planned_authorized_validation",
+      "authorizationRequired": true,
+      "executionBoundary": "Use only an approved lab or sandbox. Do not use production identities, tenant data, or unapproved response actions.",
+      "evidenceToCapture": [
+        "Authorized scope and identity/role used",
+        "Synthetic trigger or bounded configuration input",
+        "Observed product result and timestamp",
+        "Validation artifact or query/result reference",
+        "Cleanup, rollback, or closure record when applicable"
+      ],
+      "sourceInputs": {
+        "exactCourseUnits": [
+          "introduction-microsoft-365-threat-protection/4-explore-microsoft-security-graph"
+        ],
+        "productLocators": []
+      },
+      "objectiveSpecificChecks": [
+        "Verify graph availability, schema, query/relationship semantics, and permissions.",
+        "Validate an authorized synthetic entity graph pivot against raw-event evidence."
+      ],
+      "completionPolicy": "This entry cannot promote an objective. Completion requires reviewed evidence captured in an authorized environment."
+    },
+    {
+      "objectiveId": "HUNT-SENTINEL-01",
+      "objective": "Create and monitor hunting queries",
+      "status": "planned_authorized_validation",
+      "authorizationRequired": true,
+      "executionBoundary": "Use only an approved lab or sandbox. Do not use production identities, tenant data, or unapproved response actions.",
+      "evidenceToCapture": [
+        "Authorized scope and identity/role used",
+        "Synthetic trigger or bounded configuration input",
+        "Observed product result and timestamp",
+        "Validation artifact or query/result reference",
+        "Cleanup, rollback, or closure record when applicable"
+      ],
+      "sourceInputs": {
+        "exactCourseUnits": [
+          "hunt-threats-sentinel/3-query-management-creation",
+          "hunt-threats-sentinel/4-bookmarks",
+          "hunt-threats-sentinel/5-livestream"
+        ],
+        "productLocators": []
+      },
+      "objectiveSpecificChecks": [
+        "Deterministic synthetic hunt-result validation.",
+        "Authorized monitoring/retention behavior validation."
+      ],
+      "completionPolicy": "This entry cannot promote an objective. Completion requires reviewed evidence captured in an authorized environment."
+    },
+    {
+      "objectiveId": "HUNT-SENTINEL-02",
+      "objective": "Create and manage Data Lake KQL jobs",
+      "status": "planned_authorized_validation",
+      "authorizationRequired": true,
+      "executionBoundary": "Use only an approved lab or sandbox. Do not use production identities, tenant data, or unapproved response actions.",
+      "evidenceToCapture": [
+        "Authorized scope and identity/role used",
+        "Synthetic trigger or bounded configuration input",
+        "Observed product result and timestamp",
+        "Validation artifact or query/result reference",
+        "Cleanup, rollback, or closure record when applicable"
+      ],
+      "sourceInputs": {
+        "exactCourseUnits": [
+          "use-search-jobs-microsoft-sentinel/2-hunt-search-job",
+          "use-search-jobs-microsoft-sentinel/3-restore-historical-data"
+        ],
+        "productLocators": []
+      },
+      "objectiveSpecificChecks": [
+        "Expand Data Lake KQL job lifecycle, output, cost, and access constraints from current product documentation.",
+        "Validate a job using authorized synthetic or lab data."
+      ],
+      "completionPolicy": "This entry cannot promote an objective. Completion requires reviewed evidence captured in an authorized environment."
+    },
+    {
+      "objectiveId": "HUNT-SENTINEL-03",
+      "objective": "Create and manage summary-rule tables for querying",
+      "status": "planned_authorized_validation",
+      "authorizationRequired": true,
+      "executionBoundary": "Use only an approved lab or sandbox. Do not use production identities, tenant data, or unapproved response actions.",
+      "evidenceToCapture": [
+        "Authorized scope and identity/role used",
+        "Synthetic trigger or bounded configuration input",
+        "Observed product result and timestamp",
+        "Validation artifact or query/result reference",
+        "Cleanup, rollback, or closure record when applicable"
+      ],
+      "sourceInputs": {
+        "exactCourseUnits": [
+          "query-data-sentinel/4-query-data"
+        ],
+        "productLocators": []
+      },
+      "objectiveSpecificChecks": [
+        "Primary procedural support must come from current summary-rule product documentation; course unit is contextual only.",
+        "Expand schedule, destination, schema, and query behavior, then validate with authorized synthetic or lab data."
+      ],
+      "completionPolicy": "This entry cannot promote an objective. Completion requires reviewed evidence captured in an authorized environment."
+    },
+    {
+      "objectiveId": "HUNT-SENTINEL-04",
+      "objective": "Hunt with notebooks, including Sentinel MCP Server connection",
+      "status": "planned_authorized_validation",
+      "authorizationRequired": true,
+      "executionBoundary": "Use only an approved lab or sandbox. Do not use production identities, tenant data, or unapproved response actions.",
+      "evidenceToCapture": [
+        "Authorized scope and identity/role used",
+        "Synthetic trigger or bounded configuration input",
+        "Observed product result and timestamp",
+        "Validation artifact or query/result reference",
+        "Cleanup, rollback, or closure record when applicable"
+      ],
+      "sourceInputs": {
+        "exactCourseUnits": [
+          "perform-threat-hunting-sentinel-with-notebooks/2-access-azure-sentinel-data-with-external-tools",
+          "perform-threat-hunting-sentinel-with-notebooks/3-hunt-with-notebooks",
+          "perform-threat-hunting-sentinel-with-notebooks/4-create-notebook",
+          "perform-threat-hunting-sentinel-with-notebooks/5-explore-notebook-code"
+        ],
+        "productLocators": []
+      },
+      "objectiveSpecificChecks": [
+        "Map current Sentinel MCP Server connection requirements from official documentation.",
+        "Validate notebook/MCP data access only in an authorized environment."
+      ],
+      "completionPolicy": "This entry cannot promote an objective. Completion requires reviewed evidence captured in an authorized environment."
+    }
+  ]
+}

@@ -1,0 +1,1548 @@
+{
+  "schemaVersion": "1.0",
+  "packageId": "sc200-2027-defender-cloud-response-foundations",
+  "revision": "0.1.0",
+  "title": "SC-200 Defender for Cloud response foundations — batch 9",
+  "description": "Original, source-grounded Defender for Cloud workload-alert response foundations. It does not claim complete coverage of the mapped objective.",
+  "syntheticDemo": false,
+  "sources": [
+    {
+      "id": "A01",
+      "title": "SC-200 study guide",
+      "reference": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200",
+      "origin": "public",
+      "revision": "Skills measured as of January 19, 2027",
+      "rightsNote": "Objective locator only; this package contains original paraphrases."
+    },
+    {
+      "id": "B04-ALERTS",
+      "title": "Security alerts and incidents in Microsoft Defender for Cloud",
+      "reference": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/alerts-overview",
+      "origin": "public",
+      "revision": "retrieved 2026-12-22",
+      "rightsNote": "Original paraphrases with official locators; no source-text mirror."
+    },
+    {
+      "id": "B04-RESPOND",
+      "title": "Manage and respond to security alerts in Microsoft Defender for Cloud",
+      "reference": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/manage-respond-alerts",
+      "origin": "public",
+      "revision": "retrieved 2026-12-22",
+      "rightsNote": "Original paraphrases with official locators; no source-text mirror."
+    },
+    {
+      "id": "B04-INCIDENTS",
+      "title": "Manage security incidents in Microsoft Defender for Cloud",
+      "reference": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/incidents",
+      "origin": "public",
+      "revision": "retrieved 2026-12-22",
+      "rightsNote": "Original paraphrases with official locators; no source-text mirror."
+    }
+  ],
+  "topics": [
+    {
+      "id": "sc200-defender-cloud-response",
+      "title": "Microsoft Defender for Cloud response foundations",
+      "parentId": null,
+      "weight": 1
+    }
+  ],
+  "concepts": [
+    {
+      "id": "cloud-alert-context",
+      "revision": "0.1.0",
+      "statement": "A Defender for Cloud alert identifies a detected threat signal, affected resource, severity, and remediation context; it is an investigation entry point rather than proof that the resource is compromised.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-defender-cloud-response"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B04-ALERTS",
+          "locator": "alerts-overview#what-are-security-alerts"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "cloud-alert-prioritization",
+      "revision": "0.1.0",
+      "statement": "Defender for Cloud severity expresses the service confidence and likely maliciousness of the observed activity; it helps sequence triage but does not replace resource criticality, exposure, or corroborating evidence.",
+      "type": "conditional",
+      "topicIds": [
+        "sc200-defender-cloud-response"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B04-ALERTS",
+          "locator": "alerts-overview#how-are-alerts-classified"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "cloud-alert-investigation-evidence",
+      "revision": "0.1.0",
+      "statement": "Cloud-alert investigation should review timing, status, affected resources, detected activity, available indicators such as IP addresses, files, or processes, and resource context or raw logs before choosing a response.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-defender-cloud-response"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B04-RESPOND",
+          "locator": "manage-respond-alerts#investigate-a-security-alert"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "cloud-incident-correlation",
+      "revision": "0.1.0",
+      "statement": "A Defender for Cloud incident groups related alerts into a view of an attack pattern and affected resources. Analysts should inspect the included alerts and relationships rather than assume every grouped signal proves one causal chain.",
+      "type": "relationship",
+      "topicIds": [
+        "sc200-defender-cloud-response"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B04-INCIDENTS",
+          "locator": "incidents#what-is-a-security-incident"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "cloud-remediation-validation",
+      "revision": "0.1.0",
+      "statement": "After investigation, Defender for Cloud can present mitigation guidance, hardening recommendations, automation options, or suppression for nonrelevant patterns. A response should be authorized, evidence-based, and followed by verification that the threat is contained and the stated change had its intended effect.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-defender-cloud-response"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B04-RESPOND",
+          "locator": "manage-respond-alerts#respond-to-a-security-alert"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    }
+  ],
+  "relationships": [
+    {
+      "from": "cloud-alert-context",
+      "to": "cloud-alert-prioritization",
+      "kind": "prerequisite",
+      "strength": 0.8,
+      "explanation": "The preceding investigation concept provides context for the next response decision."
+    },
+    {
+      "from": "cloud-alert-prioritization",
+      "to": "cloud-alert-investigation-evidence",
+      "kind": "prerequisite",
+      "strength": 0.8,
+      "explanation": "The preceding investigation concept provides context for the next response decision."
+    },
+    {
+      "from": "cloud-alert-investigation-evidence",
+      "to": "cloud-incident-correlation",
+      "kind": "prerequisite",
+      "strength": 0.8,
+      "explanation": "The preceding investigation concept provides context for the next response decision."
+    },
+    {
+      "from": "cloud-incident-correlation",
+      "to": "cloud-remediation-validation",
+      "kind": "prerequisite",
+      "strength": 0.8,
+      "explanation": "The preceding investigation concept provides context for the next response decision."
+    }
+  ],
+  "activities": [
+    {
+      "id": "acquisition-cloud-alert-context-1",
+      "conceptIds": [
+        "cloud-alert-context"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B04-ALERTS",
+          "locator": "alerts-overview#what-are-security-alerts"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Start with the alert, its resource, and its observed activity.",
+      "content": [
+        "A Defender for Cloud alert identifies a detected threat signal, affected resource, severity, and remediation context; it is an investigation entry point rather than proof that the resource is compromised."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "cloud-alert-context",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and uncertainty limits.",
+            "weight": 1,
+            "expected": "A Defender for Cloud alert identifies a detected threat signal, affected resource, severity, and remediation context; it is an investigation entry point rather than proof that the resource is compromised."
+          }
+        ]
+      },
+      "feedback": "A Defender for Cloud alert identifies a detected threat signal, affected resource, severity, and remediation context; it is an investigation entry point rather than proof that the resource is compromised."
+    },
+    {
+      "id": "acquisition-cloud-alert-context-2",
+      "conceptIds": [
+        "cloud-alert-context"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B04-ALERTS",
+          "locator": "alerts-overview#what-are-security-alerts"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "An alert is evidence to examine, not a verdict to repeat.",
+      "content": [
+        "A Defender for Cloud alert identifies a detected threat signal, affected resource, severity, and remediation context; it is an investigation entry point rather than proof that the resource is compromised."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "cloud-alert-context",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and uncertainty limits.",
+            "weight": 1,
+            "expected": "A Defender for Cloud alert identifies a detected threat signal, affected resource, severity, and remediation context; it is an investigation entry point rather than proof that the resource is compromised."
+          }
+        ]
+      },
+      "feedback": "A Defender for Cloud alert identifies a detected threat signal, affected resource, severity, and remediation context; it is an investigation entry point rather than proof that the resource is compromised."
+    },
+    {
+      "id": "comprehension-cloud-alert-context-1",
+      "conceptIds": [
+        "cloud-alert-context"
+      ],
+      "architecture": "comprehension",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B04-ALERTS",
+          "locator": "alerts-overview#what-are-security-alerts"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "prompt": "A Defender for Cloud alert identifies a detected threat signal, affected resource, severity, and remediation context; it is an investigation entry point rather than proof that the resource is compromised.",
+      "content": [
+        "Explain the stated investigation or response boundary in your own words."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "cloud-alert-context",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and uncertainty limits.",
+            "weight": 1,
+            "expected": "A Defender for Cloud alert identifies a detected threat signal, affected resource, severity, and remediation context; it is an investigation entry point rather than proof that the resource is compromised."
+          }
+        ]
+      },
+      "feedback": "A Defender for Cloud alert identifies a detected threat signal, affected resource, severity, and remediation context; it is an investigation entry point rather than proof that the resource is compromised."
+    },
+    {
+      "id": "consolidation-cloud-alert-context-1",
+      "conceptIds": [
+        "cloud-alert-context"
+      ],
+      "architecture": "consolidation",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B04-ALERTS",
+          "locator": "alerts-overview#what-are-security-alerts"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "What distinction should an analyst preserve between a Defender for Cloud alert and a confirmed compromise?",
+      "content": [
+        "Answer from memory, then compare with the cited concept."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "cloud-alert-context",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and uncertainty limits.",
+            "weight": 1,
+            "expected": "A Defender for Cloud alert identifies a detected threat signal, affected resource, severity, and remediation context; it is an investigation entry point rather than proof that the resource is compromised."
+          }
+        ]
+      },
+      "feedback": "A Defender for Cloud alert identifies a detected threat signal, affected resource, severity, and remediation context; it is an investigation entry point rather than proof that the resource is compromised."
+    },
+    {
+      "id": "application-cloud-alert-context-1",
+      "conceptIds": [
+        "cloud-alert-context"
+      ],
+      "architecture": "application",
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B04-ALERTS",
+          "locator": "alerts-overview#what-are-security-alerts"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "A high-severity workload alert names a virtual machine. What facts should be recorded before deciding the incident scope?",
+      "content": [
+        "State a decision, evidence required, and one boundary or uncertainty."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "cloud-alert-context",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and uncertainty limits.",
+            "weight": 1,
+            "expected": "A Defender for Cloud alert identifies a detected threat signal, affected resource, severity, and remediation context; it is an investigation entry point rather than proof that the resource is compromised."
+          }
+        ]
+      },
+      "feedback": "Keep conclusions and actions proportionate to the available evidence and authorization."
+    },
+    {
+      "id": "creation-cloud-alert-context-1",
+      "conceptIds": [
+        "cloud-alert-context"
+      ],
+      "architecture": "creation",
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B04-ALERTS",
+          "locator": "alerts-overview#what-are-security-alerts"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "prompt": "Create a synthetic workload-alert intake record with alert, resource, activity time, supporting context, and an explicit confidence boundary.",
+      "content": [
+        "Produce a concise synthetic artifact with evidence, authority, and review boundaries."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "cloud-alert-context",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and uncertainty limits.",
+            "weight": 1,
+            "expected": "A Defender for Cloud alert identifies a detected threat signal, affected resource, severity, and remediation context; it is an investigation entry point rather than proof that the resource is compromised."
+          }
+        ]
+      },
+      "feedback": "This is a synthetic exercise, not a production-response instruction."
+    },
+    {
+      "id": "acquisition-cloud-alert-prioritization-1",
+      "conceptIds": [
+        "cloud-alert-prioritization"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B04-ALERTS",
+          "locator": "alerts-overview#how-are-alerts-classified"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Severity helps decide where triage begins.",
+      "content": [
+        "Defender for Cloud severity expresses the service confidence and likely maliciousness of the observed activity; it helps sequence triage but does not replace resource criticality, exposure, or corroborating evidence."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "cloud-alert-prioritization",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and uncertainty limits.",
+            "weight": 1,
+            "expected": "Defender for Cloud severity expresses the service confidence and likely maliciousness of the observed activity; it helps sequence triage but does not replace resource criticality, exposure, or corroborating evidence."
+          }
+        ]
+      },
+      "feedback": "Defender for Cloud severity expresses the service confidence and likely maliciousness of the observed activity; it helps sequence triage but does not replace resource criticality, exposure, or corroborating evidence."
+    },
+    {
+      "id": "acquisition-cloud-alert-prioritization-2",
+      "conceptIds": [
+        "cloud-alert-prioritization"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B04-ALERTS",
+          "locator": "alerts-overview#how-are-alerts-classified"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Priority can change when the resource, exposure, or evidence changes.",
+      "content": [
+        "Defender for Cloud severity expresses the service confidence and likely maliciousness of the observed activity; it helps sequence triage but does not replace resource criticality, exposure, or corroborating evidence."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "cloud-alert-prioritization",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and uncertainty limits.",
+            "weight": 1,
+            "expected": "Defender for Cloud severity expresses the service confidence and likely maliciousness of the observed activity; it helps sequence triage but does not replace resource criticality, exposure, or corroborating evidence."
+          }
+        ]
+      },
+      "feedback": "Defender for Cloud severity expresses the service confidence and likely maliciousness of the observed activity; it helps sequence triage but does not replace resource criticality, exposure, or corroborating evidence."
+    },
+    {
+      "id": "comprehension-cloud-alert-prioritization-1",
+      "conceptIds": [
+        "cloud-alert-prioritization"
+      ],
+      "architecture": "comprehension",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B04-ALERTS",
+          "locator": "alerts-overview#how-are-alerts-classified"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "prompt": "Defender for Cloud severity expresses the service confidence and likely maliciousness of the observed activity; it helps sequence triage but does not replace resource criticality, exposure, or corroborating evidence.",
+      "content": [
+        "Explain the stated investigation or response boundary in your own words."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "cloud-alert-prioritization",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and uncertainty limits.",
+            "weight": 1,
+            "expected": "Defender for Cloud severity expresses the service confidence and likely maliciousness of the observed activity; it helps sequence triage but does not replace resource criticality, exposure, or corroborating evidence."
+          }
+        ]
+      },
+      "feedback": "Defender for Cloud severity expresses the service confidence and likely maliciousness of the observed activity; it helps sequence triage but does not replace resource criticality, exposure, or corroborating evidence."
+    },
+    {
+      "id": "consolidation-cloud-alert-prioritization-1",
+      "conceptIds": [
+        "cloud-alert-prioritization"
+      ],
+      "architecture": "consolidation",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B04-ALERTS",
+          "locator": "alerts-overview#how-are-alerts-classified"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "Why is severity alone insufficient for deciding the business priority of a cloud alert?",
+      "content": [
+        "Answer from memory, then compare with the cited concept."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "cloud-alert-prioritization",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and uncertainty limits.",
+            "weight": 1,
+            "expected": "Defender for Cloud severity expresses the service confidence and likely maliciousness of the observed activity; it helps sequence triage but does not replace resource criticality, exposure, or corroborating evidence."
+          }
+        ]
+      },
+      "feedback": "Defender for Cloud severity expresses the service confidence and likely maliciousness of the observed activity; it helps sequence triage but does not replace resource criticality, exposure, or corroborating evidence."
+    },
+    {
+      "id": "application-cloud-alert-prioritization-1",
+      "conceptIds": [
+        "cloud-alert-prioritization"
+      ],
+      "architecture": "application",
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B04-ALERTS",
+          "locator": "alerts-overview#how-are-alerts-classified"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "A medium-severity alert affects an internet-facing production workload while a high-severity alert affects an isolated test resource. How should triage reasoning be documented?",
+      "content": [
+        "State a decision, evidence required, and one boundary or uncertainty."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "cloud-alert-prioritization",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and uncertainty limits.",
+            "weight": 1,
+            "expected": "Defender for Cloud severity expresses the service confidence and likely maliciousness of the observed activity; it helps sequence triage but does not replace resource criticality, exposure, or corroborating evidence."
+          }
+        ]
+      },
+      "feedback": "Keep conclusions and actions proportionate to the available evidence and authorization."
+    },
+    {
+      "id": "creation-cloud-alert-prioritization-1",
+      "conceptIds": [
+        "cloud-alert-prioritization"
+      ],
+      "architecture": "creation",
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B04-ALERTS",
+          "locator": "alerts-overview#how-are-alerts-classified"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "prompt": "Design a synthetic triage rubric that combines alert severity, asset importance, exposure, evidence quality, and an escalation threshold.",
+      "content": [
+        "Produce a concise synthetic artifact with evidence, authority, and review boundaries."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "cloud-alert-prioritization",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and uncertainty limits.",
+            "weight": 1,
+            "expected": "Defender for Cloud severity expresses the service confidence and likely maliciousness of the observed activity; it helps sequence triage but does not replace resource criticality, exposure, or corroborating evidence."
+          }
+        ]
+      },
+      "feedback": "This is a synthetic exercise, not a production-response instruction."
+    },
+    {
+      "id": "acquisition-cloud-alert-investigation-evidence-1",
+      "conceptIds": [
+        "cloud-alert-investigation-evidence"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B04-RESPOND",
+          "locator": "manage-respond-alerts#investigate-a-security-alert"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Inspect evidence fields and resource context before acting.",
+      "content": [
+        "Cloud-alert investigation should review timing, status, affected resources, detected activity, available indicators such as IP addresses, files, or processes, and resource context or raw logs before choosing a response."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "cloud-alert-investigation-evidence",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and uncertainty limits.",
+            "weight": 1,
+            "expected": "Cloud-alert investigation should review timing, status, affected resources, detected activity, available indicators such as IP addresses, files, or processes, and resource context or raw logs before choosing a response."
+          }
+        ]
+      },
+      "feedback": "Cloud-alert investigation should review timing, status, affected resources, detected activity, available indicators such as IP addresses, files, or processes, and resource context or raw logs before choosing a response."
+    },
+    {
+      "id": "acquisition-cloud-alert-investigation-evidence-2",
+      "conceptIds": [
+        "cloud-alert-investigation-evidence"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B04-RESPOND",
+          "locator": "manage-respond-alerts#investigate-a-security-alert"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Use resource and raw-log pivots to test the alert hypothesis.",
+      "content": [
+        "Cloud-alert investigation should review timing, status, affected resources, detected activity, available indicators such as IP addresses, files, or processes, and resource context or raw logs before choosing a response."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "cloud-alert-investigation-evidence",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and uncertainty limits.",
+            "weight": 1,
+            "expected": "Cloud-alert investigation should review timing, status, affected resources, detected activity, available indicators such as IP addresses, files, or processes, and resource context or raw logs before choosing a response."
+          }
+        ]
+      },
+      "feedback": "Cloud-alert investigation should review timing, status, affected resources, detected activity, available indicators such as IP addresses, files, or processes, and resource context or raw logs before choosing a response."
+    },
+    {
+      "id": "comprehension-cloud-alert-investigation-evidence-1",
+      "conceptIds": [
+        "cloud-alert-investigation-evidence"
+      ],
+      "architecture": "comprehension",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B04-RESPOND",
+          "locator": "manage-respond-alerts#investigate-a-security-alert"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "prompt": "Cloud-alert investigation should review timing, status, affected resources, detected activity, available indicators such as IP addresses, files, or processes, and resource context or raw logs before choosing a response.",
+      "content": [
+        "Explain the stated investigation or response boundary in your own words."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "cloud-alert-investigation-evidence",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and uncertainty limits.",
+            "weight": 1,
+            "expected": "Cloud-alert investigation should review timing, status, affected resources, detected activity, available indicators such as IP addresses, files, or processes, and resource context or raw logs before choosing a response."
+          }
+        ]
+      },
+      "feedback": "Cloud-alert investigation should review timing, status, affected resources, detected activity, available indicators such as IP addresses, files, or processes, and resource context or raw logs before choosing a response."
+    },
+    {
+      "id": "consolidation-cloud-alert-investigation-evidence-1",
+      "conceptIds": [
+        "cloud-alert-investigation-evidence"
+      ],
+      "architecture": "consolidation",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B04-RESPOND",
+          "locator": "manage-respond-alerts#investigate-a-security-alert"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "Which evidence areas should be reviewed before a Defender for Cloud response is selected?",
+      "content": [
+        "Answer from memory, then compare with the cited concept."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "cloud-alert-investigation-evidence",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and uncertainty limits.",
+            "weight": 1,
+            "expected": "Cloud-alert investigation should review timing, status, affected resources, detected activity, available indicators such as IP addresses, files, or processes, and resource context or raw logs before choosing a response."
+          }
+        ]
+      },
+      "feedback": "Cloud-alert investigation should review timing, status, affected resources, detected activity, available indicators such as IP addresses, files, or processes, and resource context or raw logs before choosing a response."
+    },
+    {
+      "id": "application-cloud-alert-investigation-evidence-1",
+      "conceptIds": [
+        "cloud-alert-investigation-evidence"
+      ],
+      "architecture": "application",
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B04-RESPOND",
+          "locator": "manage-respond-alerts#investigate-a-security-alert"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "An alert reports suspicious execution on a workload. Which alert details, resource context, and log pivots would strengthen or weaken the hypothesis?",
+      "content": [
+        "State a decision, evidence required, and one boundary or uncertainty."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "cloud-alert-investigation-evidence",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and uncertainty limits.",
+            "weight": 1,
+            "expected": "Cloud-alert investigation should review timing, status, affected resources, detected activity, available indicators such as IP addresses, files, or processes, and resource context or raw logs before choosing a response."
+          }
+        ]
+      },
+      "feedback": "Keep conclusions and actions proportionate to the available evidence and authorization."
+    },
+    {
+      "id": "creation-cloud-alert-investigation-evidence-1",
+      "conceptIds": [
+        "cloud-alert-investigation-evidence"
+      ],
+      "architecture": "creation",
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B04-RESPOND",
+          "locator": "manage-respond-alerts#investigate-a-security-alert"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "prompt": "Draft a synthetic cloud-alert investigation worksheet with question, time window, indicators, resource context, log pivots, findings, and unresolved evidence.",
+      "content": [
+        "Produce a concise synthetic artifact with evidence, authority, and review boundaries."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "cloud-alert-investigation-evidence",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and uncertainty limits.",
+            "weight": 1,
+            "expected": "Cloud-alert investigation should review timing, status, affected resources, detected activity, available indicators such as IP addresses, files, or processes, and resource context or raw logs before choosing a response."
+          }
+        ]
+      },
+      "feedback": "This is a synthetic exercise, not a production-response instruction."
+    },
+    {
+      "id": "acquisition-cloud-incident-correlation-1",
+      "conceptIds": [
+        "cloud-incident-correlation"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B04-INCIDENTS",
+          "locator": "incidents#what-is-a-security-incident"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "An incident organizes related alerts into an attack view.",
+      "content": [
+        "A Defender for Cloud incident groups related alerts into a view of an attack pattern and affected resources. Analysts should inspect the included alerts and relationships rather than assume every grouped signal proves one causal chain."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "cloud-incident-correlation",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and uncertainty limits.",
+            "weight": 1,
+            "expected": "A Defender for Cloud incident groups related alerts into a view of an attack pattern and affected resources. Analysts should inspect the included alerts and relationships rather than assume every grouped signal proves one causal chain."
+          }
+        ]
+      },
+      "feedback": "A Defender for Cloud incident groups related alerts into a view of an attack pattern and affected resources. Analysts should inspect the included alerts and relationships rather than assume every grouped signal proves one causal chain."
+    },
+    {
+      "id": "acquisition-cloud-incident-correlation-2",
+      "conceptIds": [
+        "cloud-incident-correlation"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B04-INCIDENTS",
+          "locator": "incidents#what-is-a-security-incident"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Correlation guides pivots; it does not remove the need to validate each relationship.",
+      "content": [
+        "A Defender for Cloud incident groups related alerts into a view of an attack pattern and affected resources. Analysts should inspect the included alerts and relationships rather than assume every grouped signal proves one causal chain."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "cloud-incident-correlation",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and uncertainty limits.",
+            "weight": 1,
+            "expected": "A Defender for Cloud incident groups related alerts into a view of an attack pattern and affected resources. Analysts should inspect the included alerts and relationships rather than assume every grouped signal proves one causal chain."
+          }
+        ]
+      },
+      "feedback": "A Defender for Cloud incident groups related alerts into a view of an attack pattern and affected resources. Analysts should inspect the included alerts and relationships rather than assume every grouped signal proves one causal chain."
+    },
+    {
+      "id": "comprehension-cloud-incident-correlation-1",
+      "conceptIds": [
+        "cloud-incident-correlation"
+      ],
+      "architecture": "comprehension",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B04-INCIDENTS",
+          "locator": "incidents#what-is-a-security-incident"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "prompt": "A Defender for Cloud incident groups related alerts into a view of an attack pattern and affected resources. Analysts should inspect the included alerts and relationships rather than assume every grouped signal proves one causal chain.",
+      "content": [
+        "Explain the stated investigation or response boundary in your own words."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "cloud-incident-correlation",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and uncertainty limits.",
+            "weight": 1,
+            "expected": "A Defender for Cloud incident groups related alerts into a view of an attack pattern and affected resources. Analysts should inspect the included alerts and relationships rather than assume every grouped signal proves one causal chain."
+          }
+        ]
+      },
+      "feedback": "A Defender for Cloud incident groups related alerts into a view of an attack pattern and affected resources. Analysts should inspect the included alerts and relationships rather than assume every grouped signal proves one causal chain."
+    },
+    {
+      "id": "consolidation-cloud-incident-correlation-1",
+      "conceptIds": [
+        "cloud-incident-correlation"
+      ],
+      "architecture": "consolidation",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B04-INCIDENTS",
+          "locator": "incidents#what-is-a-security-incident"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "What must still be tested when alerts are grouped in a cloud security incident?",
+      "content": [
+        "Answer from memory, then compare with the cited concept."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "cloud-incident-correlation",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and uncertainty limits.",
+            "weight": 1,
+            "expected": "A Defender for Cloud incident groups related alerts into a view of an attack pattern and affected resources. Analysts should inspect the included alerts and relationships rather than assume every grouped signal proves one causal chain."
+          }
+        ]
+      },
+      "feedback": "A Defender for Cloud incident groups related alerts into a view of an attack pattern and affected resources. Analysts should inspect the included alerts and relationships rather than assume every grouped signal proves one causal chain."
+    },
+    {
+      "id": "application-cloud-incident-correlation-1",
+      "conceptIds": [
+        "cloud-incident-correlation"
+      ],
+      "architecture": "application",
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B04-INCIDENTS",
+          "locator": "incidents#what-is-a-security-incident"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "An incident contains alerts across two subscriptions and several resources. What relationships and scoping questions should the analyst test before declaring a single campaign?",
+      "content": [
+        "State a decision, evidence required, and one boundary or uncertainty."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "cloud-incident-correlation",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and uncertainty limits.",
+            "weight": 1,
+            "expected": "A Defender for Cloud incident groups related alerts into a view of an attack pattern and affected resources. Analysts should inspect the included alerts and relationships rather than assume every grouped signal proves one causal chain."
+          }
+        ]
+      },
+      "feedback": "Keep conclusions and actions proportionate to the available evidence and authorization."
+    },
+    {
+      "id": "creation-cloud-incident-correlation-1",
+      "conceptIds": [
+        "cloud-incident-correlation"
+      ],
+      "architecture": "creation",
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B04-INCIDENTS",
+          "locator": "incidents#what-is-a-security-incident"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "prompt": "Create a synthetic incident-correlation map that distinguishes confirmed links, plausible links, unrelated signals, affected resources, and next pivots.",
+      "content": [
+        "Produce a concise synthetic artifact with evidence, authority, and review boundaries."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "cloud-incident-correlation",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and uncertainty limits.",
+            "weight": 1,
+            "expected": "A Defender for Cloud incident groups related alerts into a view of an attack pattern and affected resources. Analysts should inspect the included alerts and relationships rather than assume every grouped signal proves one causal chain."
+          }
+        ]
+      },
+      "feedback": "This is a synthetic exercise, not a production-response instruction."
+    },
+    {
+      "id": "acquisition-cloud-remediation-validation-1",
+      "conceptIds": [
+        "cloud-remediation-validation"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B04-RESPOND",
+          "locator": "manage-respond-alerts#respond-to-a-security-alert"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Choose mitigation, prevention, automation, or suppression only after investigation.",
+      "content": [
+        "After investigation, Defender for Cloud can present mitigation guidance, hardening recommendations, automation options, or suppression for nonrelevant patterns. A response should be authorized, evidence-based, and followed by verification that the threat is contained and the stated change had its intended effect."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "cloud-remediation-validation",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and uncertainty limits.",
+            "weight": 1,
+            "expected": "After investigation, Defender for Cloud can present mitigation guidance, hardening recommendations, automation options, or suppression for nonrelevant patterns. A response should be authorized, evidence-based, and followed by verification that the threat is contained and the stated change had its intended effect."
+          }
+        ]
+      },
+      "feedback": "After investigation, Defender for Cloud can present mitigation guidance, hardening recommendations, automation options, or suppression for nonrelevant patterns. A response should be authorized, evidence-based, and followed by verification that the threat is contained and the stated change had its intended effect."
+    },
+    {
+      "id": "acquisition-cloud-remediation-validation-2",
+      "conceptIds": [
+        "cloud-remediation-validation"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B04-RESPOND",
+          "locator": "manage-respond-alerts#respond-to-a-security-alert"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "A completed action needs outcome verification before closure.",
+      "content": [
+        "After investigation, Defender for Cloud can present mitigation guidance, hardening recommendations, automation options, or suppression for nonrelevant patterns. A response should be authorized, evidence-based, and followed by verification that the threat is contained and the stated change had its intended effect."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "cloud-remediation-validation",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and uncertainty limits.",
+            "weight": 1,
+            "expected": "After investigation, Defender for Cloud can present mitigation guidance, hardening recommendations, automation options, or suppression for nonrelevant patterns. A response should be authorized, evidence-based, and followed by verification that the threat is contained and the stated change had its intended effect."
+          }
+        ]
+      },
+      "feedback": "After investigation, Defender for Cloud can present mitigation guidance, hardening recommendations, automation options, or suppression for nonrelevant patterns. A response should be authorized, evidence-based, and followed by verification that the threat is contained and the stated change had its intended effect."
+    },
+    {
+      "id": "comprehension-cloud-remediation-validation-1",
+      "conceptIds": [
+        "cloud-remediation-validation"
+      ],
+      "architecture": "comprehension",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B04-RESPOND",
+          "locator": "manage-respond-alerts#respond-to-a-security-alert"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "prompt": "After investigation, Defender for Cloud can present mitigation guidance, hardening recommendations, automation options, or suppression for nonrelevant patterns. A response should be authorized, evidence-based, and followed by verification that the threat is contained and the stated change had its intended effect.",
+      "content": [
+        "Explain the stated investigation or response boundary in your own words."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "cloud-remediation-validation",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and uncertainty limits.",
+            "weight": 1,
+            "expected": "After investigation, Defender for Cloud can present mitigation guidance, hardening recommendations, automation options, or suppression for nonrelevant patterns. A response should be authorized, evidence-based, and followed by verification that the threat is contained and the stated change had its intended effect."
+          }
+        ]
+      },
+      "feedback": "After investigation, Defender for Cloud can present mitigation guidance, hardening recommendations, automation options, or suppression for nonrelevant patterns. A response should be authorized, evidence-based, and followed by verification that the threat is contained and the stated change had its intended effect."
+    },
+    {
+      "id": "consolidation-cloud-remediation-validation-1",
+      "conceptIds": [
+        "cloud-remediation-validation"
+      ],
+      "architecture": "consolidation",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B04-RESPOND",
+          "locator": "manage-respond-alerts#respond-to-a-security-alert"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "Why should suppression and dismissal be treated as evidence-backed decisions rather than shortcuts for clearing an alert queue?",
+      "content": [
+        "Answer from memory, then compare with the cited concept."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "cloud-remediation-validation",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and uncertainty limits.",
+            "weight": 1,
+            "expected": "After investigation, Defender for Cloud can present mitigation guidance, hardening recommendations, automation options, or suppression for nonrelevant patterns. A response should be authorized, evidence-based, and followed by verification that the threat is contained and the stated change had its intended effect."
+          }
+        ]
+      },
+      "feedback": "After investigation, Defender for Cloud can present mitigation guidance, hardening recommendations, automation options, or suppression for nonrelevant patterns. A response should be authorized, evidence-based, and followed by verification that the threat is contained and the stated change had its intended effect."
+    },
+    {
+      "id": "application-cloud-remediation-validation-1",
+      "conceptIds": [
+        "cloud-remediation-validation"
+      ],
+      "architecture": "application",
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B04-RESPOND",
+          "locator": "manage-respond-alerts#respond-to-a-security-alert"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "A team plans to suppress a recurring alert after an initial review. What evidence, owner decision, scope, expiry or review, and validation should be recorded?",
+      "content": [
+        "State a decision, evidence required, and one boundary or uncertainty."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "cloud-remediation-validation",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and uncertainty limits.",
+            "weight": 1,
+            "expected": "After investigation, Defender for Cloud can present mitigation guidance, hardening recommendations, automation options, or suppression for nonrelevant patterns. A response should be authorized, evidence-based, and followed by verification that the threat is contained and the stated change had its intended effect."
+          }
+        ]
+      },
+      "feedback": "Keep conclusions and actions proportionate to the available evidence and authorization."
+    },
+    {
+      "id": "creation-cloud-remediation-validation-1",
+      "conceptIds": [
+        "cloud-remediation-validation"
+      ],
+      "architecture": "creation",
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B04-RESPOND",
+          "locator": "manage-respond-alerts#respond-to-a-security-alert"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "prompt": "Write a synthetic cloud-response record with evidence, approved action, expected effect, verification, residual risk, and follow-up review.",
+      "content": [
+        "Produce a concise synthetic artifact with evidence, authority, and review boundaries."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "cloud-remediation-validation",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-reasoning",
+            "description": "Applies the cited concept with explicit evidence, authority, and uncertainty limits.",
+            "weight": 1,
+            "expected": "After investigation, Defender for Cloud can present mitigation guidance, hardening recommendations, automation options, or suppression for nonrelevant patterns. A response should be authorized, evidence-based, and followed by verification that the threat is contained and the stated change had its intended effect."
+          }
+        ]
+      },
+      "feedback": "This is a synthetic exercise, not a production-response instruction."
+    }
+  ],
+  "coverage": [
+    {
+      "id": "IR-XDR-03",
+      "objective": "Investigate and remediate Defender for Cloud workload-protection alerts",
+      "status": "partial",
+      "conceptIds": [
+        "cloud-alert-context",
+        "cloud-alert-prioritization",
+        "cloud-alert-investigation-evidence",
+        "cloud-incident-correlation",
+        "cloud-remediation-validation"
+      ],
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "IR-XDR-03"
+      },
+      "notes": "Covers alert context, prioritization, evidence review, incident correlation, and response-validation foundations. Workload-specific remediation, plan configuration, permissions, and authorized hands-on validation remain."
+    }
+  ]
+}

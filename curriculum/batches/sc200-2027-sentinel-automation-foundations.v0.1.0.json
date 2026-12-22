@@ -1,0 +1,1858 @@
+{
+  "schemaVersion": "1.0",
+  "packageId": "sc200-2027-sentinel-automation-foundations",
+  "revision": "0.1.0",
+  "title": "SC-200 Microsoft Sentinel automation and playbook foundations — batch 4",
+  "description": "Original, source-grounded Sentinel automation and playbook prerequisites. It does not claim complete coverage of mapped objectives.",
+  "syntheticDemo": false,
+  "sources": [
+    {
+      "id": "A01",
+      "title": "SC-200 study guide",
+      "reference": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200",
+      "origin": "public",
+      "revision": "Skills measured as of January 19, 2027",
+      "rightsNote": "Objective locators only; this package contains original paraphrases."
+    },
+    {
+      "id": "A03-AUTO",
+      "title": "SC-200T00 Sentinel automation and playbook learning units",
+      "reference": "https://learn.microsoft.com/en-us/training/courses/sc-200t00",
+      "origin": "public",
+      "revision": "retrieved 2026-12-22",
+      "rightsNote": "Original paraphrases with module locators; no course-text mirror."
+    },
+    {
+      "id": "B01-AUTO",
+      "title": "Microsoft Sentinel automation rules and SOAR",
+      "reference": "https://learn.microsoft.com/en-us/azure/sentinel/automate-incident-handling-with-automation-rules",
+      "origin": "public",
+      "revision": "retrieved 2026-12-22",
+      "rightsNote": "Original paraphrases with official locators."
+    },
+    {
+      "id": "B01-PLAYBOOK",
+      "title": "Run Microsoft Sentinel playbooks",
+      "reference": "https://learn.microsoft.com/en-us/azure/sentinel/automation/run-playbooks",
+      "origin": "public",
+      "revision": "retrieved 2026-12-22",
+      "rightsNote": "Original paraphrases with official locators."
+    }
+  ],
+  "topics": [
+    {
+      "id": "sc200-sentinel-automation",
+      "title": "Microsoft Sentinel automation and playbook foundations",
+      "parentId": null,
+      "weight": 1
+    }
+  ],
+  "concepts": [
+    {
+      "id": "auto-rule-components",
+      "revision": "0.1.0",
+      "statement": "A Sentinel automation rule combines a trigger, conditions, and ordered actions; actions run only when the triggering alert or incident satisfies the defined conditions.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-sentinel-automation"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B01-AUTO",
+          "locator": "automate-incident-handling-with-automation-rules#components"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "auto-trigger-choice",
+      "revision": "0.1.0",
+      "statement": "Incident-triggered automation is generally appropriate when the response needs the evolving investigation container; alert-triggered automation is appropriate when an individual eligible alert needs action without relying on an incident.",
+      "type": "conditional",
+      "topicIds": [
+        "sc200-sentinel-automation"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B01-AUTO",
+          "locator": "automate-incident-handling-with-automation-rules#incident-based-or-alert-based-automation"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "auto-order-state",
+      "revision": "0.1.0",
+      "statement": "When multiple automation rules run for one incident event, their order can change the incident state observed by later rules; action sequencing and loop avoidance must therefore be designed and tested together.",
+      "type": "relationship",
+      "topicIds": [
+        "sc200-sentinel-automation"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B01-AUTO",
+          "locator": "automate-incident-handling-with-automation-rules#conditions; automate-incident-handling-with-automation-rules#actions"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "auto-basic-vs-playbook",
+      "revision": "0.1.0",
+      "statement": "Use an automation rule’s built-in incident actions for simple status, owner, severity, tag, closure, or task changes; use a playbook for richer orchestration or interactions with other services.",
+      "type": "conditional",
+      "topicIds": [
+        "sc200-sentinel-automation"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B01-AUTO",
+          "locator": "automation/automation#automation-rules; automate-incident-handling-with-automation-rules#actions"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "playbook-compatibility",
+      "revision": "0.1.0",
+      "statement": "A playbook must use a trigger and input compatible with the way it is called: incident-trigger workflows and alert-trigger workflows are not automatically interchangeable.",
+      "type": "conditional",
+      "topicIds": [
+        "sc200-sentinel-automation"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B01-PLAYBOOK",
+          "locator": "automation/run-playbooks#run-a-playbook-manually-on-demand"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "playbook-permission-observability",
+      "revision": "0.1.0",
+      "statement": "Playbook execution requires the appropriate operator, contributor, or service permissions for the selected family and resource scope; a response workflow should be validated by its run result and recorded outcome, not merely by creation.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-sentinel-automation"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B01-PLAYBOOK",
+          "locator": "automation/run-playbooks#prerequisites; automation/run-playbooks#run-a-playbook-manually-on-an-incident"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    }
+  ],
+  "relationships": [
+    {
+      "from": "auto-rule-components",
+      "to": "auto-trigger-choice",
+      "kind": "prerequisite",
+      "strength": 1,
+      "explanation": "Trigger selection is part of the automation-rule contract."
+    },
+    {
+      "from": "auto-rule-components",
+      "to": "auto-order-state",
+      "kind": "prerequisite",
+      "strength": 0.9,
+      "explanation": "Conditions and ordered actions determine state dependencies."
+    },
+    {
+      "from": "auto-trigger-choice",
+      "to": "playbook-compatibility",
+      "kind": "prerequisite",
+      "strength": 1,
+      "explanation": "The chosen event determines compatible downstream workflow inputs."
+    },
+    {
+      "from": "auto-basic-vs-playbook",
+      "to": "playbook-compatibility",
+      "kind": "prerequisite",
+      "strength": 0.8,
+      "explanation": "Choosing orchestration requires defining its workflow interface."
+    },
+    {
+      "from": "playbook-compatibility",
+      "to": "playbook-permission-observability",
+      "kind": "prerequisite",
+      "strength": 0.9,
+      "explanation": "A compatible workflow still needs authorized execution and observable validation."
+    }
+  ],
+  "activities": [
+    {
+      "id": "acquisition-auto-rule-components-1",
+      "conceptIds": [
+        "auto-rule-components"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-AUTO",
+          "locator": "automate-incident-handling-with-automation-rules#components"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "A rule begins with a trigger, then evaluates conditions.",
+      "content": [
+        "A Sentinel automation rule combines a trigger, conditions, and ordered actions; actions run only when the triggering alert or incident satisfies the defined conditions."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "auto-rule-components",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "automation-boundary",
+            "description": "States the cited automation constraint and validation need.",
+            "weight": 1,
+            "expected": "A Sentinel automation rule combines a trigger, conditions, and ordered actions; actions run only when the triggering alert or incident satisfies the defined conditions."
+          }
+        ]
+      },
+      "feedback": "A Sentinel automation rule combines a trigger, conditions, and ordered actions; actions run only when the triggering alert or incident satisfies the defined conditions."
+    },
+    {
+      "id": "acquisition-auto-rule-components-2",
+      "conceptIds": [
+        "auto-rule-components"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-AUTO",
+          "locator": "automate-incident-handling-with-automation-rules#components"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Only matching items receive the rule’s ordered actions.",
+      "content": [
+        "A Sentinel automation rule combines a trigger, conditions, and ordered actions; actions run only when the triggering alert or incident satisfies the defined conditions."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "auto-rule-components",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "automation-boundary",
+            "description": "States the cited automation constraint and validation need.",
+            "weight": 1,
+            "expected": "A Sentinel automation rule combines a trigger, conditions, and ordered actions; actions run only when the triggering alert or incident satisfies the defined conditions."
+          }
+        ]
+      },
+      "feedback": "A Sentinel automation rule combines a trigger, conditions, and ordered actions; actions run only when the triggering alert or incident satisfies the defined conditions."
+    },
+    {
+      "id": "comprehension-auto-rule-components-1",
+      "conceptIds": [
+        "auto-rule-components"
+      ],
+      "architecture": "comprehension",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-AUTO",
+          "locator": "automate-incident-handling-with-automation-rules#components"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "prompt": "A Sentinel automation rule combines a trigger, conditions, and ordered actions; actions run only when the triggering alert or incident satisfies the defined conditions.",
+      "content": [
+        "Treat a rule as an explicit decision contract: name the event that starts it, the properties that qualify it, the actions it may take, and the expected result."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "auto-rule-components",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "automation-boundary",
+            "description": "Explains trigger, authority, and review boundaries.",
+            "weight": 1,
+            "expected": "A Sentinel automation rule combines a trigger, conditions, and ordered actions; actions run only when the triggering alert or incident satisfies the defined conditions."
+          }
+        ]
+      },
+      "feedback": "A Sentinel automation rule combines a trigger, conditions, and ordered actions; actions run only when the triggering alert or incident satisfies the defined conditions."
+    },
+    {
+      "id": "consolidation-auto-rule-components-1",
+      "conceptIds": [
+        "auto-rule-components"
+      ],
+      "architecture": "consolidation",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-AUTO",
+          "locator": "automate-incident-handling-with-automation-rules#components"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "What three parts must be distinguished in an automation rule?",
+      "content": [
+        "Answer from memory, then compare the reasoning with the cited concept."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "auto-rule-components",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "core-principle",
+            "description": "States the operational distinction without overstating capability.",
+            "weight": 1,
+            "expected": "A Sentinel automation rule combines a trigger, conditions, and ordered actions; actions run only when the triggering alert or incident satisfies the defined conditions."
+          }
+        ]
+      },
+      "feedback": "A Sentinel automation rule combines a trigger, conditions, and ordered actions; actions run only when the triggering alert or incident satisfies the defined conditions."
+    },
+    {
+      "id": "application-auto-rule-components-1",
+      "conceptIds": [
+        "auto-rule-components"
+      ],
+      "architecture": "application",
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-AUTO",
+          "locator": "automate-incident-handling-with-automation-rules#components"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "A team wants to tag only high-severity incidents from a specific analytic rule. Which rule components express that intent?",
+      "content": [
+        "State the decision, evidence needed to validate it, and one boundary or limitation."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "auto-rule-components",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "evidence-bounded-decision",
+            "description": "Applies the concept with a validation boundary.",
+            "weight": 1,
+            "expected": "A Sentinel automation rule combines a trigger, conditions, and ordered actions; actions run only when the triggering alert or incident satisfies the defined conditions."
+          }
+        ]
+      },
+      "feedback": "Keep automation decisions reversible, observable, and proportionate to the evidence."
+    },
+    {
+      "id": "creation-auto-rule-components-1",
+      "conceptIds": [
+        "auto-rule-components"
+      ],
+      "architecture": "creation",
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-AUTO",
+          "locator": "automate-incident-handling-with-automation-rules#components"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "prompt": "Draft a synthetic automation-rule specification with one trigger, two conditions, ordered actions, and an expected outcome.",
+      "content": [
+        "Produce a concise synthetic artifact. Include assumptions, permissions, validation evidence, and rollback or review boundaries."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "auto-rule-components",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-design",
+            "description": "Design uses the cited principle and makes its operational boundary testable.",
+            "weight": 1,
+            "expected": "A Sentinel automation rule combines a trigger, conditions, and ordered actions; actions run only when the triggering alert or incident satisfies the defined conditions."
+          }
+        ]
+      },
+      "feedback": "This is a synthetic design exercise, not a production configuration request."
+    },
+    {
+      "id": "acquisition-auto-trigger-choice-1",
+      "conceptIds": [
+        "auto-trigger-choice"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-AUTO",
+          "locator": "automate-incident-handling-with-automation-rules#incident-based-or-alert-based-automation"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Use the incident when the workflow needs the investigation container.",
+      "content": [
+        "Incident-triggered automation is generally appropriate when the response needs the evolving investigation container; alert-triggered automation is appropriate when an individual eligible alert needs action without relying on an incident."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "auto-trigger-choice",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "automation-boundary",
+            "description": "States the cited automation constraint and validation need.",
+            "weight": 1,
+            "expected": "Incident-triggered automation is generally appropriate when the response needs the evolving investigation container; alert-triggered automation is appropriate when an individual eligible alert needs action without relying on an incident."
+          }
+        ]
+      },
+      "feedback": "Incident-triggered automation is generally appropriate when the response needs the evolving investigation container; alert-triggered automation is appropriate when an individual eligible alert needs action without relying on an incident."
+    },
+    {
+      "id": "acquisition-auto-trigger-choice-2",
+      "conceptIds": [
+        "auto-trigger-choice"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-AUTO",
+          "locator": "automate-incident-handling-with-automation-rules#incident-based-or-alert-based-automation"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Use an eligible alert when action must occur without an incident dependency.",
+      "content": [
+        "Incident-triggered automation is generally appropriate when the response needs the evolving investigation container; alert-triggered automation is appropriate when an individual eligible alert needs action without relying on an incident."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "auto-trigger-choice",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "automation-boundary",
+            "description": "States the cited automation constraint and validation need.",
+            "weight": 1,
+            "expected": "Incident-triggered automation is generally appropriate when the response needs the evolving investigation container; alert-triggered automation is appropriate when an individual eligible alert needs action without relying on an incident."
+          }
+        ]
+      },
+      "feedback": "Incident-triggered automation is generally appropriate when the response needs the evolving investigation container; alert-triggered automation is appropriate when an individual eligible alert needs action without relying on an incident."
+    },
+    {
+      "id": "comprehension-auto-trigger-choice-1",
+      "conceptIds": [
+        "auto-trigger-choice"
+      ],
+      "architecture": "comprehension",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-AUTO",
+          "locator": "automate-incident-handling-with-automation-rules#incident-based-or-alert-based-automation"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "prompt": "Incident-triggered automation is generally appropriate when the response needs the evolving investigation container; alert-triggered automation is appropriate when an individual eligible alert needs action without relying on an incident.",
+      "content": [
+        "Alerts are individual evidence items, while incidents collect related alerts, entities, status, tags, and collaboration context. Trigger selection limits the available context and compatible downstream workflow."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "auto-trigger-choice",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "automation-boundary",
+            "description": "Explains trigger, authority, and review boundaries.",
+            "weight": 1,
+            "expected": "Incident-triggered automation is generally appropriate when the response needs the evolving investigation container; alert-triggered automation is appropriate when an individual eligible alert needs action without relying on an incident."
+          }
+        ]
+      },
+      "feedback": "Incident-triggered automation is generally appropriate when the response needs the evolving investigation container; alert-triggered automation is appropriate when an individual eligible alert needs action without relying on an incident."
+    },
+    {
+      "id": "consolidation-auto-trigger-choice-1",
+      "conceptIds": [
+        "auto-trigger-choice"
+      ],
+      "architecture": "consolidation",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-AUTO",
+          "locator": "automate-incident-handling-with-automation-rules#incident-based-or-alert-based-automation"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "Why can an incident trigger be a better default for response orchestration?",
+      "content": [
+        "Answer from memory, then compare the reasoning with the cited concept."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "auto-trigger-choice",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "core-principle",
+            "description": "States the operational distinction without overstating capability.",
+            "weight": 1,
+            "expected": "Incident-triggered automation is generally appropriate when the response needs the evolving investigation container; alert-triggered automation is appropriate when an individual eligible alert needs action without relying on an incident."
+          }
+        ]
+      },
+      "feedback": "Incident-triggered automation is generally appropriate when the response needs the evolving investigation container; alert-triggered automation is appropriate when an individual eligible alert needs action without relying on an incident."
+    },
+    {
+      "id": "application-auto-trigger-choice-1",
+      "conceptIds": [
+        "auto-trigger-choice"
+      ],
+      "architecture": "application",
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-AUTO",
+          "locator": "automate-incident-handling-with-automation-rules#incident-based-or-alert-based-automation"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "A scheduled analytic rule does not create incidents, but its alert needs enrichment. Which trigger family should be evaluated and why?",
+      "content": [
+        "State the decision, evidence needed to validate it, and one boundary or limitation."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "auto-trigger-choice",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "evidence-bounded-decision",
+            "description": "Applies the concept with a validation boundary.",
+            "weight": 1,
+            "expected": "Incident-triggered automation is generally appropriate when the response needs the evolving investigation container; alert-triggered automation is appropriate when an individual eligible alert needs action without relying on an incident."
+          }
+        ]
+      },
+      "feedback": "Keep automation decisions reversible, observable, and proportionate to the evidence."
+    },
+    {
+      "id": "creation-auto-trigger-choice-1",
+      "conceptIds": [
+        "auto-trigger-choice"
+      ],
+      "architecture": "creation",
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-AUTO",
+          "locator": "automate-incident-handling-with-automation-rules#incident-based-or-alert-based-automation"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "prompt": "Create a decision table that chooses incident or alert automation for three synthetic response scenarios.",
+      "content": [
+        "Produce a concise synthetic artifact. Include assumptions, permissions, validation evidence, and rollback or review boundaries."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "auto-trigger-choice",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-design",
+            "description": "Design uses the cited principle and makes its operational boundary testable.",
+            "weight": 1,
+            "expected": "Incident-triggered automation is generally appropriate when the response needs the evolving investigation container; alert-triggered automation is appropriate when an individual eligible alert needs action without relying on an incident."
+          }
+        ]
+      },
+      "feedback": "This is a synthetic design exercise, not a production configuration request."
+    },
+    {
+      "id": "acquisition-auto-order-state-1",
+      "conceptIds": [
+        "auto-order-state"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-AUTO",
+          "locator": "automate-incident-handling-with-automation-rules#conditions; automate-incident-handling-with-automation-rules#actions"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Earlier automation can change the state seen by later automation.",
+      "content": [
+        "When multiple automation rules run for one incident event, their order can change the incident state observed by later rules; action sequencing and loop avoidance must therefore be designed and tested together."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "auto-order-state",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "automation-boundary",
+            "description": "States the cited automation constraint and validation need.",
+            "weight": 1,
+            "expected": "When multiple automation rules run for one incident event, their order can change the incident state observed by later rules; action sequencing and loop avoidance must therefore be designed and tested together."
+          }
+        ]
+      },
+      "feedback": "When multiple automation rules run for one incident event, their order can change the incident state observed by later rules; action sequencing and loop avoidance must therefore be designed and tested together."
+    },
+    {
+      "id": "acquisition-auto-order-state-2",
+      "conceptIds": [
+        "auto-order-state"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-AUTO",
+          "locator": "automate-incident-handling-with-automation-rules#conditions; automate-incident-handling-with-automation-rules#actions"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Order actions deliberately and test for repeated-update loops.",
+      "content": [
+        "When multiple automation rules run for one incident event, their order can change the incident state observed by later rules; action sequencing and loop avoidance must therefore be designed and tested together."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "auto-order-state",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "automation-boundary",
+            "description": "States the cited automation constraint and validation need.",
+            "weight": 1,
+            "expected": "When multiple automation rules run for one incident event, their order can change the incident state observed by later rules; action sequencing and loop avoidance must therefore be designed and tested together."
+          }
+        ]
+      },
+      "feedback": "When multiple automation rules run for one incident event, their order can change the incident state observed by later rules; action sequencing and loop avoidance must therefore be designed and tested together."
+    },
+    {
+      "id": "comprehension-auto-order-state-1",
+      "conceptIds": [
+        "auto-order-state"
+      ],
+      "architecture": "comprehension",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-AUTO",
+          "locator": "automate-incident-handling-with-automation-rules#conditions; automate-incident-handling-with-automation-rules#actions"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "prompt": "When multiple automation rules run for one incident event, their order can change the incident state observed by later rules; action sequencing and loop avoidance must therefore be designed and tested together.",
+      "content": [
+        "Conditions may evaluate current incident state, including changes made by an earlier rule. A rule that reacts to updates should explicitly account for its update source and avoid uncontrolled re-entry."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "auto-order-state",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "automation-boundary",
+            "description": "Explains trigger, authority, and review boundaries.",
+            "weight": 1,
+            "expected": "When multiple automation rules run for one incident event, their order can change the incident state observed by later rules; action sequencing and loop avoidance must therefore be designed and tested together."
+          }
+        ]
+      },
+      "feedback": "When multiple automation rules run for one incident event, their order can change the incident state observed by later rules; action sequencing and loop avoidance must therefore be designed and tested together."
+    },
+    {
+      "id": "consolidation-auto-order-state-1",
+      "conceptIds": [
+        "auto-order-state"
+      ],
+      "architecture": "consolidation",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-AUTO",
+          "locator": "automate-incident-handling-with-automation-rules#conditions; automate-incident-handling-with-automation-rules#actions"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "How can one automation rule affect another rule’s condition result?",
+      "content": [
+        "Answer from memory, then compare the reasoning with the cited concept."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "auto-order-state",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "core-principle",
+            "description": "States the operational distinction without overstating capability.",
+            "weight": 1,
+            "expected": "When multiple automation rules run for one incident event, their order can change the incident state observed by later rules; action sequencing and loop avoidance must therefore be designed and tested together."
+          }
+        ]
+      },
+      "feedback": "When multiple automation rules run for one incident event, their order can change the incident state observed by later rules; action sequencing and loop avoidance must therefore be designed and tested together."
+    },
+    {
+      "id": "application-auto-order-state-1",
+      "conceptIds": [
+        "auto-order-state"
+      ],
+      "architecture": "application",
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-AUTO",
+          "locator": "automate-incident-handling-with-automation-rules#conditions; automate-incident-handling-with-automation-rules#actions"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "Rule A adds a tag and Rule B runs when that tag exists. What dependency must be made explicit before deployment?",
+      "content": [
+        "State the decision, evidence needed to validate it, and one boundary or limitation."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "auto-order-state",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "evidence-bounded-decision",
+            "description": "Applies the concept with a validation boundary.",
+            "weight": 1,
+            "expected": "When multiple automation rules run for one incident event, their order can change the incident state observed by later rules; action sequencing and loop avoidance must therefore be designed and tested together."
+          }
+        ]
+      },
+      "feedback": "Keep automation decisions reversible, observable, and proportionate to the evidence."
+    },
+    {
+      "id": "creation-auto-order-state-1",
+      "conceptIds": [
+        "auto-order-state"
+      ],
+      "architecture": "creation",
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-AUTO",
+          "locator": "automate-incident-handling-with-automation-rules#conditions; automate-incident-handling-with-automation-rules#actions"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "prompt": "Design a synthetic test sequence that proves two ordered rules do not create an update loop.",
+      "content": [
+        "Produce a concise synthetic artifact. Include assumptions, permissions, validation evidence, and rollback or review boundaries."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "auto-order-state",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-design",
+            "description": "Design uses the cited principle and makes its operational boundary testable.",
+            "weight": 1,
+            "expected": "When multiple automation rules run for one incident event, their order can change the incident state observed by later rules; action sequencing and loop avoidance must therefore be designed and tested together."
+          }
+        ]
+      },
+      "feedback": "This is a synthetic design exercise, not a production configuration request."
+    },
+    {
+      "id": "acquisition-auto-basic-vs-playbook-1",
+      "conceptIds": [
+        "auto-basic-vs-playbook"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-AUTO",
+          "locator": "automation/automation#automation-rules; automate-incident-handling-with-automation-rules#actions"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Simple incident-management changes can stay inside the automation rule.",
+      "content": [
+        "Use an automation rule’s built-in incident actions for simple status, owner, severity, tag, closure, or task changes; use a playbook for richer orchestration or interactions with other services."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "auto-basic-vs-playbook",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "automation-boundary",
+            "description": "States the cited automation constraint and validation need.",
+            "weight": 1,
+            "expected": "Use an automation rule’s built-in incident actions for simple status, owner, severity, tag, closure, or task changes; use a playbook for richer orchestration or interactions with other services."
+          }
+        ]
+      },
+      "feedback": "Use an automation rule’s built-in incident actions for simple status, owner, severity, tag, closure, or task changes; use a playbook for richer orchestration or interactions with other services."
+    },
+    {
+      "id": "acquisition-auto-basic-vs-playbook-2",
+      "conceptIds": [
+        "auto-basic-vs-playbook"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-AUTO",
+          "locator": "automation/automation#automation-rules; automate-incident-handling-with-automation-rules#actions"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Use a playbook when the response needs workflow logic or another service.",
+      "content": [
+        "Use an automation rule’s built-in incident actions for simple status, owner, severity, tag, closure, or task changes; use a playbook for richer orchestration or interactions with other services."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "auto-basic-vs-playbook",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "automation-boundary",
+            "description": "States the cited automation constraint and validation need.",
+            "weight": 1,
+            "expected": "Use an automation rule’s built-in incident actions for simple status, owner, severity, tag, closure, or task changes; use a playbook for richer orchestration or interactions with other services."
+          }
+        ]
+      },
+      "feedback": "Use an automation rule’s built-in incident actions for simple status, owner, severity, tag, closure, or task changes; use a playbook for richer orchestration or interactions with other services."
+    },
+    {
+      "id": "comprehension-auto-basic-vs-playbook-1",
+      "conceptIds": [
+        "auto-basic-vs-playbook"
+      ],
+      "architecture": "comprehension",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-AUTO",
+          "locator": "automation/automation#automation-rules; automate-incident-handling-with-automation-rules#actions"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "prompt": "Use an automation rule’s built-in incident actions for simple status, owner, severity, tag, closure, or task changes; use a playbook for richer orchestration or interactions with other services.",
+      "content": [
+        "Separating simple case handling from richer orchestration reduces unnecessary complexity. A playbook is not interchangeable with a rule: it is a workflow with its own trigger, permissions, inputs, and execution evidence."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "auto-basic-vs-playbook",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "automation-boundary",
+            "description": "Explains trigger, authority, and review boundaries.",
+            "weight": 1,
+            "expected": "Use an automation rule’s built-in incident actions for simple status, owner, severity, tag, closure, or task changes; use a playbook for richer orchestration or interactions with other services."
+          }
+        ]
+      },
+      "feedback": "Use an automation rule’s built-in incident actions for simple status, owner, severity, tag, closure, or task changes; use a playbook for richer orchestration or interactions with other services."
+    },
+    {
+      "id": "consolidation-auto-basic-vs-playbook-1",
+      "conceptIds": [
+        "auto-basic-vs-playbook"
+      ],
+      "architecture": "consolidation",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-AUTO",
+          "locator": "automation/automation#automation-rules; automate-incident-handling-with-automation-rules#actions"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "What design boundary separates a built-in rule action from a playbook?",
+      "content": [
+        "Answer from memory, then compare the reasoning with the cited concept."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "auto-basic-vs-playbook",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "core-principle",
+            "description": "States the operational distinction without overstating capability.",
+            "weight": 1,
+            "expected": "Use an automation rule’s built-in incident actions for simple status, owner, severity, tag, closure, or task changes; use a playbook for richer orchestration or interactions with other services."
+          }
+        ]
+      },
+      "feedback": "Use an automation rule’s built-in incident actions for simple status, owner, severity, tag, closure, or task changes; use a playbook for richer orchestration or interactions with other services."
+    },
+    {
+      "id": "application-auto-basic-vs-playbook-1",
+      "conceptIds": [
+        "auto-basic-vs-playbook"
+      ],
+      "architecture": "application",
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-AUTO",
+          "locator": "automation/automation#automation-rules; automate-incident-handling-with-automation-rules#actions"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "A workflow must query an external enrichment service and add the result to a case. Which automation component performs the external workflow?",
+      "content": [
+        "State the decision, evidence needed to validate it, and one boundary or limitation."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "auto-basic-vs-playbook",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "evidence-bounded-decision",
+            "description": "Applies the concept with a validation boundary.",
+            "weight": 1,
+            "expected": "Use an automation rule’s built-in incident actions for simple status, owner, severity, tag, closure, or task changes; use a playbook for richer orchestration or interactions with other services."
+          }
+        ]
+      },
+      "feedback": "Keep automation decisions reversible, observable, and proportionate to the evidence."
+    },
+    {
+      "id": "creation-auto-basic-vs-playbook-1",
+      "conceptIds": [
+        "auto-basic-vs-playbook"
+      ],
+      "architecture": "creation",
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-AUTO",
+          "locator": "automation/automation#automation-rules; automate-incident-handling-with-automation-rules#actions"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "prompt": "Classify six synthetic response actions as built-in rule actions or playbook work, with a reason for each.",
+      "content": [
+        "Produce a concise synthetic artifact. Include assumptions, permissions, validation evidence, and rollback or review boundaries."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "auto-basic-vs-playbook",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-design",
+            "description": "Design uses the cited principle and makes its operational boundary testable.",
+            "weight": 1,
+            "expected": "Use an automation rule’s built-in incident actions for simple status, owner, severity, tag, closure, or task changes; use a playbook for richer orchestration or interactions with other services."
+          }
+        ]
+      },
+      "feedback": "This is a synthetic design exercise, not a production configuration request."
+    },
+    {
+      "id": "acquisition-playbook-compatibility-1",
+      "conceptIds": [
+        "playbook-compatibility"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-PLAYBOOK",
+          "locator": "automation/run-playbooks#run-a-playbook-manually-on-demand"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Match the playbook trigger to the calling alert, incident, case, or entity.",
+      "content": [
+        "A playbook must use a trigger and input compatible with the way it is called: incident-trigger workflows and alert-trigger workflows are not automatically interchangeable."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "playbook-compatibility",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "automation-boundary",
+            "description": "States the cited automation constraint and validation need.",
+            "weight": 1,
+            "expected": "A playbook must use a trigger and input compatible with the way it is called: incident-trigger workflows and alert-trigger workflows are not automatically interchangeable."
+          }
+        ]
+      },
+      "feedback": "A playbook must use a trigger and input compatible with the way it is called: incident-trigger workflows and alert-trigger workflows are not automatically interchangeable."
+    },
+    {
+      "id": "acquisition-playbook-compatibility-2",
+      "conceptIds": [
+        "playbook-compatibility"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-PLAYBOOK",
+          "locator": "automation/run-playbooks#run-a-playbook-manually-on-demand"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Compatibility does not imply that child alerts are iterated automatically.",
+      "content": [
+        "A playbook must use a trigger and input compatible with the way it is called: incident-trigger workflows and alert-trigger workflows are not automatically interchangeable."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "playbook-compatibility",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "automation-boundary",
+            "description": "States the cited automation constraint and validation need.",
+            "weight": 1,
+            "expected": "A playbook must use a trigger and input compatible with the way it is called: incident-trigger workflows and alert-trigger workflows are not automatically interchangeable."
+          }
+        ]
+      },
+      "feedback": "A playbook must use a trigger and input compatible with the way it is called: incident-trigger workflows and alert-trigger workflows are not automatically interchangeable."
+    },
+    {
+      "id": "comprehension-playbook-compatibility-1",
+      "conceptIds": [
+        "playbook-compatibility"
+      ],
+      "architecture": "comprehension",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-PLAYBOOK",
+          "locator": "automation/run-playbooks#run-a-playbook-manually-on-demand"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "prompt": "A playbook must use a trigger and input compatible with the way it is called: incident-trigger workflows and alert-trigger workflows are not automatically interchangeable.",
+      "content": [
+        "Before attaching or manually running a workflow, verify its input family, expected entities, permissions, and how it handles the available record set. A workflow designed for one input should not be assumed to receive another."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "playbook-compatibility",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "automation-boundary",
+            "description": "Explains trigger, authority, and review boundaries.",
+            "weight": 1,
+            "expected": "A playbook must use a trigger and input compatible with the way it is called: incident-trigger workflows and alert-trigger workflows are not automatically interchangeable."
+          }
+        ]
+      },
+      "feedback": "A playbook must use a trigger and input compatible with the way it is called: incident-trigger workflows and alert-trigger workflows are not automatically interchangeable."
+    },
+    {
+      "id": "consolidation-playbook-compatibility-1",
+      "conceptIds": [
+        "playbook-compatibility"
+      ],
+      "architecture": "consolidation",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-PLAYBOOK",
+          "locator": "automation/run-playbooks#run-a-playbook-manually-on-demand"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "What must be verified before linking an automation rule to a playbook?",
+      "content": [
+        "Answer from memory, then compare the reasoning with the cited concept."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "playbook-compatibility",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "core-principle",
+            "description": "States the operational distinction without overstating capability.",
+            "weight": 1,
+            "expected": "A playbook must use a trigger and input compatible with the way it is called: incident-trigger workflows and alert-trigger workflows are not automatically interchangeable."
+          }
+        ]
+      },
+      "feedback": "A playbook must use a trigger and input compatible with the way it is called: incident-trigger workflows and alert-trigger workflows are not automatically interchangeable."
+    },
+    {
+      "id": "application-playbook-compatibility-1",
+      "conceptIds": [
+        "playbook-compatibility"
+      ],
+      "architecture": "application",
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-PLAYBOOK",
+          "locator": "automation/run-playbooks#run-a-playbook-manually-on-demand"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "An analyst selects a case but the desired playbook was built only for alert input. What compatibility risk should block the assumption that it will work?",
+      "content": [
+        "State the decision, evidence needed to validate it, and one boundary or limitation."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "playbook-compatibility",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "evidence-bounded-decision",
+            "description": "Applies the concept with a validation boundary.",
+            "weight": 1,
+            "expected": "A playbook must use a trigger and input compatible with the way it is called: incident-trigger workflows and alert-trigger workflows are not automatically interchangeable."
+          }
+        ]
+      },
+      "feedback": "Keep automation decisions reversible, observable, and proportionate to the evidence."
+    },
+    {
+      "id": "creation-playbook-compatibility-1",
+      "conceptIds": [
+        "playbook-compatibility"
+      ],
+      "architecture": "creation",
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-PLAYBOOK",
+          "locator": "automation/run-playbooks#run-a-playbook-manually-on-demand"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "prompt": "Write a synthetic playbook interface contract: input type, required entities, allowed actions, and failure behavior.",
+      "content": [
+        "Produce a concise synthetic artifact. Include assumptions, permissions, validation evidence, and rollback or review boundaries."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "playbook-compatibility",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-design",
+            "description": "Design uses the cited principle and makes its operational boundary testable.",
+            "weight": 1,
+            "expected": "A playbook must use a trigger and input compatible with the way it is called: incident-trigger workflows and alert-trigger workflows are not automatically interchangeable."
+          }
+        ]
+      },
+      "feedback": "This is a synthetic design exercise, not a production configuration request."
+    },
+    {
+      "id": "acquisition-playbook-permission-observability-1",
+      "conceptIds": [
+        "playbook-permission-observability"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-PLAYBOOK",
+          "locator": "automation/run-playbooks#prerequisites; automation/run-playbooks#run-a-playbook-manually-on-an-incident"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Creation, execution, and service access can require different permissions.",
+      "content": [
+        "Playbook execution requires the appropriate operator, contributor, or service permissions for the selected family and resource scope; a response workflow should be validated by its run result and recorded outcome, not merely by creation."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "playbook-permission-observability",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "automation-boundary",
+            "description": "States the cited automation constraint and validation need.",
+            "weight": 1,
+            "expected": "Playbook execution requires the appropriate operator, contributor, or service permissions for the selected family and resource scope; a response workflow should be validated by its run result and recorded outcome, not merely by creation."
+          }
+        ]
+      },
+      "feedback": "Playbook execution requires the appropriate operator, contributor, or service permissions for the selected family and resource scope; a response workflow should be validated by its run result and recorded outcome, not merely by creation."
+    },
+    {
+      "id": "acquisition-playbook-permission-observability-2",
+      "conceptIds": [
+        "playbook-permission-observability"
+      ],
+      "architecture": "acquisition",
+      "estimatedSeconds": 18,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-PLAYBOOK",
+          "locator": "automation/run-playbooks#prerequisites; automation/run-playbooks#run-a-playbook-manually-on-an-incident"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "glance",
+      "prompt": "Validate a response from run results and its recorded outcome.",
+      "content": [
+        "Playbook execution requires the appropriate operator, contributor, or service permissions for the selected family and resource scope; a response workflow should be validated by its run result and recorded outcome, not merely by creation."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "playbook-permission-observability",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "automation-boundary",
+            "description": "States the cited automation constraint and validation need.",
+            "weight": 1,
+            "expected": "Playbook execution requires the appropriate operator, contributor, or service permissions for the selected family and resource scope; a response workflow should be validated by its run result and recorded outcome, not merely by creation."
+          }
+        ]
+      },
+      "feedback": "Playbook execution requires the appropriate operator, contributor, or service permissions for the selected family and resource scope; a response workflow should be validated by its run result and recorded outcome, not merely by creation."
+    },
+    {
+      "id": "comprehension-playbook-permission-observability-1",
+      "conceptIds": [
+        "playbook-permission-observability"
+      ],
+      "architecture": "comprehension",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-PLAYBOOK",
+          "locator": "automation/run-playbooks#prerequisites; automation/run-playbooks#run-a-playbook-manually-on-an-incident"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "explanation",
+      "prompt": "Playbook execution requires the appropriate operator, contributor, or service permissions for the selected family and resource scope; a response workflow should be validated by its run result and recorded outcome, not merely by creation.",
+      "content": [
+        "A workflow can be logically sound yet unavailable because the operator, Sentinel service account, Logic App resource, or target service lacks the needed role. Test safely, inspect run history, and retain evidence of expected and failed behavior."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "playbook-permission-observability",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "automation-boundary",
+            "description": "Explains trigger, authority, and review boundaries.",
+            "weight": 1,
+            "expected": "Playbook execution requires the appropriate operator, contributor, or service permissions for the selected family and resource scope; a response workflow should be validated by its run result and recorded outcome, not merely by creation."
+          }
+        ]
+      },
+      "feedback": "Playbook execution requires the appropriate operator, contributor, or service permissions for the selected family and resource scope; a response workflow should be validated by its run result and recorded outcome, not merely by creation."
+    },
+    {
+      "id": "consolidation-playbook-permission-observability-1",
+      "conceptIds": [
+        "playbook-permission-observability"
+      ],
+      "architecture": "consolidation",
+      "estimatedSeconds": 90,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-PLAYBOOK",
+          "locator": "automation/run-playbooks#prerequisites; automation/run-playbooks#run-a-playbook-manually-on-an-incident"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "Why is a saved playbook not enough to claim response automation works?",
+      "content": [
+        "Answer from memory, then compare the reasoning with the cited concept."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "playbook-permission-observability",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "core-principle",
+            "description": "States the operational distinction without overstating capability.",
+            "weight": 1,
+            "expected": "Playbook execution requires the appropriate operator, contributor, or service permissions for the selected family and resource scope; a response workflow should be validated by its run result and recorded outcome, not merely by creation."
+          }
+        ]
+      },
+      "feedback": "Playbook execution requires the appropriate operator, contributor, or service permissions for the selected family and resource scope; a response workflow should be validated by its run result and recorded outcome, not merely by creation."
+    },
+    {
+      "id": "application-playbook-permission-observability-1",
+      "conceptIds": [
+        "playbook-permission-observability"
+      ],
+      "architecture": "application",
+      "estimatedSeconds": 90,
+      "effort": 2,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-PLAYBOOK",
+          "locator": "automation/run-playbooks#prerequisites; automation/run-playbooks#run-a-playbook-manually-on-an-incident"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "open_response",
+      "prompt": "A compatible playbook is visible but cannot run from an incident. Which permission and execution checks should happen before redesigning the workflow?",
+      "content": [
+        "State the decision, evidence needed to validate it, and one boundary or limitation."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "playbook-permission-observability",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "evidence-bounded-decision",
+            "description": "Applies the concept with a validation boundary.",
+            "weight": 1,
+            "expected": "Playbook execution requires the appropriate operator, contributor, or service permissions for the selected family and resource scope; a response workflow should be validated by its run result and recorded outcome, not merely by creation."
+          }
+        ]
+      },
+      "feedback": "Keep automation decisions reversible, observable, and proportionate to the evidence."
+    },
+    {
+      "id": "creation-playbook-permission-observability-1",
+      "conceptIds": [
+        "playbook-permission-observability"
+      ],
+      "architecture": "creation",
+      "estimatedSeconds": 210,
+      "effort": 3,
+      "sourceRefs": [
+        {
+          "sourceId": "B01-PLAYBOOK",
+          "locator": "automation/run-playbooks#prerequisites; automation/run-playbooks#run-a-playbook-manually-on-an-incident"
+        }
+      ],
+      "provenance": "source_grounded",
+      "format": "design_challenge",
+      "prompt": "Produce a pre-production validation record for a synthetic playbook: roles, scope, test input, expected result, run evidence, rollback, and review owner.",
+      "content": [
+        "Produce a concise synthetic artifact. Include assumptions, permissions, validation evidence, and rollback or review boundaries."
+      ],
+      "options": [],
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "playbook-permission-observability",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-design",
+            "description": "Design uses the cited principle and makes its operational boundary testable.",
+            "weight": 1,
+            "expected": "Playbook execution requires the appropriate operator, contributor, or service permissions for the selected family and resource scope; a response workflow should be validated by its run result and recorded outcome, not merely by creation."
+          }
+        ]
+      },
+      "feedback": "This is a synthetic design exercise, not a production configuration request."
+    }
+  ],
+  "coverage": [
+    {
+      "id": "OPS-AUTO-10",
+      "objective": "Create and configure Sentinel automation rules",
+      "status": "partial",
+      "conceptIds": [
+        "auto-rule-components",
+        "auto-trigger-choice",
+        "auto-order-state",
+        "auto-basic-vs-playbook"
+      ],
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "OPS-AUTO-10"
+      },
+      "notes": "Covers rule-design and safety foundations. Current portal-specific creation details, permissions, all condition variants, and authorized hands-on validation remain."
+    },
+    {
+      "id": "OPS-AUTO-11",
+      "objective": "Create and configure Sentinel playbooks",
+      "status": "partial",
+      "conceptIds": [
+        "auto-basic-vs-playbook",
+        "playbook-compatibility",
+        "playbook-permission-observability"
+      ],
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "OPS-AUTO-11"
+      },
+      "notes": "Covers orchestration, input compatibility, permission, and validation foundations. Logic App design detail, connector-specific controls, cost review, and authorized hands-on validation remain."
+    }
+  ]
+}

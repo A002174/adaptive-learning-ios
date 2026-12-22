@@ -1,0 +1,1869 @@
+{
+  "schemaVersion": "1.0",
+  "packageId": "sc200-2027-sentinel-configuration-depth",
+  "revision": "0.2.0",
+  "title": "SC-200 Sentinel configuration — semantic-depth batch",
+  "description": "Original source-grounded Sentinel configuration depth. It intentionally remains partial.",
+  "syntheticDemo": false,
+  "sources": [
+    {
+      "id": "A01",
+      "title": "SC-200 study guide",
+      "reference": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200",
+      "origin": "public",
+      "revision": "Skills measured as of January 19, 2027",
+      "rightsNote": "Objective locators only; original instructional content."
+    },
+    {
+      "id": "B01-CONNECT",
+      "title": "Microsoft Sentinel data connectors",
+      "reference": "https://learn.microsoft.com/en-us/azure/sentinel/connect-data-sources",
+      "origin": "public",
+      "revision": "2026-12-05",
+      "rightsNote": "Original paraphrases with official locators."
+    },
+    {
+      "id": "B01-RULES",
+      "title": "Create scheduled analytics rules in Microsoft Sentinel",
+      "reference": "https://learn.microsoft.com/en-us/azure/sentinel/create-analytics-rules",
+      "origin": "public",
+      "revision": "2026-12-05",
+      "rightsNote": "Original paraphrases and synthetic configuration exercises."
+    },
+    {
+      "id": "B01-ROLES",
+      "title": "Roles and permissions in the Microsoft Sentinel platform",
+      "reference": "https://learn.microsoft.com/en-us/azure/sentinel/roles",
+      "origin": "public",
+      "revision": "2026-12-05",
+      "rightsNote": "Original role-selection guidance."
+    }
+  ],
+  "topics": [
+    {
+      "id": "sc200-sentinel-configuration-depth",
+      "title": "Microsoft Sentinel configuration depth",
+      "parentId": null,
+      "weight": 1
+    }
+  ],
+  "concepts": [
+    {
+      "id": "sentinel-role-task-fit",
+      "revision": "0.2.0",
+      "statement": "Select Sentinel access by the task and least privilege: viewing, incident management, content/rule changes, and playbook execution have distinct role boundaries.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-sentinel-configuration-depth"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B01-ROLES",
+          "locator": "roles#built-in-azure-roles-for-microsoft-sentinel"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "sentinel-rbac-scope",
+      "revision": "0.2.0",
+      "statement": "Role scope matters: assigning at the resource group can cover related Sentinel resources, while narrower assignment can require separate management for dependent resources.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-sentinel-configuration-depth"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B01-ROLES",
+          "locator": "roles#built-in-azure-roles-for-microsoft-sentinel"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "sentinel-connector-source-fit",
+      "revision": "0.2.0",
+      "statement": "Choose a connector by the source requirement and expected telemetry. A connected state is not proof that the fields required by a detection are arriving and usable.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-sentinel-configuration-depth"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B01-CONNECT",
+          "locator": "connect-data-sources"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "sentinel-connector-change-boundary",
+      "revision": "0.2.0",
+      "statement": "Connector choice carries lifecycle constraints: use supported collection methods, document dependencies, and plan changes so legacy or unsupported ingestion paths do not silently break collection.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-sentinel-configuration-depth"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B01-CONNECT",
+          "locator": "connect-data-sources#create-custom-connectors"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "sentinel-rule-query-contract",
+      "revision": "0.2.0",
+      "statement": "A scheduled analytics rule query must be designed and tested against the intended table(s), output fields, and `TimeGenerated` lookback behavior before the rule is configured.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-sentinel-configuration-depth"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B01-RULES",
+          "locator": "create-analytics-rules#design-and-build-your-query"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "sentinel-rule-template-or-custom",
+      "revision": "0.2.0",
+      "statement": "Use a relevant Content Hub/template rule when it fits the scenario, customize deliberately, and build from scratch only when the detection requirement is genuinely different and has been tested.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-sentinel-configuration-depth"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B01-RULES",
+          "locator": "create-analytics-rules"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    }
+  ],
+  "relationships": [
+    {
+      "from": "sentinel-role-task-fit",
+      "to": "sentinel-rbac-scope",
+      "kind": "prerequisite",
+      "strength": 0.8,
+      "explanation": "An earlier access, source, or validation decision constrains the next configuration choice."
+    },
+    {
+      "from": "sentinel-rbac-scope",
+      "to": "sentinel-connector-source-fit",
+      "kind": "prerequisite",
+      "strength": 0.8,
+      "explanation": "An earlier access, source, or validation decision constrains the next configuration choice."
+    },
+    {
+      "from": "sentinel-connector-source-fit",
+      "to": "sentinel-connector-change-boundary",
+      "kind": "prerequisite",
+      "strength": 0.8,
+      "explanation": "An earlier access, source, or validation decision constrains the next configuration choice."
+    },
+    {
+      "from": "sentinel-connector-change-boundary",
+      "to": "sentinel-rule-query-contract",
+      "kind": "prerequisite",
+      "strength": 0.8,
+      "explanation": "An earlier access, source, or validation decision constrains the next configuration choice."
+    },
+    {
+      "from": "sentinel-rule-query-contract",
+      "to": "sentinel-rule-template-or-custom",
+      "kind": "prerequisite",
+      "strength": 0.8,
+      "explanation": "An earlier access, source, or validation decision constrains the next configuration choice."
+    }
+  ],
+  "activities": [
+    {
+      "id": "acquisition-sentinel-role-task-fit-1",
+      "conceptIds": [
+        "sentinel-role-task-fit"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B01-ROLES",
+          "locator": "roles#built-in-azure-roles-for-microsoft-sentinel"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "glance_check",
+      "prompt": "Role follows task and scope.",
+      "content": [
+        "Select Sentinel access by the task and least privilege: viewing, incident management, content/rule changes, and playbook execution have distinct role boundaries."
+      ],
+      "estimatedSeconds": 14,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-role-task-fit",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-decision",
+            "description": "Applies the cited configuration boundary with least privilege, validation evidence, and an explicit limit.",
+            "weight": 1,
+            "expected": "Select Sentinel access by the task and least privilege: viewing, incident management, content/rule changes, and playbook execution have distinct role boundaries."
+          }
+        ]
+      },
+      "feedback": "Select Sentinel access by the task and least privilege: viewing, incident management, content/rule changes, and playbook execution have distinct role boundaries."
+    },
+    {
+      "id": "acquisition-sentinel-role-task-fit-2",
+      "conceptIds": [
+        "sentinel-role-task-fit"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B01-ROLES",
+          "locator": "roles#built-in-azure-roles-for-microsoft-sentinel"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "glance_check",
+      "prompt": "Avoid Global Administrator for routine Sentinel work.",
+      "content": [
+        "Select Sentinel access by the task and least privilege: viewing, incident management, content/rule changes, and playbook execution have distinct role boundaries."
+      ],
+      "estimatedSeconds": 14,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-role-task-fit",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-decision",
+            "description": "Applies the cited configuration boundary with least privilege, validation evidence, and an explicit limit.",
+            "weight": 1,
+            "expected": "Select Sentinel access by the task and least privilege: viewing, incident management, content/rule changes, and playbook execution have distinct role boundaries."
+          }
+        ]
+      },
+      "feedback": "Select Sentinel access by the task and least privilege: viewing, incident management, content/rule changes, and playbook execution have distinct role boundaries."
+    },
+    {
+      "id": "comprehension-sentinel-role-task-fit-1",
+      "conceptIds": [
+        "sentinel-role-task-fit"
+      ],
+      "architecture": "comprehension",
+      "sourceRefs": [
+        {
+          "sourceId": "B01-ROLES",
+          "locator": "roles#built-in-azure-roles-for-microsoft-sentinel"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "explanation_check",
+      "prompt": "Select Sentinel access by the task and least privilege: viewing, incident management, content/rule changes, and playbook execution have distinct role boundaries.",
+      "content": [
+        "Explain the configuration choice, the validation evidence, and the authority boundary."
+      ],
+      "estimatedSeconds": 70,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-role-task-fit",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-decision",
+            "description": "Applies the cited configuration boundary with least privilege, validation evidence, and an explicit limit.",
+            "weight": 1,
+            "expected": "Select Sentinel access by the task and least privilege: viewing, incident management, content/rule changes, and playbook execution have distinct role boundaries."
+          }
+        ]
+      },
+      "feedback": "Select Sentinel access by the task and least privilege: viewing, incident management, content/rule changes, and playbook execution have distinct role boundaries."
+    },
+    {
+      "id": "consolidation-sentinel-role-task-fit-1",
+      "conceptIds": [
+        "sentinel-role-task-fit"
+      ],
+      "architecture": "consolidation",
+      "sourceRefs": [
+        {
+          "sourceId": "B01-ROLES",
+          "locator": "roles#built-in-azure-roles-for-microsoft-sentinel"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "open_response",
+      "prompt": "Why is “administrator” not a sufficient role-selection answer?",
+      "content": [
+        "Answer from memory, then compare to the source-linked principle."
+      ],
+      "estimatedSeconds": 65,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-role-task-fit",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-decision",
+            "description": "Applies the cited configuration boundary with least privilege, validation evidence, and an explicit limit.",
+            "weight": 1,
+            "expected": "Select Sentinel access by the task and least privilege: viewing, incident management, content/rule changes, and playbook execution have distinct role boundaries."
+          }
+        ]
+      },
+      "feedback": "Select Sentinel access by the task and least privilege: viewing, incident management, content/rule changes, and playbook execution have distinct role boundaries."
+    },
+    {
+      "id": "application-sentinel-role-task-fit-1",
+      "conceptIds": [
+        "sentinel-role-task-fit"
+      ],
+      "architecture": "application",
+      "sourceRefs": [
+        {
+          "sourceId": "B01-ROLES",
+          "locator": "roles#built-in-azure-roles-for-microsoft-sentinel"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "synthetic_scenario",
+      "prompt": "An analyst must manage incidents but not edit analytics rules. What capability boundary should guide the role choice?",
+      "content": [
+        "Use only synthetic evidence. State a safe choice, its validation, and one constraint."
+      ],
+      "estimatedSeconds": 150,
+      "effort": 2,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-role-task-fit",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-decision",
+            "description": "Applies the cited configuration boundary with least privilege, validation evidence, and an explicit limit.",
+            "weight": 1,
+            "expected": "Select Sentinel access by the task and least privilege: viewing, incident management, content/rule changes, and playbook execution have distinct role boundaries."
+          }
+        ]
+      },
+      "feedback": "Keep access and configuration changes authorized, reversible, and observable."
+    },
+    {
+      "id": "creation-sentinel-role-task-fit-1",
+      "conceptIds": [
+        "sentinel-role-task-fit"
+      ],
+      "architecture": "creation",
+      "sourceRefs": [
+        {
+          "sourceId": "B01-ROLES",
+          "locator": "roles#built-in-azure-roles-for-microsoft-sentinel"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "design_challenge",
+      "prompt": "Create a synthetic access-request record that names task, scope, least-privileged role, and review date.",
+      "content": [
+        "Produce a concise synthetic artifact. Do not change a tenant or use production information."
+      ],
+      "estimatedSeconds": 220,
+      "effort": 3,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-role-task-fit",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-decision",
+            "description": "Applies the cited configuration boundary with least privilege, validation evidence, and an explicit limit.",
+            "weight": 1,
+            "expected": "Select Sentinel access by the task and least privilege: viewing, incident management, content/rule changes, and playbook execution have distinct role boundaries."
+          }
+        ]
+      },
+      "feedback": "Review the artifact for evidence, authority, scope, and rollback/review boundaries."
+    },
+    {
+      "id": "acquisition-sentinel-rbac-scope-1",
+      "conceptIds": [
+        "sentinel-rbac-scope"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B01-ROLES",
+          "locator": "roles#built-in-azure-roles-for-microsoft-sentinel"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "glance_check",
+      "prompt": "Scope can affect related resources.",
+      "content": [
+        "Role scope matters: assigning at the resource group can cover related Sentinel resources, while narrower assignment can require separate management for dependent resources."
+      ],
+      "estimatedSeconds": 14,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-rbac-scope",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-decision",
+            "description": "Applies the cited configuration boundary with least privilege, validation evidence, and an explicit limit.",
+            "weight": 1,
+            "expected": "Role scope matters: assigning at the resource group can cover related Sentinel resources, while narrower assignment can require separate management for dependent resources."
+          }
+        ]
+      },
+      "feedback": "Role scope matters: assigning at the resource group can cover related Sentinel resources, while narrower assignment can require separate management for dependent resources."
+    },
+    {
+      "id": "acquisition-sentinel-rbac-scope-2",
+      "conceptIds": [
+        "sentinel-rbac-scope"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B01-ROLES",
+          "locator": "roles#built-in-azure-roles-for-microsoft-sentinel"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "glance_check",
+      "prompt": "Record why the chosen scope is no broader than necessary.",
+      "content": [
+        "Role scope matters: assigning at the resource group can cover related Sentinel resources, while narrower assignment can require separate management for dependent resources."
+      ],
+      "estimatedSeconds": 14,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-rbac-scope",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-decision",
+            "description": "Applies the cited configuration boundary with least privilege, validation evidence, and an explicit limit.",
+            "weight": 1,
+            "expected": "Role scope matters: assigning at the resource group can cover related Sentinel resources, while narrower assignment can require separate management for dependent resources."
+          }
+        ]
+      },
+      "feedback": "Role scope matters: assigning at the resource group can cover related Sentinel resources, while narrower assignment can require separate management for dependent resources."
+    },
+    {
+      "id": "comprehension-sentinel-rbac-scope-1",
+      "conceptIds": [
+        "sentinel-rbac-scope"
+      ],
+      "architecture": "comprehension",
+      "sourceRefs": [
+        {
+          "sourceId": "B01-ROLES",
+          "locator": "roles#built-in-azure-roles-for-microsoft-sentinel"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "explanation_check",
+      "prompt": "Role scope matters: assigning at the resource group can cover related Sentinel resources, while narrower assignment can require separate management for dependent resources.",
+      "content": [
+        "Explain the configuration choice, the validation evidence, and the authority boundary."
+      ],
+      "estimatedSeconds": 70,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-rbac-scope",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-decision",
+            "description": "Applies the cited configuration boundary with least privilege, validation evidence, and an explicit limit.",
+            "weight": 1,
+            "expected": "Role scope matters: assigning at the resource group can cover related Sentinel resources, while narrower assignment can require separate management for dependent resources."
+          }
+        ]
+      },
+      "feedback": "Role scope matters: assigning at the resource group can cover related Sentinel resources, while narrower assignment can require separate management for dependent resources."
+    },
+    {
+      "id": "consolidation-sentinel-rbac-scope-1",
+      "conceptIds": [
+        "sentinel-rbac-scope"
+      ],
+      "architecture": "consolidation",
+      "sourceRefs": [
+        {
+          "sourceId": "B01-ROLES",
+          "locator": "roles#built-in-azure-roles-for-microsoft-sentinel"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "open_response",
+      "prompt": "What operational problem can an overly narrow role scope create?",
+      "content": [
+        "Answer from memory, then compare to the source-linked principle."
+      ],
+      "estimatedSeconds": 65,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-rbac-scope",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-decision",
+            "description": "Applies the cited configuration boundary with least privilege, validation evidence, and an explicit limit.",
+            "weight": 1,
+            "expected": "Role scope matters: assigning at the resource group can cover related Sentinel resources, while narrower assignment can require separate management for dependent resources."
+          }
+        ]
+      },
+      "feedback": "Role scope matters: assigning at the resource group can cover related Sentinel resources, while narrower assignment can require separate management for dependent resources."
+    },
+    {
+      "id": "application-sentinel-rbac-scope-1",
+      "conceptIds": [
+        "sentinel-rbac-scope"
+      ],
+      "architecture": "application",
+      "sourceRefs": [
+        {
+          "sourceId": "B01-ROLES",
+          "locator": "roles#built-in-azure-roles-for-microsoft-sentinel"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "synthetic_scenario",
+      "prompt": "A user can see the workspace but cannot perform an approved related task. What must be reviewed before escalating privileges?",
+      "content": [
+        "Use only synthetic evidence. State a safe choice, its validation, and one constraint."
+      ],
+      "estimatedSeconds": 150,
+      "effort": 2,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-rbac-scope",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-decision",
+            "description": "Applies the cited configuration boundary with least privilege, validation evidence, and an explicit limit.",
+            "weight": 1,
+            "expected": "Role scope matters: assigning at the resource group can cover related Sentinel resources, while narrower assignment can require separate management for dependent resources."
+          }
+        ]
+      },
+      "feedback": "Keep access and configuration changes authorized, reversible, and observable."
+    },
+    {
+      "id": "creation-sentinel-rbac-scope-1",
+      "conceptIds": [
+        "sentinel-rbac-scope"
+      ],
+      "architecture": "creation",
+      "sourceRefs": [
+        {
+          "sourceId": "B01-ROLES",
+          "locator": "roles#built-in-azure-roles-for-microsoft-sentinel"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "design_challenge",
+      "prompt": "Design a synthetic RBAC review checklist for workspace, solution, and playbook dependencies.",
+      "content": [
+        "Produce a concise synthetic artifact. Do not change a tenant or use production information."
+      ],
+      "estimatedSeconds": 220,
+      "effort": 3,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-rbac-scope",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-decision",
+            "description": "Applies the cited configuration boundary with least privilege, validation evidence, and an explicit limit.",
+            "weight": 1,
+            "expected": "Role scope matters: assigning at the resource group can cover related Sentinel resources, while narrower assignment can require separate management for dependent resources."
+          }
+        ]
+      },
+      "feedback": "Review the artifact for evidence, authority, scope, and rollback/review boundaries."
+    },
+    {
+      "id": "acquisition-sentinel-connector-source-fit-1",
+      "conceptIds": [
+        "sentinel-connector-source-fit"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B01-CONNECT",
+          "locator": "connect-data-sources"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "glance_check",
+      "prompt": "Start with the evidence requirement.",
+      "content": [
+        "Choose a connector by the source requirement and expected telemetry. A connected state is not proof that the fields required by a detection are arriving and usable."
+      ],
+      "estimatedSeconds": 14,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-connector-source-fit",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-decision",
+            "description": "Applies the cited configuration boundary with least privilege, validation evidence, and an explicit limit.",
+            "weight": 1,
+            "expected": "Choose a connector by the source requirement and expected telemetry. A connected state is not proof that the fields required by a detection are arriving and usable."
+          }
+        ]
+      },
+      "feedback": "Choose a connector by the source requirement and expected telemetry. A connected state is not proof that the fields required by a detection are arriving and usable."
+    },
+    {
+      "id": "acquisition-sentinel-connector-source-fit-2",
+      "conceptIds": [
+        "sentinel-connector-source-fit"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B01-CONNECT",
+          "locator": "connect-data-sources"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "glance_check",
+      "prompt": "Verify usable fields, not only connector status.",
+      "content": [
+        "Choose a connector by the source requirement and expected telemetry. A connected state is not proof that the fields required by a detection are arriving and usable."
+      ],
+      "estimatedSeconds": 14,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-connector-source-fit",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-decision",
+            "description": "Applies the cited configuration boundary with least privilege, validation evidence, and an explicit limit.",
+            "weight": 1,
+            "expected": "Choose a connector by the source requirement and expected telemetry. A connected state is not proof that the fields required by a detection are arriving and usable."
+          }
+        ]
+      },
+      "feedback": "Choose a connector by the source requirement and expected telemetry. A connected state is not proof that the fields required by a detection are arriving and usable."
+    },
+    {
+      "id": "comprehension-sentinel-connector-source-fit-1",
+      "conceptIds": [
+        "sentinel-connector-source-fit"
+      ],
+      "architecture": "comprehension",
+      "sourceRefs": [
+        {
+          "sourceId": "B01-CONNECT",
+          "locator": "connect-data-sources"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "explanation_check",
+      "prompt": "Choose a connector by the source requirement and expected telemetry. A connected state is not proof that the fields required by a detection are arriving and usable.",
+      "content": [
+        "Explain the configuration choice, the validation evidence, and the authority boundary."
+      ],
+      "estimatedSeconds": 70,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-connector-source-fit",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-decision",
+            "description": "Applies the cited configuration boundary with least privilege, validation evidence, and an explicit limit.",
+            "weight": 1,
+            "expected": "Choose a connector by the source requirement and expected telemetry. A connected state is not proof that the fields required by a detection are arriving and usable."
+          }
+        ]
+      },
+      "feedback": "Choose a connector by the source requirement and expected telemetry. A connected state is not proof that the fields required by a detection are arriving and usable."
+    },
+    {
+      "id": "consolidation-sentinel-connector-source-fit-1",
+      "conceptIds": [
+        "sentinel-connector-source-fit"
+      ],
+      "architecture": "consolidation",
+      "sourceRefs": [
+        {
+          "sourceId": "B01-CONNECT",
+          "locator": "connect-data-sources"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "open_response",
+      "prompt": "What distinguishes connector success from detection-ready telemetry?",
+      "content": [
+        "Answer from memory, then compare to the source-linked principle."
+      ],
+      "estimatedSeconds": 65,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-connector-source-fit",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-decision",
+            "description": "Applies the cited configuration boundary with least privilege, validation evidence, and an explicit limit.",
+            "weight": 1,
+            "expected": "Choose a connector by the source requirement and expected telemetry. A connected state is not proof that the fields required by a detection are arriving and usable."
+          }
+        ]
+      },
+      "feedback": "Choose a connector by the source requirement and expected telemetry. A connected state is not proof that the fields required by a detection are arriving and usable."
+    },
+    {
+      "id": "application-sentinel-connector-source-fit-1",
+      "conceptIds": [
+        "sentinel-connector-source-fit"
+      ],
+      "architecture": "application",
+      "sourceRefs": [
+        {
+          "sourceId": "B01-CONNECT",
+          "locator": "connect-data-sources"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "synthetic_scenario",
+      "prompt": "A connector shows connected, but a planned rule has no expected fields. What should be validated next?",
+      "content": [
+        "Use only synthetic evidence. State a safe choice, its validation, and one constraint."
+      ],
+      "estimatedSeconds": 150,
+      "effort": 2,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-connector-source-fit",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-decision",
+            "description": "Applies the cited configuration boundary with least privilege, validation evidence, and an explicit limit.",
+            "weight": 1,
+            "expected": "Choose a connector by the source requirement and expected telemetry. A connected state is not proof that the fields required by a detection are arriving and usable."
+          }
+        ]
+      },
+      "feedback": "Keep access and configuration changes authorized, reversible, and observable."
+    },
+    {
+      "id": "creation-sentinel-connector-source-fit-1",
+      "conceptIds": [
+        "sentinel-connector-source-fit"
+      ],
+      "architecture": "creation",
+      "sourceRefs": [
+        {
+          "sourceId": "B01-CONNECT",
+          "locator": "connect-data-sources"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "design_challenge",
+      "prompt": "Write a synthetic connector acceptance test: source, expected table/fields, time range, and validation query.",
+      "content": [
+        "Produce a concise synthetic artifact. Do not change a tenant or use production information."
+      ],
+      "estimatedSeconds": 220,
+      "effort": 3,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-connector-source-fit",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-decision",
+            "description": "Applies the cited configuration boundary with least privilege, validation evidence, and an explicit limit.",
+            "weight": 1,
+            "expected": "Choose a connector by the source requirement and expected telemetry. A connected state is not proof that the fields required by a detection are arriving and usable."
+          }
+        ]
+      },
+      "feedback": "Review the artifact for evidence, authority, scope, and rollback/review boundaries."
+    },
+    {
+      "id": "acquisition-sentinel-connector-change-boundary-1",
+      "conceptIds": [
+        "sentinel-connector-change-boundary"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B01-CONNECT",
+          "locator": "connect-data-sources#create-custom-connectors"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "glance_check",
+      "prompt": "Collection method is an operational dependency.",
+      "content": [
+        "Connector choice carries lifecycle constraints: use supported collection methods, document dependencies, and plan changes so legacy or unsupported ingestion paths do not silently break collection."
+      ],
+      "estimatedSeconds": 14,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-connector-change-boundary",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-decision",
+            "description": "Applies the cited configuration boundary with least privilege, validation evidence, and an explicit limit.",
+            "weight": 1,
+            "expected": "Connector choice carries lifecycle constraints: use supported collection methods, document dependencies, and plan changes so legacy or unsupported ingestion paths do not silently break collection."
+          }
+        ]
+      },
+      "feedback": "Connector choice carries lifecycle constraints: use supported collection methods, document dependencies, and plan changes so legacy or unsupported ingestion paths do not silently break collection."
+    },
+    {
+      "id": "acquisition-sentinel-connector-change-boundary-2",
+      "conceptIds": [
+        "sentinel-connector-change-boundary"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B01-CONNECT",
+          "locator": "connect-data-sources#create-custom-connectors"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "glance_check",
+      "prompt": "A migration plan needs validation before and after change.",
+      "content": [
+        "Connector choice carries lifecycle constraints: use supported collection methods, document dependencies, and plan changes so legacy or unsupported ingestion paths do not silently break collection."
+      ],
+      "estimatedSeconds": 14,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-connector-change-boundary",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-decision",
+            "description": "Applies the cited configuration boundary with least privilege, validation evidence, and an explicit limit.",
+            "weight": 1,
+            "expected": "Connector choice carries lifecycle constraints: use supported collection methods, document dependencies, and plan changes so legacy or unsupported ingestion paths do not silently break collection."
+          }
+        ]
+      },
+      "feedback": "Connector choice carries lifecycle constraints: use supported collection methods, document dependencies, and plan changes so legacy or unsupported ingestion paths do not silently break collection."
+    },
+    {
+      "id": "comprehension-sentinel-connector-change-boundary-1",
+      "conceptIds": [
+        "sentinel-connector-change-boundary"
+      ],
+      "architecture": "comprehension",
+      "sourceRefs": [
+        {
+          "sourceId": "B01-CONNECT",
+          "locator": "connect-data-sources#create-custom-connectors"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "explanation_check",
+      "prompt": "Connector choice carries lifecycle constraints: use supported collection methods, document dependencies, and plan changes so legacy or unsupported ingestion paths do not silently break collection.",
+      "content": [
+        "Explain the configuration choice, the validation evidence, and the authority boundary."
+      ],
+      "estimatedSeconds": 70,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-connector-change-boundary",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-decision",
+            "description": "Applies the cited configuration boundary with least privilege, validation evidence, and an explicit limit.",
+            "weight": 1,
+            "expected": "Connector choice carries lifecycle constraints: use supported collection methods, document dependencies, and plan changes so legacy or unsupported ingestion paths do not silently break collection."
+          }
+        ]
+      },
+      "feedback": "Connector choice carries lifecycle constraints: use supported collection methods, document dependencies, and plan changes so legacy or unsupported ingestion paths do not silently break collection."
+    },
+    {
+      "id": "consolidation-sentinel-connector-change-boundary-1",
+      "conceptIds": [
+        "sentinel-connector-change-boundary"
+      ],
+      "architecture": "consolidation",
+      "sourceRefs": [
+        {
+          "sourceId": "B01-CONNECT",
+          "locator": "connect-data-sources#create-custom-connectors"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "open_response",
+      "prompt": "Why must an ingestion migration include a before/after evidence check?",
+      "content": [
+        "Answer from memory, then compare to the source-linked principle."
+      ],
+      "estimatedSeconds": 65,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-connector-change-boundary",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-decision",
+            "description": "Applies the cited configuration boundary with least privilege, validation evidence, and an explicit limit.",
+            "weight": 1,
+            "expected": "Connector choice carries lifecycle constraints: use supported collection methods, document dependencies, and plan changes so legacy or unsupported ingestion paths do not silently break collection."
+          }
+        ]
+      },
+      "feedback": "Connector choice carries lifecycle constraints: use supported collection methods, document dependencies, and plan changes so legacy or unsupported ingestion paths do not silently break collection."
+    },
+    {
+      "id": "application-sentinel-connector-change-boundary-1",
+      "conceptIds": [
+        "sentinel-connector-change-boundary"
+      ],
+      "architecture": "application",
+      "sourceRefs": [
+        {
+          "sourceId": "B01-CONNECT",
+          "locator": "connect-data-sources#create-custom-connectors"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "synthetic_scenario",
+      "prompt": "A custom integration uses a retiring collection method. What safe planning steps precede any switch?",
+      "content": [
+        "Use only synthetic evidence. State a safe choice, its validation, and one constraint."
+      ],
+      "estimatedSeconds": 150,
+      "effort": 2,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-connector-change-boundary",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-decision",
+            "description": "Applies the cited configuration boundary with least privilege, validation evidence, and an explicit limit.",
+            "weight": 1,
+            "expected": "Connector choice carries lifecycle constraints: use supported collection methods, document dependencies, and plan changes so legacy or unsupported ingestion paths do not silently break collection."
+          }
+        ]
+      },
+      "feedback": "Keep access and configuration changes authorized, reversible, and observable."
+    },
+    {
+      "id": "creation-sentinel-connector-change-boundary-1",
+      "conceptIds": [
+        "sentinel-connector-change-boundary"
+      ],
+      "architecture": "creation",
+      "sourceRefs": [
+        {
+          "sourceId": "B01-CONNECT",
+          "locator": "connect-data-sources#create-custom-connectors"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "design_challenge",
+      "prompt": "Create a synthetic connector change plan with rollback, expected records, owner, and review window.",
+      "content": [
+        "Produce a concise synthetic artifact. Do not change a tenant or use production information."
+      ],
+      "estimatedSeconds": 220,
+      "effort": 3,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-connector-change-boundary",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-decision",
+            "description": "Applies the cited configuration boundary with least privilege, validation evidence, and an explicit limit.",
+            "weight": 1,
+            "expected": "Connector choice carries lifecycle constraints: use supported collection methods, document dependencies, and plan changes so legacy or unsupported ingestion paths do not silently break collection."
+          }
+        ]
+      },
+      "feedback": "Review the artifact for evidence, authority, scope, and rollback/review boundaries."
+    },
+    {
+      "id": "acquisition-sentinel-rule-query-contract-1",
+      "conceptIds": [
+        "sentinel-rule-query-contract"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B01-RULES",
+          "locator": "create-analytics-rules#design-and-build-your-query"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "glance_check",
+      "prompt": "Table, analysis, output fields, then test.",
+      "content": [
+        "A scheduled analytics rule query must be designed and tested against the intended table(s), output fields, and `TimeGenerated` lookback behavior before the rule is configured."
+      ],
+      "estimatedSeconds": 14,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-rule-query-contract",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-decision",
+            "description": "Applies the cited configuration boundary with least privilege, validation evidence, and an explicit limit.",
+            "weight": 1,
+            "expected": "A scheduled analytics rule query must be designed and tested against the intended table(s), output fields, and `TimeGenerated` lookback behavior before the rule is configured."
+          }
+        ]
+      },
+      "feedback": "A scheduled analytics rule query must be designed and tested against the intended table(s), output fields, and `TimeGenerated` lookback behavior before the rule is configured."
+    },
+    {
+      "id": "acquisition-sentinel-rule-query-contract-2",
+      "conceptIds": [
+        "sentinel-rule-query-contract"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B01-RULES",
+          "locator": "create-analytics-rules#design-and-build-your-query"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "glance_check",
+      "prompt": "TimeGenerated anchors scheduled-rule lookback.",
+      "content": [
+        "A scheduled analytics rule query must be designed and tested against the intended table(s), output fields, and `TimeGenerated` lookback behavior before the rule is configured."
+      ],
+      "estimatedSeconds": 14,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-rule-query-contract",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-decision",
+            "description": "Applies the cited configuration boundary with least privilege, validation evidence, and an explicit limit.",
+            "weight": 1,
+            "expected": "A scheduled analytics rule query must be designed and tested against the intended table(s), output fields, and `TimeGenerated` lookback behavior before the rule is configured."
+          }
+        ]
+      },
+      "feedback": "A scheduled analytics rule query must be designed and tested against the intended table(s), output fields, and `TimeGenerated` lookback behavior before the rule is configured."
+    },
+    {
+      "id": "comprehension-sentinel-rule-query-contract-1",
+      "conceptIds": [
+        "sentinel-rule-query-contract"
+      ],
+      "architecture": "comprehension",
+      "sourceRefs": [
+        {
+          "sourceId": "B01-RULES",
+          "locator": "create-analytics-rules#design-and-build-your-query"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "explanation_check",
+      "prompt": "A scheduled analytics rule query must be designed and tested against the intended table(s), output fields, and `TimeGenerated` lookback behavior before the rule is configured.",
+      "content": [
+        "Explain the configuration choice, the validation evidence, and the authority boundary."
+      ],
+      "estimatedSeconds": 70,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-rule-query-contract",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-decision",
+            "description": "Applies the cited configuration boundary with least privilege, validation evidence, and an explicit limit.",
+            "weight": 1,
+            "expected": "A scheduled analytics rule query must be designed and tested against the intended table(s), output fields, and `TimeGenerated` lookback behavior before the rule is configured."
+          }
+        ]
+      },
+      "feedback": "A scheduled analytics rule query must be designed and tested against the intended table(s), output fields, and `TimeGenerated` lookback behavior before the rule is configured."
+    },
+    {
+      "id": "consolidation-sentinel-rule-query-contract-1",
+      "conceptIds": [
+        "sentinel-rule-query-contract"
+      ],
+      "architecture": "consolidation",
+      "sourceRefs": [
+        {
+          "sourceId": "B01-RULES",
+          "locator": "create-analytics-rules#design-and-build-your-query"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "open_response",
+      "prompt": "What field anchors the scheduled-rule lookback period?",
+      "content": [
+        "Answer from memory, then compare to the source-linked principle."
+      ],
+      "estimatedSeconds": 65,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-rule-query-contract",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-decision",
+            "description": "Applies the cited configuration boundary with least privilege, validation evidence, and an explicit limit.",
+            "weight": 1,
+            "expected": "A scheduled analytics rule query must be designed and tested against the intended table(s), output fields, and `TimeGenerated` lookback behavior before the rule is configured."
+          }
+        ]
+      },
+      "feedback": "A scheduled analytics rule query must be designed and tested against the intended table(s), output fields, and `TimeGenerated` lookback behavior before the rule is configured."
+    },
+    {
+      "id": "application-sentinel-rule-query-contract-1",
+      "conceptIds": [
+        "sentinel-rule-query-contract"
+      ],
+      "architecture": "application",
+      "sourceRefs": [
+        {
+          "sourceId": "B01-RULES",
+          "locator": "create-analytics-rules#design-and-build-your-query"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "synthetic_scenario",
+      "prompt": "A query returns events but omits TimeGenerated. Why is that a rule-design problem?",
+      "content": [
+        "Use only synthetic evidence. State a safe choice, its validation, and one constraint."
+      ],
+      "estimatedSeconds": 150,
+      "effort": 2,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-rule-query-contract",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-decision",
+            "description": "Applies the cited configuration boundary with least privilege, validation evidence, and an explicit limit.",
+            "weight": 1,
+            "expected": "A scheduled analytics rule query must be designed and tested against the intended table(s), output fields, and `TimeGenerated` lookback behavior before the rule is configured."
+          }
+        ]
+      },
+      "feedback": "Keep access and configuration changes authorized, reversible, and observable."
+    },
+    {
+      "id": "creation-sentinel-rule-query-contract-1",
+      "conceptIds": [
+        "sentinel-rule-query-contract"
+      ],
+      "architecture": "creation",
+      "sourceRefs": [
+        {
+          "sourceId": "B01-RULES",
+          "locator": "create-analytics-rules#design-and-build-your-query"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "design_challenge",
+      "prompt": "Create a synthetic rule-query contract with table, fields, time boundary, expected signal, and validation result.",
+      "content": [
+        "Produce a concise synthetic artifact. Do not change a tenant or use production information."
+      ],
+      "estimatedSeconds": 220,
+      "effort": 3,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-rule-query-contract",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-decision",
+            "description": "Applies the cited configuration boundary with least privilege, validation evidence, and an explicit limit.",
+            "weight": 1,
+            "expected": "A scheduled analytics rule query must be designed and tested against the intended table(s), output fields, and `TimeGenerated` lookback behavior before the rule is configured."
+          }
+        ]
+      },
+      "feedback": "Review the artifact for evidence, authority, scope, and rollback/review boundaries."
+    },
+    {
+      "id": "acquisition-sentinel-rule-template-or-custom-1",
+      "conceptIds": [
+        "sentinel-rule-template-or-custom"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B01-RULES",
+          "locator": "create-analytics-rules"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "glance_check",
+      "prompt": "Templates accelerate known scenarios.",
+      "content": [
+        "Use a relevant Content Hub/template rule when it fits the scenario, customize deliberately, and build from scratch only when the detection requirement is genuinely different and has been tested."
+      ],
+      "estimatedSeconds": 14,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-rule-template-or-custom",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-decision",
+            "description": "Applies the cited configuration boundary with least privilege, validation evidence, and an explicit limit.",
+            "weight": 1,
+            "expected": "Use a relevant Content Hub/template rule when it fits the scenario, customize deliberately, and build from scratch only when the detection requirement is genuinely different and has been tested."
+          }
+        ]
+      },
+      "feedback": "Use a relevant Content Hub/template rule when it fits the scenario, customize deliberately, and build from scratch only when the detection requirement is genuinely different and has been tested."
+    },
+    {
+      "id": "acquisition-sentinel-rule-template-or-custom-2",
+      "conceptIds": [
+        "sentinel-rule-template-or-custom"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B01-RULES",
+          "locator": "create-analytics-rules"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "glance_check",
+      "prompt": "Customization still needs evidence, owner, and tuning review.",
+      "content": [
+        "Use a relevant Content Hub/template rule when it fits the scenario, customize deliberately, and build from scratch only when the detection requirement is genuinely different and has been tested."
+      ],
+      "estimatedSeconds": 14,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-rule-template-or-custom",
+            "dimension": "glance-check",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-decision",
+            "description": "Applies the cited configuration boundary with least privilege, validation evidence, and an explicit limit.",
+            "weight": 1,
+            "expected": "Use a relevant Content Hub/template rule when it fits the scenario, customize deliberately, and build from scratch only when the detection requirement is genuinely different and has been tested."
+          }
+        ]
+      },
+      "feedback": "Use a relevant Content Hub/template rule when it fits the scenario, customize deliberately, and build from scratch only when the detection requirement is genuinely different and has been tested."
+    },
+    {
+      "id": "comprehension-sentinel-rule-template-or-custom-1",
+      "conceptIds": [
+        "sentinel-rule-template-or-custom"
+      ],
+      "architecture": "comprehension",
+      "sourceRefs": [
+        {
+          "sourceId": "B01-RULES",
+          "locator": "create-analytics-rules"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "explanation_check",
+      "prompt": "Use a relevant Content Hub/template rule when it fits the scenario, customize deliberately, and build from scratch only when the detection requirement is genuinely different and has been tested.",
+      "content": [
+        "Explain the configuration choice, the validation evidence, and the authority boundary."
+      ],
+      "estimatedSeconds": 70,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-rule-template-or-custom",
+            "dimension": "understanding",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-decision",
+            "description": "Applies the cited configuration boundary with least privilege, validation evidence, and an explicit limit.",
+            "weight": 1,
+            "expected": "Use a relevant Content Hub/template rule when it fits the scenario, customize deliberately, and build from scratch only when the detection requirement is genuinely different and has been tested."
+          }
+        ]
+      },
+      "feedback": "Use a relevant Content Hub/template rule when it fits the scenario, customize deliberately, and build from scratch only when the detection requirement is genuinely different and has been tested."
+    },
+    {
+      "id": "consolidation-sentinel-rule-template-or-custom-1",
+      "conceptIds": [
+        "sentinel-rule-template-or-custom"
+      ],
+      "architecture": "consolidation",
+      "sourceRefs": [
+        {
+          "sourceId": "B01-RULES",
+          "locator": "create-analytics-rules"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "open_response",
+      "prompt": "When is a from-scratch rule justified over a suitable template?",
+      "content": [
+        "Answer from memory, then compare to the source-linked principle."
+      ],
+      "estimatedSeconds": 65,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-rule-template-or-custom",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-decision",
+            "description": "Applies the cited configuration boundary with least privilege, validation evidence, and an explicit limit.",
+            "weight": 1,
+            "expected": "Use a relevant Content Hub/template rule when it fits the scenario, customize deliberately, and build from scratch only when the detection requirement is genuinely different and has been tested."
+          }
+        ]
+      },
+      "feedback": "Use a relevant Content Hub/template rule when it fits the scenario, customize deliberately, and build from scratch only when the detection requirement is genuinely different and has been tested."
+    },
+    {
+      "id": "application-sentinel-rule-template-or-custom-1",
+      "conceptIds": [
+        "sentinel-rule-template-or-custom"
+      ],
+      "architecture": "application",
+      "sourceRefs": [
+        {
+          "sourceId": "B01-RULES",
+          "locator": "create-analytics-rules"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "synthetic_scenario",
+      "prompt": "A template nearly fits but has different entity mapping needs. What should be tested before enabling it?",
+      "content": [
+        "Use only synthetic evidence. State a safe choice, its validation, and one constraint."
+      ],
+      "estimatedSeconds": 150,
+      "effort": 2,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-rule-template-or-custom",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-decision",
+            "description": "Applies the cited configuration boundary with least privilege, validation evidence, and an explicit limit.",
+            "weight": 1,
+            "expected": "Use a relevant Content Hub/template rule when it fits the scenario, customize deliberately, and build from scratch only when the detection requirement is genuinely different and has been tested."
+          }
+        ]
+      },
+      "feedback": "Keep access and configuration changes authorized, reversible, and observable."
+    },
+    {
+      "id": "creation-sentinel-rule-template-or-custom-1",
+      "conceptIds": [
+        "sentinel-rule-template-or-custom"
+      ],
+      "architecture": "creation",
+      "sourceRefs": [
+        {
+          "sourceId": "B01-RULES",
+          "locator": "create-analytics-rules"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "format": "design_challenge",
+      "prompt": "Design a synthetic detection change record: source/template, changes, severity rationale, entities, schedule, test evidence, owner, review date.",
+      "content": [
+        "Produce a concise synthetic artifact. Do not change a tenant or use production information."
+      ],
+      "estimatedSeconds": 220,
+      "effort": 3,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-rule-template-or-custom",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned-decision",
+            "description": "Applies the cited configuration boundary with least privilege, validation evidence, and an explicit limit.",
+            "weight": 1,
+            "expected": "Use a relevant Content Hub/template rule when it fits the scenario, customize deliberately, and build from scratch only when the detection requirement is genuinely different and has been tested."
+          }
+        ]
+      },
+      "feedback": "Review the artifact for evidence, authority, scope, and rollback/review boundaries."
+    }
+  ],
+  "coverage": [
+    {
+      "id": "OPS-PLATFORM-01",
+      "objective": "Semantic-depth expansion for OPS-PLATFORM-01",
+      "status": "partial",
+      "conceptIds": [
+        "sentinel-role-task-fit",
+        "sentinel-rbac-scope"
+      ],
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "OPS-PLATFORM-01"
+      },
+      "notes": "Adds access, connector, and scheduled-rule decision boundaries with route-specific assessments. Full procedure variants, platform constraints, and authorized hands-on validation remain."
+    },
+    {
+      "id": "OPS-INGEST-01",
+      "objective": "Semantic-depth expansion for OPS-INGEST-01",
+      "status": "partial",
+      "conceptIds": [
+        "sentinel-connector-source-fit",
+        "sentinel-connector-change-boundary"
+      ],
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "OPS-INGEST-01"
+      },
+      "notes": "Adds access, connector, and scheduled-rule decision boundaries with route-specific assessments. Full procedure variants, platform constraints, and authorized hands-on validation remain."
+    },
+    {
+      "id": "OPS-DETECT-03",
+      "objective": "Semantic-depth expansion for OPS-DETECT-03",
+      "status": "partial",
+      "conceptIds": [
+        "sentinel-rule-query-contract",
+        "sentinel-rule-template-or-custom"
+      ],
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "OPS-DETECT-03"
+      },
+      "notes": "Adds access, connector, and scheduled-rule decision boundaries with route-specific assessments. Full procedure variants, platform constraints, and authorized hands-on validation remain."
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "manifestVersion": "1.0",
+  "curriculumRevision": "SC200-2027-01",
+  "sourceId": "A03",
+  "retrievedAt": "2026-12-22",
+  "purpose": "Exact Microsoft Learn unit locators for the Defender for Endpoint configuration and operations slice. This inventory is a source map, not a lesson mirror or completion claim.",
+  "modules": [
+    {
+      "slug": "configure-settings-for-alerts-detections-microsoft-defender-for-endpoint",
+      "title": "Configure settings for alerts and detections in Microsoft Defender for Endpoint",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/configure-settings-for-alerts-detections-microsoft-defender-for-endpoint/",
+      "objectivesSupported": ["OPS-AUTO-01", "OPS-AUTO-02", "OPS-AUTO-03"],
+      "units": [
+        ["1-introduction", "Introduction"],
+        ["2-configure-advanced-features", "Configure advanced features"],
+        ["3-configure-alert-notifications", "Configure alert notifications"],
+        ["4-manage-alert-suppression", "Manage alert suppression"],
+        ["5-manage-indicators", "Manage indicators"],
+        ["7-knowledge-check", "Module assessment"],
+        ["8-summary-resources", "Summary and resources"]
+      ]
+    },
+    {
+      "slug": "configure-manage-automation-microsoft-defender-for-endpoint",
+      "title": "Configure and manage automation in Microsoft Defender for Endpoint",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/configure-manage-automation-microsoft-defender-for-endpoint/",
+      "objectivesSupported": ["OPS-AUTO-03", "OPS-AUTO-05", "OPS-AUTO-07"],
+      "units": [
+        ["1-introduction", "Introduction"],
+        ["2-configure-advanced-features", "Configure advanced features"],
+        ["3-manage-automation-upload-folder-settings", "Manage automation upload and folder settings"],
+        ["4-configure-automated-investigation-remediation-capabilities", "Configure automated investigation and remediation capabilities"],
+        ["5-block-risk-devices", "Block at risk devices"],
+        ["6-knowledge-check", "Module assessment"],
+        ["7-summary-resources", "Summary and resources"]
+      ]
+    },
+    {
+      "slug": "deploy-microsoft-defender-for-endpoints-environment",
+      "title": "Deploy the Microsoft Defender for Endpoint environment",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/deploy-microsoft-defender-for-endpoints-environment/",
+      "objectivesSupported": ["OPS-AUTO-03", "OPS-AUTO-09"],
+      "units": [
+        ["1-introduction", "Introduction"],
+        ["2-create-your-environment", "Create your environment"],
+        ["3-understand-operating-systems-compatibility-features", "Understand operating systems compatibility and features"],
+        ["4-onboard-devices", "Onboard devices"],
+        ["5-manage-access", "Manage access"],
+        ["6-create-manage-roles-for-role-based-access-control", "Create and manage roles for role-based access control"],
+        ["7-configure-device-groups", "Configure device groups"],
+        ["8-configure-environment-advanced-features", "Configure environment advanced features"],
+        ["9-knowledge-check", "Module assessment"],
+        ["10-summary-resources", "Summary and resources"]
+      ]
+    },
+    {
+      "slug": "implement-windows-10-security-enhancements-with-microsoft-defender-for-endpoint",
+      "title": "Implement Windows security enhancements with Microsoft Defender for Endpoint",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/implement-windows-10-security-enhancements-with-microsoft-defender-for-endpoint/",
+      "objectivesSupported": ["OPS-AUTO-04", "OPS-AUTO-06"],
+      "units": [
+        ["1-introduction", "Introduction"],
+        ["2-understand-attack-surface-reduction", "Understand attack surface reduction"],
+        ["3-enable-attack-surface-reduction-rules", "Enable attack surface reduction rules"],
+        ["4-knowledge-check", "Module assessment"],
+        ["5-summary-resources", "Summary and resources"]
+      ]
+    }
+  ],
+  "unitUrlRule": "Append each unit slug to the module reference, followed by a trailing slash.",
+  "semanticReviewStatus": "partial_source_inventory_only",
+  "remainingGaps": [
+    "Map course-unit evidence for Defender XDR automatic attack disruption and every Defender XDR hunting/detection objective where the primary evidence remains product documentation.",
+    "Review current roles, licenses, operating-system support, privacy, and portal-specific limits against product documentation.",
+    "Perform only authorized synthetic or lab-based configuration and response validation."
+  ]
+}
