@@ -62,6 +62,39 @@ const dimensions = {
 };
 const baseActivities = uniqueById(batches.flatMap((item) => item.activities || []));
 const concepts = uniqueById(batches.flatMap((item) => item.concepts || []));
+// A Glance route is not a duplicate paragraph route. Source-grounded concept
+// statements are split into short, ordered reading units. The source-linked
+// statement remains intact across the sequence; no clause is discarded merely
+// to fit an arbitrary card count.
+const glanceUnitsFor = (concept) => {
+  const clauses = concept.statement
+    .replace(/;\s*/g, '. ')
+    .replace(/\s+(but|rather than|before|after|while)\s+/gi, '. $1 ')
+    .split(/(?<=[.!?])\s+/)
+    .flatMap((sentence) => {
+      const words = sentence.trim().split(/\s+/).filter(Boolean);
+      const chunks = [];
+      while (words.length) chunks.push(words.splice(0, 10).join(' '));
+      return chunks;
+    })
+    .filter(Boolean);
+  return clauses.map((content, index) => ({
+    id: `glance-${concept.id}-${index + 1}`,
+    conceptIds: [concept.id],
+    architecture: 'acquisition',
+    format: 'glance',
+    prompt: `${concept.id.replace(/[-_]/g, ' ')} · ${index + 1}/${clauses.length}`,
+    content: [content],
+    options: [],
+    estimatedSeconds: 2,
+    effort: 1,
+    sourceRefs: concept.sourceRefs,
+    provenance: 'source_grounded',
+    assessment: null,
+    feedback: ''
+  }));
+};
+const microGlances = concepts.flatMap(glanceUnitsFor);
 // Objective checks are optional evidence opportunities. They never replace
 // exposure, self-report, or the longer route-specific instructional work.
 const checks = concepts.flatMap((concept, conceptIndex) => Object.keys(dimensions).map((architecture) => {
@@ -105,7 +138,7 @@ const mobileCourse = {
   topics: uniqueById(batches.flatMap((item) => item.topics || [])),
   concepts,
   relationships: uniqueRelationships(batches.flatMap((item) => item.relationships || [])),
-  activities: uniqueById([...baseActivities, ...checks]),
+  activities: uniqueById([...baseActivities.filter((activity) => activity.architecture !== 'acquisition'), ...microGlances, ...checks]),
   coverage
 };
 

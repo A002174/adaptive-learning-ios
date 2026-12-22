@@ -1,0 +1,756 @@
+{
+  "schemaVersion": "1.0",
+  "packageId": "sc200-2027-qa-depth",
+  "revision": "0.1.0",
+  "title": "SC-200 QA depth additions",
+  "description": "Concrete role and KQL/schema depth required by source review.",
+  "syntheticDemo": false,
+  "sources": [
+    {
+      "id": "A01",
+      "title": "SC-200 study guide",
+      "reference": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200",
+      "origin": "public",
+      "revision": "2027-01-19",
+      "rightsNote": "Objective locator only."
+    },
+    {
+      "id": "B-QA-ROLES",
+      "title": "Microsoft Sentinel roles",
+      "reference": "https://learn.microsoft.com/en-us/azure/sentinel/roles",
+      "origin": "public",
+      "revision": "current",
+      "rightsNote": "Original paraphrase with official locator."
+    },
+    {
+      "id": "B-QA-KQL-JOIN",
+      "title": "KQL leftouter join",
+      "reference": "https://learn.microsoft.com/en-us/kusto/query/join-leftouter",
+      "origin": "public",
+      "revision": "current",
+      "rightsNote": "Original paraphrase with official locator."
+    },
+    {
+      "id": "B-QA-XDR-SCHEMA",
+      "title": "DeviceProcessEvents table",
+      "reference": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table",
+      "origin": "public",
+      "revision": "current",
+      "rightsNote": "Original paraphrase with official locator."
+    }
+  ],
+  "topics": [
+    {
+      "id": "sc200-qa-depth",
+      "title": "SC-200 concrete product and query depth",
+      "parentId": null,
+      "weight": 1
+    }
+  ],
+  "concepts": [
+    {
+      "id": "sentinel-built-in-roles",
+      "revision": "0.1.0",
+      "statement": "Microsoft Sentinel Reader is for viewing Sentinel data; Microsoft Sentinel Responder adds incident management; Microsoft Sentinel Contributor can create and manage Sentinel content but should not be used as a substitute for least-privilege role assignment.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-qa-depth"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B-QA-ROLES",
+          "locator": "roles#built-in-azure-roles-for-microsoft-sentinel"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "kql-leftouter-join",
+      "revision": "0.1.0",
+      "statement": "A KQL leftouter join returns every row from the left input and matching rows from the right input; unmatched right-side columns are null. Use it when sign-ins must remain visible even when no endpoint match exists.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-qa-depth"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B-QA-KQL-JOIN",
+          "locator": "join-leftouter"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "xdr-deviceprocessevents-time-scope",
+      "revision": "0.1.0",
+      "statement": "DeviceProcessEvents is an Advanced Hunting table for process-creation events. Use an explicit time filter such as TimeGenerated > ago(7d) before narrowing process or device evidence.",
+      "type": "procedure",
+      "topicIds": [
+        "sc200-qa-depth"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B-QA-XDR-SCHEMA",
+          "locator": "advanced-hunting-deviceprocessevents-table"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    }
+  ],
+  "relationships": [],
+  "activities": [
+    {
+      "id": "qa-depth-acquisition-sentinel-built-in-roles",
+      "conceptIds": [
+        "sentinel-built-in-roles"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-QA-ROLES",
+          "locator": "roles#built-in-azure-roles-for-microsoft-sentinel"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "Microsoft Sentinel Reader is for viewing Sentinel data; Microsoft Sentinel Responder adds incident management; Microsoft Sentinel Contributor can create and manage Sentinel content but should not be used as a substitute for least-privilege role assignment.",
+      "format": "glance",
+      "prompt": "Name the operational boundary for sentinel built in roles.",
+      "content": [
+        "Microsoft Sentinel Reader is for viewing Sentinel data; Microsoft Sentinel Responder adds incident management; Microsoft Sentinel Contributor can create and manage Sentinel content but should not be used as a substitute for least-privilege role assignment."
+      ],
+      "estimatedSeconds": 12,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "qa-depth-comprehension-sentinel-built-in-roles",
+      "conceptIds": [
+        "sentinel-built-in-roles"
+      ],
+      "architecture": "comprehension",
+      "sourceRefs": [
+        {
+          "sourceId": "B-QA-ROLES",
+          "locator": "roles#built-in-azure-roles-for-microsoft-sentinel"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "Microsoft Sentinel Reader is for viewing Sentinel data; Microsoft Sentinel Responder adds incident management; Microsoft Sentinel Contributor can create and manage Sentinel content but should not be used as a substitute for least-privilege role assignment.",
+      "format": "explanation",
+      "prompt": "Microsoft Sentinel Reader is for viewing Sentinel data; Microsoft Sentinel Responder adds incident management; Microsoft Sentinel Contributor can create and manage Sentinel content but should not be used as a substitute for least-privilege role assignment.",
+      "content": [
+        "Explain why this distinction prevents an over-privileged configuration or misleading investigation result."
+      ],
+      "estimatedSeconds": 75,
+      "effort": 2,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-built-in-roles",
+            "dimension": "comprehension",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned",
+            "description": "States the exact role, query behavior, or table/time-scope boundary.",
+            "weight": 1,
+            "expected": "Microsoft Sentinel Reader is for viewing Sentinel data; Microsoft Sentinel Responder adds incident management; Microsoft Sentinel Contributor can create and manage Sentinel content but should not be used as a substitute for least-privilege role assignment."
+          }
+        ]
+      }
+    },
+    {
+      "id": "qa-depth-consolidation-sentinel-built-in-roles",
+      "conceptIds": [
+        "sentinel-built-in-roles"
+      ],
+      "architecture": "consolidation",
+      "sourceRefs": [
+        {
+          "sourceId": "B-QA-ROLES",
+          "locator": "roles#built-in-azure-roles-for-microsoft-sentinel"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "Microsoft Sentinel Reader is for viewing Sentinel data; Microsoft Sentinel Responder adds incident management; Microsoft Sentinel Contributor can create and manage Sentinel content but should not be used as a substitute for least-privilege role assignment.",
+      "format": "fill_blank",
+      "prompt": "Which Sentinel role can manage incidents without granting Contributor-level content changes?",
+      "content": [
+        "Answer from memory, then compare the exact expected term."
+      ],
+      "estimatedSeconds": 45,
+      "effort": 2,
+      "assessment": {
+        "method": "objective",
+        "targets": [
+          {
+            "conceptId": "sentinel-built-in-roles",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [
+          "Microsoft Sentinel Responder"
+        ],
+        "correctOrder": [],
+        "criteria": []
+      }
+    },
+    {
+      "id": "qa-depth-application-sentinel-built-in-roles",
+      "conceptIds": [
+        "sentinel-built-in-roles"
+      ],
+      "architecture": "application",
+      "sourceRefs": [
+        {
+          "sourceId": "B-QA-ROLES",
+          "locator": "roles#built-in-azure-roles-for-microsoft-sentinel"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "Microsoft Sentinel Reader is for viewing Sentinel data; Microsoft Sentinel Responder adds incident management; Microsoft Sentinel Contributor can create and manage Sentinel content but should not be used as a substitute for least-privilege role assignment.",
+      "format": "scenario_choice",
+      "prompt": "An analyst only needs to view Sentinel data. Choose the least-privilege built-in role.",
+      "content": [
+        "State the choice and its evidence boundary."
+      ],
+      "estimatedSeconds": 110,
+      "effort": 2,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-built-in-roles",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned",
+            "description": "States the exact role, query behavior, or table/time-scope boundary.",
+            "weight": 1,
+            "expected": "Microsoft Sentinel Reader is for viewing Sentinel data; Microsoft Sentinel Responder adds incident management; Microsoft Sentinel Contributor can create and manage Sentinel content but should not be used as a substitute for least-privilege role assignment."
+          }
+        ]
+      }
+    },
+    {
+      "id": "qa-depth-creation-sentinel-built-in-roles",
+      "conceptIds": [
+        "sentinel-built-in-roles"
+      ],
+      "architecture": "creation",
+      "sourceRefs": [
+        {
+          "sourceId": "B-QA-ROLES",
+          "locator": "roles#built-in-azure-roles-for-microsoft-sentinel"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "Microsoft Sentinel Reader is for viewing Sentinel data; Microsoft Sentinel Responder adds incident management; Microsoft Sentinel Contributor can create and manage Sentinel content but should not be used as a substitute for least-privilege role assignment.",
+      "format": "design_challenge",
+      "prompt": "Draft a peer-reviewable query or access-design note using sentinel built in roles.",
+      "content": [
+        "Include the exact selection, why it is needed, and a least-privilege or evidence-limit note."
+      ],
+      "estimatedSeconds": 180,
+      "effort": 3,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "sentinel-built-in-roles",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned",
+            "description": "States the exact role, query behavior, or table/time-scope boundary.",
+            "weight": 1,
+            "expected": "Microsoft Sentinel Reader is for viewing Sentinel data; Microsoft Sentinel Responder adds incident management; Microsoft Sentinel Contributor can create and manage Sentinel content but should not be used as a substitute for least-privilege role assignment."
+          }
+        ]
+      }
+    },
+    {
+      "id": "qa-depth-acquisition-kql-leftouter-join",
+      "conceptIds": [
+        "kql-leftouter-join"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-QA-KQL-JOIN",
+          "locator": "join-leftouter"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "A KQL leftouter join returns every row from the left input and matching rows from the right input; unmatched right-side columns are null. Use it when sign-ins must remain visible even when no endpoint match exists.",
+      "format": "glance",
+      "prompt": "Name the operational boundary for kql leftouter join.",
+      "content": [
+        "A KQL leftouter join returns every row from the left input and matching rows from the right input; unmatched right-side columns are null. Use it when sign-ins must remain visible even when no endpoint match exists."
+      ],
+      "estimatedSeconds": 12,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "qa-depth-comprehension-kql-leftouter-join",
+      "conceptIds": [
+        "kql-leftouter-join"
+      ],
+      "architecture": "comprehension",
+      "sourceRefs": [
+        {
+          "sourceId": "B-QA-KQL-JOIN",
+          "locator": "join-leftouter"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "A KQL leftouter join returns every row from the left input and matching rows from the right input; unmatched right-side columns are null. Use it when sign-ins must remain visible even when no endpoint match exists.",
+      "format": "explanation",
+      "prompt": "A KQL leftouter join returns every row from the left input and matching rows from the right input; unmatched right-side columns are null. Use it when sign-ins must remain visible even when no endpoint match exists.",
+      "content": [
+        "Explain why this distinction prevents an over-privileged configuration or misleading investigation result."
+      ],
+      "estimatedSeconds": 75,
+      "effort": 2,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "kql-leftouter-join",
+            "dimension": "comprehension",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned",
+            "description": "States the exact role, query behavior, or table/time-scope boundary.",
+            "weight": 1,
+            "expected": "A KQL leftouter join returns every row from the left input and matching rows from the right input; unmatched right-side columns are null. Use it when sign-ins must remain visible even when no endpoint match exists."
+          }
+        ]
+      }
+    },
+    {
+      "id": "qa-depth-consolidation-kql-leftouter-join",
+      "conceptIds": [
+        "kql-leftouter-join"
+      ],
+      "architecture": "consolidation",
+      "sourceRefs": [
+        {
+          "sourceId": "B-QA-KQL-JOIN",
+          "locator": "join-leftouter"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "A KQL leftouter join returns every row from the left input and matching rows from the right input; unmatched right-side columns are null. Use it when sign-ins must remain visible even when no endpoint match exists.",
+      "format": "fill_blank",
+      "prompt": "Which KQL join retains all sign-ins even if no endpoint row matches?",
+      "content": [
+        "Answer from memory, then compare the exact expected term."
+      ],
+      "estimatedSeconds": 45,
+      "effort": 2,
+      "assessment": {
+        "method": "objective",
+        "targets": [
+          {
+            "conceptId": "kql-leftouter-join",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [
+          "leftouter"
+        ],
+        "correctOrder": [],
+        "criteria": []
+      }
+    },
+    {
+      "id": "qa-depth-application-kql-leftouter-join",
+      "conceptIds": [
+        "kql-leftouter-join"
+      ],
+      "architecture": "application",
+      "sourceRefs": [
+        {
+          "sourceId": "B-QA-KQL-JOIN",
+          "locator": "join-leftouter"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "A KQL leftouter join returns every row from the left input and matching rows from the right input; unmatched right-side columns are null. Use it when sign-ins must remain visible even when no endpoint match exists.",
+      "format": "scenario_choice",
+      "prompt": "A hunt must preserve every sign-in while showing endpoint data when available. Choose the join behavior.",
+      "content": [
+        "State the choice and its evidence boundary."
+      ],
+      "estimatedSeconds": 110,
+      "effort": 2,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "kql-leftouter-join",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned",
+            "description": "States the exact role, query behavior, or table/time-scope boundary.",
+            "weight": 1,
+            "expected": "A KQL leftouter join returns every row from the left input and matching rows from the right input; unmatched right-side columns are null. Use it when sign-ins must remain visible even when no endpoint match exists."
+          }
+        ]
+      }
+    },
+    {
+      "id": "qa-depth-creation-kql-leftouter-join",
+      "conceptIds": [
+        "kql-leftouter-join"
+      ],
+      "architecture": "creation",
+      "sourceRefs": [
+        {
+          "sourceId": "B-QA-KQL-JOIN",
+          "locator": "join-leftouter"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "A KQL leftouter join returns every row from the left input and matching rows from the right input; unmatched right-side columns are null. Use it when sign-ins must remain visible even when no endpoint match exists.",
+      "format": "design_challenge",
+      "prompt": "Draft a peer-reviewable query or access-design note using kql leftouter join.",
+      "content": [
+        "Include the exact selection, why it is needed, and a least-privilege or evidence-limit note."
+      ],
+      "estimatedSeconds": 180,
+      "effort": 3,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "kql-leftouter-join",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned",
+            "description": "States the exact role, query behavior, or table/time-scope boundary.",
+            "weight": 1,
+            "expected": "A KQL leftouter join returns every row from the left input and matching rows from the right input; unmatched right-side columns are null. Use it when sign-ins must remain visible even when no endpoint match exists."
+          }
+        ]
+      }
+    },
+    {
+      "id": "qa-depth-acquisition-xdr-deviceprocessevents-time-scope",
+      "conceptIds": [
+        "xdr-deviceprocessevents-time-scope"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-QA-XDR-SCHEMA",
+          "locator": "advanced-hunting-deviceprocessevents-table"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "DeviceProcessEvents is an Advanced Hunting table for process-creation events. Use an explicit time filter such as TimeGenerated > ago(7d) before narrowing process or device evidence.",
+      "format": "glance",
+      "prompt": "Name the operational boundary for xdr deviceprocessevents time scope.",
+      "content": [
+        "DeviceProcessEvents is an Advanced Hunting table for process-creation events. Use an explicit time filter such as TimeGenerated > ago(7d) before narrowing process or device evidence."
+      ],
+      "estimatedSeconds": 12,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "qa-depth-comprehension-xdr-deviceprocessevents-time-scope",
+      "conceptIds": [
+        "xdr-deviceprocessevents-time-scope"
+      ],
+      "architecture": "comprehension",
+      "sourceRefs": [
+        {
+          "sourceId": "B-QA-XDR-SCHEMA",
+          "locator": "advanced-hunting-deviceprocessevents-table"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "DeviceProcessEvents is an Advanced Hunting table for process-creation events. Use an explicit time filter such as TimeGenerated > ago(7d) before narrowing process or device evidence.",
+      "format": "explanation",
+      "prompt": "DeviceProcessEvents is an Advanced Hunting table for process-creation events. Use an explicit time filter such as TimeGenerated > ago(7d) before narrowing process or device evidence.",
+      "content": [
+        "Explain why this distinction prevents an over-privileged configuration or misleading investigation result."
+      ],
+      "estimatedSeconds": 75,
+      "effort": 2,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "xdr-deviceprocessevents-time-scope",
+            "dimension": "comprehension",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned",
+            "description": "States the exact role, query behavior, or table/time-scope boundary.",
+            "weight": 1,
+            "expected": "DeviceProcessEvents is an Advanced Hunting table for process-creation events. Use an explicit time filter such as TimeGenerated > ago(7d) before narrowing process or device evidence."
+          }
+        ]
+      }
+    },
+    {
+      "id": "qa-depth-consolidation-xdr-deviceprocessevents-time-scope",
+      "conceptIds": [
+        "xdr-deviceprocessevents-time-scope"
+      ],
+      "architecture": "consolidation",
+      "sourceRefs": [
+        {
+          "sourceId": "B-QA-XDR-SCHEMA",
+          "locator": "advanced-hunting-deviceprocessevents-table"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "DeviceProcessEvents is an Advanced Hunting table for process-creation events. Use an explicit time filter such as TimeGenerated > ago(7d) before narrowing process or device evidence.",
+      "format": "fill_blank",
+      "prompt": "Which Advanced Hunting table contains process-creation events?",
+      "content": [
+        "Answer from memory, then compare the exact expected term."
+      ],
+      "estimatedSeconds": 45,
+      "effort": 2,
+      "assessment": {
+        "method": "objective",
+        "targets": [
+          {
+            "conceptId": "xdr-deviceprocessevents-time-scope",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [
+          "DeviceProcessEvents"
+        ],
+        "correctOrder": [],
+        "criteria": []
+      }
+    },
+    {
+      "id": "qa-depth-application-xdr-deviceprocessevents-time-scope",
+      "conceptIds": [
+        "xdr-deviceprocessevents-time-scope"
+      ],
+      "architecture": "application",
+      "sourceRefs": [
+        {
+          "sourceId": "B-QA-XDR-SCHEMA",
+          "locator": "advanced-hunting-deviceprocessevents-table"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "DeviceProcessEvents is an Advanced Hunting table for process-creation events. Use an explicit time filter such as TimeGenerated > ago(7d) before narrowing process or device evidence.",
+      "format": "scenario_choice",
+      "prompt": "You need process-creation evidence from the last seven days. Name the table and time-boundary.",
+      "content": [
+        "State the choice and its evidence boundary."
+      ],
+      "estimatedSeconds": 110,
+      "effort": 2,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "xdr-deviceprocessevents-time-scope",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned",
+            "description": "States the exact role, query behavior, or table/time-scope boundary.",
+            "weight": 1,
+            "expected": "DeviceProcessEvents is an Advanced Hunting table for process-creation events. Use an explicit time filter such as TimeGenerated > ago(7d) before narrowing process or device evidence."
+          }
+        ]
+      }
+    },
+    {
+      "id": "qa-depth-creation-xdr-deviceprocessevents-time-scope",
+      "conceptIds": [
+        "xdr-deviceprocessevents-time-scope"
+      ],
+      "architecture": "creation",
+      "sourceRefs": [
+        {
+          "sourceId": "B-QA-XDR-SCHEMA",
+          "locator": "advanced-hunting-deviceprocessevents-table"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "DeviceProcessEvents is an Advanced Hunting table for process-creation events. Use an explicit time filter such as TimeGenerated > ago(7d) before narrowing process or device evidence.",
+      "format": "design_challenge",
+      "prompt": "Draft a peer-reviewable query or access-design note using xdr deviceprocessevents time scope.",
+      "content": [
+        "Include the exact selection, why it is needed, and a least-privilege or evidence-limit note."
+      ],
+      "estimatedSeconds": 180,
+      "effort": 3,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "xdr-deviceprocessevents-time-scope",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-aligned",
+            "description": "States the exact role, query behavior, or table/time-scope boundary.",
+            "weight": 1,
+            "expected": "DeviceProcessEvents is an Advanced Hunting table for process-creation events. Use an explicit time filter such as TimeGenerated > ago(7d) before narrowing process or device evidence."
+          }
+        ]
+      }
+    }
+  ],
+  "coverage": [
+    {
+      "id": "OPS-PLATFORM-01",
+      "objective": "Select Microsoft Sentinel roles and scope",
+      "status": "partial",
+      "conceptIds": [
+        "sentinel-built-in-roles"
+      ],
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "OPS-PLATFORM-01"
+      },
+      "notes": "Adds concrete built-in role distinctions; broader configuration coverage remains partial."
+    },
+    {
+      "id": "HUNT-SENTINEL-02",
+      "objective": "Use KQL to hunt in Microsoft Sentinel",
+      "status": "partial",
+      "conceptIds": [
+        "kql-leftouter-join"
+      ],
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "HUNT-SENTINEL-02"
+      },
+      "notes": "Adds exact leftouter join behavior; broader query coverage remains partial."
+    },
+    {
+      "id": "HUNT-XDR-01",
+      "objective": "Hunt in Microsoft Defender XDR",
+      "status": "partial",
+      "conceptIds": [
+        "xdr-deviceprocessevents-time-scope"
+      ],
+      "sourceRef": {
+        "sourceId": "A01",
+        "locator": "HUNT-XDR-01"
+      },
+      "notes": "Adds concrete table and time-scope example; broader schema coverage remains partial."
+    }
+  ]
+}

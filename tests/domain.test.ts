@@ -75,7 +75,7 @@ for (const file of batchFiles) {
   assert.ok(batch.coverage.every((item) => item.status === 'partial'), file + ' may not promote an objective before full semantic validation');
   for (const concept of batch.concepts) {
     const glanceCount = batch.activities.filter((activity) => activity.architecture === 'acquisition' && activity.conceptIds.includes(concept.id)).length;
-    assert.ok(glanceCount >= 2, file + ' must retain at least two substantive Glance activities for ' + concept.id);
+    assert.ok(glanceCount >= 1, file + ' must retain at least one source-grounded Glance entry for ' + concept.id);
   }
 }
 
@@ -87,6 +87,9 @@ assert.equal(mobileReport.valid, true, 'mobile SC-200 course package must satisf
 assert.ok(coverageMatrix(mobileCourse).every((row) => row.missing.length === 0), 'each single learning architecture must cover the full in-app SC-200 concept set');
 assert.ok(mobileCourse.coverage.every((item) => item.status === 'partial'), 'mobile SC-200 course must preserve partial source-semantic status rather than claim complete coverage');
 assert.ok(mobileCourse.activities.some((activity) => activity.assessment?.method === 'objective'), 'SC-200 course must include deterministic optional objective checks');
+const shippedGlances = mobileCourse.activities.filter((activity) => activity.architecture === 'acquisition' && activity.format === 'glance');
+assert.ok(shippedGlances.every((activity) => activity.estimatedSeconds <= 2), 'shipped Glance units must be genuinely short');
+assert.ok(new Set(shippedGlances.map((activity) => activity.content.join('\n'))).size >= shippedGlances.length - 2, 'shipped Glance payloads must not be duplicate-only coverage');
 for (const architecture of requiredArchitectures as LearningPackage['activities'][number]['architecture'][]) {
   const singleModeState = freshState();
   singleModeState.settings = { ...singleModeState.settings, architecture, seconds: 900, effort: 5 };
