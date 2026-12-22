@@ -1,7 +1,7 @@
 {
   "packageId": "sc200-2027-mobile-course",
-  "revision": "0.7.0",
-  "contentDigest": "f4511fe85bd5df29a59d8a8cbf237b9b86c5fb53b8e6424af591eab3c6c86038",
+  "revision": "0.8.0",
+  "contentDigest": "a72fd2f47e92d4bf2cb272901f2f3ee9b8800dd1ae97d579f7c4d9263423d493",
   "generatedAt": "2026-12-22",
   "releaseCommitted": true,
   "purpose": "Reject learner-visible or scoring-relevant content changes released under an unchanged curriculum revision."

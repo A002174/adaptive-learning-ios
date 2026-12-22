@@ -1,0 +1,235 @@
+{
+  "objectiveId": "OPS-AUTO-05",
+  "examBlueprint": {
+    "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200",
+    "version": "Skills measured as of January 19, 2027",
+    "checkedAt": "2026-12-22"
+  },
+  "status": "source_semantic_review_complete",
+  "completedScope": [
+    "Custom data collection in Defender for Endpoint is an investigation capability for collecting specified files from targeted devices. It should be used to answer a bounded evidence question, not as a substitute for broad, persistent telemetry collection.",
+    "To start a custom collection, open the device page in the Microsoft Defender portal, choose Collect data, specify files to collect, review the request, and submit it. The request should be linked to the investigation and targeted device evidence.",
+    "Custom data collection requires an onboarded and supported device plus an authorized user role. Treat device reachability, onboarding state, role authorization, and supported operating-system constraints as prerequisites before assuming a collection failure is an evidence absence.",
+    "Custom data collection results are investigation artifacts. Preserve their device and request context, review the collected material for the stated question, and avoid treating a successful transfer as proof that the artifact is malicious or complete evidence of device state.",
+    "Because custom collection moves device files for investigation, scope should be minimized to the authorized case need and reviewed for sensitive-data handling, storage, and retention. A request that exceeds the investigation purpose should be narrowed or separately authorized."
+  ],
+  "explicitGaps": [],
+  "completionBoundary": "Source-semantic in-app completion for OPS-AUTO-05. This is not a certification or practical-skills claim; optional external practice remains separate.",
+  "atomicFacts": [
+    {
+      "id": "custom-collection-purpose",
+      "statement": "Custom data collection in Defender for Endpoint is an investigation capability for collecting specified files from targeted devices. It should be used to answer a bounded evidence question, not as a substitute for broad, persistent telemetry collection.",
+      "source": {
+        "sourceId": "B-COLLECT",
+        "locator": "overview"
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-05-acquisition-custom-collection-purpose-0",
+            "ops-auto-depth-ops-auto-05-acquisition-custom-collection-purpose-1"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-05-comprehension-custom-collection-purpose-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-05-consolidation-custom-collection-purpose-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-05-application-custom-collection-purpose-walkthrough",
+            "ops-auto-depth-ops-auto-05-application-custom-collection-purpose-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-05-creation-custom-collection-purpose-0"
+          ]
+        }
+      ],
+      "validation": "The application scenario is optional objective evidence; Glance and the scenario walkthrough remain non-assessment instructional exposure."
+    },
+    {
+      "id": "custom-collection-navigation",
+      "statement": "To start a custom collection, open the device page in the Microsoft Defender portal, choose Collect data, specify files to collect, review the request, and submit it. The request should be linked to the investigation and targeted device evidence.",
+      "source": {
+        "sourceId": "B-COLLECT",
+        "locator": "collect-data"
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-05-acquisition-custom-collection-navigation-0",
+            "ops-auto-depth-ops-auto-05-acquisition-custom-collection-navigation-1"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-05-comprehension-custom-collection-navigation-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-05-consolidation-custom-collection-navigation-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-05-application-custom-collection-navigation-walkthrough",
+            "ops-auto-depth-ops-auto-05-application-custom-collection-navigation-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-05-creation-custom-collection-navigation-0"
+          ]
+        }
+      ],
+      "validation": "The application scenario is optional objective evidence; Glance and the scenario walkthrough remain non-assessment instructional exposure."
+    },
+    {
+      "id": "custom-collection-role-boundary",
+      "statement": "Custom data collection requires an onboarded and supported device plus an authorized user role. Treat device reachability, onboarding state, role authorization, and supported operating-system constraints as prerequisites before assuming a collection failure is an evidence absence.",
+      "source": {
+        "sourceId": "B-COLLECT",
+        "locator": "prerequisites"
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-05-acquisition-custom-collection-role-boundary-0",
+            "ops-auto-depth-ops-auto-05-acquisition-custom-collection-role-boundary-1"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-05-comprehension-custom-collection-role-boundary-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-05-consolidation-custom-collection-role-boundary-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-05-application-custom-collection-role-boundary-walkthrough",
+            "ops-auto-depth-ops-auto-05-application-custom-collection-role-boundary-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-05-creation-custom-collection-role-boundary-0"
+          ]
+        }
+      ],
+      "validation": "The application scenario is optional objective evidence; Glance and the scenario walkthrough remain non-assessment instructional exposure."
+    },
+    {
+      "id": "custom-collection-result-boundary",
+      "statement": "Custom data collection results are investigation artifacts. Preserve their device and request context, review the collected material for the stated question, and avoid treating a successful transfer as proof that the artifact is malicious or complete evidence of device state.",
+      "source": {
+        "sourceId": "B-COLLECT",
+        "locator": "view-results"
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-05-acquisition-custom-collection-result-boundary-0",
+            "ops-auto-depth-ops-auto-05-acquisition-custom-collection-result-boundary-1"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-05-comprehension-custom-collection-result-boundary-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-05-consolidation-custom-collection-result-boundary-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-05-application-custom-collection-result-boundary-walkthrough",
+            "ops-auto-depth-ops-auto-05-application-custom-collection-result-boundary-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-05-creation-custom-collection-result-boundary-0"
+          ]
+        }
+      ],
+      "validation": "The application scenario is optional objective evidence; Glance and the scenario walkthrough remain non-assessment instructional exposure."
+    },
+    {
+      "id": "custom-collection-minimization",
+      "statement": "Because custom collection moves device files for investigation, scope should be minimized to the authorized case need and reviewed for sensitive-data handling, storage, and retention. A request that exceeds the investigation purpose should be narrowed or separately authorized.",
+      "source": {
+        "sourceId": "B-COLLECT",
+        "locator": "limitations"
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-05-acquisition-custom-collection-minimization-0",
+            "ops-auto-depth-ops-auto-05-acquisition-custom-collection-minimization-1"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-05-comprehension-custom-collection-minimization-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-05-consolidation-custom-collection-minimization-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-05-application-custom-collection-minimization-walkthrough",
+            "ops-auto-depth-ops-auto-05-application-custom-collection-minimization-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-05-creation-custom-collection-minimization-0"
+          ]
+        }
+      ],
+      "validation": "The application scenario is optional objective evidence; Glance and the scenario walkthrough remain non-assessment instructional exposure."
+    }
+  ]
+}

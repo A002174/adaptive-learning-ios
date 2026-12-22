@@ -1,0 +1,235 @@
+{
+  "objectiveId": "OPS-AUTO-02",
+  "examBlueprint": {
+    "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200",
+    "version": "Skills measured as of January 19, 2027",
+    "checkedAt": "2026-12-22"
+  },
+  "status": "source_semantic_review_complete",
+  "completedScope": [
+    "Defender XDR alert investigation can filter alert lists by severity, status, category, service or detection source, tags, policy or policy rule, alert type, product name, subscription ID, and entities; filtering reduces a triage view but does not alter the underlying alert.",
+    "Viewing Defender XDR alerts requires a Microsoft Entra security role such as Security Reader, Security Operator, or Security Administrator, or a Defender custom role with Security data basics (read); Sentinel-originated data also requires the appropriate Azure RBAC permission on the Sentinel workspace.",
+    "When multiple products or analytics rules create alerts from the same data, Defender XDR can show duplicate alerts. Review overlapping rules and the source product before tuning unwanted promoted alerts; alert tuning manages unwanted promoted alerts without proving that the source behavior is benign.",
+    "Defender XDR alert service settings are configured in the Microsoft Defender portal under Settings > Microsoft Defender XDR > Alert service settings. Changes to service settings are operational changes and should be validated against affected alert sources and workflows.",
+    "Alert tuning is a control for unwanted promoted alerts. It should be scoped to an understood condition and reviewed over time; it is not a substitute for investigating a potentially malicious pattern or for changing the source analytic rule when the rule itself is wrong."
+  ],
+  "explicitGaps": [],
+  "completionBoundary": "Source-semantic in-app completion for OPS-AUTO-02. This is not a certification or practical-skills claim; optional external practice remains separate.",
+  "atomicFacts": [
+    {
+      "id": "alert-filter-triage",
+      "statement": "Defender XDR alert investigation can filter alert lists by severity, status, category, service or detection source, tags, policy or policy rule, alert type, product name, subscription ID, and entities; filtering reduces a triage view but does not alter the underlying alert.",
+      "source": {
+        "sourceId": "B-ALERTS",
+        "locator": "filter-alerts"
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-02-acquisition-alert-filter-triage-0",
+            "ops-auto-depth-ops-auto-02-acquisition-alert-filter-triage-1"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-02-comprehension-alert-filter-triage-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-02-consolidation-alert-filter-triage-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-02-application-alert-filter-triage-walkthrough",
+            "ops-auto-depth-ops-auto-02-application-alert-filter-triage-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-02-creation-alert-filter-triage-0"
+          ]
+        }
+      ],
+      "validation": "The application scenario is optional objective evidence; Glance and the scenario walkthrough remain non-assessment instructional exposure."
+    },
+    {
+      "id": "alert-access-boundary",
+      "statement": "Viewing Defender XDR alerts requires a Microsoft Entra security role such as Security Reader, Security Operator, or Security Administrator, or a Defender custom role with Security data basics (read); Sentinel-originated data also requires the appropriate Azure RBAC permission on the Sentinel workspace.",
+      "source": {
+        "sourceId": "B-ALERTS",
+        "locator": "required-permissions-to-investigate-alerts"
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-02-acquisition-alert-access-boundary-0",
+            "ops-auto-depth-ops-auto-02-acquisition-alert-access-boundary-1"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-02-comprehension-alert-access-boundary-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-02-consolidation-alert-access-boundary-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-02-application-alert-access-boundary-walkthrough",
+            "ops-auto-depth-ops-auto-02-application-alert-access-boundary-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-02-creation-alert-access-boundary-0"
+          ]
+        }
+      ],
+      "validation": "The application scenario is optional objective evidence; Glance and the scenario walkthrough remain non-assessment instructional exposure."
+    },
+    {
+      "id": "alert-duplicate-correlation",
+      "statement": "When multiple products or analytics rules create alerts from the same data, Defender XDR can show duplicate alerts. Review overlapping rules and the source product before tuning unwanted promoted alerts; alert tuning manages unwanted promoted alerts without proving that the source behavior is benign.",
+      "source": {
+        "sourceId": "B-ALERTS",
+        "locator": "duplicate-alerts-and-alert-tuning"
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-02-acquisition-alert-duplicate-correlation-0",
+            "ops-auto-depth-ops-auto-02-acquisition-alert-duplicate-correlation-1"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-02-comprehension-alert-duplicate-correlation-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-02-consolidation-alert-duplicate-correlation-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-02-application-alert-duplicate-correlation-walkthrough",
+            "ops-auto-depth-ops-auto-02-application-alert-duplicate-correlation-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-02-creation-alert-duplicate-correlation-0"
+          ]
+        }
+      ],
+      "validation": "The application scenario is optional objective evidence; Glance and the scenario walkthrough remain non-assessment instructional exposure."
+    },
+    {
+      "id": "alert-service-setting-path",
+      "statement": "Defender XDR alert service settings are configured in the Microsoft Defender portal under Settings > Microsoft Defender XDR > Alert service settings. Changes to service settings are operational changes and should be validated against affected alert sources and workflows.",
+      "source": {
+        "sourceId": "B-ALERTS",
+        "locator": "configure-alert-service-settings"
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-02-acquisition-alert-service-setting-path-0",
+            "ops-auto-depth-ops-auto-02-acquisition-alert-service-setting-path-1"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-02-comprehension-alert-service-setting-path-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-02-consolidation-alert-service-setting-path-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-02-application-alert-service-setting-path-walkthrough",
+            "ops-auto-depth-ops-auto-02-application-alert-service-setting-path-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-02-creation-alert-service-setting-path-0"
+          ]
+        }
+      ],
+      "validation": "The application scenario is optional objective evidence; Glance and the scenario walkthrough remain non-assessment instructional exposure."
+    },
+    {
+      "id": "alert-tuning-limit",
+      "statement": "Alert tuning is a control for unwanted promoted alerts. It should be scoped to an understood condition and reviewed over time; it is not a substitute for investigating a potentially malicious pattern or for changing the source analytic rule when the rule itself is wrong.",
+      "source": {
+        "sourceId": "B-ALERTS",
+        "locator": "duplicate-alerts-and-alert-tuning"
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-02-acquisition-alert-tuning-limit-0",
+            "ops-auto-depth-ops-auto-02-acquisition-alert-tuning-limit-1"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-02-comprehension-alert-tuning-limit-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-02-consolidation-alert-tuning-limit-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-02-application-alert-tuning-limit-walkthrough",
+            "ops-auto-depth-ops-auto-02-application-alert-tuning-limit-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-02-creation-alert-tuning-limit-0"
+          ]
+        }
+      ],
+      "validation": "The application scenario is optional objective evidence; Glance and the scenario walkthrough remain non-assessment instructional exposure."
+    }
+  ]
+}

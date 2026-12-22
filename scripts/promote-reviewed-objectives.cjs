@@ -24,5 +24,10 @@ for (const dossier of dossiers.filter((item) => item.status === 'source_semantic
 }
 manifest.summary = manifest.summary || {};
 manifest.summary.objectivesSourceSemanticComplete = promoted;
+const routes = manifest.objectives.flatMap((objective) => objective.requiredRoutes);
+manifest.summary.requiredRouteMappings = routes.length;
+manifest.summary.coveredRouteMappings = routes.filter((route) => route.state === 'complete').length;
+manifest.summary.partialRouteMappings = routes.filter((route) => route.state.startsWith('partial_')).length;
+manifest.summary.pendingRouteMappings = routes.filter((route) => route.state !== 'complete' && !route.state.startsWith('partial_')).length;
 fs.writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
 console.log(`Promoted ${promoted} objectively reviewed source-semantic dossier(s).`);

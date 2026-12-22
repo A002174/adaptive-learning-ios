@@ -1,0 +1,191 @@
+{
+  "objectiveId": "OPS-AUTO-03",
+  "examBlueprint": {
+    "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200",
+    "version": "Skills measured as of January 19, 2027",
+    "checkedAt": "2026-12-22"
+  },
+  "status": "source_semantic_review_complete",
+  "completedScope": [
+    "To enable or disable a Defender for Endpoint advanced feature, use Microsoft Defender portal Settings > Endpoints > Advanced features, select the feature, set On or Off, and select Save preferences.",
+    "Scoped device group correlation can limit local SOC alert correlations to device groups the local SOC can access. When enabled, an incident spanning device groups is no longer treated as one incident for that local scope; Microsoft advises enabling it only when the access benefit outweighs organization-wide correlation benefits, and the change affects future correlations only.",
+    "Allow or block file is an advanced feature configured at Settings > Endpoints > General > Advanced features. The Microsoft documentation lists organization prerequisites; after the feature is enabled, a blocked file cannot be read, written, or run on organization devices.",
+    "Advanced features expose product capabilities based on the security products in the environment. A saved preference should be followed by validation of the intended capability and monitoring for the expected data or workflow effect; unsupported or unlicensed features must not be inferred from a visible toggle."
+  ],
+  "explicitGaps": [],
+  "completionBoundary": "Source-semantic in-app completion for OPS-AUTO-03. This is not a certification or practical-skills claim; optional external practice remains separate.",
+  "atomicFacts": [
+    {
+      "id": "advanced-feature-navigation",
+      "statement": "To enable or disable a Defender for Endpoint advanced feature, use Microsoft Defender portal Settings > Endpoints > Advanced features, select the feature, set On or Off, and select Save preferences.",
+      "source": {
+        "sourceId": "B-ADVANCED",
+        "locator": "enable-advanced-features"
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-03-acquisition-advanced-feature-navigation-0",
+            "ops-auto-depth-ops-auto-03-acquisition-advanced-feature-navigation-1"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-03-comprehension-advanced-feature-navigation-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-03-consolidation-advanced-feature-navigation-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-03-application-advanced-feature-navigation-walkthrough",
+            "ops-auto-depth-ops-auto-03-application-advanced-feature-navigation-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-03-creation-advanced-feature-navigation-0"
+          ]
+        }
+      ],
+      "validation": "The application scenario is optional objective evidence; Glance and the scenario walkthrough remain non-assessment instructional exposure."
+    },
+    {
+      "id": "scoped-correlation-boundary",
+      "statement": "Scoped device group correlation can limit local SOC alert correlations to device groups the local SOC can access. When enabled, an incident spanning device groups is no longer treated as one incident for that local scope; Microsoft advises enabling it only when the access benefit outweighs organization-wide correlation benefits, and the change affects future correlations only.",
+      "source": {
+        "sourceId": "B-ADVANCED",
+        "locator": "scoped-device-group-correlation"
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-03-acquisition-scoped-correlation-boundary-0",
+            "ops-auto-depth-ops-auto-03-acquisition-scoped-correlation-boundary-1"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-03-comprehension-scoped-correlation-boundary-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-03-consolidation-scoped-correlation-boundary-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-03-application-scoped-correlation-boundary-walkthrough",
+            "ops-auto-depth-ops-auto-03-application-scoped-correlation-boundary-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-03-creation-scoped-correlation-boundary-0"
+          ]
+        }
+      ],
+      "validation": "The application scenario is optional objective evidence; Glance and the scenario walkthrough remain non-assessment instructional exposure."
+    },
+    {
+      "id": "allow-block-prerequisites",
+      "statement": "Allow or block file is an advanced feature configured at Settings > Endpoints > General > Advanced features. The Microsoft documentation lists organization prerequisites; after the feature is enabled, a blocked file cannot be read, written, or run on organization devices.",
+      "source": {
+        "sourceId": "B-ADVANCED",
+        "locator": "allow-or-block-file"
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-03-acquisition-allow-block-prerequisites-0",
+            "ops-auto-depth-ops-auto-03-acquisition-allow-block-prerequisites-1"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-03-comprehension-allow-block-prerequisites-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-03-consolidation-allow-block-prerequisites-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-03-application-allow-block-prerequisites-walkthrough",
+            "ops-auto-depth-ops-auto-03-application-allow-block-prerequisites-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-03-creation-allow-block-prerequisites-0"
+          ]
+        }
+      ],
+      "validation": "The application scenario is optional objective evidence; Glance and the scenario walkthrough remain non-assessment instructional exposure."
+    },
+    {
+      "id": "advanced-feature-change-validation",
+      "statement": "Advanced features expose product capabilities based on the security products in the environment. A saved preference should be followed by validation of the intended capability and monitoring for the expected data or workflow effect; unsupported or unlicensed features must not be inferred from a visible toggle.",
+      "source": {
+        "sourceId": "B-ADVANCED",
+        "locator": "enable-advanced-features"
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-03-acquisition-advanced-feature-change-validation-0",
+            "ops-auto-depth-ops-auto-03-acquisition-advanced-feature-change-validation-1"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-03-comprehension-advanced-feature-change-validation-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-03-consolidation-advanced-feature-change-validation-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-03-application-advanced-feature-change-validation-walkthrough",
+            "ops-auto-depth-ops-auto-03-application-advanced-feature-change-validation-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-03-creation-advanced-feature-change-validation-0"
+          ]
+        }
+      ],
+      "validation": "The application scenario is optional objective evidence; Glance and the scenario walkthrough remain non-assessment instructional exposure."
+    }
+  ]
+}

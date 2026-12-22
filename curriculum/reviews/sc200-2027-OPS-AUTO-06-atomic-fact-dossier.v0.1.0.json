@@ -1,0 +1,236 @@
+{
+  "objectiveId": "OPS-AUTO-06",
+  "examBlueprint": {
+    "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200",
+    "version": "Skills measured as of January 19, 2027",
+    "checkedAt": "2026-12-22"
+  },
+  "status": "source_semantic_review_complete",
+  "completedScope": [
+    "Attack surface reduction rules target risky software behavior on Windows devices that attackers commonly exploit. Microsoft recommends enterprise management such as Intune or Microsoft Configuration Manager for deployment rather than unmanaged local changes.",
+    "ASR settings have management precedence. Local Set-MpPreference settings have the lowest precedence; Group Policy overwrites conflicting local settings; MDM behavior relative to Group Policy depends on MDMWinsOverGP; Microsoft warns against configuring the same ASR rule through both Group Policy and MDM without resolving the conflict design.",
+    "ASR deployment should begin with supported prerequisites and staged testing. Use audit or pilot evidence where appropriate, investigate rule events and business impact, then move to enforcement only after the rule’s effect and exclusions are understood.",
+    "ASR exclusions reduce protection and must be narrow, justified, and validated. An exclusion is not a universal fix for application compatibility; its management path and effect depend on the policy channel and rule behavior.",
+    "Each ASR rule has a specific behavior, supported requirements, and configuration identifiers documented in the ASR rules reference. Use the rule reference to validate the exact rule and mode rather than assuming that one ASR rule’s compatibility or telemetry behavior applies to another."
+  ],
+  "explicitGaps": [],
+  "completionBoundary": "Source-semantic in-app completion for OPS-AUTO-06. This is not a certification or practical-skills claim; optional external practice remains separate.",
+  "atomicFacts": [
+    {
+      "id": "asr-purpose-platform",
+      "statement": "Attack surface reduction rules target risky software behavior on Windows devices that attackers commonly exploit. Microsoft recommends enterprise management such as Intune or Microsoft Configuration Manager for deployment rather than unmanaged local changes.",
+      "source": {
+        "sourceId": "B-ASR",
+        "locator": "overview"
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-06-acquisition-asr-purpose-platform-0",
+            "ops-auto-depth-ops-auto-06-acquisition-asr-purpose-platform-1"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-06-comprehension-asr-purpose-platform-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-06-consolidation-asr-purpose-platform-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-06-application-asr-purpose-platform-walkthrough",
+            "ops-auto-depth-ops-auto-06-application-asr-purpose-platform-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-06-creation-asr-purpose-platform-0"
+          ]
+        }
+      ],
+      "validation": "The application scenario is optional objective evidence; Glance and the scenario walkthrough remain non-assessment instructional exposure."
+    },
+    {
+      "id": "asr-policy-precedence",
+      "statement": "ASR settings have management precedence. Local Set-MpPreference settings have the lowest precedence; Group Policy overwrites conflicting local settings; MDM behavior relative to Group Policy depends on MDMWinsOverGP; Microsoft warns against configuring the same ASR rule through both Group Policy and MDM without resolving the conflict design.",
+      "source": {
+        "sourceId": "B-ASR",
+        "locator": "how-policy-conflicts-are-handled"
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-06-acquisition-asr-policy-precedence-0",
+            "ops-auto-depth-ops-auto-06-acquisition-asr-policy-precedence-1",
+            "ops-auto-depth-ops-auto-06-acquisition-asr-policy-precedence-2"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-06-comprehension-asr-policy-precedence-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-06-consolidation-asr-policy-precedence-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-06-application-asr-policy-precedence-walkthrough",
+            "ops-auto-depth-ops-auto-06-application-asr-policy-precedence-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-06-creation-asr-policy-precedence-0"
+          ]
+        }
+      ],
+      "validation": "The application scenario is optional objective evidence; Glance and the scenario walkthrough remain non-assessment instructional exposure."
+    },
+    {
+      "id": "asr-audit-pilot-enforce",
+      "statement": "ASR deployment should begin with supported prerequisites and staged testing. Use audit or pilot evidence where appropriate, investigate rule events and business impact, then move to enforcement only after the rule’s effect and exclusions are understood.",
+      "source": {
+        "sourceId": "B-ASR",
+        "locator": "configure-asr-rules"
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-06-acquisition-asr-audit-pilot-enforce-0",
+            "ops-auto-depth-ops-auto-06-acquisition-asr-audit-pilot-enforce-1"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-06-comprehension-asr-audit-pilot-enforce-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-06-consolidation-asr-audit-pilot-enforce-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-06-application-asr-audit-pilot-enforce-walkthrough",
+            "ops-auto-depth-ops-auto-06-application-asr-audit-pilot-enforce-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-06-creation-asr-audit-pilot-enforce-0"
+          ]
+        }
+      ],
+      "validation": "The application scenario is optional objective evidence; Glance and the scenario walkthrough remain non-assessment instructional exposure."
+    },
+    {
+      "id": "asr-exclusion-boundary",
+      "statement": "ASR exclusions reduce protection and must be narrow, justified, and validated. An exclusion is not a universal fix for application compatibility; its management path and effect depend on the policy channel and rule behavior.",
+      "source": {
+        "sourceId": "B-ASR",
+        "locator": "configure-exclusions"
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-06-acquisition-asr-exclusion-boundary-0",
+            "ops-auto-depth-ops-auto-06-acquisition-asr-exclusion-boundary-1"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-06-comprehension-asr-exclusion-boundary-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-06-consolidation-asr-exclusion-boundary-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-06-application-asr-exclusion-boundary-walkthrough",
+            "ops-auto-depth-ops-auto-06-application-asr-exclusion-boundary-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-06-creation-asr-exclusion-boundary-0"
+          ]
+        }
+      ],
+      "validation": "The application scenario is optional objective evidence; Glance and the scenario walkthrough remain non-assessment instructional exposure."
+    },
+    {
+      "id": "asr-rule-reference-validation",
+      "statement": "Each ASR rule has a specific behavior, supported requirements, and configuration identifiers documented in the ASR rules reference. Use the rule reference to validate the exact rule and mode rather than assuming that one ASR rule’s compatibility or telemetry behavior applies to another.",
+      "source": {
+        "sourceId": "B-ASR-REF",
+        "locator": "rules-reference"
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-06-acquisition-asr-rule-reference-validation-0",
+            "ops-auto-depth-ops-auto-06-acquisition-asr-rule-reference-validation-1"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-06-comprehension-asr-rule-reference-validation-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-06-consolidation-asr-rule-reference-validation-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-06-application-asr-rule-reference-validation-walkthrough",
+            "ops-auto-depth-ops-auto-06-application-asr-rule-reference-validation-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-06-creation-asr-rule-reference-validation-0"
+          ]
+        }
+      ],
+      "validation": "The application scenario is optional objective evidence; Glance and the scenario walkthrough remain non-assessment instructional exposure."
+    }
+  ]
+}

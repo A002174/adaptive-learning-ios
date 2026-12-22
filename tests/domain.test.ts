@@ -76,6 +76,12 @@ assert.equal(reviewStatusForActivity(outOfOrderReview, 'q-recognize-a', new Date
 
 const batchDirectory = path.join(process.cwd(), 'curriculum', 'batches');
 const batchFiles = fs.readdirSync(batchDirectory).filter((file) => file.endsWith('.json'));
+const dossierDirectory = path.join(process.cwd(), 'curriculum', 'reviews');
+const completedDossierObjectives = new Set(fs.readdirSync(dossierDirectory)
+  .filter((file) => /atomic-fact-dossier.*\.json$/.test(file))
+  .map((file) => JSON.parse(fs.readFileSync(path.join(dossierDirectory, file), 'utf8')))
+  .filter((dossier) => dossier.status === 'source_semantic_review_complete' && dossier.explicitGaps.length === 0)
+  .map((dossier) => dossier.objectiveId));
 assert.ok(batchFiles.length >= 4, 'SC-200 intake must retain every generated batch');
 for (const file of batchFiles) {
   const batch = JSON.parse(fs.readFileSync(path.join(batchDirectory, file), 'utf8')) as LearningPackage;
@@ -84,8 +90,7 @@ for (const file of batchFiles) {
   assert.ok(coverageMatrix(batch).every((row) => row.missing.length === 0), file + ' must cover every in-scope concept in every architecture');
   assert.ok(batch.concepts.every((concept) => concept.sourceRefs.length > 0), file + ' concepts need source locators');
   assert.ok(batch.activities.every((activity) => activity.sourceRefs.length > 0), file + ' activities need source locators');
-  const promotedObjectiveBatch = file === 'sc200-2027-ops-auto-01-depth.v0.1.0.json';
-  assert.ok(batch.coverage.every((item) => item.status === 'partial' || (promotedObjectiveBatch && item.id === 'OPS-AUTO-01' && item.status === 'mapped')), file + ' may promote only an objective with a complete source-semantic dossier');
+  assert.ok(batch.coverage.every((item) => item.status === 'partial' || (item.status === 'mapped' && completedDossierObjectives.has(item.id))), file + ' may promote only an objective with a complete source-semantic dossier');
   for (const concept of batch.concepts) {
     const glanceCount = batch.activities.filter((activity) => activity.architecture === 'acquisition' && activity.conceptIds.includes(concept.id)).length;
     assert.ok(glanceCount >= 1, file + ' must retain at least one source-grounded Glance entry for ' + concept.id);
@@ -98,9 +103,9 @@ const mobileCourse = JSON.parse(fs.readFileSync(mobileCoursePath, 'utf8')) as Le
 const mobileReport = validatePackage(mobileCourse);
 assert.equal(mobileReport.valid, true, 'mobile SC-200 course package must satisfy package validation: ' + mobileReport.errors.join('; '));
 assert.ok(coverageMatrix(mobileCourse).every((row) => row.missing.length === 0), 'each single learning architecture must cover the full in-app SC-200 concept set');
-assert.equal(mobileCourse.coverage.filter((item) => item.status === 'mapped').length, 1, 'only the independently reviewed OPS-AUTO-01 objective may be promoted separately from structural coverage');
-assert.equal(mobileCourse.coverage.find((item) => item.id === 'OPS-AUTO-01')?.status, 'mapped', 'OPS-AUTO-01 must expose its source-semantic completion status');
-assert.ok(mobileCourse.coverage.filter((item) => item.id !== 'OPS-AUTO-01').every((item) => item.status === 'partial'), 'unreviewed objectives must remain partial rather than inherit a completion claim');
+assert.equal(mobileCourse.coverage.filter((item) => item.status === 'mapped').length, completedDossierObjectives.size, 'only independently reviewed objective dossiers may be promoted separately from structural coverage');
+assert.ok([...completedDossierObjectives].every((objectiveId) => mobileCourse.coverage.find((item) => item.id === objectiveId)?.status === 'mapped'), 'each completed dossier must expose source-semantic completion');
+assert.ok(mobileCourse.coverage.filter((item) => !completedDossierObjectives.has(item.id)).every((item) => item.status === 'partial'), 'unreviewed objectives must remain partial rather than inherit a completion claim');
 assert.ok(mobileCourse.activities.some((activity) => activity.assessment?.method === 'objective'), 'SC-200 course must include deterministic optional objective checks');
 for (const id of ['check-application-connector-acceptance', 'check-application-rule-window', 'check-application-automation-boundary', 'check-application-kql-order', 'check-application-xdr-scope']) {
   assert.equal(mobileCourse.activities.find((activity) => activity.id === id)?.assessment?.method, 'objective', `${id} must remain a deterministic source-grounded scenario assessment`);
@@ -124,7 +129,7 @@ const deviceProcessConcept = mobileCourse.concepts.find((concept) => concept.id 
 assert.match(deviceProcessConcept.statement, /Timestamp > ago\(7d\)/, 'DeviceProcessEvents must use the Advanced Hunting Timestamp column');
 assert.doesNotMatch(deviceProcessConcept.statement, /TimeGenerated/, 'DeviceProcessEvents must not claim Log Analytics TimeGenerated semantics');
 const summarizeCheck = mobileCourse.activities.find((activity) => activity.id === 'check-application-kql-order')!;
-assert.match(summarizeCheck.options.find((option) => option.id === 'filter-group-project')!.text, /summarize\s+FailureCount=count\(\)\s+by\s+AccountUpn\s+and\s+Country/, 'KQL summarize teaching must include an aggregate expression and explicit grouping keys');
+assert.match(summarizeCheck.options.find((option) => option.id === 'filter-group-project')!.text, /summarize\s+FailureCount=count\(\)\s+by\s+AccountUpn,\s*Country/, 'KQL summarize teaching must use valid comma-separated grouping keys');
 for (const architecture of requiredArchitectures as LearningPackage['activities'][number]['architecture'][]) {
   const singleModeState = freshState();
   singleModeState.settings = { ...singleModeState.settings, architecture, seconds: 900, effort: 5 };
@@ -222,10 +227,10 @@ const coverageManifest = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'cu
   summary: { coveredRouteMappings: number; partialRouteMappings: number };
   objectives: { objectiveId: string; requiredRoutes: { architecture: string; state: string; conceptIds: string[]; activityIds: string[]; sourceRefs: { sourceId: string; locator: string }[] }[] }[];
 };
-assert.equal(coverageManifest.summary.coveredRouteMappings, 0, 'partial batches must never become a curriculum-complete claim');
+assert.equal(coverageManifest.summary.coveredRouteMappings, completedDossierObjectives.size * 5, 'only completed dossiers may contribute complete route mappings');
 assert.ok(coverageManifest.summary.partialRouteMappings > 0, 'source-grounded batches must be represented as partial coverage in the ledger');
 for (const objective of coverageManifest.objectives) {
-  for (const route of objective.requiredRoutes.filter((candidate) => candidate.state === 'partial_source_grounded_decomposition')) {
+  for (const route of objective.requiredRoutes.filter((candidate) => candidate.state.startsWith('partial_'))) {
     assert.ok(route.conceptIds.length > 0 && route.activityIds.length > 0, `${objective.objectiveId}/${route.architecture} partial route needs concepts and activities`);
     assert.ok(route.sourceRefs.length > 1, `${objective.objectiveId}/${route.architecture} partial route needs a non-objective source locator`);
   }

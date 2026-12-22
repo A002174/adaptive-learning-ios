@@ -642,17 +642,42 @@
       "requiredRoutes": [
         {
           "architecture": "acquisition",
-          "state": "partial_source_grounded_batch",
+          "state": "complete",
           "conceptIds": [
-            "defender-alert-tuning-boundary"
+            "defender-alert-tuning-boundary",
+            "alert-filter-triage",
+            "alert-access-boundary",
+            "alert-duplicate-correlation",
+            "alert-service-setting-path",
+            "alert-tuning-limit"
           ],
           "activityIds": [
             "acquisition-defender-alert-tuning-boundary-1",
-            "acquisition-defender-alert-tuning-boundary-2"
+            "acquisition-defender-alert-tuning-boundary-2",
+            "ops-auto-depth-ops-auto-02-acquisition-alert-filter-triage-0",
+            "ops-auto-depth-ops-auto-02-acquisition-alert-filter-triage-1",
+            "ops-auto-depth-ops-auto-02-acquisition-alert-access-boundary-0",
+            "ops-auto-depth-ops-auto-02-acquisition-alert-access-boundary-1",
+            "ops-auto-depth-ops-auto-02-acquisition-alert-duplicate-correlation-0",
+            "ops-auto-depth-ops-auto-02-acquisition-alert-duplicate-correlation-1",
+            "ops-auto-depth-ops-auto-02-acquisition-alert-service-setting-path-0",
+            "ops-auto-depth-ops-auto-02-acquisition-alert-service-setting-path-1",
+            "ops-auto-depth-ops-auto-02-acquisition-alert-tuning-limit-0",
+            "ops-auto-depth-ops-auto-02-acquisition-alert-tuning-limit-1"
           ],
           "assessmentTargetIds": [
             "acquisition-defender-alert-tuning-boundary-1",
-            "acquisition-defender-alert-tuning-boundary-2"
+            "acquisition-defender-alert-tuning-boundary-2",
+            "ops-auto-depth-ops-auto-02-acquisition-alert-filter-triage-0",
+            "ops-auto-depth-ops-auto-02-acquisition-alert-filter-triage-1",
+            "ops-auto-depth-ops-auto-02-acquisition-alert-access-boundary-0",
+            "ops-auto-depth-ops-auto-02-acquisition-alert-access-boundary-1",
+            "ops-auto-depth-ops-auto-02-acquisition-alert-duplicate-correlation-0",
+            "ops-auto-depth-ops-auto-02-acquisition-alert-duplicate-correlation-1",
+            "ops-auto-depth-ops-auto-02-acquisition-alert-service-setting-path-0",
+            "ops-auto-depth-ops-auto-02-acquisition-alert-service-setting-path-1",
+            "ops-auto-depth-ops-auto-02-acquisition-alert-tuning-limit-0",
+            "ops-auto-depth-ops-auto-02-acquisition-alert-tuning-limit-1"
           ],
           "sourceRefs": [
             {
@@ -662,21 +687,52 @@
             {
               "sourceId": "B02-ALERTS",
               "locator": "investigate-alerts#tune-alerts"
+            },
+            {
+              "sourceId": "B-ALERTS",
+              "locator": "filter-alerts"
+            },
+            {
+              "sourceId": "B-ALERTS",
+              "locator": "required-permissions-to-investigate-alerts"
+            },
+            {
+              "sourceId": "B-ALERTS",
+              "locator": "duplicate-alerts-and-alert-tuning"
+            },
+            {
+              "sourceId": "B-ALERTS",
+              "locator": "configure-alert-service-settings"
             }
           ],
-          "gap": "Partial source-grounded foundations only. Detailed product prerequisites, portal workflow, platform-specific constraints, and authorized hands-on validation remain. Source-batch reconciliation: sc200-2027-defender-operations-foundations.v0.1.0.json; objective remains partial pending atomic fact review."
+          "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
         },
         {
           "architecture": "comprehension",
-          "state": "partial_source_grounded_batch",
+          "state": "complete",
           "conceptIds": [
-            "defender-alert-tuning-boundary"
+            "defender-alert-tuning-boundary",
+            "alert-filter-triage",
+            "alert-access-boundary",
+            "alert-duplicate-correlation",
+            "alert-service-setting-path",
+            "alert-tuning-limit"
           ],
           "activityIds": [
-            "comprehension-defender-alert-tuning-boundary-1"
+            "comprehension-defender-alert-tuning-boundary-1",
+            "ops-auto-depth-ops-auto-02-comprehension-alert-filter-triage-0",
+            "ops-auto-depth-ops-auto-02-comprehension-alert-access-boundary-0",
+            "ops-auto-depth-ops-auto-02-comprehension-alert-duplicate-correlation-0",
+            "ops-auto-depth-ops-auto-02-comprehension-alert-service-setting-path-0",
+            "ops-auto-depth-ops-auto-02-comprehension-alert-tuning-limit-0"
           ],
           "assessmentTargetIds": [
-            "comprehension-defender-alert-tuning-boundary-1"
+            "comprehension-defender-alert-tuning-boundary-1",
+            "ops-auto-depth-ops-auto-02-comprehension-alert-filter-triage-0",
+            "ops-auto-depth-ops-auto-02-comprehension-alert-access-boundary-0",
+            "ops-auto-depth-ops-auto-02-comprehension-alert-duplicate-correlation-0",
+            "ops-auto-depth-ops-auto-02-comprehension-alert-service-setting-path-0",
+            "ops-auto-depth-ops-auto-02-comprehension-alert-tuning-limit-0"
           ],
           "sourceRefs": [
             {
@@ -686,21 +742,52 @@
             {
               "sourceId": "B02-ALERTS",
               "locator": "investigate-alerts#tune-alerts"
+            },
+            {
+              "sourceId": "B-ALERTS",
+              "locator": "filter-alerts"
+            },
+            {
+              "sourceId": "B-ALERTS",
+              "locator": "required-permissions-to-investigate-alerts"
+            },
+            {
+              "sourceId": "B-ALERTS",
+              "locator": "duplicate-alerts-and-alert-tuning"
+            },
+            {
+              "sourceId": "B-ALERTS",
+              "locator": "configure-alert-service-settings"
             }
           ],
-          "gap": "Partial source-grounded foundations only. Detailed product prerequisites, portal workflow, platform-specific constraints, and authorized hands-on validation remain. Source-batch reconciliation: sc200-2027-defender-operations-foundations.v0.1.0.json; objective remains partial pending atomic fact review."
+          "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
         },
         {
           "architecture": "consolidation",
-          "state": "partial_source_grounded_batch",
+          "state": "complete",
           "conceptIds": [
-            "defender-alert-tuning-boundary"
+            "defender-alert-tuning-boundary",
+            "alert-filter-triage",
+            "alert-access-boundary",
+            "alert-duplicate-correlation",
+            "alert-service-setting-path",
+            "alert-tuning-limit"
           ],
           "activityIds": [
-            "consolidation-defender-alert-tuning-boundary-1"
+            "consolidation-defender-alert-tuning-boundary-1",
+            "ops-auto-depth-ops-auto-02-consolidation-alert-filter-triage-0",
+            "ops-auto-depth-ops-auto-02-consolidation-alert-access-boundary-0",
+            "ops-auto-depth-ops-auto-02-consolidation-alert-duplicate-correlation-0",
+            "ops-auto-depth-ops-auto-02-consolidation-alert-service-setting-path-0",
+            "ops-auto-depth-ops-auto-02-consolidation-alert-tuning-limit-0"
           ],
           "assessmentTargetIds": [
-            "consolidation-defender-alert-tuning-boundary-1"
+            "consolidation-defender-alert-tuning-boundary-1",
+            "ops-auto-depth-ops-auto-02-consolidation-alert-filter-triage-0",
+            "ops-auto-depth-ops-auto-02-consolidation-alert-access-boundary-0",
+            "ops-auto-depth-ops-auto-02-consolidation-alert-duplicate-correlation-0",
+            "ops-auto-depth-ops-auto-02-consolidation-alert-service-setting-path-0",
+            "ops-auto-depth-ops-auto-02-consolidation-alert-tuning-limit-0"
           ],
           "sourceRefs": [
             {
@@ -710,21 +797,62 @@
             {
               "sourceId": "B02-ALERTS",
               "locator": "investigate-alerts#tune-alerts"
+            },
+            {
+              "sourceId": "B-ALERTS",
+              "locator": "filter-alerts"
+            },
+            {
+              "sourceId": "B-ALERTS",
+              "locator": "required-permissions-to-investigate-alerts"
+            },
+            {
+              "sourceId": "B-ALERTS",
+              "locator": "duplicate-alerts-and-alert-tuning"
+            },
+            {
+              "sourceId": "B-ALERTS",
+              "locator": "configure-alert-service-settings"
             }
           ],
-          "gap": "Partial source-grounded foundations only. Detailed product prerequisites, portal workflow, platform-specific constraints, and authorized hands-on validation remain. Source-batch reconciliation: sc200-2027-defender-operations-foundations.v0.1.0.json; objective remains partial pending atomic fact review."
+          "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
         },
         {
           "architecture": "application",
-          "state": "partial_source_grounded_batch",
+          "state": "complete",
           "conceptIds": [
-            "defender-alert-tuning-boundary"
+            "defender-alert-tuning-boundary",
+            "alert-filter-triage",
+            "alert-access-boundary",
+            "alert-duplicate-correlation",
+            "alert-service-setting-path",
+            "alert-tuning-limit"
           ],
           "activityIds": [
-            "application-defender-alert-tuning-boundary-1"
+            "application-defender-alert-tuning-boundary-1",
+            "ops-auto-depth-ops-auto-02-application-alert-filter-triage-walkthrough",
+            "ops-auto-depth-ops-auto-02-application-alert-filter-triage-0",
+            "ops-auto-depth-ops-auto-02-application-alert-access-boundary-walkthrough",
+            "ops-auto-depth-ops-auto-02-application-alert-access-boundary-0",
+            "ops-auto-depth-ops-auto-02-application-alert-duplicate-correlation-walkthrough",
+            "ops-auto-depth-ops-auto-02-application-alert-duplicate-correlation-0",
+            "ops-auto-depth-ops-auto-02-application-alert-service-setting-path-walkthrough",
+            "ops-auto-depth-ops-auto-02-application-alert-service-setting-path-0",
+            "ops-auto-depth-ops-auto-02-application-alert-tuning-limit-walkthrough",
+            "ops-auto-depth-ops-auto-02-application-alert-tuning-limit-0"
           ],
           "assessmentTargetIds": [
-            "application-defender-alert-tuning-boundary-1"
+            "application-defender-alert-tuning-boundary-1",
+            "ops-auto-depth-ops-auto-02-application-alert-filter-triage-walkthrough",
+            "ops-auto-depth-ops-auto-02-application-alert-filter-triage-0",
+            "ops-auto-depth-ops-auto-02-application-alert-access-boundary-walkthrough",
+            "ops-auto-depth-ops-auto-02-application-alert-access-boundary-0",
+            "ops-auto-depth-ops-auto-02-application-alert-duplicate-correlation-walkthrough",
+            "ops-auto-depth-ops-auto-02-application-alert-duplicate-correlation-0",
+            "ops-auto-depth-ops-auto-02-application-alert-service-setting-path-walkthrough",
+            "ops-auto-depth-ops-auto-02-application-alert-service-setting-path-0",
+            "ops-auto-depth-ops-auto-02-application-alert-tuning-limit-walkthrough",
+            "ops-auto-depth-ops-auto-02-application-alert-tuning-limit-0"
           ],
           "sourceRefs": [
             {
@@ -734,21 +862,52 @@
             {
               "sourceId": "B02-ALERTS",
               "locator": "investigate-alerts#tune-alerts"
+            },
+            {
+              "sourceId": "B-ALERTS",
+              "locator": "filter-alerts"
+            },
+            {
+              "sourceId": "B-ALERTS",
+              "locator": "required-permissions-to-investigate-alerts"
+            },
+            {
+              "sourceId": "B-ALERTS",
+              "locator": "duplicate-alerts-and-alert-tuning"
+            },
+            {
+              "sourceId": "B-ALERTS",
+              "locator": "configure-alert-service-settings"
             }
           ],
-          "gap": "Partial source-grounded foundations only. Detailed product prerequisites, portal workflow, platform-specific constraints, and authorized hands-on validation remain. Source-batch reconciliation: sc200-2027-defender-operations-foundations.v0.1.0.json; objective remains partial pending atomic fact review."
+          "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
         },
         {
           "architecture": "creation",
-          "state": "partial_source_grounded_batch",
+          "state": "complete",
           "conceptIds": [
-            "defender-alert-tuning-boundary"
+            "defender-alert-tuning-boundary",
+            "alert-filter-triage",
+            "alert-access-boundary",
+            "alert-duplicate-correlation",
+            "alert-service-setting-path",
+            "alert-tuning-limit"
           ],
           "activityIds": [
-            "creation-defender-alert-tuning-boundary-1"
+            "creation-defender-alert-tuning-boundary-1",
+            "ops-auto-depth-ops-auto-02-creation-alert-filter-triage-0",
+            "ops-auto-depth-ops-auto-02-creation-alert-access-boundary-0",
+            "ops-auto-depth-ops-auto-02-creation-alert-duplicate-correlation-0",
+            "ops-auto-depth-ops-auto-02-creation-alert-service-setting-path-0",
+            "ops-auto-depth-ops-auto-02-creation-alert-tuning-limit-0"
           ],
           "assessmentTargetIds": [
-            "creation-defender-alert-tuning-boundary-1"
+            "creation-defender-alert-tuning-boundary-1",
+            "ops-auto-depth-ops-auto-02-creation-alert-filter-triage-0",
+            "ops-auto-depth-ops-auto-02-creation-alert-access-boundary-0",
+            "ops-auto-depth-ops-auto-02-creation-alert-duplicate-correlation-0",
+            "ops-auto-depth-ops-auto-02-creation-alert-service-setting-path-0",
+            "ops-auto-depth-ops-auto-02-creation-alert-tuning-limit-0"
           ],
           "sourceRefs": [
             {
@@ -758,9 +917,25 @@
             {
               "sourceId": "B02-ALERTS",
               "locator": "investigate-alerts#tune-alerts"
+            },
+            {
+              "sourceId": "B-ALERTS",
+              "locator": "filter-alerts"
+            },
+            {
+              "sourceId": "B-ALERTS",
+              "locator": "required-permissions-to-investigate-alerts"
+            },
+            {
+              "sourceId": "B-ALERTS",
+              "locator": "duplicate-alerts-and-alert-tuning"
+            },
+            {
+              "sourceId": "B-ALERTS",
+              "locator": "configure-alert-service-settings"
             }
           ],
-          "gap": "Partial source-grounded foundations only. Detailed product prerequisites, portal workflow, platform-specific constraints, and authorized hands-on validation remain. Source-batch reconciliation: sc200-2027-defender-operations-foundations.v0.1.0.json; objective remains partial pending atomic fact review."
+          "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
         }
       ]
     },
@@ -772,17 +947,37 @@
       "requiredRoutes": [
         {
           "architecture": "acquisition",
-          "state": "partial_source_grounded_batch",
+          "state": "complete",
           "conceptIds": [
-            "mde-advanced-feature-boundary"
+            "mde-advanced-feature-boundary",
+            "advanced-feature-navigation",
+            "scoped-correlation-boundary",
+            "allow-block-prerequisites",
+            "advanced-feature-change-validation"
           ],
           "activityIds": [
             "acquisition-mde-advanced-feature-boundary-1",
-            "acquisition-mde-advanced-feature-boundary-2"
+            "acquisition-mde-advanced-feature-boundary-2",
+            "ops-auto-depth-ops-auto-03-acquisition-advanced-feature-navigation-0",
+            "ops-auto-depth-ops-auto-03-acquisition-advanced-feature-navigation-1",
+            "ops-auto-depth-ops-auto-03-acquisition-scoped-correlation-boundary-0",
+            "ops-auto-depth-ops-auto-03-acquisition-scoped-correlation-boundary-1",
+            "ops-auto-depth-ops-auto-03-acquisition-allow-block-prerequisites-0",
+            "ops-auto-depth-ops-auto-03-acquisition-allow-block-prerequisites-1",
+            "ops-auto-depth-ops-auto-03-acquisition-advanced-feature-change-validation-0",
+            "ops-auto-depth-ops-auto-03-acquisition-advanced-feature-change-validation-1"
           ],
           "assessmentTargetIds": [
             "acquisition-mde-advanced-feature-boundary-1",
-            "acquisition-mde-advanced-feature-boundary-2"
+            "acquisition-mde-advanced-feature-boundary-2",
+            "ops-auto-depth-ops-auto-03-acquisition-advanced-feature-navigation-0",
+            "ops-auto-depth-ops-auto-03-acquisition-advanced-feature-navigation-1",
+            "ops-auto-depth-ops-auto-03-acquisition-scoped-correlation-boundary-0",
+            "ops-auto-depth-ops-auto-03-acquisition-scoped-correlation-boundary-1",
+            "ops-auto-depth-ops-auto-03-acquisition-allow-block-prerequisites-0",
+            "ops-auto-depth-ops-auto-03-acquisition-allow-block-prerequisites-1",
+            "ops-auto-depth-ops-auto-03-acquisition-advanced-feature-change-validation-0",
+            "ops-auto-depth-ops-auto-03-acquisition-advanced-feature-change-validation-1"
           ],
           "sourceRefs": [
             {
@@ -792,21 +987,45 @@
             {
               "sourceId": "B03-ADVANCED",
               "locator": "advanced-features"
+            },
+            {
+              "sourceId": "B-ADVANCED",
+              "locator": "enable-advanced-features"
+            },
+            {
+              "sourceId": "B-ADVANCED",
+              "locator": "scoped-device-group-correlation"
+            },
+            {
+              "sourceId": "B-ADVANCED",
+              "locator": "allow-or-block-file"
             }
           ],
-          "gap": "Partial source-grounded foundations only. Detailed product prerequisites, portal workflow, platform-specific constraints, and authorized hands-on validation remain. Source-batch reconciliation: sc200-2027-defender-operations-foundations.v0.1.0.json; objective remains partial pending atomic fact review."
+          "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
         },
         {
           "architecture": "comprehension",
-          "state": "partial_source_grounded_batch",
+          "state": "complete",
           "conceptIds": [
-            "mde-advanced-feature-boundary"
+            "mde-advanced-feature-boundary",
+            "advanced-feature-navigation",
+            "scoped-correlation-boundary",
+            "allow-block-prerequisites",
+            "advanced-feature-change-validation"
           ],
           "activityIds": [
-            "comprehension-mde-advanced-feature-boundary-1"
+            "comprehension-mde-advanced-feature-boundary-1",
+            "ops-auto-depth-ops-auto-03-comprehension-advanced-feature-navigation-0",
+            "ops-auto-depth-ops-auto-03-comprehension-scoped-correlation-boundary-0",
+            "ops-auto-depth-ops-auto-03-comprehension-allow-block-prerequisites-0",
+            "ops-auto-depth-ops-auto-03-comprehension-advanced-feature-change-validation-0"
           ],
           "assessmentTargetIds": [
-            "comprehension-mde-advanced-feature-boundary-1"
+            "comprehension-mde-advanced-feature-boundary-1",
+            "ops-auto-depth-ops-auto-03-comprehension-advanced-feature-navigation-0",
+            "ops-auto-depth-ops-auto-03-comprehension-scoped-correlation-boundary-0",
+            "ops-auto-depth-ops-auto-03-comprehension-allow-block-prerequisites-0",
+            "ops-auto-depth-ops-auto-03-comprehension-advanced-feature-change-validation-0"
           ],
           "sourceRefs": [
             {
@@ -816,21 +1035,45 @@
             {
               "sourceId": "B03-ADVANCED",
               "locator": "advanced-features"
+            },
+            {
+              "sourceId": "B-ADVANCED",
+              "locator": "enable-advanced-features"
+            },
+            {
+              "sourceId": "B-ADVANCED",
+              "locator": "scoped-device-group-correlation"
+            },
+            {
+              "sourceId": "B-ADVANCED",
+              "locator": "allow-or-block-file"
             }
           ],
-          "gap": "Partial source-grounded foundations only. Detailed product prerequisites, portal workflow, platform-specific constraints, and authorized hands-on validation remain. Source-batch reconciliation: sc200-2027-defender-operations-foundations.v0.1.0.json; objective remains partial pending atomic fact review."
+          "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
         },
         {
           "architecture": "consolidation",
-          "state": "partial_source_grounded_batch",
+          "state": "complete",
           "conceptIds": [
-            "mde-advanced-feature-boundary"
+            "mde-advanced-feature-boundary",
+            "advanced-feature-navigation",
+            "scoped-correlation-boundary",
+            "allow-block-prerequisites",
+            "advanced-feature-change-validation"
           ],
           "activityIds": [
-            "consolidation-mde-advanced-feature-boundary-1"
+            "consolidation-mde-advanced-feature-boundary-1",
+            "ops-auto-depth-ops-auto-03-consolidation-advanced-feature-navigation-0",
+            "ops-auto-depth-ops-auto-03-consolidation-scoped-correlation-boundary-0",
+            "ops-auto-depth-ops-auto-03-consolidation-allow-block-prerequisites-0",
+            "ops-auto-depth-ops-auto-03-consolidation-advanced-feature-change-validation-0"
           ],
           "assessmentTargetIds": [
-            "consolidation-mde-advanced-feature-boundary-1"
+            "consolidation-mde-advanced-feature-boundary-1",
+            "ops-auto-depth-ops-auto-03-consolidation-advanced-feature-navigation-0",
+            "ops-auto-depth-ops-auto-03-consolidation-scoped-correlation-boundary-0",
+            "ops-auto-depth-ops-auto-03-consolidation-allow-block-prerequisites-0",
+            "ops-auto-depth-ops-auto-03-consolidation-advanced-feature-change-validation-0"
           ],
           "sourceRefs": [
             {
@@ -840,21 +1083,53 @@
             {
               "sourceId": "B03-ADVANCED",
               "locator": "advanced-features"
+            },
+            {
+              "sourceId": "B-ADVANCED",
+              "locator": "enable-advanced-features"
+            },
+            {
+              "sourceId": "B-ADVANCED",
+              "locator": "scoped-device-group-correlation"
+            },
+            {
+              "sourceId": "B-ADVANCED",
+              "locator": "allow-or-block-file"
             }
           ],
-          "gap": "Partial source-grounded foundations only. Detailed product prerequisites, portal workflow, platform-specific constraints, and authorized hands-on validation remain. Source-batch reconciliation: sc200-2027-defender-operations-foundations.v0.1.0.json; objective remains partial pending atomic fact review."
+          "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
         },
         {
           "architecture": "application",
-          "state": "partial_source_grounded_batch",
+          "state": "complete",
           "conceptIds": [
-            "mde-advanced-feature-boundary"
+            "mde-advanced-feature-boundary",
+            "advanced-feature-navigation",
+            "scoped-correlation-boundary",
+            "allow-block-prerequisites",
+            "advanced-feature-change-validation"
           ],
           "activityIds": [
-            "application-mde-advanced-feature-boundary-1"
+            "application-mde-advanced-feature-boundary-1",
+            "ops-auto-depth-ops-auto-03-application-advanced-feature-navigation-walkthrough",
+            "ops-auto-depth-ops-auto-03-application-advanced-feature-navigation-0",
+            "ops-auto-depth-ops-auto-03-application-scoped-correlation-boundary-walkthrough",
+            "ops-auto-depth-ops-auto-03-application-scoped-correlation-boundary-0",
+            "ops-auto-depth-ops-auto-03-application-allow-block-prerequisites-walkthrough",
+            "ops-auto-depth-ops-auto-03-application-allow-block-prerequisites-0",
+            "ops-auto-depth-ops-auto-03-application-advanced-feature-change-validation-walkthrough",
+            "ops-auto-depth-ops-auto-03-application-advanced-feature-change-validation-0"
           ],
           "assessmentTargetIds": [
-            "application-mde-advanced-feature-boundary-1"
+            "application-mde-advanced-feature-boundary-1",
+            "ops-auto-depth-ops-auto-03-application-advanced-feature-navigation-walkthrough",
+            "ops-auto-depth-ops-auto-03-application-advanced-feature-navigation-0",
+            "ops-auto-depth-ops-auto-03-application-scoped-correlation-boundary-walkthrough",
+            "ops-auto-depth-ops-auto-03-application-scoped-correlation-boundary-0",
+            "ops-auto-depth-ops-auto-03-application-allow-block-prerequisites-walkthrough",
+            "ops-auto-depth-ops-auto-03-application-allow-block-prerequisites-0",
+            "ops-auto-depth-ops-auto-03-application-advanced-feature-change-validation-walkthrough",
+            "ops-auto-depth-ops-auto-03-application-advanced-feature-change-validation-0"
           ],
           "sourceRefs": [
             {
@@ -864,21 +1139,45 @@
             {
               "sourceId": "B03-ADVANCED",
               "locator": "advanced-features"
+            },
+            {
+              "sourceId": "B-ADVANCED",
+              "locator": "enable-advanced-features"
+            },
+            {
+              "sourceId": "B-ADVANCED",
+              "locator": "scoped-device-group-correlation"
+            },
+            {
+              "sourceId": "B-ADVANCED",
+              "locator": "allow-or-block-file"
             }
           ],
-          "gap": "Partial source-grounded foundations only. Detailed product prerequisites, portal workflow, platform-specific constraints, and authorized hands-on validation remain. Source-batch reconciliation: sc200-2027-defender-operations-foundations.v0.1.0.json; objective remains partial pending atomic fact review."
+          "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
         },
         {
           "architecture": "creation",
-          "state": "partial_source_grounded_batch",
+          "state": "complete",
           "conceptIds": [
-            "mde-advanced-feature-boundary"
+            "mde-advanced-feature-boundary",
+            "advanced-feature-navigation",
+            "scoped-correlation-boundary",
+            "allow-block-prerequisites",
+            "advanced-feature-change-validation"
           ],
           "activityIds": [
-            "creation-mde-advanced-feature-boundary-1"
+            "creation-mde-advanced-feature-boundary-1",
+            "ops-auto-depth-ops-auto-03-creation-advanced-feature-navigation-0",
+            "ops-auto-depth-ops-auto-03-creation-scoped-correlation-boundary-0",
+            "ops-auto-depth-ops-auto-03-creation-allow-block-prerequisites-0",
+            "ops-auto-depth-ops-auto-03-creation-advanced-feature-change-validation-0"
           ],
           "assessmentTargetIds": [
-            "creation-mde-advanced-feature-boundary-1"
+            "creation-mde-advanced-feature-boundary-1",
+            "ops-auto-depth-ops-auto-03-creation-advanced-feature-navigation-0",
+            "ops-auto-depth-ops-auto-03-creation-scoped-correlation-boundary-0",
+            "ops-auto-depth-ops-auto-03-creation-allow-block-prerequisites-0",
+            "ops-auto-depth-ops-auto-03-creation-advanced-feature-change-validation-0"
           ],
           "sourceRefs": [
             {
@@ -888,9 +1187,21 @@
             {
               "sourceId": "B03-ADVANCED",
               "locator": "advanced-features"
+            },
+            {
+              "sourceId": "B-ADVANCED",
+              "locator": "enable-advanced-features"
+            },
+            {
+              "sourceId": "B-ADVANCED",
+              "locator": "scoped-device-group-correlation"
+            },
+            {
+              "sourceId": "B-ADVANCED",
+              "locator": "allow-or-block-file"
             }
           ],
-          "gap": "Partial source-grounded foundations only. Detailed product prerequisites, portal workflow, platform-specific constraints, and authorized hands-on validation remain. Source-batch reconciliation: sc200-2027-defender-operations-foundations.v0.1.0.json; objective remains partial pending atomic fact review."
+          "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
         }
       ]
     },
@@ -902,17 +1213,44 @@
       "requiredRoutes": [
         {
           "architecture": "acquisition",
-          "state": "partial_source_grounded_batch",
+          "state": "complete",
           "conceptIds": [
-            "mde-rule-deployment-boundary"
+            "mde-rule-deployment-boundary",
+            "air-device-group-setup",
+            "air-automation-level-effect",
+            "air-default-change",
+            "air-action-center-validation",
+            "device-group-access-effect"
           ],
           "activityIds": [
             "acquisition-mde-rule-deployment-boundary-1",
-            "acquisition-mde-rule-deployment-boundary-2"
+            "acquisition-mde-rule-deployment-boundary-2",
+            "ops-auto-depth-ops-auto-04-acquisition-air-device-group-setup-0",
+            "ops-auto-depth-ops-auto-04-acquisition-air-device-group-setup-1",
+            "ops-auto-depth-ops-auto-04-acquisition-air-device-group-setup-2",
+            "ops-auto-depth-ops-auto-04-acquisition-air-automation-level-effect-0",
+            "ops-auto-depth-ops-auto-04-acquisition-air-automation-level-effect-1",
+            "ops-auto-depth-ops-auto-04-acquisition-air-default-change-0",
+            "ops-auto-depth-ops-auto-04-acquisition-air-default-change-1",
+            "ops-auto-depth-ops-auto-04-acquisition-air-action-center-validation-0",
+            "ops-auto-depth-ops-auto-04-acquisition-air-action-center-validation-1",
+            "ops-auto-depth-ops-auto-04-acquisition-device-group-access-effect-0",
+            "ops-auto-depth-ops-auto-04-acquisition-device-group-access-effect-1"
           ],
           "assessmentTargetIds": [
             "acquisition-mde-rule-deployment-boundary-1",
-            "acquisition-mde-rule-deployment-boundary-2"
+            "acquisition-mde-rule-deployment-boundary-2",
+            "ops-auto-depth-ops-auto-04-acquisition-air-device-group-setup-0",
+            "ops-auto-depth-ops-auto-04-acquisition-air-device-group-setup-1",
+            "ops-auto-depth-ops-auto-04-acquisition-air-device-group-setup-2",
+            "ops-auto-depth-ops-auto-04-acquisition-air-automation-level-effect-0",
+            "ops-auto-depth-ops-auto-04-acquisition-air-automation-level-effect-1",
+            "ops-auto-depth-ops-auto-04-acquisition-air-default-change-0",
+            "ops-auto-depth-ops-auto-04-acquisition-air-default-change-1",
+            "ops-auto-depth-ops-auto-04-acquisition-air-action-center-validation-0",
+            "ops-auto-depth-ops-auto-04-acquisition-air-action-center-validation-1",
+            "ops-auto-depth-ops-auto-04-acquisition-device-group-access-effect-0",
+            "ops-auto-depth-ops-auto-04-acquisition-device-group-access-effect-1"
           ],
           "sourceRefs": [
             {
@@ -922,21 +1260,52 @@
             {
               "sourceId": "B03-ASR",
               "locator": "attack-surface-reduction-rules-configure"
+            },
+            {
+              "sourceId": "B-AIR",
+              "locator": "set-up-device-groups"
+            },
+            {
+              "sourceId": "B-AIR",
+              "locator": "important"
+            },
+            {
+              "sourceId": "B-AIR",
+              "locator": "next-steps"
+            },
+            {
+              "sourceId": "B-GROUPS",
+              "locator": "overview"
             }
           ],
-          "gap": "Partial source-grounded foundations only. Detailed product prerequisites, portal workflow, platform-specific constraints, and authorized hands-on validation remain. Source-batch reconciliation: sc200-2027-defender-operations-foundations.v0.1.0.json; objective remains partial pending atomic fact review."
+          "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
         },
         {
           "architecture": "comprehension",
-          "state": "partial_source_grounded_batch",
+          "state": "complete",
           "conceptIds": [
-            "mde-rule-deployment-boundary"
+            "mde-rule-deployment-boundary",
+            "air-device-group-setup",
+            "air-automation-level-effect",
+            "air-default-change",
+            "air-action-center-validation",
+            "device-group-access-effect"
           ],
           "activityIds": [
-            "comprehension-mde-rule-deployment-boundary-1"
+            "comprehension-mde-rule-deployment-boundary-1",
+            "ops-auto-depth-ops-auto-04-comprehension-air-device-group-setup-0",
+            "ops-auto-depth-ops-auto-04-comprehension-air-automation-level-effect-0",
+            "ops-auto-depth-ops-auto-04-comprehension-air-default-change-0",
+            "ops-auto-depth-ops-auto-04-comprehension-air-action-center-validation-0",
+            "ops-auto-depth-ops-auto-04-comprehension-device-group-access-effect-0"
           ],
           "assessmentTargetIds": [
-            "comprehension-mde-rule-deployment-boundary-1"
+            "comprehension-mde-rule-deployment-boundary-1",
+            "ops-auto-depth-ops-auto-04-comprehension-air-device-group-setup-0",
+            "ops-auto-depth-ops-auto-04-comprehension-air-automation-level-effect-0",
+            "ops-auto-depth-ops-auto-04-comprehension-air-default-change-0",
+            "ops-auto-depth-ops-auto-04-comprehension-air-action-center-validation-0",
+            "ops-auto-depth-ops-auto-04-comprehension-device-group-access-effect-0"
           ],
           "sourceRefs": [
             {
@@ -946,21 +1315,52 @@
             {
               "sourceId": "B03-ASR",
               "locator": "attack-surface-reduction-rules-configure"
+            },
+            {
+              "sourceId": "B-AIR",
+              "locator": "set-up-device-groups"
+            },
+            {
+              "sourceId": "B-AIR",
+              "locator": "important"
+            },
+            {
+              "sourceId": "B-AIR",
+              "locator": "next-steps"
+            },
+            {
+              "sourceId": "B-GROUPS",
+              "locator": "overview"
             }
           ],
-          "gap": "Partial source-grounded foundations only. Detailed product prerequisites, portal workflow, platform-specific constraints, and authorized hands-on validation remain. Source-batch reconciliation: sc200-2027-defender-operations-foundations.v0.1.0.json; objective remains partial pending atomic fact review."
+          "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
         },
         {
           "architecture": "consolidation",
-          "state": "partial_source_grounded_batch",
+          "state": "complete",
           "conceptIds": [
-            "mde-rule-deployment-boundary"
+            "mde-rule-deployment-boundary",
+            "air-device-group-setup",
+            "air-automation-level-effect",
+            "air-default-change",
+            "air-action-center-validation",
+            "device-group-access-effect"
           ],
           "activityIds": [
-            "consolidation-mde-rule-deployment-boundary-1"
+            "consolidation-mde-rule-deployment-boundary-1",
+            "ops-auto-depth-ops-auto-04-consolidation-air-device-group-setup-0",
+            "ops-auto-depth-ops-auto-04-consolidation-air-automation-level-effect-0",
+            "ops-auto-depth-ops-auto-04-consolidation-air-default-change-0",
+            "ops-auto-depth-ops-auto-04-consolidation-air-action-center-validation-0",
+            "ops-auto-depth-ops-auto-04-consolidation-device-group-access-effect-0"
           ],
           "assessmentTargetIds": [
-            "consolidation-mde-rule-deployment-boundary-1"
+            "consolidation-mde-rule-deployment-boundary-1",
+            "ops-auto-depth-ops-auto-04-consolidation-air-device-group-setup-0",
+            "ops-auto-depth-ops-auto-04-consolidation-air-automation-level-effect-0",
+            "ops-auto-depth-ops-auto-04-consolidation-air-default-change-0",
+            "ops-auto-depth-ops-auto-04-consolidation-air-action-center-validation-0",
+            "ops-auto-depth-ops-auto-04-consolidation-device-group-access-effect-0"
           ],
           "sourceRefs": [
             {
@@ -970,21 +1370,62 @@
             {
               "sourceId": "B03-ASR",
               "locator": "attack-surface-reduction-rules-configure"
+            },
+            {
+              "sourceId": "B-AIR",
+              "locator": "set-up-device-groups"
+            },
+            {
+              "sourceId": "B-AIR",
+              "locator": "important"
+            },
+            {
+              "sourceId": "B-AIR",
+              "locator": "next-steps"
+            },
+            {
+              "sourceId": "B-GROUPS",
+              "locator": "overview"
             }
           ],
-          "gap": "Partial source-grounded foundations only. Detailed product prerequisites, portal workflow, platform-specific constraints, and authorized hands-on validation remain. Source-batch reconciliation: sc200-2027-defender-operations-foundations.v0.1.0.json; objective remains partial pending atomic fact review."
+          "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
         },
         {
           "architecture": "application",
-          "state": "partial_source_grounded_batch",
+          "state": "complete",
           "conceptIds": [
-            "mde-rule-deployment-boundary"
+            "mde-rule-deployment-boundary",
+            "air-device-group-setup",
+            "air-automation-level-effect",
+            "air-default-change",
+            "air-action-center-validation",
+            "device-group-access-effect"
           ],
           "activityIds": [
-            "application-mde-rule-deployment-boundary-1"
+            "application-mde-rule-deployment-boundary-1",
+            "ops-auto-depth-ops-auto-04-application-air-device-group-setup-walkthrough",
+            "ops-auto-depth-ops-auto-04-application-air-device-group-setup-0",
+            "ops-auto-depth-ops-auto-04-application-air-automation-level-effect-walkthrough",
+            "ops-auto-depth-ops-auto-04-application-air-automation-level-effect-0",
+            "ops-auto-depth-ops-auto-04-application-air-default-change-walkthrough",
+            "ops-auto-depth-ops-auto-04-application-air-default-change-0",
+            "ops-auto-depth-ops-auto-04-application-air-action-center-validation-walkthrough",
+            "ops-auto-depth-ops-auto-04-application-air-action-center-validation-0",
+            "ops-auto-depth-ops-auto-04-application-device-group-access-effect-walkthrough",
+            "ops-auto-depth-ops-auto-04-application-device-group-access-effect-0"
           ],
           "assessmentTargetIds": [
-            "application-mde-rule-deployment-boundary-1"
+            "application-mde-rule-deployment-boundary-1",
+            "ops-auto-depth-ops-auto-04-application-air-device-group-setup-walkthrough",
+            "ops-auto-depth-ops-auto-04-application-air-device-group-setup-0",
+            "ops-auto-depth-ops-auto-04-application-air-automation-level-effect-walkthrough",
+            "ops-auto-depth-ops-auto-04-application-air-automation-level-effect-0",
+            "ops-auto-depth-ops-auto-04-application-air-default-change-walkthrough",
+            "ops-auto-depth-ops-auto-04-application-air-default-change-0",
+            "ops-auto-depth-ops-auto-04-application-air-action-center-validation-walkthrough",
+            "ops-auto-depth-ops-auto-04-application-air-action-center-validation-0",
+            "ops-auto-depth-ops-auto-04-application-device-group-access-effect-walkthrough",
+            "ops-auto-depth-ops-auto-04-application-device-group-access-effect-0"
           ],
           "sourceRefs": [
             {
@@ -994,21 +1435,52 @@
             {
               "sourceId": "B03-ASR",
               "locator": "attack-surface-reduction-rules-configure"
+            },
+            {
+              "sourceId": "B-AIR",
+              "locator": "set-up-device-groups"
+            },
+            {
+              "sourceId": "B-AIR",
+              "locator": "important"
+            },
+            {
+              "sourceId": "B-AIR",
+              "locator": "next-steps"
+            },
+            {
+              "sourceId": "B-GROUPS",
+              "locator": "overview"
             }
           ],
-          "gap": "Partial source-grounded foundations only. Detailed product prerequisites, portal workflow, platform-specific constraints, and authorized hands-on validation remain. Source-batch reconciliation: sc200-2027-defender-operations-foundations.v0.1.0.json; objective remains partial pending atomic fact review."
+          "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
         },
         {
           "architecture": "creation",
-          "state": "partial_source_grounded_batch",
+          "state": "complete",
           "conceptIds": [
-            "mde-rule-deployment-boundary"
+            "mde-rule-deployment-boundary",
+            "air-device-group-setup",
+            "air-automation-level-effect",
+            "air-default-change",
+            "air-action-center-validation",
+            "device-group-access-effect"
           ],
           "activityIds": [
-            "creation-mde-rule-deployment-boundary-1"
+            "creation-mde-rule-deployment-boundary-1",
+            "ops-auto-depth-ops-auto-04-creation-air-device-group-setup-0",
+            "ops-auto-depth-ops-auto-04-creation-air-automation-level-effect-0",
+            "ops-auto-depth-ops-auto-04-creation-air-default-change-0",
+            "ops-auto-depth-ops-auto-04-creation-air-action-center-validation-0",
+            "ops-auto-depth-ops-auto-04-creation-device-group-access-effect-0"
           ],
           "assessmentTargetIds": [
-            "creation-mde-rule-deployment-boundary-1"
+            "creation-mde-rule-deployment-boundary-1",
+            "ops-auto-depth-ops-auto-04-creation-air-device-group-setup-0",
+            "ops-auto-depth-ops-auto-04-creation-air-automation-level-effect-0",
+            "ops-auto-depth-ops-auto-04-creation-air-default-change-0",
+            "ops-auto-depth-ops-auto-04-creation-air-action-center-validation-0",
+            "ops-auto-depth-ops-auto-04-creation-device-group-access-effect-0"
           ],
           "sourceRefs": [
             {
@@ -1018,9 +1490,25 @@
             {
               "sourceId": "B03-ASR",
               "locator": "attack-surface-reduction-rules-configure"
+            },
+            {
+              "sourceId": "B-AIR",
+              "locator": "set-up-device-groups"
+            },
+            {
+              "sourceId": "B-AIR",
+              "locator": "important"
+            },
+            {
+              "sourceId": "B-AIR",
+              "locator": "next-steps"
+            },
+            {
+              "sourceId": "B-GROUPS",
+              "locator": "overview"
             }
           ],
-          "gap": "Partial source-grounded foundations only. Detailed product prerequisites, portal workflow, platform-specific constraints, and authorized hands-on validation remain. Source-batch reconciliation: sc200-2027-defender-operations-foundations.v0.1.0.json; objective remains partial pending atomic fact review."
+          "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
         }
       ]
     },
@@ -1032,17 +1520,42 @@
       "requiredRoutes": [
         {
           "architecture": "acquisition",
-          "state": "partial_source_grounded_batch",
+          "state": "complete",
           "conceptIds": [
-            "mde-custom-collection-boundary"
+            "mde-custom-collection-boundary",
+            "custom-collection-purpose",
+            "custom-collection-navigation",
+            "custom-collection-role-boundary",
+            "custom-collection-result-boundary",
+            "custom-collection-minimization"
           ],
           "activityIds": [
             "acquisition-mde-custom-collection-boundary-1",
-            "acquisition-mde-custom-collection-boundary-2"
+            "acquisition-mde-custom-collection-boundary-2",
+            "ops-auto-depth-ops-auto-05-acquisition-custom-collection-purpose-0",
+            "ops-auto-depth-ops-auto-05-acquisition-custom-collection-purpose-1",
+            "ops-auto-depth-ops-auto-05-acquisition-custom-collection-navigation-0",
+            "ops-auto-depth-ops-auto-05-acquisition-custom-collection-navigation-1",
+            "ops-auto-depth-ops-auto-05-acquisition-custom-collection-role-boundary-0",
+            "ops-auto-depth-ops-auto-05-acquisition-custom-collection-role-boundary-1",
+            "ops-auto-depth-ops-auto-05-acquisition-custom-collection-result-boundary-0",
+            "ops-auto-depth-ops-auto-05-acquisition-custom-collection-result-boundary-1",
+            "ops-auto-depth-ops-auto-05-acquisition-custom-collection-minimization-0",
+            "ops-auto-depth-ops-auto-05-acquisition-custom-collection-minimization-1"
           ],
           "assessmentTargetIds": [
             "acquisition-mde-custom-collection-boundary-1",
-            "acquisition-mde-custom-collection-boundary-2"
+            "acquisition-mde-custom-collection-boundary-2",
+            "ops-auto-depth-ops-auto-05-acquisition-custom-collection-purpose-0",
+            "ops-auto-depth-ops-auto-05-acquisition-custom-collection-purpose-1",
+            "ops-auto-depth-ops-auto-05-acquisition-custom-collection-navigation-0",
+            "ops-auto-depth-ops-auto-05-acquisition-custom-collection-navigation-1",
+            "ops-auto-depth-ops-auto-05-acquisition-custom-collection-role-boundary-0",
+            "ops-auto-depth-ops-auto-05-acquisition-custom-collection-role-boundary-1",
+            "ops-auto-depth-ops-auto-05-acquisition-custom-collection-result-boundary-0",
+            "ops-auto-depth-ops-auto-05-acquisition-custom-collection-result-boundary-1",
+            "ops-auto-depth-ops-auto-05-acquisition-custom-collection-minimization-0",
+            "ops-auto-depth-ops-auto-05-acquisition-custom-collection-minimization-1"
           ],
           "sourceRefs": [
             {
@@ -1052,21 +1565,56 @@
             {
               "sourceId": "B03-ADVANCED",
               "locator": "advanced-features"
+            },
+            {
+              "sourceId": "B-COLLECT",
+              "locator": "overview"
+            },
+            {
+              "sourceId": "B-COLLECT",
+              "locator": "collect-data"
+            },
+            {
+              "sourceId": "B-COLLECT",
+              "locator": "prerequisites"
+            },
+            {
+              "sourceId": "B-COLLECT",
+              "locator": "view-results"
+            },
+            {
+              "sourceId": "B-COLLECT",
+              "locator": "limitations"
             }
           ],
-          "gap": "Partial source-grounded foundations only. Detailed product prerequisites, portal workflow, platform-specific constraints, and authorized hands-on validation remain. Source-batch reconciliation: sc200-2027-defender-operations-foundations.v0.1.0.json; objective remains partial pending atomic fact review."
+          "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
         },
         {
           "architecture": "comprehension",
-          "state": "partial_source_grounded_batch",
+          "state": "complete",
           "conceptIds": [
-            "mde-custom-collection-boundary"
+            "mde-custom-collection-boundary",
+            "custom-collection-purpose",
+            "custom-collection-navigation",
+            "custom-collection-role-boundary",
+            "custom-collection-result-boundary",
+            "custom-collection-minimization"
           ],
           "activityIds": [
-            "comprehension-mde-custom-collection-boundary-1"
+            "comprehension-mde-custom-collection-boundary-1",
+            "ops-auto-depth-ops-auto-05-comprehension-custom-collection-purpose-0",
+            "ops-auto-depth-ops-auto-05-comprehension-custom-collection-navigation-0",
+            "ops-auto-depth-ops-auto-05-comprehension-custom-collection-role-boundary-0",
+            "ops-auto-depth-ops-auto-05-comprehension-custom-collection-result-boundary-0",
+            "ops-auto-depth-ops-auto-05-comprehension-custom-collection-minimization-0"
           ],
           "assessmentTargetIds": [
-            "comprehension-mde-custom-collection-boundary-1"
+            "comprehension-mde-custom-collection-boundary-1",
+            "ops-auto-depth-ops-auto-05-comprehension-custom-collection-purpose-0",
+            "ops-auto-depth-ops-auto-05-comprehension-custom-collection-navigation-0",
+            "ops-auto-depth-ops-auto-05-comprehension-custom-collection-role-boundary-0",
+            "ops-auto-depth-ops-auto-05-comprehension-custom-collection-result-boundary-0",
+            "ops-auto-depth-ops-auto-05-comprehension-custom-collection-minimization-0"
           ],
           "sourceRefs": [
             {
@@ -1076,21 +1624,56 @@
             {
               "sourceId": "B03-ADVANCED",
               "locator": "advanced-features"
+            },
+            {
+              "sourceId": "B-COLLECT",
+              "locator": "overview"
+            },
+            {
+              "sourceId": "B-COLLECT",
+              "locator": "collect-data"
+            },
+            {
+              "sourceId": "B-COLLECT",
+              "locator": "prerequisites"
+            },
+            {
+              "sourceId": "B-COLLECT",
+              "locator": "view-results"
+            },
+            {
+              "sourceId": "B-COLLECT",
+              "locator": "limitations"
             }
           ],
-          "gap": "Partial source-grounded foundations only. Detailed product prerequisites, portal workflow, platform-specific constraints, and authorized hands-on validation remain. Source-batch reconciliation: sc200-2027-defender-operations-foundations.v0.1.0.json; objective remains partial pending atomic fact review."
+          "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
         },
         {
           "architecture": "consolidation",
-          "state": "partial_source_grounded_batch",
+          "state": "complete",
           "conceptIds": [
-            "mde-custom-collection-boundary"
+            "mde-custom-collection-boundary",
+            "custom-collection-purpose",
+            "custom-collection-navigation",
+            "custom-collection-role-boundary",
+            "custom-collection-result-boundary",
+            "custom-collection-minimization"
           ],
           "activityIds": [
-            "consolidation-mde-custom-collection-boundary-1"
+            "consolidation-mde-custom-collection-boundary-1",
+            "ops-auto-depth-ops-auto-05-consolidation-custom-collection-purpose-0",
+            "ops-auto-depth-ops-auto-05-consolidation-custom-collection-navigation-0",
+            "ops-auto-depth-ops-auto-05-consolidation-custom-collection-role-boundary-0",
+            "ops-auto-depth-ops-auto-05-consolidation-custom-collection-result-boundary-0",
+            "ops-auto-depth-ops-auto-05-consolidation-custom-collection-minimization-0"
           ],
           "assessmentTargetIds": [
-            "consolidation-mde-custom-collection-boundary-1"
+            "consolidation-mde-custom-collection-boundary-1",
+            "ops-auto-depth-ops-auto-05-consolidation-custom-collection-purpose-0",
+            "ops-auto-depth-ops-auto-05-consolidation-custom-collection-navigation-0",
+            "ops-auto-depth-ops-auto-05-consolidation-custom-collection-role-boundary-0",
+            "ops-auto-depth-ops-auto-05-consolidation-custom-collection-result-boundary-0",
+            "ops-auto-depth-ops-auto-05-consolidation-custom-collection-minimization-0"
           ],
           "sourceRefs": [
             {
@@ -1100,21 +1683,66 @@
             {
               "sourceId": "B03-ADVANCED",
               "locator": "advanced-features"
+            },
+            {
+              "sourceId": "B-COLLECT",
+              "locator": "overview"
+            },
+            {
+              "sourceId": "B-COLLECT",
+              "locator": "collect-data"
+            },
+            {
+              "sourceId": "B-COLLECT",
+              "locator": "prerequisites"
+            },
+            {
+              "sourceId": "B-COLLECT",
+              "locator": "view-results"
+            },
+            {
+              "sourceId": "B-COLLECT",
+              "locator": "limitations"
             }
           ],
-          "gap": "Partial source-grounded foundations only. Detailed product prerequisites, portal workflow, platform-specific constraints, and authorized hands-on validation remain. Source-batch reconciliation: sc200-2027-defender-operations-foundations.v0.1.0.json; objective remains partial pending atomic fact review."
+          "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
         },
         {
           "architecture": "application",
-          "state": "partial_source_grounded_batch",
+          "state": "complete",
           "conceptIds": [
-            "mde-custom-collection-boundary"
+            "mde-custom-collection-boundary",
+            "custom-collection-purpose",
+            "custom-collection-navigation",
+            "custom-collection-role-boundary",
+            "custom-collection-result-boundary",
+            "custom-collection-minimization"
           ],
           "activityIds": [
-            "application-mde-custom-collection-boundary-1"
+            "application-mde-custom-collection-boundary-1",
+            "ops-auto-depth-ops-auto-05-application-custom-collection-purpose-walkthrough",
+            "ops-auto-depth-ops-auto-05-application-custom-collection-purpose-0",
+            "ops-auto-depth-ops-auto-05-application-custom-collection-navigation-walkthrough",
+            "ops-auto-depth-ops-auto-05-application-custom-collection-navigation-0",
+            "ops-auto-depth-ops-auto-05-application-custom-collection-role-boundary-walkthrough",
+            "ops-auto-depth-ops-auto-05-application-custom-collection-role-boundary-0",
+            "ops-auto-depth-ops-auto-05-application-custom-collection-result-boundary-walkthrough",
+            "ops-auto-depth-ops-auto-05-application-custom-collection-result-boundary-0",
+            "ops-auto-depth-ops-auto-05-application-custom-collection-minimization-walkthrough",
+            "ops-auto-depth-ops-auto-05-application-custom-collection-minimization-0"
           ],
           "assessmentTargetIds": [
-            "application-mde-custom-collection-boundary-1"
+            "application-mde-custom-collection-boundary-1",
+            "ops-auto-depth-ops-auto-05-application-custom-collection-purpose-walkthrough",
+            "ops-auto-depth-ops-auto-05-application-custom-collection-purpose-0",
+            "ops-auto-depth-ops-auto-05-application-custom-collection-navigation-walkthrough",
+            "ops-auto-depth-ops-auto-05-application-custom-collection-navigation-0",
+            "ops-auto-depth-ops-auto-05-application-custom-collection-role-boundary-walkthrough",
+            "ops-auto-depth-ops-auto-05-application-custom-collection-role-boundary-0",
+            "ops-auto-depth-ops-auto-05-application-custom-collection-result-boundary-walkthrough",
+            "ops-auto-depth-ops-auto-05-application-custom-collection-result-boundary-0",
+            "ops-auto-depth-ops-auto-05-application-custom-collection-minimization-walkthrough",
+            "ops-auto-depth-ops-auto-05-application-custom-collection-minimization-0"
           ],
           "sourceRefs": [
             {
@@ -1124,21 +1752,56 @@
             {
               "sourceId": "B03-ADVANCED",
               "locator": "advanced-features"
+            },
+            {
+              "sourceId": "B-COLLECT",
+              "locator": "overview"
+            },
+            {
+              "sourceId": "B-COLLECT",
+              "locator": "collect-data"
+            },
+            {
+              "sourceId": "B-COLLECT",
+              "locator": "prerequisites"
+            },
+            {
+              "sourceId": "B-COLLECT",
+              "locator": "view-results"
+            },
+            {
+              "sourceId": "B-COLLECT",
+              "locator": "limitations"
             }
           ],
-          "gap": "Partial source-grounded foundations only. Detailed product prerequisites, portal workflow, platform-specific constraints, and authorized hands-on validation remain. Source-batch reconciliation: sc200-2027-defender-operations-foundations.v0.1.0.json; objective remains partial pending atomic fact review."
+          "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
         },
         {
           "architecture": "creation",
-          "state": "partial_source_grounded_batch",
+          "state": "complete",
           "conceptIds": [
-            "mde-custom-collection-boundary"
+            "mde-custom-collection-boundary",
+            "custom-collection-purpose",
+            "custom-collection-navigation",
+            "custom-collection-role-boundary",
+            "custom-collection-result-boundary",
+            "custom-collection-minimization"
           ],
           "activityIds": [
-            "creation-mde-custom-collection-boundary-1"
+            "creation-mde-custom-collection-boundary-1",
+            "ops-auto-depth-ops-auto-05-creation-custom-collection-purpose-0",
+            "ops-auto-depth-ops-auto-05-creation-custom-collection-navigation-0",
+            "ops-auto-depth-ops-auto-05-creation-custom-collection-role-boundary-0",
+            "ops-auto-depth-ops-auto-05-creation-custom-collection-result-boundary-0",
+            "ops-auto-depth-ops-auto-05-creation-custom-collection-minimization-0"
           ],
           "assessmentTargetIds": [
-            "creation-mde-custom-collection-boundary-1"
+            "creation-mde-custom-collection-boundary-1",
+            "ops-auto-depth-ops-auto-05-creation-custom-collection-purpose-0",
+            "ops-auto-depth-ops-auto-05-creation-custom-collection-navigation-0",
+            "ops-auto-depth-ops-auto-05-creation-custom-collection-role-boundary-0",
+            "ops-auto-depth-ops-auto-05-creation-custom-collection-result-boundary-0",
+            "ops-auto-depth-ops-auto-05-creation-custom-collection-minimization-0"
           ],
           "sourceRefs": [
             {
@@ -1148,9 +1811,29 @@
             {
               "sourceId": "B03-ADVANCED",
               "locator": "advanced-features"
+            },
+            {
+              "sourceId": "B-COLLECT",
+              "locator": "overview"
+            },
+            {
+              "sourceId": "B-COLLECT",
+              "locator": "collect-data"
+            },
+            {
+              "sourceId": "B-COLLECT",
+              "locator": "prerequisites"
+            },
+            {
+              "sourceId": "B-COLLECT",
+              "locator": "view-results"
+            },
+            {
+              "sourceId": "B-COLLECT",
+              "locator": "limitations"
             }
           ],
-          "gap": "Partial source-grounded foundations only. Detailed product prerequisites, portal workflow, platform-specific constraints, and authorized hands-on validation remain. Source-batch reconciliation: sc200-2027-defender-operations-foundations.v0.1.0.json; objective remains partial pending atomic fact review."
+          "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
         }
       ]
     },
@@ -1162,23 +1845,50 @@
       "requiredRoutes": [
         {
           "architecture": "acquisition",
-          "state": "partial_source_grounded_batch",
+          "state": "complete",
           "conceptIds": [
-            "mde-asr-policy-validation"
+            "mde-asr-policy-validation",
+            "asr-purpose-platform",
+            "asr-policy-precedence",
+            "asr-audit-pilot-enforce",
+            "asr-exclusion-boundary",
+            "asr-rule-reference-validation"
           ],
           "activityIds": [
             "acquisition-mde-asr-policy-validation-1",
             "acquisition-mde-asr-policy-validation-2",
             "procedure-acquisition-mde-asr-policy-validation-0",
             "procedure-acquisition-mde-asr-policy-validation-1",
-            "procedure-acquisition-mde-asr-policy-validation-2"
+            "procedure-acquisition-mde-asr-policy-validation-2",
+            "ops-auto-depth-ops-auto-06-acquisition-asr-purpose-platform-0",
+            "ops-auto-depth-ops-auto-06-acquisition-asr-purpose-platform-1",
+            "ops-auto-depth-ops-auto-06-acquisition-asr-policy-precedence-0",
+            "ops-auto-depth-ops-auto-06-acquisition-asr-policy-precedence-1",
+            "ops-auto-depth-ops-auto-06-acquisition-asr-policy-precedence-2",
+            "ops-auto-depth-ops-auto-06-acquisition-asr-audit-pilot-enforce-0",
+            "ops-auto-depth-ops-auto-06-acquisition-asr-audit-pilot-enforce-1",
+            "ops-auto-depth-ops-auto-06-acquisition-asr-exclusion-boundary-0",
+            "ops-auto-depth-ops-auto-06-acquisition-asr-exclusion-boundary-1",
+            "ops-auto-depth-ops-auto-06-acquisition-asr-rule-reference-validation-0",
+            "ops-auto-depth-ops-auto-06-acquisition-asr-rule-reference-validation-1"
           ],
           "assessmentTargetIds": [
             "acquisition-mde-asr-policy-validation-1",
             "acquisition-mde-asr-policy-validation-2",
             "procedure-acquisition-mde-asr-policy-validation-0",
             "procedure-acquisition-mde-asr-policy-validation-1",
-            "procedure-acquisition-mde-asr-policy-validation-2"
+            "procedure-acquisition-mde-asr-policy-validation-2",
+            "ops-auto-depth-ops-auto-06-acquisition-asr-purpose-platform-0",
+            "ops-auto-depth-ops-auto-06-acquisition-asr-purpose-platform-1",
+            "ops-auto-depth-ops-auto-06-acquisition-asr-policy-precedence-0",
+            "ops-auto-depth-ops-auto-06-acquisition-asr-policy-precedence-1",
+            "ops-auto-depth-ops-auto-06-acquisition-asr-policy-precedence-2",
+            "ops-auto-depth-ops-auto-06-acquisition-asr-audit-pilot-enforce-0",
+            "ops-auto-depth-ops-auto-06-acquisition-asr-audit-pilot-enforce-1",
+            "ops-auto-depth-ops-auto-06-acquisition-asr-exclusion-boundary-0",
+            "ops-auto-depth-ops-auto-06-acquisition-asr-exclusion-boundary-1",
+            "ops-auto-depth-ops-auto-06-acquisition-asr-rule-reference-validation-0",
+            "ops-auto-depth-ops-auto-06-acquisition-asr-rule-reference-validation-1"
           ],
           "sourceRefs": [
             {
@@ -1192,23 +1902,58 @@
             {
               "sourceId": "B03-ASR",
               "locator": "attack-surface-reduction-rules-configure"
+            },
+            {
+              "sourceId": "B-ASR",
+              "locator": "overview"
+            },
+            {
+              "sourceId": "B-ASR",
+              "locator": "how-policy-conflicts-are-handled"
+            },
+            {
+              "sourceId": "B-ASR",
+              "locator": "configure-asr-rules"
+            },
+            {
+              "sourceId": "B-ASR",
+              "locator": "configure-exclusions"
+            },
+            {
+              "sourceId": "B-ASR-REF",
+              "locator": "rules-reference"
             }
           ],
-          "gap": "Partial source-grounded foundations only. Detailed product prerequisites, portal workflow, platform-specific constraints, and authorized hands-on validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review. Source-batch reconciliation: sc200-2027-defender-operations-foundations.v0.1.0.json; objective remains partial pending atomic fact review. Source-batch reconciliation: sc200-2027-official-operational-depth.v0.1.0.json; objective remains partial pending atomic fact review."
+          "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
         },
         {
           "architecture": "comprehension",
-          "state": "partial_source_grounded_batch",
+          "state": "complete",
           "conceptIds": [
-            "mde-asr-policy-validation"
+            "mde-asr-policy-validation",
+            "asr-purpose-platform",
+            "asr-policy-precedence",
+            "asr-audit-pilot-enforce",
+            "asr-exclusion-boundary",
+            "asr-rule-reference-validation"
           ],
           "activityIds": [
             "comprehension-mde-asr-policy-validation-1",
-            "procedure-comprehension-mde-asr-policy-validation-0"
+            "procedure-comprehension-mde-asr-policy-validation-0",
+            "ops-auto-depth-ops-auto-06-comprehension-asr-purpose-platform-0",
+            "ops-auto-depth-ops-auto-06-comprehension-asr-policy-precedence-0",
+            "ops-auto-depth-ops-auto-06-comprehension-asr-audit-pilot-enforce-0",
+            "ops-auto-depth-ops-auto-06-comprehension-asr-exclusion-boundary-0",
+            "ops-auto-depth-ops-auto-06-comprehension-asr-rule-reference-validation-0"
           ],
           "assessmentTargetIds": [
             "comprehension-mde-asr-policy-validation-1",
-            "procedure-comprehension-mde-asr-policy-validation-0"
+            "procedure-comprehension-mde-asr-policy-validation-0",
+            "ops-auto-depth-ops-auto-06-comprehension-asr-purpose-platform-0",
+            "ops-auto-depth-ops-auto-06-comprehension-asr-policy-precedence-0",
+            "ops-auto-depth-ops-auto-06-comprehension-asr-audit-pilot-enforce-0",
+            "ops-auto-depth-ops-auto-06-comprehension-asr-exclusion-boundary-0",
+            "ops-auto-depth-ops-auto-06-comprehension-asr-rule-reference-validation-0"
           ],
           "sourceRefs": [
             {
@@ -1222,23 +1967,58 @@
             {
               "sourceId": "B03-ASR",
               "locator": "attack-surface-reduction-rules-configure"
+            },
+            {
+              "sourceId": "B-ASR",
+              "locator": "overview"
+            },
+            {
+              "sourceId": "B-ASR",
+              "locator": "how-policy-conflicts-are-handled"
+            },
+            {
+              "sourceId": "B-ASR",
+              "locator": "configure-asr-rules"
+            },
+            {
+              "sourceId": "B-ASR",
+              "locator": "configure-exclusions"
+            },
+            {
+              "sourceId": "B-ASR-REF",
+              "locator": "rules-reference"
             }
           ],
-          "gap": "Partial source-grounded foundations only. Detailed product prerequisites, portal workflow, platform-specific constraints, and authorized hands-on validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review. Source-batch reconciliation: sc200-2027-defender-operations-foundations.v0.1.0.json; objective remains partial pending atomic fact review. Source-batch reconciliation: sc200-2027-official-operational-depth.v0.1.0.json; objective remains partial pending atomic fact review."
+          "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
         },
         {
           "architecture": "consolidation",
-          "state": "partial_source_grounded_batch",
+          "state": "complete",
           "conceptIds": [
-            "mde-asr-policy-validation"
+            "mde-asr-policy-validation",
+            "asr-purpose-platform",
+            "asr-policy-precedence",
+            "asr-audit-pilot-enforce",
+            "asr-exclusion-boundary",
+            "asr-rule-reference-validation"
           ],
           "activityIds": [
             "consolidation-mde-asr-policy-validation-1",
-            "procedure-consolidation-mde-asr-policy-validation-0"
+            "procedure-consolidation-mde-asr-policy-validation-0",
+            "ops-auto-depth-ops-auto-06-consolidation-asr-purpose-platform-0",
+            "ops-auto-depth-ops-auto-06-consolidation-asr-policy-precedence-0",
+            "ops-auto-depth-ops-auto-06-consolidation-asr-audit-pilot-enforce-0",
+            "ops-auto-depth-ops-auto-06-consolidation-asr-exclusion-boundary-0",
+            "ops-auto-depth-ops-auto-06-consolidation-asr-rule-reference-validation-0"
           ],
           "assessmentTargetIds": [
             "consolidation-mde-asr-policy-validation-1",
-            "procedure-consolidation-mde-asr-policy-validation-0"
+            "procedure-consolidation-mde-asr-policy-validation-0",
+            "ops-auto-depth-ops-auto-06-consolidation-asr-purpose-platform-0",
+            "ops-auto-depth-ops-auto-06-consolidation-asr-policy-precedence-0",
+            "ops-auto-depth-ops-auto-06-consolidation-asr-audit-pilot-enforce-0",
+            "ops-auto-depth-ops-auto-06-consolidation-asr-exclusion-boundary-0",
+            "ops-auto-depth-ops-auto-06-consolidation-asr-rule-reference-validation-0"
           ],
           "sourceRefs": [
             {
@@ -1252,23 +2032,68 @@
             {
               "sourceId": "B03-ASR",
               "locator": "attack-surface-reduction-rules-configure"
+            },
+            {
+              "sourceId": "B-ASR",
+              "locator": "overview"
+            },
+            {
+              "sourceId": "B-ASR",
+              "locator": "how-policy-conflicts-are-handled"
+            },
+            {
+              "sourceId": "B-ASR",
+              "locator": "configure-asr-rules"
+            },
+            {
+              "sourceId": "B-ASR",
+              "locator": "configure-exclusions"
+            },
+            {
+              "sourceId": "B-ASR-REF",
+              "locator": "rules-reference"
             }
           ],
-          "gap": "Partial source-grounded foundations only. Detailed product prerequisites, portal workflow, platform-specific constraints, and authorized hands-on validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review. Source-batch reconciliation: sc200-2027-defender-operations-foundations.v0.1.0.json; objective remains partial pending atomic fact review. Source-batch reconciliation: sc200-2027-official-operational-depth.v0.1.0.json; objective remains partial pending atomic fact review."
+          "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
         },
         {
           "architecture": "application",
-          "state": "partial_source_grounded_batch",
+          "state": "complete",
           "conceptIds": [
-            "mde-asr-policy-validation"
+            "mde-asr-policy-validation",
+            "asr-purpose-platform",
+            "asr-policy-precedence",
+            "asr-audit-pilot-enforce",
+            "asr-exclusion-boundary",
+            "asr-rule-reference-validation"
           ],
           "activityIds": [
             "application-mde-asr-policy-validation-1",
-            "procedure-application-mde-asr-policy-validation-0"
+            "procedure-application-mde-asr-policy-validation-0",
+            "ops-auto-depth-ops-auto-06-application-asr-purpose-platform-walkthrough",
+            "ops-auto-depth-ops-auto-06-application-asr-purpose-platform-0",
+            "ops-auto-depth-ops-auto-06-application-asr-policy-precedence-walkthrough",
+            "ops-auto-depth-ops-auto-06-application-asr-policy-precedence-0",
+            "ops-auto-depth-ops-auto-06-application-asr-audit-pilot-enforce-walkthrough",
+            "ops-auto-depth-ops-auto-06-application-asr-audit-pilot-enforce-0",
+            "ops-auto-depth-ops-auto-06-application-asr-exclusion-boundary-walkthrough",
+            "ops-auto-depth-ops-auto-06-application-asr-exclusion-boundary-0",
+            "ops-auto-depth-ops-auto-06-application-asr-rule-reference-validation-walkthrough",
+            "ops-auto-depth-ops-auto-06-application-asr-rule-reference-validation-0"
           ],
           "assessmentTargetIds": [
             "application-mde-asr-policy-validation-1",
-            "procedure-application-mde-asr-policy-validation-0"
+            "procedure-application-mde-asr-policy-validation-0",
+            "ops-auto-depth-ops-auto-06-application-asr-purpose-platform-walkthrough",
+            "ops-auto-depth-ops-auto-06-application-asr-purpose-platform-0",
+            "ops-auto-depth-ops-auto-06-application-asr-policy-precedence-walkthrough",
+            "ops-auto-depth-ops-auto-06-application-asr-policy-precedence-0",
+            "ops-auto-depth-ops-auto-06-application-asr-audit-pilot-enforce-walkthrough",
+            "ops-auto-depth-ops-auto-06-application-asr-audit-pilot-enforce-0",
+            "ops-auto-depth-ops-auto-06-application-asr-exclusion-boundary-walkthrough",
+            "ops-auto-depth-ops-auto-06-application-asr-exclusion-boundary-0",
+            "ops-auto-depth-ops-auto-06-application-asr-rule-reference-validation-walkthrough",
+            "ops-auto-depth-ops-auto-06-application-asr-rule-reference-validation-0"
           ],
           "sourceRefs": [
             {
@@ -1282,23 +2107,58 @@
             {
               "sourceId": "B03-ASR",
               "locator": "attack-surface-reduction-rules-configure"
+            },
+            {
+              "sourceId": "B-ASR",
+              "locator": "overview"
+            },
+            {
+              "sourceId": "B-ASR",
+              "locator": "how-policy-conflicts-are-handled"
+            },
+            {
+              "sourceId": "B-ASR",
+              "locator": "configure-asr-rules"
+            },
+            {
+              "sourceId": "B-ASR",
+              "locator": "configure-exclusions"
+            },
+            {
+              "sourceId": "B-ASR-REF",
+              "locator": "rules-reference"
             }
           ],
-          "gap": "Partial source-grounded foundations only. Detailed product prerequisites, portal workflow, platform-specific constraints, and authorized hands-on validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review. Source-batch reconciliation: sc200-2027-defender-operations-foundations.v0.1.0.json; objective remains partial pending atomic fact review. Source-batch reconciliation: sc200-2027-official-operational-depth.v0.1.0.json; objective remains partial pending atomic fact review."
+          "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
         },
         {
           "architecture": "creation",
-          "state": "partial_source_grounded_batch",
+          "state": "complete",
           "conceptIds": [
-            "mde-asr-policy-validation"
+            "mde-asr-policy-validation",
+            "asr-purpose-platform",
+            "asr-policy-precedence",
+            "asr-audit-pilot-enforce",
+            "asr-exclusion-boundary",
+            "asr-rule-reference-validation"
           ],
           "activityIds": [
             "creation-mde-asr-policy-validation-1",
-            "procedure-creation-mde-asr-policy-validation-0"
+            "procedure-creation-mde-asr-policy-validation-0",
+            "ops-auto-depth-ops-auto-06-creation-asr-purpose-platform-0",
+            "ops-auto-depth-ops-auto-06-creation-asr-policy-precedence-0",
+            "ops-auto-depth-ops-auto-06-creation-asr-audit-pilot-enforce-0",
+            "ops-auto-depth-ops-auto-06-creation-asr-exclusion-boundary-0",
+            "ops-auto-depth-ops-auto-06-creation-asr-rule-reference-validation-0"
           ],
           "assessmentTargetIds": [
             "creation-mde-asr-policy-validation-1",
-            "procedure-creation-mde-asr-policy-validation-0"
+            "procedure-creation-mde-asr-policy-validation-0",
+            "ops-auto-depth-ops-auto-06-creation-asr-purpose-platform-0",
+            "ops-auto-depth-ops-auto-06-creation-asr-policy-precedence-0",
+            "ops-auto-depth-ops-auto-06-creation-asr-audit-pilot-enforce-0",
+            "ops-auto-depth-ops-auto-06-creation-asr-exclusion-boundary-0",
+            "ops-auto-depth-ops-auto-06-creation-asr-rule-reference-validation-0"
           ],
           "sourceRefs": [
             {
@@ -1312,9 +2172,29 @@
             {
               "sourceId": "B03-ASR",
               "locator": "attack-surface-reduction-rules-configure"
+            },
+            {
+              "sourceId": "B-ASR",
+              "locator": "overview"
+            },
+            {
+              "sourceId": "B-ASR",
+              "locator": "how-policy-conflicts-are-handled"
+            },
+            {
+              "sourceId": "B-ASR",
+              "locator": "configure-asr-rules"
+            },
+            {
+              "sourceId": "B-ASR",
+              "locator": "configure-exclusions"
+            },
+            {
+              "sourceId": "B-ASR-REF",
+              "locator": "rules-reference"
             }
           ],
-          "gap": "Partial source-grounded foundations only. Detailed product prerequisites, portal workflow, platform-specific constraints, and authorized hands-on validation remain. Adds authored official-source procedure depth; objective remains partial pending full semantic review. Source-batch reconciliation: sc200-2027-defender-operations-foundations.v0.1.0.json; objective remains partial pending atomic fact review. Source-batch reconciliation: sc200-2027-official-operational-depth.v0.1.0.json; objective remains partial pending atomic fact review."
+          "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
         }
       ]
     },
@@ -11138,10 +12018,10 @@
   "summary": {
     "objectiveCount": 54,
     "requiredRouteMappings": 270,
-    "coveredRouteMappings": 0,
-    "partialRouteMappings": 185,
-    "pendingRouteMappings": 85,
-    "objectivesSourceSemanticComplete": 1
+    "coveredRouteMappings": 30,
+    "partialRouteMappings": 240,
+    "pendingRouteMappings": 0,
+    "objectivesSourceSemanticComplete": 6
   },
   "completionRule": "No objective can be marked curriculum-complete until each route has source-supported semantic coverage, activity IDs, an assessment or explicitly documented non-assessment reason, and no unresolved source/version conflict.",
   "reconciliation": {

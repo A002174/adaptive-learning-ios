@@ -16,10 +16,13 @@ for (const file of dossierFiles) {
   if (!Array.isArray(dossier.explicitGaps)) throw new Error(`${file}: dossier must declare remaining gaps, even when none remain.`);
   if (dossier.status === 'partial_source_semantic_review' && !dossier.explicitGaps.length) throw new Error(`${file}: partial dossier must disclose remaining gaps.`);
   if (dossier.status === 'source_semantic_review_complete' && dossier.explicitGaps.length) throw new Error(`${file}: complete dossier cannot retain explicit gaps.`);
+  const requiredArchitectures = new Set(['acquisition', 'comprehension', 'consolidation', 'application', 'creation']);
   for (const fact of dossier.atomicFacts || []) {
     if (!sourceIds.has(fact.source.sourceId)) throw new Error(`${file}: ${fact.id} references source not shipped with the mobile course.`);
     const source = sources.get(fact.source.sourceId);
     if (!source?.reference || !/^https:\/\/learn\.microsoft\.com\//.test(source.reference)) throw new Error(`${file}: ${fact.id} source must resolve to an official Microsoft Learn HTTPS URL.`);
+    const factArchitectures = new Set((fact.activities || []).map((route) => route.architecture));
+    for (const architecture of requiredArchitectures) if (!factArchitectures.has(architecture)) throw new Error(`${file}: ${fact.id} lacks ${architecture} instructional mapping.`);
     for (const route of fact.activities || []) {
       if (!route.activityIds.length) throw new Error(`${file}: ${fact.id}/${route.architecture} lacks route units.`);
       for (const id of route.activityIds) {

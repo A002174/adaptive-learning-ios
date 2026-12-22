@@ -203,7 +203,7 @@ const specialChecks = [
     content: ['Select the operator sequence that preserves scope and investigation keys.'],
     options: [
       { id: 'project-first', text: 'Project away account/country, then summarize all rows.' },
-      { id: 'filter-group-project', text: 'Filter time and failure status, summarize FailureCount=count() by AccountUpn and Country, then project the result fields.' },
+      { id: 'filter-group-project', text: 'Filter time and failure status, summarize FailureCount=count() by AccountUpn, Country, then project the result fields.' },
       { id: 'summarize-first', text: 'Summarize the entire table, then filter individual event times.' },
       { id: 'no-time', text: 'Search all available data with no time boundary.' }
     ], estimatedSeconds: 90, effort: 2, sourceRefs: [{ sourceId: 'B-PROC-KQL', locator: 'write-queries#where-project-and-summarize' }], provenance: 'generated_supplement',
@@ -228,7 +228,7 @@ const specialChecks = [
 const mobileCourse = {
   schemaVersion: '1.0',
   packageId: 'sc200-2027-mobile-course',
-  revision: '0.7.0',
+  revision: '0.8.0',
   title: 'SC-200 Security Operations Analyst — Mobile Course',
   description: 'Original, source-grounded mobile course covering the current SC-200 objectives through five independent learning routes. Optional external practice is not required for in-app curriculum completion.',
   syntheticDemo: false,
@@ -240,7 +240,7 @@ const mobileCourse = {
   // Older broad batch acquisition cards are replaced by the canonical Glance
   // corpus above, but authored procedure cards carry details that an automatic
   // statement splitter cannot safely reconstruct.
-  activities: uniqueById([...baseActivities.filter((activity) => activity.architecture !== 'acquisition' || activity.id.startsWith('procedure-acquisition-') || activity.id.startsWith('ops-auto-01-acquisition-')), ...microGlances, ...shortVariants, ...specialChecks]),
+  activities: uniqueById([...baseActivities.filter((activity) => activity.architecture !== 'acquisition' || activity.id.startsWith('procedure-acquisition-') || activity.id.startsWith('ops-auto-')), ...microGlances, ...shortVariants, ...specialChecks]),
   coverage
 };
 

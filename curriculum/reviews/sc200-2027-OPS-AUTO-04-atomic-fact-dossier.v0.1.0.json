@@ -1,0 +1,236 @@
+{
+  "objectiveId": "OPS-AUTO-04",
+  "examBlueprint": {
+    "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200",
+    "version": "Skills measured as of January 19, 2027",
+    "checkedAt": "2026-12-22"
+  },
+  "status": "source_semantic_review_complete",
+  "completedScope": [
+    "Defender for Endpoint automated investigation and remediation configuration uses device groups: in the Defender portal, open Settings > Permissions > Device groups, select Add device group, provide name and description, select an automation level, define membership conditions, and finish the group.",
+    "A device group automation level determines whether remediation actions from automated investigation are taken automatically or require approval. The setting is a response-authority boundary, not merely an alert display preference.",
+    "Microsoft documents that, as of September 1, 2026, Automated Investigation and Response no longer runs automatically or only on approval by the security team. The advanced-features Automated Investigation option was removed and automated investigation is enabled by default; current device-group controls and documentation must be checked before assuming legacy behavior.",
+    "After automated investigation and remediation configuration, use Action Center to review pending and completed remediation actions and approve pending actions where the configured workflow requires approval.",
+    "Device groups can limit related alerts and data to Microsoft Entra user groups assigned RBAC roles, apply different auto-remediation settings, and filter the Devices list. If no Microsoft Entra group is assigned to a device group, the group is accessible to all users."
+  ],
+  "explicitGaps": [],
+  "completionBoundary": "Source-semantic in-app completion for OPS-AUTO-04. This is not a certification or practical-skills claim; optional external practice remains separate.",
+  "atomicFacts": [
+    {
+      "id": "air-device-group-setup",
+      "statement": "Defender for Endpoint automated investigation and remediation configuration uses device groups: in the Defender portal, open Settings > Permissions > Device groups, select Add device group, provide name and description, select an automation level, define membership conditions, and finish the group.",
+      "source": {
+        "sourceId": "B-AIR",
+        "locator": "set-up-device-groups"
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-04-acquisition-air-device-group-setup-0",
+            "ops-auto-depth-ops-auto-04-acquisition-air-device-group-setup-1",
+            "ops-auto-depth-ops-auto-04-acquisition-air-device-group-setup-2"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-04-comprehension-air-device-group-setup-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-04-consolidation-air-device-group-setup-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-04-application-air-device-group-setup-walkthrough",
+            "ops-auto-depth-ops-auto-04-application-air-device-group-setup-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-04-creation-air-device-group-setup-0"
+          ]
+        }
+      ],
+      "validation": "The application scenario is optional objective evidence; Glance and the scenario walkthrough remain non-assessment instructional exposure."
+    },
+    {
+      "id": "air-automation-level-effect",
+      "statement": "A device group automation level determines whether remediation actions from automated investigation are taken automatically or require approval. The setting is a response-authority boundary, not merely an alert display preference.",
+      "source": {
+        "sourceId": "B-AIR",
+        "locator": "set-up-device-groups"
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-04-acquisition-air-automation-level-effect-0",
+            "ops-auto-depth-ops-auto-04-acquisition-air-automation-level-effect-1"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-04-comprehension-air-automation-level-effect-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-04-consolidation-air-automation-level-effect-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-04-application-air-automation-level-effect-walkthrough",
+            "ops-auto-depth-ops-auto-04-application-air-automation-level-effect-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-04-creation-air-automation-level-effect-0"
+          ]
+        }
+      ],
+      "validation": "The application scenario is optional objective evidence; Glance and the scenario walkthrough remain non-assessment instructional exposure."
+    },
+    {
+      "id": "air-default-change",
+      "statement": "Microsoft documents that, as of September 1, 2026, Automated Investigation and Response no longer runs automatically or only on approval by the security team. The advanced-features Automated Investigation option was removed and automated investigation is enabled by default; current device-group controls and documentation must be checked before assuming legacy behavior.",
+      "source": {
+        "sourceId": "B-AIR",
+        "locator": "important"
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-04-acquisition-air-default-change-0",
+            "ops-auto-depth-ops-auto-04-acquisition-air-default-change-1"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-04-comprehension-air-default-change-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-04-consolidation-air-default-change-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-04-application-air-default-change-walkthrough",
+            "ops-auto-depth-ops-auto-04-application-air-default-change-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-04-creation-air-default-change-0"
+          ]
+        }
+      ],
+      "validation": "The application scenario is optional objective evidence; Glance and the scenario walkthrough remain non-assessment instructional exposure."
+    },
+    {
+      "id": "air-action-center-validation",
+      "statement": "After automated investigation and remediation configuration, use Action Center to review pending and completed remediation actions and approve pending actions where the configured workflow requires approval.",
+      "source": {
+        "sourceId": "B-AIR",
+        "locator": "next-steps"
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-04-acquisition-air-action-center-validation-0",
+            "ops-auto-depth-ops-auto-04-acquisition-air-action-center-validation-1"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-04-comprehension-air-action-center-validation-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-04-consolidation-air-action-center-validation-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-04-application-air-action-center-validation-walkthrough",
+            "ops-auto-depth-ops-auto-04-application-air-action-center-validation-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-04-creation-air-action-center-validation-0"
+          ]
+        }
+      ],
+      "validation": "The application scenario is optional objective evidence; Glance and the scenario walkthrough remain non-assessment instructional exposure."
+    },
+    {
+      "id": "device-group-access-effect",
+      "statement": "Device groups can limit related alerts and data to Microsoft Entra user groups assigned RBAC roles, apply different auto-remediation settings, and filter the Devices list. If no Microsoft Entra group is assigned to a device group, the group is accessible to all users.",
+      "source": {
+        "sourceId": "B-GROUPS",
+        "locator": "overview"
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-04-acquisition-device-group-access-effect-0",
+            "ops-auto-depth-ops-auto-04-acquisition-device-group-access-effect-1"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-04-comprehension-device-group-access-effect-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-04-consolidation-device-group-access-effect-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-04-application-device-group-access-effect-walkthrough",
+            "ops-auto-depth-ops-auto-04-application-device-group-access-effect-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-04-creation-device-group-access-effect-0"
+          ]
+        }
+      ],
+      "validation": "The application scenario is optional objective evidence; Glance and the scenario walkthrough remain non-assessment instructional exposure."
+    }
+  ]
+}
