@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import seedJson from '../fixtures/networking-demo.json';
-import { chooseNext, coverageMatrix, freshState, isRetainedAttempt, radar, recordEvent } from '../src/domain/engine';
+import { activityFingerprint, chooseNext, coverageMatrix, dueReviewActivityIds, freshState, isRetainedAttempt, personalRouteProgress, radar, recordEvent, upgradeLearnerHistory } from '../src/domain/engine';
 import { evaluateObjective } from '../src/domain/assessment';
 import { LearningPackage } from '../src/domain/types';
 import { validatePackage } from '../src/domain/validation';
@@ -65,6 +65,7 @@ assert.equal(acquisition.verifiedCoverage, 20, 'one of five equally weighted con
 const delayedState = recordEvent(freshState(), { id: 'prior-correct', activityId: 'q-recognize-a', conceptIds: ['a'], architecture: 'acquisition', type: 'demonstrated', credit: 1, dimension: 'recognition', timestamp: '2026-12-20T00:00:00.000Z' });
 assert.equal(isRetainedAttempt(delayedState, 'q-recognize-a', new Date('2026-12-22T00:00:01.000Z')), true, 'a correct objective reattempt after one day is retained evidence');
 assert.equal(isRetainedAttempt(delayedState, 'q-recognize-a', new Date('2026-12-20T12:00:00.000Z')), false, 'same-day repetitions cannot be retained evidence');
+assert.ok(dueReviewActivityIds(pkg, delayedState, new Date('2026-12-22T00:00:01.000Z')).has('q-recognize-a'), 'a verified check becomes due after its first spaced-review interval');
 
 const batchDirectory = path.join(process.cwd(), 'curriculum', 'batches');
 const batchFiles = fs.readdirSync(batchDirectory).filter((file) => file.endsWith('.json'));
@@ -146,6 +147,35 @@ const selfDirectedState = freshState();
 selfDirectedState.settings = { ...selfDirectedState.settings, architecture: 'application', seconds: 900, effort: 5, validation: 'self_directed' };
 const selfDirectedSelection = chooseNext(mobileCourse, selfDirectedState);
 assert.notEqual(mobileCourse.activities.find((activity) => activity.id === selfDirectedSelection.activityId)?.assessment?.method, 'objective', 'self-directed mode must not force an objective check');
+for (const architecture of requiredArchitectures as LearningPackage['activities'][number]['architecture'][]) {
+  let routeState = freshState();
+  routeState.settings = { ...routeState.settings, architecture, seconds: 30, effort: 1, validation: 'self_directed' };
+  const encountered = new Set<string>();
+  for (let step = 0; step < mobileCourse.concepts.length * 3; step += 1) {
+    const selection = chooseNext(mobileCourse, routeState);
+    if (!selection.activityId) break;
+    const selected = mobileCourse.activities.find((item) => item.id === selection.activityId)!;
+    routeState = recordEvent(routeState, { id: `self-${architecture}-${step}`, activityId: selected.id, conceptIds: selected.conceptIds, architecture, type: 'exposure', timestamp: new Date().toISOString() });
+    selected.conceptIds.forEach((id) => encountered.add(id));
+    if (encountered.size === mobileCourse.concepts.filter((concept) => concept.applicableModes.includes(architecture)).length) break;
+  }
+  assert.equal(encountered.size, mobileCourse.concepts.filter((concept) => concept.applicableModes.includes(architecture)).length, `${architecture} self-directed route must reach every applicable concept without objective checks`);
+}
+const consolidationQuick = mobileCourse.activities.filter((activity) => activity.architecture === 'consolidation' && activity.estimatedSeconds <= 30 && activity.effort === 1);
+assert.ok(consolidationQuick.length >= mobileCourse.concepts.length, 'every concept needs a low-effort consolidation alternative');
+const upgradeBase = structuredClone(pkg);
+upgradeBase.revision = '1.0.0';
+const upgraded = structuredClone(pkg);
+upgraded.revision = '1.1.0';
+const upgradedQuestion = upgraded.activities.find((activity) => activity.id === 'q-recognize-a')!;
+const oldFingerprint = activityFingerprint(upgradedQuestion);
+upgradedQuestion.prompt = 'Materially changed prompt for upgrade regression';
+const oldHistory = recordEvent(freshState(), { id: 'historical-correct', activityId: upgradedQuestion.id, conceptIds: upgradedQuestion.conceptIds, architecture: upgradedQuestion.architecture, type: 'demonstrated', credit: 1, dimension: 'recognition', activityFingerprint: oldFingerprint, timestamp: '2026-12-20T00:00:00.000Z' });
+const upgradedHistory = upgradeLearnerHistory(upgradeBase, upgraded, oldHistory);
+assert.equal(upgradedHistory.events.length, 1, 'course upgrades preserve historical events');
+assert.equal(upgradedHistory.events[0].validForCurrentRevision, false, 'materially changed questions retire old verified evidence without deleting it');
+const exposure = personalRouteProgress(mobileCourse, freshState());
+assert.ok(exposure.every((row) => row.exposure === 0 && row.confidence === 0 && row.verified === 0 && row.retained === 0), 'personal completion dimensions begin independently at zero');
 
 const coverageManifest = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'curriculum', 'sc200-2027-coverage-manifest.json'), 'utf8')) as {
   summary: { coveredRouteMappings: number; partialRouteMappings: number };

@@ -56,17 +56,23 @@ const coverage = manifest.objectives.map((objective) => {
 const baseActivities = uniqueById(batches.flatMap((item) => item.activities || []));
 const concepts = uniqueById(batches.flatMap((item) => item.concepts || []));
 const topicsById = new Map(uniqueById(batches.flatMap((item) => item.topics || [])).map((topic) => [topic.id, topic.title]));
-// A Glance route is not a duplicate paragraph route. Source-grounded concept
-// statements are split into short, ordered reading units. The source-linked
-// statement remains intact across the sequence; no clause is discarded merely
-// to fit an arbitrary card count.
+// A Glance is an independently understandable, source-linked micro-fact.  We
+// only split at complete-sentence/semicolon boundaries—not word count or
+// commas—and attach enough subject context to prevent pronoun fragments.
 const glanceUnitsFor = (concept) => {
   const clauses = concept.statement
-    .split(/;\s*|(?<=[.!?])\s+|,\s+(?=(?:but|rather than|before|after|while|therefore|however)\b)/i)
+    .split(/;\s*|(?<=[.!?])\s+/)
     .map((clause) => clause.trim())
     .filter(Boolean);
   const context = topicsById.get(concept.topicIds[0]) || concept.id.replace(/[-_]/g, ' ');
-  return clauses.map((content, index) => ({
+  const subject = concept.statement.match(/^(.{3,90}?)(?:\s+(?:is|are|can|must|should|uses?|provides?|supports?|helps?|returns?|contains?)\b)/i)?.[1] || context;
+  const standalone = (clause) => /^(it|they|this|these|those|use|choose|do not)\b/i.test(clause)
+    ? `${subject}: ${clause.charAt(0).toLowerCase()}${clause.slice(1)}`
+    : clause;
+  return clauses.map((clause, index) => {
+    const content = standalone(clause);
+    const words = content.split(/\s+/).length;
+    return ({
     id: `glance-${concept.id}-${index + 1}`,
     conceptIds: [concept.id],
     architecture: 'acquisition',
@@ -74,15 +80,36 @@ const glanceUnitsFor = (concept) => {
     prompt: `${context} · ${index + 1}/${clauses.length}`,
     content: [content],
     options: [],
-    estimatedSeconds: content.split(/\s+/).length <= 14 ? 2 : content.split(/\s+/).length <= 28 ? 5 : 8,
+    estimatedSeconds: words <= 20 ? 2 : words <= 36 ? 5 : 8,
     effort: 1,
     sourceRefs: concept.sourceRefs,
     provenance: 'source_grounded',
     assessment: null,
     feedback: ''
-  }));
+    });
+  });
 };
 const microGlances = concepts.flatMap(glanceUnitsFor);
+// Each architecture gets a concise, low-effort entry point.  These are not
+// auto-scored shortcuts: they teach the same source-linked concept with an
+// appropriate scaffold, while the fuller activity remains available for
+// learners who choose more time/effort.
+const shortVariants = concepts.flatMap((concept) => ['comprehension', 'consolidation', 'application', 'creation'].map((architecture) => {
+  const sourceRefs = concept.sourceRefs;
+  const spec = {
+    comprehension: { format: 'explanation', prompt: `In one sentence, explain this distinction: ${concept.statement}`, content: ['Name the capability, its purpose, and one limit.'], effort: 1, seconds: 30, dimension: 'comprehension' },
+    consolidation: { format: 'open_response', prompt: `From memory, state the key fact about ${concept.id.replaceAll('-', ' ')}.`, content: ['Then reveal the cited criteria to self-review.'], effort: 1, seconds: 30, dimension: 'recall' },
+    application: { format: 'open_response', prompt: `Synthetic alert: which source-grounded fact about ${concept.id.replaceAll('-', ' ')} should constrain your next decision?`, content: ['State one evidence check before an authorized action.'], effort: 1, seconds: 30, dimension: 'application' },
+    creation: { format: 'design_challenge', prompt: `Draft one reviewable line for a runbook that uses ${concept.id.replaceAll('-', ' ')}.`, content: ['Include the fact, an evidence source, and a boundary.'], effort: 1, seconds: 30, dimension: 'synthesis' },
+  }[architecture];
+  return {
+    id: `quick-${architecture}-${concept.id}`, conceptIds: [concept.id], architecture,
+    format: spec.format, prompt: spec.prompt, content: spec.content, options: [], estimatedSeconds: spec.seconds, effort: spec.effort,
+    sourceRefs, provenance: 'generated_supplement',
+    assessment: { method: 'rubric_self_review', targets: [{ conceptId: concept.id, dimension: spec.dimension, weight: 1 }], correctOptionIds: [], acceptedAnswers: [], correctOrder: [], criteria: [{ id: 'source-grounded-brief', description: 'Names the source-grounded fact and preserves its decision or evidence boundary.', weight: 1, expected: concept.statement }] },
+    feedback: 'This is a concise scaffold. Reveal the source-linked criteria to compare your response; self-review is not verified mastery.'
+  };
+}));
 // Objective evidence is deliberately sparse until a concept has a genuine,
 // architecture-appropriate deterministic check. Do not turn a statement
 // recognition card into application or creation mastery.
@@ -134,7 +161,7 @@ const specialChecks = [
 const mobileCourse = {
   schemaVersion: '1.0',
   packageId: 'sc200-2027-mobile-course',
-  revision: '0.3.0',
+  revision: '0.4.0',
   title: 'SC-200 Security Operations Analyst — Mobile Course',
   description: 'Original, source-grounded mobile course covering the current SC-200 objectives through five independent learning routes. Optional external practice is not required for in-app curriculum completion.',
   syntheticDemo: false,
@@ -142,7 +169,7 @@ const mobileCourse = {
   topics: uniqueById(batches.flatMap((item) => item.topics || [])),
   concepts,
   relationships: uniqueRelationships(batches.flatMap((item) => item.relationships || [])),
-  activities: uniqueById([...baseActivities.filter((activity) => activity.architecture !== 'acquisition'), ...microGlances, ...specialChecks]),
+  activities: uniqueById([...baseActivities.filter((activity) => activity.architecture !== 'acquisition'), ...microGlances, ...shortVariants, ...specialChecks]),
   coverage
 };
 

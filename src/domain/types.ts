@@ -12,7 +12,9 @@ export type ActivityFormat = 'glance' | 'explanation' | 'multiple_choice' | 'fil
 export interface Activity { id: string; conceptIds: string[]; architecture: Architecture; format: ActivityFormat; prompt: string; content: string[]; options: { id: string; text: string }[]; estimatedSeconds: number; effort: number; sourceRefs: SourceRef[]; provenance: string; assessment: Assessment | null; feedback: string }
 export interface CoverageItem { id: string; objective: string; status: 'mapped' | 'partial' | 'gap'; conceptIds: string[]; sourceRef: SourceRef; notes: string }
 export interface LearningPackage { schemaVersion: '1.0'; packageId: string; revision: string; title: string; description: string; syntheticDemo: boolean; sources: unknown[]; topics: Topic[]; concepts: Concept[]; relationships: Relationship[]; activities: Activity[]; coverage: CoverageItem[] }
-export interface LearningEvent { id: string; activityId: string; conceptIds: string[]; type: LearningEventType; timestamp: string; architecture?: Architecture; credit?: number; dimension?: Dimension; declaredLevel?: number; answer?: string }
+/** Evidence is append-only.  An upgrade may retire its scoring value, but never
+ * deletes the historical attempt that produced it. */
+export interface LearningEvent { id: string; activityId: string; conceptIds: string[]; type: LearningEventType; timestamp: string; architecture?: Architecture; credit?: number; dimension?: Dimension; declaredLevel?: number; answer?: string; activityFingerprint?: string; validForCurrentRevision?: boolean }
 export interface LearnerState { events: LearningEvent[]; declarations: Record<string, number>; recentActivityIds: string[]; settings: { seconds: number; effort: number; architecture: Architecture; validation: 'self_directed' | 'adaptive' | 'verified' }; currentActivityId?: string }
 export const ARCHITECTURES: Architecture[] = ['acquisition', 'comprehension', 'consolidation', 'application', 'creation'];
 export const DIMENSION_FOR_ARCHITECTURE: Record<Architecture, Dimension> = { acquisition: 'recognition', comprehension: 'comprehension', consolidation: 'recall', application: 'application', creation: 'synthesis' };

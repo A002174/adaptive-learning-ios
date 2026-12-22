@@ -17,6 +17,7 @@ export const loadPackage = () => {
   const packageId = read<string | null>(activePackageKey, null);
   return packageId ? read<LearningPackage | null>(packageKey(packageId), null) : null;
 };
+export const loadPackageById = (packageId: string) => read<LearningPackage | null>(packageKey(packageId), null);
 export const savePackage = (value: LearningPackage) => {
   write(packageKey(value.packageId), value);
   write(activePackageKey, value.packageId);
