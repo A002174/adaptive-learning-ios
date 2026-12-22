@@ -84,7 +84,8 @@ for (const file of batchFiles) {
   assert.ok(coverageMatrix(batch).every((row) => row.missing.length === 0), file + ' must cover every in-scope concept in every architecture');
   assert.ok(batch.concepts.every((concept) => concept.sourceRefs.length > 0), file + ' concepts need source locators');
   assert.ok(batch.activities.every((activity) => activity.sourceRefs.length > 0), file + ' activities need source locators');
-  assert.ok(batch.coverage.every((item) => item.status === 'partial'), file + ' may not promote an objective before full semantic validation');
+  const promotedObjectiveBatch = file === 'sc200-2027-ops-auto-01-depth.v0.1.0.json';
+  assert.ok(batch.coverage.every((item) => item.status === 'partial' || (promotedObjectiveBatch && item.id === 'OPS-AUTO-01' && item.status === 'mapped')), file + ' may promote only an objective with a complete source-semantic dossier');
   for (const concept of batch.concepts) {
     const glanceCount = batch.activities.filter((activity) => activity.architecture === 'acquisition' && activity.conceptIds.includes(concept.id)).length;
     assert.ok(glanceCount >= 1, file + ' must retain at least one source-grounded Glance entry for ' + concept.id);
@@ -97,7 +98,9 @@ const mobileCourse = JSON.parse(fs.readFileSync(mobileCoursePath, 'utf8')) as Le
 const mobileReport = validatePackage(mobileCourse);
 assert.equal(mobileReport.valid, true, 'mobile SC-200 course package must satisfy package validation: ' + mobileReport.errors.join('; '));
 assert.ok(coverageMatrix(mobileCourse).every((row) => row.missing.length === 0), 'each single learning architecture must cover the full in-app SC-200 concept set');
-assert.ok(mobileCourse.coverage.every((item) => item.status === 'partial'), 'mobile SC-200 course must preserve partial source-semantic status rather than claim complete coverage');
+assert.equal(mobileCourse.coverage.filter((item) => item.status === 'mapped').length, 1, 'only the independently reviewed OPS-AUTO-01 objective may be promoted separately from structural coverage');
+assert.equal(mobileCourse.coverage.find((item) => item.id === 'OPS-AUTO-01')?.status, 'mapped', 'OPS-AUTO-01 must expose its source-semantic completion status');
+assert.ok(mobileCourse.coverage.filter((item) => item.id !== 'OPS-AUTO-01').every((item) => item.status === 'partial'), 'unreviewed objectives must remain partial rather than inherit a completion claim');
 assert.ok(mobileCourse.activities.some((activity) => activity.assessment?.method === 'objective'), 'SC-200 course must include deterministic optional objective checks');
 for (const id of ['check-application-connector-acceptance', 'check-application-rule-window', 'check-application-automation-boundary', 'check-application-kql-order', 'check-application-xdr-scope']) {
   assert.equal(mobileCourse.activities.find((activity) => activity.id === id)?.assessment?.method, 'objective', `${id} must remain a deterministic source-grounded scenario assessment`);
@@ -120,6 +123,8 @@ assert.ok(new Set(shippedGlances.map((activity) => activity.content.join('\n')))
 const deviceProcessConcept = mobileCourse.concepts.find((concept) => concept.id === 'xdr-deviceprocessevents-time-scope')!;
 assert.match(deviceProcessConcept.statement, /Timestamp > ago\(7d\)/, 'DeviceProcessEvents must use the Advanced Hunting Timestamp column');
 assert.doesNotMatch(deviceProcessConcept.statement, /TimeGenerated/, 'DeviceProcessEvents must not claim Log Analytics TimeGenerated semantics');
+const summarizeCheck = mobileCourse.activities.find((activity) => activity.id === 'check-application-kql-order')!;
+assert.match(summarizeCheck.options.find((option) => option.id === 'filter-group-project')!.text, /summarize\s+FailureCount=count\(\)\s+by\s+AccountUpn\s+and\s+Country/, 'KQL summarize teaching must include an aggregate expression and explicit grouping keys');
 for (const architecture of requiredArchitectures as LearningPackage['activities'][number]['architecture'][]) {
   const singleModeState = freshState();
   singleModeState.settings = { ...singleModeState.settings, architecture, seconds: 900, effort: 5 };
@@ -190,6 +195,8 @@ const latestWrong = recordEvent(recordEvent(freshState(), { id: 'first-right', a
 const unifiedRadar = radar(pkg, latestWrong).find((row) => row.architecture === 'acquisition')!;
 const unifiedProgress = personalRouteProgress(pkg, latestWrong).find((row) => row.architecture === 'acquisition')!;
 assert.equal(unifiedRadar.verifiedCoverage, unifiedProgress.verified, 'radar and personal completion must share the same latest-assessment mastery calculation');
+const outOfOrderMastery = recordEvent(recordEvent(freshState(), { id: 'out-of-order-later-wrong-added-first', activityId: 'q-recognize-a', conceptIds: ['a'], architecture: 'acquisition', type: 'demonstrated', credit: 0, dimension: 'recognition', timestamp: '2026-12-21T00:00:00.000Z' }), { id: 'out-of-order-earlier-right-added-second', activityId: 'q-recognize-a', conceptIds: ['a'], architecture: 'acquisition', type: 'demonstrated', credit: 1, dimension: 'recognition', timestamp: '2026-12-20T00:00:00.000Z' });
+assert.equal(radar(pkg, outOfOrderMastery).find((row) => row.architecture === 'acquisition')?.verifiedCoverage, 0, 'radar mastery must use chronological latest evidence rather than append order');
 const multiUnitConceptId = mobileCourse.concepts.find((concept) => mobileCourse.activities.filter((activity) => activity.architecture === 'acquisition' && activity.format === 'glance' && activity.conceptIds.includes(concept.id)).length > 1)?.id!;
 const twoGlanceUnits = mobileCourse.activities.filter((activity) => activity.architecture === 'acquisition' && activity.format === 'glance' && activity.conceptIds.includes(multiUnitConceptId));
 let unitState = freshState();
@@ -240,8 +247,8 @@ assert.deepEqual([...allBatchConcepts].filter((conceptId) => !manifestConcepts.h
 const notificationDossierPath = path.join(process.cwd(), 'curriculum', 'reviews', 'sc200-2027-OPS-AUTO-01-atomic-fact-dossier.v0.1.0.json');
 const notificationDossier = JSON.parse(fs.readFileSync(notificationDossierPath, 'utf8')) as { objectiveId: string; status: string; atomicFacts: { id: string; source: { sourceId: string }; activities: { architecture: string; activityIds: string[] }[] }[]; explicitGaps: string[] };
 assert.equal(notificationDossier.objectiveId, 'OPS-AUTO-01', 'first objective dossier must identify the exact exam objective');
-assert.equal(notificationDossier.status, 'partial_source_semantic_review', 'an objective dossier must not promote an incompletely reviewed objective');
-assert.ok(notificationDossier.explicitGaps.length > 0, 'objective dossier must disclose remaining source-semantic gaps');
+assert.equal(notificationDossier.status, 'source_semantic_review_complete', 'OPS-AUTO-01 can be promoted only after its complete source-semantic dossier is present');
+assert.equal(notificationDossier.explicitGaps.length, 0, 'a complete objective dossier cannot retain undisclosed source-semantic gaps');
 for (const fact of notificationDossier.atomicFacts) {
   assert.ok(fact.source.sourceId, `${fact.id} needs a source locator`);
   assert.equal(fact.activities.length, 5, `${fact.id} needs a route in every architecture`);

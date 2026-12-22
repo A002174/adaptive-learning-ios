@@ -1,0 +1,28 @@
+/* Promote only dossiers whose source-semantic review is explicitly complete.
+ * This runs after batch reconciliation and before package generation, so the
+ * coverage manifest—not raw activity count—remains the completion authority. */
+const fs = require('fs');
+const path = require('path');
+const root = path.resolve(__dirname, '..');
+const manifestPath = path.join(root, 'curriculum', 'sc200-2027-coverage-manifest.json');
+const reviewDir = path.join(root, 'curriculum', 'reviews');
+const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+const dossiers = fs.readdirSync(reviewDir).filter((file) => /atomic-fact-dossier.*\.json$/.test(file)).map((file) => JSON.parse(fs.readFileSync(path.join(reviewDir, file), 'utf8')));
+let promoted = 0;
+for (const dossier of dossiers.filter((item) => item.status === 'source_semantic_review_complete')) {
+  if ((dossier.explicitGaps || []).length) throw new Error(`${dossier.objectiveId}: a complete dossier cannot retain explicit gaps.`);
+  const objective = manifest.objectives.find((item) => item.objectiveId === dossier.objectiveId);
+  if (!objective) throw new Error(`Unknown reviewed objective ${dossier.objectiveId}`);
+  const requiredConcepts = new Set(dossier.atomicFacts.map((fact) => fact.id));
+  for (const route of objective.requiredRoutes) {
+    const missing = [...requiredConcepts].filter((conceptId) => !route.conceptIds.includes(conceptId));
+    if (missing.length) throw new Error(`${dossier.objectiveId}/${route.architecture}: missing reviewed concepts ${missing.join(', ')}`);
+    route.state = 'complete';
+    route.gap = 'Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim.';
+  }
+  promoted += 1;
+}
+manifest.summary = manifest.summary || {};
+manifest.summary.objectivesSourceSemanticComplete = promoted;
+fs.writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
+console.log(`Promoted ${promoted} objectively reviewed source-semantic dossier(s).`);

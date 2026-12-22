@@ -1,9 +1,9 @@
 {
   "schemaVersion": "1.0",
   "packageId": "sc200-2027-ops-auto-01-depth",
-  "revision": "0.1.0",
+  "revision": "0.2.0",
   "title": "SC-200 OPS-AUTO-01 atomic depth",
-  "description": "Official-source atomic-fact dossier for Defender XDR notification configuration. Objective remains partial until the objective review gate is satisfied.",
+  "description": "Official-source atomic-fact dossier for Defender XDR incident, response-action, and Threat analytics notification configuration.",
   "syntheticDemo": false,
   "sources": [
     {
@@ -26,6 +26,22 @@
       "id": "B-XDR-ALERT-NOTIFY",
       "title": "Configure email alert notifications",
       "reference": "https://learn.microsoft.com/en-us/defender-xdr/configure-email-notifications",
+      "origin": "public",
+      "revision": "2026-12-05",
+      "rightsNote": "Original paraphrases; source checked 2026-12-22."
+    },
+    {
+      "id": "B-XDR-ACTION-NOTIFY",
+      "title": "Get email notifications for response actions",
+      "reference": "https://learn.microsoft.com/en-us/defender-xdr/m365d-response-actions-notifications",
+      "origin": "public",
+      "revision": "2026-12-05",
+      "rightsNote": "Original paraphrases; source checked 2026-12-22."
+    },
+    {
+      "id": "B-XDR-THREAT-ANALYTICS-NOTIFY",
+      "title": "Get email notifications for Threat analytics updates",
+      "reference": "https://learn.microsoft.com/en-us/defender-xdr/m365d-threat-analytics-notifications",
       "origin": "public",
       "revision": "2026-12-05",
       "rightsNote": "Original paraphrases; source checked 2026-12-22."
@@ -239,6 +255,131 @@
       ],
       "provenance": "source_grounded",
       "aliases": []
+    },
+    {
+      "id": "xdr-response-action-notification-permission",
+      "revision": "0.1.0",
+      "statement": "Defender XDR response-action notification rules use the same Manage security settings and RBAC device-group boundaries as other Defender XDR notification settings: Security Administrator or higher can configure them with basic permissions, while RBAC limits rule actions and receipt to manageable device groups.",
+      "type": "procedure",
+      "topicIds": [
+        "ops-auto-01-notifications"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B-XDR-ACTION-NOTIFY",
+          "locator": "permissions-and-scope"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "xdr-response-action-notification-filters",
+      "revision": "0.1.0",
+      "statement": "A response-action notification rule is created in Settings > Microsoft Defender XDR > Email notifications on the Actions tab. It can filter manual and/or automated action sources, selected action types, device-group scope, and completed and/or failed action status; available actions vary by enabled Defender workload.",
+      "type": "procedure",
+      "topicIds": [
+        "ops-auto-01-notifications"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B-XDR-ACTION-NOTIFY",
+          "locator": "create-a-rule-for-email-notifications"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "xdr-response-action-notification-constraints",
+      "revision": "0.1.0",
+      "statement": "Response-action notification rule Name and Description accept letters, numbers, and spaces only. The feature does not currently support custom detections that contain response actions; recipients can be added, test email can be sent, and a reviewed rule is submitted from the Actions tab.",
+      "type": "procedure",
+      "topicIds": [
+        "ops-auto-01-notifications"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B-XDR-ACTION-NOTIFY",
+          "locator": "create-a-rule-for-email-notifications"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "xdr-threat-analytics-notification-scope",
+      "revision": "0.1.0",
+      "statement": "Threat analytics email rules notify administrators and analysts when new Threat analytics reports are published or existing reports are updated. In Settings > Microsoft Defender XDR > Email notifications, use the Threat analytics tab to create a rule and choose all reports or only reports of a selected type or tag.",
+      "type": "procedure",
+      "topicIds": [
+        "ops-auto-01-notifications"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B-XDR-THREAT-ANALYTICS-NOTIFY",
+          "locator": "set-up-email-notifications-for-report-updates"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
+    },
+    {
+      "id": "xdr-threat-analytics-notification-creation-boundary",
+      "revision": "0.1.0",
+      "statement": "A Threat analytics notification rule requires a name; description is optional and the rule can be toggled on or off. Name and description accept English letters and numbers only, with punctuation such as spaces, dashes, and underscores unsupported. Add at least one recipient, send a test email, review/edit sections, and create the rule.",
+      "type": "procedure",
+      "topicIds": [
+        "ops-auto-01-notifications"
+      ],
+      "weight": 1,
+      "applicableModes": [
+        "acquisition",
+        "comprehension",
+        "consolidation",
+        "application",
+        "creation"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "B-XDR-THREAT-ANALYTICS-NOTIFY",
+          "locator": "set-up-email-notifications-for-report-updates"
+        }
+      ],
+      "provenance": "source_grounded",
+      "aliases": []
     }
   ],
   "relationships": [
@@ -287,6 +428,41 @@
     {
       "from": "xdr-notification-troubleshoot-delivery",
       "to": "xdr-notification-deletion-boundary",
+      "kind": "related",
+      "strength": 0.8,
+      "explanation": "Notification configuration combines permissions, rule type, scope, delivery, and change control."
+    },
+    {
+      "from": "xdr-notification-deletion-boundary",
+      "to": "xdr-response-action-notification-permission",
+      "kind": "related",
+      "strength": 0.8,
+      "explanation": "Notification configuration combines permissions, rule type, scope, delivery, and change control."
+    },
+    {
+      "from": "xdr-response-action-notification-permission",
+      "to": "xdr-response-action-notification-filters",
+      "kind": "related",
+      "strength": 0.8,
+      "explanation": "Notification configuration combines permissions, rule type, scope, delivery, and change control."
+    },
+    {
+      "from": "xdr-response-action-notification-filters",
+      "to": "xdr-response-action-notification-constraints",
+      "kind": "related",
+      "strength": 0.8,
+      "explanation": "Notification configuration combines permissions, rule type, scope, delivery, and change control."
+    },
+    {
+      "from": "xdr-response-action-notification-constraints",
+      "to": "xdr-threat-analytics-notification-scope",
+      "kind": "related",
+      "strength": 0.8,
+      "explanation": "Notification configuration combines permissions, rule type, scope, delivery, and change control."
+    },
+    {
+      "from": "xdr-threat-analytics-notification-scope",
+      "to": "xdr-threat-analytics-notification-creation-boundary",
       "kind": "related",
       "strength": 0.8,
       "explanation": "Notification configuration combines permissions, rule type, scope, delivery, and change control."
@@ -452,6 +628,31 @@
           }
         ]
       }
+    },
+    {
+      "id": "ops-auto-01-application-xdr-incident-notification-permission-walkthrough",
+      "conceptIds": [
+        "xdr-incident-notification-permission"
+      ],
+      "architecture": "application",
+      "format": "explanation",
+      "prompt": "Scenario walkthrough: An RBAC-scoped analyst can manage only Device Group A and needs a notification rule for all device groups. What is the correct next step?",
+      "content": [
+        "Recommended decision: Use the analyst’s Device Group A scope, or have an appropriately authorized administrator create an all-device rule.",
+        "Why: Configuring Defender XDR incident email notifications requires Manage security settings permission; with basic permissions, Security Administrator or higher can configure them, while RBAC limits create, edit, delete, and receipt to device groups the user may manage."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-XDR-INCIDENT-NOTIFY",
+          "locator": "permissions"
+        }
+      ],
+      "provenance": "source_grounded",
+      "assessment": null,
+      "feedback": "This walkthrough is instructional exposure, not verified application mastery."
     },
     {
       "id": "ops-auto-01-application-xdr-incident-notification-permission-0",
@@ -717,6 +918,31 @@
       }
     },
     {
+      "id": "ops-auto-01-application-xdr-incident-notification-navigation-walkthrough",
+      "conceptIds": [
+        "xdr-incident-notification-navigation"
+      ],
+      "architecture": "application",
+      "format": "explanation",
+      "prompt": "Scenario walkthrough: A teammate opened Settings > Endpoints > General > Email notifications and cannot find Add incident notification rule. What distinction explains the problem?",
+      "content": [
+        "Recommended decision: That path configures alert notifications; incident notification rules are under Microsoft Defender XDR > Email notifications on the Incidents tab.",
+        "Why: To create an incident notification rule, open Settings > Microsoft Defender XDR > Email notifications, use the Incidents tab, and select Add incident notification rule before completing Basics, Notification settings, Recipients, and Review rule."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-XDR-INCIDENT-NOTIFY",
+          "locator": "create-a-rule-for-email-notifications"
+        }
+      ],
+      "provenance": "source_grounded",
+      "assessment": null,
+      "feedback": "This walkthrough is instructional exposure, not verified application mastery."
+    },
+    {
       "id": "ops-auto-01-application-xdr-incident-notification-navigation-0",
       "conceptIds": [
         "xdr-incident-notification-navigation"
@@ -978,6 +1204,31 @@
           }
         ]
       }
+    },
+    {
+      "id": "ops-auto-01-application-xdr-incident-notification-conditions-walkthrough",
+      "conceptIds": [
+        "xdr-incident-notification-conditions"
+      ],
+      "architecture": "application",
+      "format": "explanation",
+      "prompt": "Scenario walkthrough: A SOC wants one email for every high-severity EDR incident in a sensitive device group, including a direct tenant link. Which configuration set matches that outcome?",
+      "content": [
+        "Recommended decision: High severity, EDR/detection source, selected device group, one notification per incident, tenant-specific portal link.",
+        "Why: An incident notification rule can filter by alert severity, alert or detection source, and device-group scope. It can also send only one notification per incident and include the organization name or tenant-specific portal link."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-XDR-INCIDENT-NOTIFY",
+          "locator": "notification-settings"
+        }
+      ],
+      "provenance": "source_grounded",
+      "assessment": null,
+      "feedback": "This walkthrough is instructional exposure, not verified application mastery."
     },
     {
       "id": "ops-auto-01-application-xdr-incident-notification-conditions-0",
@@ -1243,6 +1494,31 @@
       }
     },
     {
+      "id": "ops-auto-01-application-xdr-incident-notification-recipients-test-walkthrough",
+      "conceptIds": [
+        "xdr-incident-notification-recipients-test"
+      ],
+      "architecture": "application",
+      "format": "explanation",
+      "prompt": "Scenario walkthrough: An on-call engineer was added after an incident occurred and asks why no message arrived for that prior incident. What is the accurate explanation and validation step?",
+      "content": [
+        "Recommended decision: Recipients receive only notifications triggered after addition; send a test email and confirm future rule delivery.",
+        "Why: Incident-rule recipients are added by email address, and Send test email verifies delivery before creation. New recipients receive notifications only after they are added to the rule."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-XDR-INCIDENT-NOTIFY",
+          "locator": "recipients"
+        }
+      ],
+      "provenance": "source_grounded",
+      "assessment": null,
+      "feedback": "This walkthrough is instructional exposure, not verified application mastery."
+    },
+    {
       "id": "ops-auto-01-application-xdr-incident-notification-recipients-test-0",
       "conceptIds": [
         "xdr-incident-notification-recipients-test"
@@ -1504,6 +1780,31 @@
           }
         ]
       }
+    },
+    {
+      "id": "ops-auto-01-application-xdr-alert-notification-navigation-walkthrough",
+      "conceptIds": [
+        "xdr-alert-notification-navigation"
+      ],
+      "architecture": "application",
+      "format": "explanation",
+      "prompt": "Scenario walkthrough: The SOC needs mail for every qualifying endpoint alert, not a single grouped incident update. Which rule family should be configured?",
+      "content": [
+        "Recommended decision: Alert email notification rule under Endpoints > General > Email notifications.",
+        "Why: Defender XDR alert email notifications use a separate configuration path: Settings > Endpoints > General > Email notifications. An alert rule specifies its name, optional organization and tenant-link details, device scope, alert severity, and recipients before it is saved."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-XDR-ALERT-NOTIFY",
+          "locator": "create-rules-for-alert-notifications"
+        }
+      ],
+      "provenance": "source_grounded",
+      "assessment": null,
+      "feedback": "This walkthrough is instructional exposure, not verified application mastery."
     },
     {
       "id": "ops-auto-01-application-xdr-alert-notification-navigation-0",
@@ -1769,6 +2070,31 @@
       }
     },
     {
+      "id": "ops-auto-01-application-xdr-alert-notification-device-scope-walkthrough",
+      "conceptIds": [
+        "xdr-alert-notification-device-scope"
+      ],
+      "architecture": "application",
+      "format": "explanation",
+      "prompt": "Scenario walkthrough: A scoped analyst asks to create an all-device alert notification rule. What constraint must the change process enforce?",
+      "content": [
+        "Recommended decision: Only a Global Administrator can manage an all-device rule; a scoped user must stay within managed device groups.",
+        "Why: For Defender XDR alert notifications, only Global Administrator can manage rules configured for all device groups. With RBAC, users can create, edit, or delete only rules limited to their device-group management scope; device-group creation is supported in Defender for Endpoint Plan 1 and Plan 2."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-XDR-ALERT-NOTIFY",
+          "locator": "permissions-and-device-groups"
+        }
+      ],
+      "provenance": "source_grounded",
+      "assessment": null,
+      "feedback": "This walkthrough is instructional exposure, not verified application mastery."
+    },
+    {
       "id": "ops-auto-01-application-xdr-alert-notification-device-scope-0",
       "conceptIds": [
         "xdr-alert-notification-device-scope"
@@ -2030,6 +2356,31 @@
           }
         ]
       }
+    },
+    {
+      "id": "ops-auto-01-application-xdr-notification-troubleshoot-delivery-walkthrough",
+      "conceptIds": [
+        "xdr-notification-troubleshoot-delivery"
+      ],
+      "architecture": "application",
+      "format": "explanation",
+      "prompt": "Scenario walkthrough: A test email was sent but an intended recipient reports no alert mail. What should be investigated before editing the notification rule?",
+      "content": [
+        "Recommended decision: Junk Email, email-security filtering, and recipient mail rules.",
+        "Why: When intended recipients do not receive Defender alert notifications, first check Junk Email, email-security filtering, and mail-application rules that might move or block the messages before changing detection or notification conditions."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-XDR-ALERT-NOTIFY",
+          "locator": "troubleshoot-email-notifications-for-alerts"
+        }
+      ],
+      "provenance": "source_grounded",
+      "assessment": null,
+      "feedback": "This walkthrough is instructional exposure, not verified application mastery."
     },
     {
       "id": "ops-auto-01-application-xdr-notification-troubleshoot-delivery-0",
@@ -2295,6 +2646,31 @@
       }
     },
     {
+      "id": "ops-auto-01-application-xdr-notification-deletion-boundary-walkthrough",
+      "conceptIds": [
+        "xdr-notification-deletion-boundary"
+      ],
+      "architecture": "application",
+      "format": "explanation",
+      "prompt": "Scenario walkthrough: A rule appears noisy. Which action best preserves recovery and auditability while the SOC tunes it?",
+      "content": [
+        "Recommended decision: Document the rule, review scope/conditions and ownership, then make an approved change or replacement.",
+        "Why: Deleting a Defender XDR incident or alert notification rule is permanent. Future email from that rule stops, and recovery requires recreating the rule; use review and change controls rather than deleting a rule to diagnose ordinary delivery issues."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-XDR-INCIDENT-NOTIFY",
+          "locator": "delete-a-rule"
+        }
+      ],
+      "provenance": "source_grounded",
+      "assessment": null,
+      "feedback": "This walkthrough is instructional exposure, not verified application mastery."
+    },
+    {
       "id": "ops-auto-01-application-xdr-notification-deletion-boundary-0",
       "conceptIds": [
         "xdr-notification-deletion-boundary"
@@ -2396,13 +2772,1453 @@
           }
         ]
       }
+    },
+    {
+      "id": "ops-auto-01-acquisition-xdr-response-action-notification-permission-0",
+      "conceptIds": [
+        "xdr-response-action-notification-permission"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-XDR-ACTION-NOTIFY",
+          "locator": "permissions-and-scope"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Notification micro-fact 1/3",
+      "content": [
+        "Response-action notification configuration requires Manage security settings permission."
+      ],
+      "estimatedSeconds": 2,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "ops-auto-01-acquisition-xdr-response-action-notification-permission-1",
+      "conceptIds": [
+        "xdr-response-action-notification-permission"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-XDR-ACTION-NOTIFY",
+          "locator": "permissions-and-scope"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Notification micro-fact 2/3",
+      "content": [
+        "With basic permissions, Security Administrator or higher can configure response-action notifications."
+      ],
+      "estimatedSeconds": 2,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "ops-auto-01-acquisition-xdr-response-action-notification-permission-2",
+      "conceptIds": [
+        "xdr-response-action-notification-permission"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-XDR-ACTION-NOTIFY",
+          "locator": "permissions-and-scope"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Notification micro-fact 3/3",
+      "content": [
+        "Under RBAC, response-action notification rules and receipt are constrained by manageable device groups."
+      ],
+      "estimatedSeconds": 2,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "ops-auto-01-comprehension-xdr-response-action-notification-permission-0",
+      "conceptIds": [
+        "xdr-response-action-notification-permission"
+      ],
+      "architecture": "comprehension",
+      "sourceRefs": [
+        {
+          "sourceId": "B-XDR-ACTION-NOTIFY",
+          "locator": "permissions-and-scope"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "explanation",
+      "prompt": "Response-action email can describe manual or automated changes, so notification scope must align with both authority and device-group visibility rather than merely an on-call mailing list.",
+      "content": [
+        "Connect the operational goal, portal/configuration boundary, and least-privilege constraint."
+      ],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "xdr-response-action-notification-permission",
+            "dimension": "comprehension",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-procedure",
+            "description": "Names the correct product boundary, configuration or evidence step, and an applicable limitation.",
+            "weight": 1,
+            "expected": "Defender XDR response-action notification rules use the same Manage security settings and RBAC device-group boundaries as other Defender XDR notification settings: Security Administrator or higher can configure them with basic permissions, while RBAC limits rule actions and receipt to manageable device groups."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ops-auto-01-consolidation-xdr-response-action-notification-permission-0",
+      "conceptIds": [
+        "xdr-response-action-notification-permission"
+      ],
+      "architecture": "consolidation",
+      "sourceRefs": [
+        {
+          "sourceId": "B-XDR-ACTION-NOTIFY",
+          "locator": "permissions-and-scope"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "open_response",
+      "prompt": "What permission and RBAC scope checks precede creation of a response-action notification rule?",
+      "content": [
+        "Retrieve the procedure from memory. Reveal the source-grounded criteria after answering if needed."
+      ],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "xdr-response-action-notification-permission",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-procedure",
+            "description": "Names the correct product boundary, configuration or evidence step, and an applicable limitation.",
+            "weight": 1,
+            "expected": "Defender XDR response-action notification rules use the same Manage security settings and RBAC device-group boundaries as other Defender XDR notification settings: Security Administrator or higher can configure them with basic permissions, while RBAC limits rule actions and receipt to manageable device groups."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ops-auto-01-application-xdr-response-action-notification-permission-walkthrough",
+      "conceptIds": [
+        "xdr-response-action-notification-permission"
+      ],
+      "architecture": "application",
+      "format": "explanation",
+      "prompt": "Scenario walkthrough: An analyst can investigate Device Group B but cannot manage it. They request action emails for that group. What must be verified before rule creation?",
+      "content": [
+        "Recommended decision: The analyst’s Manage security settings permission and RBAC device-group management scope.",
+        "Why: Defender XDR response-action notification rules use the same Manage security settings and RBAC device-group boundaries as other Defender XDR notification settings: Security Administrator or higher can configure them with basic permissions, while RBAC limits rule actions and receipt to manageable device groups."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-XDR-ACTION-NOTIFY",
+          "locator": "permissions-and-scope"
+        }
+      ],
+      "provenance": "source_grounded",
+      "assessment": null,
+      "feedback": "This walkthrough is instructional exposure, not verified application mastery."
+    },
+    {
+      "id": "ops-auto-01-application-xdr-response-action-notification-permission-0",
+      "conceptIds": [
+        "xdr-response-action-notification-permission"
+      ],
+      "architecture": "application",
+      "sourceRefs": [
+        {
+          "sourceId": "B-XDR-ACTION-NOTIFY",
+          "locator": "permissions-and-scope"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [
+        {
+          "id": "a",
+          "text": "Recipient addresses alone authorize the rule."
+        },
+        {
+          "id": "b",
+          "text": "The analyst’s Manage security settings permission and RBAC device-group management scope."
+        },
+        {
+          "id": "c",
+          "text": "That every action is automatic."
+        }
+      ],
+      "feedback": "Defender XDR response-action notification rules use the same Manage security settings and RBAC device-group boundaries as other Defender XDR notification settings: Security Administrator or higher can configure them with basic permissions, while RBAC limits rule actions and receipt to manageable device groups.",
+      "format": "scenario_choice",
+      "prompt": "An analyst can investigate Device Group B but cannot manage it. They request action emails for that group. What must be verified before rule creation?",
+      "content": [
+        "Choose the safest source-supported next action. Feedback explains the operational boundary after submission."
+      ],
+      "estimatedSeconds": 45,
+      "effort": 1,
+      "assessment": {
+        "method": "objective",
+        "targets": [
+          {
+            "conceptId": "xdr-response-action-notification-permission",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scenario-decision",
+            "description": "Selects the source-supported operational action.",
+            "weight": 1,
+            "expected": "Defender XDR response-action notification rules use the same Manage security settings and RBAC device-group boundaries as other Defender XDR notification settings: Security Administrator or higher can configure them with basic permissions, while RBAC limits rule actions and receipt to manageable device groups."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ops-auto-01-creation-xdr-response-action-notification-permission-0",
+      "conceptIds": [
+        "xdr-response-action-notification-permission"
+      ],
+      "architecture": "creation",
+      "sourceRefs": [
+        {
+          "sourceId": "B-XDR-ACTION-NOTIFY",
+          "locator": "permissions-and-scope"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "design_challenge",
+      "prompt": "Draft an approval record for a response-action notification rule that separates recipient need, configuration permission, and device-group scope.",
+      "content": [
+        "Build a synthetic artifact. Compare it with the hidden source-grounded criteria after submitting or explicitly revealing them."
+      ],
+      "estimatedSeconds": 60,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "xdr-response-action-notification-permission",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-procedure",
+            "description": "Names the correct product boundary, configuration or evidence step, and an applicable limitation.",
+            "weight": 1,
+            "expected": "Defender XDR response-action notification rules use the same Manage security settings and RBAC device-group boundaries as other Defender XDR notification settings: Security Administrator or higher can configure them with basic permissions, while RBAC limits rule actions and receipt to manageable device groups."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ops-auto-01-acquisition-xdr-response-action-notification-filters-0",
+      "conceptIds": [
+        "xdr-response-action-notification-filters"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-XDR-ACTION-NOTIFY",
+          "locator": "create-a-rule-for-email-notifications"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Notification micro-fact 1/3",
+      "content": [
+        "Response-action notification rules are configured on the Actions tab under Defender XDR Email notifications."
+      ],
+      "estimatedSeconds": 2,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "ops-auto-01-acquisition-xdr-response-action-notification-filters-1",
+      "conceptIds": [
+        "xdr-response-action-notification-filters"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-XDR-ACTION-NOTIFY",
+          "locator": "create-a-rule-for-email-notifications"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Notification micro-fact 2/3",
+      "content": [
+        "A response-action rule can select manual actions, automated actions, or both."
+      ],
+      "estimatedSeconds": 2,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "ops-auto-01-acquisition-xdr-response-action-notification-filters-2",
+      "conceptIds": [
+        "xdr-response-action-notification-filters"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-XDR-ACTION-NOTIFY",
+          "locator": "create-a-rule-for-email-notifications"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Notification micro-fact 3/3",
+      "content": [
+        "Filter by selected actions, device-group scope, and completed or failed status; action availability varies by enabled workload."
+      ],
+      "estimatedSeconds": 2,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "ops-auto-01-comprehension-xdr-response-action-notification-filters-0",
+      "conceptIds": [
+        "xdr-response-action-notification-filters"
+      ],
+      "architecture": "comprehension",
+      "sourceRefs": [
+        {
+          "sourceId": "B-XDR-ACTION-NOTIFY",
+          "locator": "create-a-rule-for-email-notifications"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "explanation",
+      "prompt": "Action source answers who performed the action, selected action types answer what happened, scope answers where it happened, and status answers whether the operation completed or failed. These are separate filters and should be reviewed as a set.",
+      "content": [
+        "Connect the operational goal, portal/configuration boundary, and least-privilege constraint."
+      ],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "xdr-response-action-notification-filters",
+            "dimension": "comprehension",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-procedure",
+            "description": "Names the correct product boundary, configuration or evidence step, and an applicable limitation.",
+            "weight": 1,
+            "expected": "A response-action notification rule is created in Settings > Microsoft Defender XDR > Email notifications on the Actions tab. It can filter manual and/or automated action sources, selected action types, device-group scope, and completed and/or failed action status; available actions vary by enabled Defender workload."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ops-auto-01-consolidation-xdr-response-action-notification-filters-0",
+      "conceptIds": [
+        "xdr-response-action-notification-filters"
+      ],
+      "architecture": "consolidation",
+      "sourceRefs": [
+        {
+          "sourceId": "B-XDR-ACTION-NOTIFY",
+          "locator": "create-a-rule-for-email-notifications"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "open_response",
+      "prompt": "Which response-action rule settings distinguish source, action type, scope, and outcome?",
+      "content": [
+        "Retrieve the procedure from memory. Reveal the source-grounded criteria after answering if needed."
+      ],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "xdr-response-action-notification-filters",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-procedure",
+            "description": "Names the correct product boundary, configuration or evidence step, and an applicable limitation.",
+            "weight": 1,
+            "expected": "A response-action notification rule is created in Settings > Microsoft Defender XDR > Email notifications on the Actions tab. It can filter manual and/or automated action sources, selected action types, device-group scope, and completed and/or failed action status; available actions vary by enabled Defender workload."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ops-auto-01-application-xdr-response-action-notification-filters-walkthrough",
+      "conceptIds": [
+        "xdr-response-action-notification-filters"
+      ],
+      "architecture": "application",
+      "format": "explanation",
+      "prompt": "Scenario walkthrough: The SOC needs mail only when automated isolation actions fail on a sensitive device group. Which filters must the rule combine?",
+      "content": [
+        "Recommended decision: Automated source, isolation action, selected device group, and failed status.",
+        "Why: A response-action notification rule is created in Settings > Microsoft Defender XDR > Email notifications on the Actions tab. It can filter manual and/or automated action sources, selected action types, device-group scope, and completed and/or failed action status; available actions vary by enabled Defender workload."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-XDR-ACTION-NOTIFY",
+          "locator": "create-a-rule-for-email-notifications"
+        }
+      ],
+      "provenance": "source_grounded",
+      "assessment": null,
+      "feedback": "This walkthrough is instructional exposure, not verified application mastery."
+    },
+    {
+      "id": "ops-auto-01-application-xdr-response-action-notification-filters-0",
+      "conceptIds": [
+        "xdr-response-action-notification-filters"
+      ],
+      "architecture": "application",
+      "sourceRefs": [
+        {
+          "sourceId": "B-XDR-ACTION-NOTIFY",
+          "locator": "create-a-rule-for-email-notifications"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [
+        {
+          "id": "a",
+          "text": "Automated source, isolation action, selected device group, and failed status."
+        },
+        {
+          "id": "b",
+          "text": "All action sources, all actions, all groups, completed status."
+        },
+        {
+          "id": "c",
+          "text": "High alert severity and one notification per incident."
+        }
+      ],
+      "feedback": "A response-action notification rule is created in Settings > Microsoft Defender XDR > Email notifications on the Actions tab. It can filter manual and/or automated action sources, selected action types, device-group scope, and completed and/or failed action status; available actions vary by enabled Defender workload.",
+      "format": "scenario_choice",
+      "prompt": "The SOC needs mail only when automated isolation actions fail on a sensitive device group. Which filters must the rule combine?",
+      "content": [
+        "Choose the safest source-supported next action. Feedback explains the operational boundary after submission."
+      ],
+      "estimatedSeconds": 45,
+      "effort": 1,
+      "assessment": {
+        "method": "objective",
+        "targets": [
+          {
+            "conceptId": "xdr-response-action-notification-filters",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scenario-decision",
+            "description": "Selects the source-supported operational action.",
+            "weight": 1,
+            "expected": "A response-action notification rule is created in Settings > Microsoft Defender XDR > Email notifications on the Actions tab. It can filter manual and/or automated action sources, selected action types, device-group scope, and completed and/or failed action status; available actions vary by enabled Defender workload."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ops-auto-01-creation-xdr-response-action-notification-filters-0",
+      "conceptIds": [
+        "xdr-response-action-notification-filters"
+      ],
+      "architecture": "creation",
+      "sourceRefs": [
+        {
+          "sourceId": "B-XDR-ACTION-NOTIFY",
+          "locator": "create-a-rule-for-email-notifications"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "design_challenge",
+      "prompt": "Build a response-action notification matrix that maps action source, action type, device scope, status, recipient, and escalation owner.",
+      "content": [
+        "Build a synthetic artifact. Compare it with the hidden source-grounded criteria after submitting or explicitly revealing them."
+      ],
+      "estimatedSeconds": 60,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "xdr-response-action-notification-filters",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-procedure",
+            "description": "Names the correct product boundary, configuration or evidence step, and an applicable limitation.",
+            "weight": 1,
+            "expected": "A response-action notification rule is created in Settings > Microsoft Defender XDR > Email notifications on the Actions tab. It can filter manual and/or automated action sources, selected action types, device-group scope, and completed and/or failed action status; available actions vary by enabled Defender workload."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ops-auto-01-acquisition-xdr-response-action-notification-constraints-0",
+      "conceptIds": [
+        "xdr-response-action-notification-constraints"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-XDR-ACTION-NOTIFY",
+          "locator": "create-a-rule-for-email-notifications"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Notification micro-fact 1/3",
+      "content": [
+        "Response-action rule Name and Description accept letters, numbers, and spaces only."
+      ],
+      "estimatedSeconds": 2,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "ops-auto-01-acquisition-xdr-response-action-notification-constraints-1",
+      "conceptIds": [
+        "xdr-response-action-notification-constraints"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-XDR-ACTION-NOTIFY",
+          "locator": "create-a-rule-for-email-notifications"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Notification micro-fact 2/3",
+      "content": [
+        "Response-action notification does not currently support custom detections containing response actions."
+      ],
+      "estimatedSeconds": 2,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "ops-auto-01-acquisition-xdr-response-action-notification-constraints-2",
+      "conceptIds": [
+        "xdr-response-action-notification-constraints"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-XDR-ACTION-NOTIFY",
+          "locator": "create-a-rule-for-email-notifications"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Notification micro-fact 3/3",
+      "content": [
+        "Add recipients, send a test email, review the rule, then submit it from the Actions tab."
+      ],
+      "estimatedSeconds": 2,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "ops-auto-01-comprehension-xdr-response-action-notification-constraints-0",
+      "conceptIds": [
+        "xdr-response-action-notification-constraints"
+      ],
+      "architecture": "comprehension",
+      "sourceRefs": [
+        {
+          "sourceId": "B-XDR-ACTION-NOTIFY",
+          "locator": "create-a-rule-for-email-notifications"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "explanation",
+      "prompt": "A test email validates the configured delivery path, not unsupported custom-detection behavior or every future action condition. Record unsupported boundaries so operators do not assume missing mail proves a failed action.",
+      "content": [
+        "Connect the operational goal, portal/configuration boundary, and least-privilege constraint."
+      ],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "xdr-response-action-notification-constraints",
+            "dimension": "comprehension",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-procedure",
+            "description": "Names the correct product boundary, configuration or evidence step, and an applicable limitation.",
+            "weight": 1,
+            "expected": "Response-action notification rule Name and Description accept letters, numbers, and spaces only. The feature does not currently support custom detections that contain response actions; recipients can be added, test email can be sent, and a reviewed rule is submitted from the Actions tab."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ops-auto-01-consolidation-xdr-response-action-notification-constraints-0",
+      "conceptIds": [
+        "xdr-response-action-notification-constraints"
+      ],
+      "architecture": "consolidation",
+      "sourceRefs": [
+        {
+          "sourceId": "B-XDR-ACTION-NOTIFY",
+          "locator": "create-a-rule-for-email-notifications"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "open_response",
+      "prompt": "Which naming and custom-detection constraints apply to response-action notifications, and what does the test email prove?",
+      "content": [
+        "Retrieve the procedure from memory. Reveal the source-grounded criteria after answering if needed."
+      ],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "xdr-response-action-notification-constraints",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-procedure",
+            "description": "Names the correct product boundary, configuration or evidence step, and an applicable limitation.",
+            "weight": 1,
+            "expected": "Response-action notification rule Name and Description accept letters, numbers, and spaces only. The feature does not currently support custom detections that contain response actions; recipients can be added, test email can be sent, and a reviewed rule is submitted from the Actions tab."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ops-auto-01-application-xdr-response-action-notification-constraints-walkthrough",
+      "conceptIds": [
+        "xdr-response-action-notification-constraints"
+      ],
+      "architecture": "application",
+      "format": "explanation",
+      "prompt": "Scenario walkthrough: A team expects action email from a custom detection with a response action. What should the runbook say before they treat missing mail as an outage?",
+      "content": [
+        "Recommended decision: Response-action notification currently does not support custom detections containing response actions; document that limit and use the supported rule scope.",
+        "Why: Response-action notification rule Name and Description accept letters, numbers, and spaces only. The feature does not currently support custom detections that contain response actions; recipients can be added, test email can be sent, and a reviewed rule is submitted from the Actions tab."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-XDR-ACTION-NOTIFY",
+          "locator": "create-a-rule-for-email-notifications"
+        }
+      ],
+      "provenance": "source_grounded",
+      "assessment": null,
+      "feedback": "This walkthrough is instructional exposure, not verified application mastery."
+    },
+    {
+      "id": "ops-auto-01-application-xdr-response-action-notification-constraints-0",
+      "conceptIds": [
+        "xdr-response-action-notification-constraints"
+      ],
+      "architecture": "application",
+      "sourceRefs": [
+        {
+          "sourceId": "B-XDR-ACTION-NOTIFY",
+          "locator": "create-a-rule-for-email-notifications"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [
+        {
+          "id": "a",
+          "text": "Response-action notification currently does not support custom detections containing response actions; document that limit and use the supported rule scope."
+        },
+        {
+          "id": "b",
+          "text": "The test email guarantees custom detection actions are supported."
+        },
+        {
+          "id": "c",
+          "text": "Rename the custom detection with punctuation."
+        }
+      ],
+      "feedback": "Response-action notification rule Name and Description accept letters, numbers, and spaces only. The feature does not currently support custom detections that contain response actions; recipients can be added, test email can be sent, and a reviewed rule is submitted from the Actions tab.",
+      "format": "scenario_choice",
+      "prompt": "A team expects action email from a custom detection with a response action. What should the runbook say before they treat missing mail as an outage?",
+      "content": [
+        "Choose the safest source-supported next action. Feedback explains the operational boundary after submission."
+      ],
+      "estimatedSeconds": 45,
+      "effort": 1,
+      "assessment": {
+        "method": "objective",
+        "targets": [
+          {
+            "conceptId": "xdr-response-action-notification-constraints",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scenario-decision",
+            "description": "Selects the source-supported operational action.",
+            "weight": 1,
+            "expected": "Response-action notification rule Name and Description accept letters, numbers, and spaces only. The feature does not currently support custom detections that contain response actions; recipients can be added, test email can be sent, and a reviewed rule is submitted from the Actions tab."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ops-auto-01-creation-xdr-response-action-notification-constraints-0",
+      "conceptIds": [
+        "xdr-response-action-notification-constraints"
+      ],
+      "architecture": "creation",
+      "sourceRefs": [
+        {
+          "sourceId": "B-XDR-ACTION-NOTIFY",
+          "locator": "create-a-rule-for-email-notifications"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "design_challenge",
+      "prompt": "Write a response-action notification runbook entry with naming restrictions, supported-action boundary, delivery test, and review/submit evidence.",
+      "content": [
+        "Build a synthetic artifact. Compare it with the hidden source-grounded criteria after submitting or explicitly revealing them."
+      ],
+      "estimatedSeconds": 60,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "xdr-response-action-notification-constraints",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-procedure",
+            "description": "Names the correct product boundary, configuration or evidence step, and an applicable limitation.",
+            "weight": 1,
+            "expected": "Response-action notification rule Name and Description accept letters, numbers, and spaces only. The feature does not currently support custom detections that contain response actions; recipients can be added, test email can be sent, and a reviewed rule is submitted from the Actions tab."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ops-auto-01-acquisition-xdr-threat-analytics-notification-scope-0",
+      "conceptIds": [
+        "xdr-threat-analytics-notification-scope"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-XDR-THREAT-ANALYTICS-NOTIFY",
+          "locator": "set-up-email-notifications-for-report-updates"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Notification micro-fact 1/3",
+      "content": [
+        "Threat analytics email rules notify on newly published or updated Threat analytics reports."
+      ],
+      "estimatedSeconds": 2,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "ops-auto-01-acquisition-xdr-threat-analytics-notification-scope-1",
+      "conceptIds": [
+        "xdr-threat-analytics-notification-scope"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-XDR-THREAT-ANALYTICS-NOTIFY",
+          "locator": "set-up-email-notifications-for-report-updates"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Notification micro-fact 2/3",
+      "content": [
+        "Create Threat analytics rules on the Threat analytics tab under Defender XDR Email notifications."
+      ],
+      "estimatedSeconds": 2,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "ops-auto-01-acquisition-xdr-threat-analytics-notification-scope-2",
+      "conceptIds": [
+        "xdr-threat-analytics-notification-scope"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-XDR-THREAT-ANALYTICS-NOTIFY",
+          "locator": "set-up-email-notifications-for-report-updates"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Notification micro-fact 3/3",
+      "content": [
+        "A Threat analytics rule can track all reports or only a selected report type or tag."
+      ],
+      "estimatedSeconds": 2,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "ops-auto-01-comprehension-xdr-threat-analytics-notification-scope-0",
+      "conceptIds": [
+        "xdr-threat-analytics-notification-scope"
+      ],
+      "architecture": "comprehension",
+      "sourceRefs": [
+        {
+          "sourceId": "B-XDR-THREAT-ANALYTICS-NOTIFY",
+          "locator": "set-up-email-notifications-for-report-updates"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "explanation",
+      "prompt": "Threat analytics notification is report-update awareness, not an incident or response-action alert. Type and tag filters help route intelligence updates to analysts responsible for the relevant threat themes.",
+      "content": [
+        "Connect the operational goal, portal/configuration boundary, and least-privilege constraint."
+      ],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "xdr-threat-analytics-notification-scope",
+            "dimension": "comprehension",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-procedure",
+            "description": "Names the correct product boundary, configuration or evidence step, and an applicable limitation.",
+            "weight": 1,
+            "expected": "Threat analytics email rules notify administrators and analysts when new Threat analytics reports are published or existing reports are updated. In Settings > Microsoft Defender XDR > Email notifications, use the Threat analytics tab to create a rule and choose all reports or only reports of a selected type or tag."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ops-auto-01-consolidation-xdr-threat-analytics-notification-scope-0",
+      "conceptIds": [
+        "xdr-threat-analytics-notification-scope"
+      ],
+      "architecture": "consolidation",
+      "sourceRefs": [
+        {
+          "sourceId": "B-XDR-THREAT-ANALYTICS-NOTIFY",
+          "locator": "set-up-email-notifications-for-report-updates"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "open_response",
+      "prompt": "What event causes a Threat analytics notification, where is the rule created, and how can report scope be narrowed?",
+      "content": [
+        "Retrieve the procedure from memory. Reveal the source-grounded criteria after answering if needed."
+      ],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "xdr-threat-analytics-notification-scope",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-procedure",
+            "description": "Names the correct product boundary, configuration or evidence step, and an applicable limitation.",
+            "weight": 1,
+            "expected": "Threat analytics email rules notify administrators and analysts when new Threat analytics reports are published or existing reports are updated. In Settings > Microsoft Defender XDR > Email notifications, use the Threat analytics tab to create a rule and choose all reports or only reports of a selected type or tag."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ops-auto-01-application-xdr-threat-analytics-notification-scope-walkthrough",
+      "conceptIds": [
+        "xdr-threat-analytics-notification-scope"
+      ],
+      "architecture": "application",
+      "format": "explanation",
+      "prompt": "Scenario walkthrough: A ransomware team wants email only when Threat analytics publishes or updates ransomware-tagged reports. Which rule scope is appropriate?",
+      "content": [
+        "Recommended decision: A Threat analytics rule filtered to the ransomware tag.",
+        "Why: Threat analytics email rules notify administrators and analysts when new Threat analytics reports are published or existing reports are updated. In Settings > Microsoft Defender XDR > Email notifications, use the Threat analytics tab to create a rule and choose all reports or only reports of a selected type or tag."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-XDR-THREAT-ANALYTICS-NOTIFY",
+          "locator": "set-up-email-notifications-for-report-updates"
+        }
+      ],
+      "provenance": "source_grounded",
+      "assessment": null,
+      "feedback": "This walkthrough is instructional exposure, not verified application mastery."
+    },
+    {
+      "id": "ops-auto-01-application-xdr-threat-analytics-notification-scope-0",
+      "conceptIds": [
+        "xdr-threat-analytics-notification-scope"
+      ],
+      "architecture": "application",
+      "sourceRefs": [
+        {
+          "sourceId": "B-XDR-THREAT-ANALYTICS-NOTIFY",
+          "locator": "set-up-email-notifications-for-report-updates"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [
+        {
+          "id": "a",
+          "text": "A Threat analytics rule filtered to the ransomware tag."
+        },
+        {
+          "id": "b",
+          "text": "An incident rule filtered to high severity."
+        },
+        {
+          "id": "c",
+          "text": "A response-action rule filtered to failed actions."
+        }
+      ],
+      "feedback": "Threat analytics email rules notify administrators and analysts when new Threat analytics reports are published or existing reports are updated. In Settings > Microsoft Defender XDR > Email notifications, use the Threat analytics tab to create a rule and choose all reports or only reports of a selected type or tag.",
+      "format": "scenario_choice",
+      "prompt": "A ransomware team wants email only when Threat analytics publishes or updates ransomware-tagged reports. Which rule scope is appropriate?",
+      "content": [
+        "Choose the safest source-supported next action. Feedback explains the operational boundary after submission."
+      ],
+      "estimatedSeconds": 45,
+      "effort": 1,
+      "assessment": {
+        "method": "objective",
+        "targets": [
+          {
+            "conceptId": "xdr-threat-analytics-notification-scope",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scenario-decision",
+            "description": "Selects the source-supported operational action.",
+            "weight": 1,
+            "expected": "Threat analytics email rules notify administrators and analysts when new Threat analytics reports are published or existing reports are updated. In Settings > Microsoft Defender XDR > Email notifications, use the Threat analytics tab to create a rule and choose all reports or only reports of a selected type or tag."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ops-auto-01-creation-xdr-threat-analytics-notification-scope-0",
+      "conceptIds": [
+        "xdr-threat-analytics-notification-scope"
+      ],
+      "architecture": "creation",
+      "sourceRefs": [
+        {
+          "sourceId": "B-XDR-THREAT-ANALYTICS-NOTIFY",
+          "locator": "set-up-email-notifications-for-report-updates"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "design_challenge",
+      "prompt": "Design a Threat analytics notification policy that maps report type/tag choices to analyst ownership and a review cadence.",
+      "content": [
+        "Build a synthetic artifact. Compare it with the hidden source-grounded criteria after submitting or explicitly revealing them."
+      ],
+      "estimatedSeconds": 60,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "xdr-threat-analytics-notification-scope",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-procedure",
+            "description": "Names the correct product boundary, configuration or evidence step, and an applicable limitation.",
+            "weight": 1,
+            "expected": "Threat analytics email rules notify administrators and analysts when new Threat analytics reports are published or existing reports are updated. In Settings > Microsoft Defender XDR > Email notifications, use the Threat analytics tab to create a rule and choose all reports or only reports of a selected type or tag."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ops-auto-01-acquisition-xdr-threat-analytics-notification-creation-boundary-0",
+      "conceptIds": [
+        "xdr-threat-analytics-notification-creation-boundary"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-XDR-THREAT-ANALYTICS-NOTIFY",
+          "locator": "set-up-email-notifications-for-report-updates"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Notification micro-fact 1/3",
+      "content": [
+        "Threat analytics notification rules require a name; description is optional and the rule can be toggled on or off."
+      ],
+      "estimatedSeconds": 2,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "ops-auto-01-acquisition-xdr-threat-analytics-notification-creation-boundary-1",
+      "conceptIds": [
+        "xdr-threat-analytics-notification-creation-boundary"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-XDR-THREAT-ANALYTICS-NOTIFY",
+          "locator": "set-up-email-notifications-for-report-updates"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Notification micro-fact 2/3",
+      "content": [
+        "Threat analytics rule name and description accept English letters and numbers only; punctuation including spaces, dashes, and underscores is unsupported."
+      ],
+      "estimatedSeconds": 2,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "ops-auto-01-acquisition-xdr-threat-analytics-notification-creation-boundary-2",
+      "conceptIds": [
+        "xdr-threat-analytics-notification-creation-boundary"
+      ],
+      "architecture": "acquisition",
+      "sourceRefs": [
+        {
+          "sourceId": "B-XDR-THREAT-ANALYTICS-NOTIFY",
+          "locator": "set-up-email-notifications-for-report-updates"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "glance",
+      "prompt": "Notification micro-fact 3/3",
+      "content": [
+        "Add at least one recipient, send a test email, review/edit settings, then create the Threat analytics rule."
+      ],
+      "estimatedSeconds": 2,
+      "effort": 1,
+      "assessment": null
+    },
+    {
+      "id": "ops-auto-01-comprehension-xdr-threat-analytics-notification-creation-boundary-0",
+      "conceptIds": [
+        "xdr-threat-analytics-notification-creation-boundary"
+      ],
+      "architecture": "comprehension",
+      "sourceRefs": [
+        {
+          "sourceId": "B-XDR-THREAT-ANALYTICS-NOTIFY",
+          "locator": "set-up-email-notifications-for-report-updates"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "explanation",
+      "prompt": "The rule’s enablement and recipient/test stages are independent from report scope. A valid test confirms delivery to the configured recipients, while the scope choices govern which future report updates qualify.",
+      "content": [
+        "Connect the operational goal, portal/configuration boundary, and least-privilege constraint."
+      ],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "xdr-threat-analytics-notification-creation-boundary",
+            "dimension": "comprehension",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-procedure",
+            "description": "Names the correct product boundary, configuration or evidence step, and an applicable limitation.",
+            "weight": 1,
+            "expected": "A Threat analytics notification rule requires a name; description is optional and the rule can be toggled on or off. Name and description accept English letters and numbers only, with punctuation such as spaces, dashes, and underscores unsupported. Add at least one recipient, send a test email, review/edit sections, and create the rule."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ops-auto-01-consolidation-xdr-threat-analytics-notification-creation-boundary-0",
+      "conceptIds": [
+        "xdr-threat-analytics-notification-creation-boundary"
+      ],
+      "architecture": "consolidation",
+      "sourceRefs": [
+        {
+          "sourceId": "B-XDR-THREAT-ANALYTICS-NOTIFY",
+          "locator": "set-up-email-notifications-for-report-updates"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "open_response",
+      "prompt": "What naming, enablement, recipient, testing, and review requirements apply before creating a Threat analytics notification rule?",
+      "content": [
+        "Retrieve the procedure from memory. Reveal the source-grounded criteria after answering if needed."
+      ],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "xdr-threat-analytics-notification-creation-boundary",
+            "dimension": "recall",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-procedure",
+            "description": "Names the correct product boundary, configuration or evidence step, and an applicable limitation.",
+            "weight": 1,
+            "expected": "A Threat analytics notification rule requires a name; description is optional and the rule can be toggled on or off. Name and description accept English letters and numbers only, with punctuation such as spaces, dashes, and underscores unsupported. Add at least one recipient, send a test email, review/edit sections, and create the rule."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ops-auto-01-application-xdr-threat-analytics-notification-creation-boundary-walkthrough",
+      "conceptIds": [
+        "xdr-threat-analytics-notification-creation-boundary"
+      ],
+      "architecture": "application",
+      "format": "explanation",
+      "prompt": "Scenario walkthrough: A rule named \"Ransomware-Updates\" is rejected and has no recipient. What source-supported corrections are required?",
+      "content": [
+        "Recommended decision: Use an English letters/numbers-only name such as RansomwareUpdates, add at least one recipient, test, review, and create the rule.",
+        "Why: A Threat analytics notification rule requires a name; description is optional and the rule can be toggled on or off. Name and description accept English letters and numbers only, with punctuation such as spaces, dashes, and underscores unsupported. Add at least one recipient, send a test email, review/edit sections, and create the rule."
+      ],
+      "options": [],
+      "estimatedSeconds": 30,
+      "effort": 1,
+      "sourceRefs": [
+        {
+          "sourceId": "B-XDR-THREAT-ANALYTICS-NOTIFY",
+          "locator": "set-up-email-notifications-for-report-updates"
+        }
+      ],
+      "provenance": "source_grounded",
+      "assessment": null,
+      "feedback": "This walkthrough is instructional exposure, not verified application mastery."
+    },
+    {
+      "id": "ops-auto-01-application-xdr-threat-analytics-notification-creation-boundary-0",
+      "conceptIds": [
+        "xdr-threat-analytics-notification-creation-boundary"
+      ],
+      "architecture": "application",
+      "sourceRefs": [
+        {
+          "sourceId": "B-XDR-THREAT-ANALYTICS-NOTIFY",
+          "locator": "set-up-email-notifications-for-report-updates"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use an English letters/numbers-only name such as RansomwareUpdates, add at least one recipient, test, review, and create the rule."
+        },
+        {
+          "id": "b",
+          "text": "Use spaces and create the rule without recipients."
+        },
+        {
+          "id": "c",
+          "text": "Move the rule to the Actions tab."
+        }
+      ],
+      "feedback": "A Threat analytics notification rule requires a name; description is optional and the rule can be toggled on or off. Name and description accept English letters and numbers only, with punctuation such as spaces, dashes, and underscores unsupported. Add at least one recipient, send a test email, review/edit sections, and create the rule.",
+      "format": "scenario_choice",
+      "prompt": "A rule named \"Ransomware-Updates\" is rejected and has no recipient. What source-supported corrections are required?",
+      "content": [
+        "Choose the safest source-supported next action. Feedback explains the operational boundary after submission."
+      ],
+      "estimatedSeconds": 45,
+      "effort": 1,
+      "assessment": {
+        "method": "objective",
+        "targets": [
+          {
+            "conceptId": "xdr-threat-analytics-notification-creation-boundary",
+            "dimension": "application",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "scenario-decision",
+            "description": "Selects the source-supported operational action.",
+            "weight": 1,
+            "expected": "A Threat analytics notification rule requires a name; description is optional and the rule can be toggled on or off. Name and description accept English letters and numbers only, with punctuation such as spaces, dashes, and underscores unsupported. Add at least one recipient, send a test email, review/edit sections, and create the rule."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ops-auto-01-creation-xdr-threat-analytics-notification-creation-boundary-0",
+      "conceptIds": [
+        "xdr-threat-analytics-notification-creation-boundary"
+      ],
+      "architecture": "creation",
+      "sourceRefs": [
+        {
+          "sourceId": "B-XDR-THREAT-ANALYTICS-NOTIFY",
+          "locator": "set-up-email-notifications-for-report-updates"
+        }
+      ],
+      "provenance": "source_grounded",
+      "options": [],
+      "feedback": "",
+      "format": "design_challenge",
+      "prompt": "Draft a Threat analytics rule review checklist: compliant name, enabled state, report type/tag scope, recipient test, reviewer, and future ownership.",
+      "content": [
+        "Build a synthetic artifact. Compare it with the hidden source-grounded criteria after submitting or explicitly revealing them."
+      ],
+      "estimatedSeconds": 60,
+      "effort": 1,
+      "assessment": {
+        "method": "rubric_self_review",
+        "targets": [
+          {
+            "conceptId": "xdr-threat-analytics-notification-creation-boundary",
+            "dimension": "synthesis",
+            "weight": 1
+          }
+        ],
+        "correctOptionIds": [],
+        "acceptedAnswers": [],
+        "correctOrder": [],
+        "criteria": [
+          {
+            "id": "source-grounded-procedure",
+            "description": "Names the correct product boundary, configuration or evidence step, and an applicable limitation.",
+            "weight": 1,
+            "expected": "A Threat analytics notification rule requires a name; description is optional and the rule can be toggled on or off. Name and description accept English letters and numbers only, with punctuation such as spaces, dashes, and underscores unsupported. Add at least one recipient, send a test email, review/edit sections, and create the rule."
+          }
+        ]
+      }
     }
   ],
   "coverage": [
     {
       "id": "OPS-AUTO-01",
       "objective": "Configure Defender XDR email notifications for incidents, actions, and threat intelligence",
-      "status": "partial",
+      "status": "mapped",
       "conceptIds": [
         "xdr-incident-notification-permission",
         "xdr-incident-notification-navigation",
@@ -2411,13 +4227,18 @@
         "xdr-alert-notification-navigation",
         "xdr-alert-notification-device-scope",
         "xdr-notification-troubleshoot-delivery",
-        "xdr-notification-deletion-boundary"
+        "xdr-notification-deletion-boundary",
+        "xdr-response-action-notification-permission",
+        "xdr-response-action-notification-filters",
+        "xdr-response-action-notification-constraints",
+        "xdr-threat-analytics-notification-scope",
+        "xdr-threat-analytics-notification-creation-boundary"
       ],
       "sourceRef": {
         "sourceId": "A01",
         "locator": "Configure email notifications in Microsoft Defender XDR, including incidents, actions, and Threat intelligence"
       },
-      "notes": "Atomic source review completed for incident and alert email notification procedures. Action and threat-intelligence notification coverage remains explicitly pending; objective is not complete."
+      "notes": "Source-semantic review complete for in-app incident, response-action, and Threat analytics email notification procedures. External practice remains optional and is not a completion gate."
     }
   ]
 }

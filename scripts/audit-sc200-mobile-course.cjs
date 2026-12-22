@@ -27,10 +27,12 @@ for (const activity of course.activities) {
   if (!activity.sourceRefs.every((ref) => sourceIds.has(ref.sourceId) && ref.locator)) errors.push(`Invalid source for activity ${activity.id}`);
 }
 let partialObjectives = 0;
+let completeObjectives = 0;
 for (const objectiveId of expected) {
   const item = course.coverage.find((candidate) => candidate.id === objectiveId);
   if (!item || !item.conceptIds.length || !sourceIds.has(item?.sourceRef?.sourceId)) errors.push(`Missing structural mobile route: ${objectiveId}`);
-  if (item && item.status !== 'mapped') partialObjectives += 1;
+  if (item && item.status === 'mapped') completeObjectives += 1;
+  else partialObjectives += 1;
 }
 for (const architecture of ['acquisition', 'comprehension', 'consolidation', 'application', 'creation']) {
   const delivered = new Set(course.activities.filter((activity) => activity.architecture === architecture).flatMap((activity) => activity.conceptIds));
@@ -41,10 +43,11 @@ const report = {
   generatedAt: '2026-12-22', curriculumRevision: 'SC200-2027-01', packageId: course.packageId,
   objectives: course.coverage.length, concepts: course.concepts.length, activities: course.activities.length,
   inAppRouteCoverageComplete: errors.length === 0,
+  sourceSemanticObjectivesComplete: completeObjectives,
   sourceSemanticObjectivesPartial: partialObjectives,
   externalPracticeRequired: false,
   errors,
-  note: 'This audit proves structural in-app route presence only. Objective source-semantic review remains separately tracked; external labs are optional practice verification.'
+  note: 'Structural route presence is distinct from source-semantic status. Only objectives promoted by a complete atomic-fact dossier count as source-semantic complete; external labs are optional practice verification.'
 };
 fs.writeFileSync(path.join(root, 'curriculum', 'sc200-2027-mobile-course-audit.json'), `${JSON.stringify(report, null, 2)}\n`);
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }

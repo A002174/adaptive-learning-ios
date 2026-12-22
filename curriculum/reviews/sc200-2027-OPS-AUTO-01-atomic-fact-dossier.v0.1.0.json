@@ -5,21 +5,20 @@
     "version": "Skills measured as of January 19, 2027",
     "checkedAt": "2026-12-22"
   },
-  "status": "partial_source_semantic_review",
+  "status": "source_semantic_review_complete",
   "completedScope": [
     "Defender XDR incident notification rules",
-    "Defender XDR alert notification rules",
+    "Defender XDR response-action notification rules",
+    "Defender XDR Threat analytics report-update notification rules",
     "permissions and RBAC device-group boundaries",
     "portal navigation",
     "recipient testing",
     "delivery troubleshooting",
-    "deletion/change boundary"
+    "rule deletion/change boundary",
+    "product and rule-type distinctions"
   ],
-  "explicitGaps": [
-    "Notification configuration for actions",
-    "Notification configuration for threat intelligence",
-    "Objective-level cross-product scenario review"
-  ],
+  "explicitGaps": [],
+  "completionBoundary": "This is a source-semantic in-app completion for OPS-AUTO-01 only. It is not a certification or practical-skills claim; optional external practice remains separate.",
   "atomicFacts": [
     {
       "id": "xdr-incident-notification-permission",
@@ -52,6 +51,7 @@
         {
           "architecture": "application",
           "activityIds": [
+            "ops-auto-01-application-xdr-incident-notification-permission-walkthrough",
             "ops-auto-01-application-xdr-incident-notification-permission-0"
           ]
         },
@@ -62,7 +62,7 @@
           ]
         }
       ],
-      "validation": "Application scenario is optional objective evidence; Glance exposure never requires it."
+      "validation": "Application scenario is optional objective evidence; the source-grounded walkthrough and Glance exposure never require it."
     },
     {
       "id": "xdr-incident-notification-navigation",
@@ -95,6 +95,7 @@
         {
           "architecture": "application",
           "activityIds": [
+            "ops-auto-01-application-xdr-incident-notification-navigation-walkthrough",
             "ops-auto-01-application-xdr-incident-notification-navigation-0"
           ]
         },
@@ -105,7 +106,7 @@
           ]
         }
       ],
-      "validation": "Application scenario is optional objective evidence; Glance exposure never requires it."
+      "validation": "Application scenario is optional objective evidence; the source-grounded walkthrough and Glance exposure never require it."
     },
     {
       "id": "xdr-incident-notification-conditions",
@@ -138,6 +139,7 @@
         {
           "architecture": "application",
           "activityIds": [
+            "ops-auto-01-application-xdr-incident-notification-conditions-walkthrough",
             "ops-auto-01-application-xdr-incident-notification-conditions-0"
           ]
         },
@@ -148,7 +150,7 @@
           ]
         }
       ],
-      "validation": "Application scenario is optional objective evidence; Glance exposure never requires it."
+      "validation": "Application scenario is optional objective evidence; the source-grounded walkthrough and Glance exposure never require it."
     },
     {
       "id": "xdr-incident-notification-recipients-test",
@@ -181,6 +183,7 @@
         {
           "architecture": "application",
           "activityIds": [
+            "ops-auto-01-application-xdr-incident-notification-recipients-test-walkthrough",
             "ops-auto-01-application-xdr-incident-notification-recipients-test-0"
           ]
         },
@@ -191,7 +194,7 @@
           ]
         }
       ],
-      "validation": "Application scenario is optional objective evidence; Glance exposure never requires it."
+      "validation": "Application scenario is optional objective evidence; the source-grounded walkthrough and Glance exposure never require it."
     },
     {
       "id": "xdr-alert-notification-navigation",
@@ -224,6 +227,7 @@
         {
           "architecture": "application",
           "activityIds": [
+            "ops-auto-01-application-xdr-alert-notification-navigation-walkthrough",
             "ops-auto-01-application-xdr-alert-notification-navigation-0"
           ]
         },
@@ -234,7 +238,7 @@
           ]
         }
       ],
-      "validation": "Application scenario is optional objective evidence; Glance exposure never requires it."
+      "validation": "Application scenario is optional objective evidence; the source-grounded walkthrough and Glance exposure never require it."
     },
     {
       "id": "xdr-alert-notification-device-scope",
@@ -267,6 +271,7 @@
         {
           "architecture": "application",
           "activityIds": [
+            "ops-auto-01-application-xdr-alert-notification-device-scope-walkthrough",
             "ops-auto-01-application-xdr-alert-notification-device-scope-0"
           ]
         },
@@ -277,7 +282,7 @@
           ]
         }
       ],
-      "validation": "Application scenario is optional objective evidence; Glance exposure never requires it."
+      "validation": "Application scenario is optional objective evidence; the source-grounded walkthrough and Glance exposure never require it."
     },
     {
       "id": "xdr-notification-troubleshoot-delivery",
@@ -310,6 +315,7 @@
         {
           "architecture": "application",
           "activityIds": [
+            "ops-auto-01-application-xdr-notification-troubleshoot-delivery-walkthrough",
             "ops-auto-01-application-xdr-notification-troubleshoot-delivery-0"
           ]
         },
@@ -320,7 +326,7 @@
           ]
         }
       ],
-      "validation": "Application scenario is optional objective evidence; Glance exposure never requires it."
+      "validation": "Application scenario is optional objective evidence; the source-grounded walkthrough and Glance exposure never require it."
     },
     {
       "id": "xdr-notification-deletion-boundary",
@@ -353,6 +359,7 @@
         {
           "architecture": "application",
           "activityIds": [
+            "ops-auto-01-application-xdr-notification-deletion-boundary-walkthrough",
             "ops-auto-01-application-xdr-notification-deletion-boundary-0"
           ]
         },
@@ -363,7 +370,227 @@
           ]
         }
       ],
-      "validation": "Application scenario is optional objective evidence; Glance exposure never requires it."
+      "validation": "Application scenario is optional objective evidence; the source-grounded walkthrough and Glance exposure never require it."
+    },
+    {
+      "id": "xdr-response-action-notification-permission",
+      "statement": "Defender XDR response-action notification rules use the same Manage security settings and RBAC device-group boundaries as other Defender XDR notification settings: Security Administrator or higher can configure them with basic permissions, while RBAC limits rule actions and receipt to manageable device groups.",
+      "source": {
+        "sourceId": "B-XDR-ACTION-NOTIFY",
+        "locator": "permissions-and-scope"
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-01-acquisition-xdr-response-action-notification-permission-0",
+            "ops-auto-01-acquisition-xdr-response-action-notification-permission-1",
+            "ops-auto-01-acquisition-xdr-response-action-notification-permission-2"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-01-comprehension-xdr-response-action-notification-permission-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-01-consolidation-xdr-response-action-notification-permission-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-01-application-xdr-response-action-notification-permission-walkthrough",
+            "ops-auto-01-application-xdr-response-action-notification-permission-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-01-creation-xdr-response-action-notification-permission-0"
+          ]
+        }
+      ],
+      "validation": "Application scenario is optional objective evidence; the source-grounded walkthrough and Glance exposure never require it."
+    },
+    {
+      "id": "xdr-response-action-notification-filters",
+      "statement": "A response-action notification rule is created in Settings > Microsoft Defender XDR > Email notifications on the Actions tab. It can filter manual and/or automated action sources, selected action types, device-group scope, and completed and/or failed action status; available actions vary by enabled Defender workload.",
+      "source": {
+        "sourceId": "B-XDR-ACTION-NOTIFY",
+        "locator": "create-a-rule-for-email-notifications"
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-01-acquisition-xdr-response-action-notification-filters-0",
+            "ops-auto-01-acquisition-xdr-response-action-notification-filters-1",
+            "ops-auto-01-acquisition-xdr-response-action-notification-filters-2"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-01-comprehension-xdr-response-action-notification-filters-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-01-consolidation-xdr-response-action-notification-filters-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-01-application-xdr-response-action-notification-filters-walkthrough",
+            "ops-auto-01-application-xdr-response-action-notification-filters-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-01-creation-xdr-response-action-notification-filters-0"
+          ]
+        }
+      ],
+      "validation": "Application scenario is optional objective evidence; the source-grounded walkthrough and Glance exposure never require it."
+    },
+    {
+      "id": "xdr-response-action-notification-constraints",
+      "statement": "Response-action notification rule Name and Description accept letters, numbers, and spaces only. The feature does not currently support custom detections that contain response actions; recipients can be added, test email can be sent, and a reviewed rule is submitted from the Actions tab.",
+      "source": {
+        "sourceId": "B-XDR-ACTION-NOTIFY",
+        "locator": "create-a-rule-for-email-notifications"
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-01-acquisition-xdr-response-action-notification-constraints-0",
+            "ops-auto-01-acquisition-xdr-response-action-notification-constraints-1",
+            "ops-auto-01-acquisition-xdr-response-action-notification-constraints-2"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-01-comprehension-xdr-response-action-notification-constraints-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-01-consolidation-xdr-response-action-notification-constraints-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-01-application-xdr-response-action-notification-constraints-walkthrough",
+            "ops-auto-01-application-xdr-response-action-notification-constraints-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-01-creation-xdr-response-action-notification-constraints-0"
+          ]
+        }
+      ],
+      "validation": "Application scenario is optional objective evidence; the source-grounded walkthrough and Glance exposure never require it."
+    },
+    {
+      "id": "xdr-threat-analytics-notification-scope",
+      "statement": "Threat analytics email rules notify administrators and analysts when new Threat analytics reports are published or existing reports are updated. In Settings > Microsoft Defender XDR > Email notifications, use the Threat analytics tab to create a rule and choose all reports or only reports of a selected type or tag.",
+      "source": {
+        "sourceId": "B-XDR-THREAT-ANALYTICS-NOTIFY",
+        "locator": "set-up-email-notifications-for-report-updates"
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-01-acquisition-xdr-threat-analytics-notification-scope-0",
+            "ops-auto-01-acquisition-xdr-threat-analytics-notification-scope-1",
+            "ops-auto-01-acquisition-xdr-threat-analytics-notification-scope-2"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-01-comprehension-xdr-threat-analytics-notification-scope-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-01-consolidation-xdr-threat-analytics-notification-scope-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-01-application-xdr-threat-analytics-notification-scope-walkthrough",
+            "ops-auto-01-application-xdr-threat-analytics-notification-scope-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-01-creation-xdr-threat-analytics-notification-scope-0"
+          ]
+        }
+      ],
+      "validation": "Application scenario is optional objective evidence; the source-grounded walkthrough and Glance exposure never require it."
+    },
+    {
+      "id": "xdr-threat-analytics-notification-creation-boundary",
+      "statement": "A Threat analytics notification rule requires a name; description is optional and the rule can be toggled on or off. Name and description accept English letters and numbers only, with punctuation such as spaces, dashes, and underscores unsupported. Add at least one recipient, send a test email, review/edit sections, and create the rule.",
+      "source": {
+        "sourceId": "B-XDR-THREAT-ANALYTICS-NOTIFY",
+        "locator": "set-up-email-notifications-for-report-updates"
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-01-acquisition-xdr-threat-analytics-notification-creation-boundary-0",
+            "ops-auto-01-acquisition-xdr-threat-analytics-notification-creation-boundary-1",
+            "ops-auto-01-acquisition-xdr-threat-analytics-notification-creation-boundary-2"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-01-comprehension-xdr-threat-analytics-notification-creation-boundary-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-01-consolidation-xdr-threat-analytics-notification-creation-boundary-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-01-application-xdr-threat-analytics-notification-creation-boundary-walkthrough",
+            "ops-auto-01-application-xdr-threat-analytics-notification-creation-boundary-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-01-creation-xdr-threat-analytics-notification-creation-boundary-0"
+          ]
+        }
+      ],
+      "validation": "Application scenario is optional objective evidence; the source-grounded walkthrough and Glance exposure never require it."
     }
   ]
 }

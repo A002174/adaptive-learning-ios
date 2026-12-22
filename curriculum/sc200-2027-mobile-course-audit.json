@@ -3,11 +3,12 @@
   "curriculumRevision": "SC200-2027-01",
   "packageId": "sc200-2027-mobile-course",
   "objectives": 54,
-  "concepts": 144,
-  "activities": 1463,
+  "concepts": 149,
+  "activities": 1544,
   "inAppRouteCoverageComplete": true,
-  "sourceSemanticObjectivesPartial": 54,
+  "sourceSemanticObjectivesComplete": 1,
+  "sourceSemanticObjectivesPartial": 53,
   "externalPracticeRequired": false,
   "errors": [],
-  "note": "This audit proves structural in-app route presence only. Objective source-semantic review remains separately tracked; external labs are optional practice verification."
+  "note": "Structural route presence is distinct from source-semantic status. Only objectives promoted by a complete atomic-fact dossier count as source-semantic complete; external labs are optional practice verification."
 }

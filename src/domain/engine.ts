@@ -153,9 +153,12 @@ export function isRetainedAttempt(state: LearnerState, activityId: string, now =
 }
 
 export function evidenceProgress(pkg: LearningPackage, state: LearnerState) {
+  // Evidence can be imported or synchronized out of insertion order. The
+  // current mastery view must use the same chronological rule as retention.
+  const chronological = [...state.events].sort((left, right) => new Date(left.timestamp).getTime() - new Date(right.timestamp).getTime());
   return (Object.entries(DIMENSION_FOR_ARCHITECTURE) as [Architecture, string][]).map(([architecture, dimension]) => {
     const applicable = pkg.concepts.filter((concept) => concept.applicableModes.includes(architecture));
-    const scoredFor = (conceptId: string) => [...state.events].reverse().find((event) => current(event) && (event.type === 'demonstrated' || event.type === 'retained') && event.dimension === dimension && event.conceptIds.includes(conceptId));
+    const scoredFor = (conceptId: string) => [...chronological].reverse().find((event) => current(event) && (event.type === 'demonstrated' || event.type === 'retained') && event.dimension === dimension && event.conceptIds.includes(conceptId));
     const assessed = applicable.filter((concept) => Boolean(scoredFor(concept.id)));
     const weightedCredit = applicable.reduce((sum, concept) => sum + concept.weight * (scoredFor(concept.id)?.credit || 0), 0);
     const total = applicable.reduce((sum, concept) => sum + concept.weight, 0);

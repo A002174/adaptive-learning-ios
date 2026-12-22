@@ -19,7 +19,7 @@
       "requiredRoutes": [
         {
           "architecture": "acquisition",
-          "state": "partial_source_grounded_batch",
+          "state": "complete",
           "conceptIds": [
             "defender-notification-scope",
             "xdr-incident-notification-permission",
@@ -29,7 +29,12 @@
             "xdr-alert-notification-navigation",
             "xdr-alert-notification-device-scope",
             "xdr-notification-troubleshoot-delivery",
-            "xdr-notification-deletion-boundary"
+            "xdr-notification-deletion-boundary",
+            "xdr-response-action-notification-permission",
+            "xdr-response-action-notification-filters",
+            "xdr-response-action-notification-constraints",
+            "xdr-threat-analytics-notification-scope",
+            "xdr-threat-analytics-notification-creation-boundary"
           ],
           "activityIds": [
             "acquisition-defender-notification-scope-1",
@@ -57,7 +62,22 @@
             "ops-auto-01-acquisition-xdr-notification-troubleshoot-delivery-2",
             "ops-auto-01-acquisition-xdr-notification-deletion-boundary-0",
             "ops-auto-01-acquisition-xdr-notification-deletion-boundary-1",
-            "ops-auto-01-acquisition-xdr-notification-deletion-boundary-2"
+            "ops-auto-01-acquisition-xdr-notification-deletion-boundary-2",
+            "ops-auto-01-acquisition-xdr-response-action-notification-permission-0",
+            "ops-auto-01-acquisition-xdr-response-action-notification-permission-1",
+            "ops-auto-01-acquisition-xdr-response-action-notification-permission-2",
+            "ops-auto-01-acquisition-xdr-response-action-notification-filters-0",
+            "ops-auto-01-acquisition-xdr-response-action-notification-filters-1",
+            "ops-auto-01-acquisition-xdr-response-action-notification-filters-2",
+            "ops-auto-01-acquisition-xdr-response-action-notification-constraints-0",
+            "ops-auto-01-acquisition-xdr-response-action-notification-constraints-1",
+            "ops-auto-01-acquisition-xdr-response-action-notification-constraints-2",
+            "ops-auto-01-acquisition-xdr-threat-analytics-notification-scope-0",
+            "ops-auto-01-acquisition-xdr-threat-analytics-notification-scope-1",
+            "ops-auto-01-acquisition-xdr-threat-analytics-notification-scope-2",
+            "ops-auto-01-acquisition-xdr-threat-analytics-notification-creation-boundary-0",
+            "ops-auto-01-acquisition-xdr-threat-analytics-notification-creation-boundary-1",
+            "ops-auto-01-acquisition-xdr-threat-analytics-notification-creation-boundary-2"
           ],
           "assessmentTargetIds": [
             "acquisition-defender-notification-scope-1",
@@ -85,7 +105,22 @@
             "ops-auto-01-acquisition-xdr-notification-troubleshoot-delivery-2",
             "ops-auto-01-acquisition-xdr-notification-deletion-boundary-0",
             "ops-auto-01-acquisition-xdr-notification-deletion-boundary-1",
-            "ops-auto-01-acquisition-xdr-notification-deletion-boundary-2"
+            "ops-auto-01-acquisition-xdr-notification-deletion-boundary-2",
+            "ops-auto-01-acquisition-xdr-response-action-notification-permission-0",
+            "ops-auto-01-acquisition-xdr-response-action-notification-permission-1",
+            "ops-auto-01-acquisition-xdr-response-action-notification-permission-2",
+            "ops-auto-01-acquisition-xdr-response-action-notification-filters-0",
+            "ops-auto-01-acquisition-xdr-response-action-notification-filters-1",
+            "ops-auto-01-acquisition-xdr-response-action-notification-filters-2",
+            "ops-auto-01-acquisition-xdr-response-action-notification-constraints-0",
+            "ops-auto-01-acquisition-xdr-response-action-notification-constraints-1",
+            "ops-auto-01-acquisition-xdr-response-action-notification-constraints-2",
+            "ops-auto-01-acquisition-xdr-threat-analytics-notification-scope-0",
+            "ops-auto-01-acquisition-xdr-threat-analytics-notification-scope-1",
+            "ops-auto-01-acquisition-xdr-threat-analytics-notification-scope-2",
+            "ops-auto-01-acquisition-xdr-threat-analytics-notification-creation-boundary-0",
+            "ops-auto-01-acquisition-xdr-threat-analytics-notification-creation-boundary-1",
+            "ops-auto-01-acquisition-xdr-threat-analytics-notification-creation-boundary-2"
           ],
           "sourceRefs": [
             {
@@ -127,13 +162,25 @@
             {
               "sourceId": "B-XDR-INCIDENT-NOTIFY",
               "locator": "delete-a-rule"
+            },
+            {
+              "sourceId": "B-XDR-ACTION-NOTIFY",
+              "locator": "permissions-and-scope"
+            },
+            {
+              "sourceId": "B-XDR-ACTION-NOTIFY",
+              "locator": "create-a-rule-for-email-notifications"
+            },
+            {
+              "sourceId": "B-XDR-THREAT-ANALYTICS-NOTIFY",
+              "locator": "set-up-email-notifications-for-report-updates"
             }
           ],
-          "gap": "Partial source-grounded foundations only. Detailed product prerequisites, portal workflow, platform-specific constraints, and authorized hands-on validation remain. Source-batch reconciliation: sc200-2027-defender-operations-foundations.v0.1.0.json; objective remains partial pending atomic fact review. Source-batch reconciliation: sc200-2027-ops-auto-01-depth.v0.1.0.json; objective remains partial pending atomic fact review."
+          "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
         },
         {
           "architecture": "comprehension",
-          "state": "partial_source_grounded_batch",
+          "state": "complete",
           "conceptIds": [
             "defender-notification-scope",
             "xdr-incident-notification-permission",
@@ -143,7 +190,12 @@
             "xdr-alert-notification-navigation",
             "xdr-alert-notification-device-scope",
             "xdr-notification-troubleshoot-delivery",
-            "xdr-notification-deletion-boundary"
+            "xdr-notification-deletion-boundary",
+            "xdr-response-action-notification-permission",
+            "xdr-response-action-notification-filters",
+            "xdr-response-action-notification-constraints",
+            "xdr-threat-analytics-notification-scope",
+            "xdr-threat-analytics-notification-creation-boundary"
           ],
           "activityIds": [
             "comprehension-defender-notification-scope-1",
@@ -154,7 +206,12 @@
             "ops-auto-01-comprehension-xdr-alert-notification-navigation-0",
             "ops-auto-01-comprehension-xdr-alert-notification-device-scope-0",
             "ops-auto-01-comprehension-xdr-notification-troubleshoot-delivery-0",
-            "ops-auto-01-comprehension-xdr-notification-deletion-boundary-0"
+            "ops-auto-01-comprehension-xdr-notification-deletion-boundary-0",
+            "ops-auto-01-comprehension-xdr-response-action-notification-permission-0",
+            "ops-auto-01-comprehension-xdr-response-action-notification-filters-0",
+            "ops-auto-01-comprehension-xdr-response-action-notification-constraints-0",
+            "ops-auto-01-comprehension-xdr-threat-analytics-notification-scope-0",
+            "ops-auto-01-comprehension-xdr-threat-analytics-notification-creation-boundary-0"
           ],
           "assessmentTargetIds": [
             "comprehension-defender-notification-scope-1",
@@ -165,7 +222,12 @@
             "ops-auto-01-comprehension-xdr-alert-notification-navigation-0",
             "ops-auto-01-comprehension-xdr-alert-notification-device-scope-0",
             "ops-auto-01-comprehension-xdr-notification-troubleshoot-delivery-0",
-            "ops-auto-01-comprehension-xdr-notification-deletion-boundary-0"
+            "ops-auto-01-comprehension-xdr-notification-deletion-boundary-0",
+            "ops-auto-01-comprehension-xdr-response-action-notification-permission-0",
+            "ops-auto-01-comprehension-xdr-response-action-notification-filters-0",
+            "ops-auto-01-comprehension-xdr-response-action-notification-constraints-0",
+            "ops-auto-01-comprehension-xdr-threat-analytics-notification-scope-0",
+            "ops-auto-01-comprehension-xdr-threat-analytics-notification-creation-boundary-0"
           ],
           "sourceRefs": [
             {
@@ -207,13 +269,25 @@
             {
               "sourceId": "B-XDR-INCIDENT-NOTIFY",
               "locator": "delete-a-rule"
+            },
+            {
+              "sourceId": "B-XDR-ACTION-NOTIFY",
+              "locator": "permissions-and-scope"
+            },
+            {
+              "sourceId": "B-XDR-ACTION-NOTIFY",
+              "locator": "create-a-rule-for-email-notifications"
+            },
+            {
+              "sourceId": "B-XDR-THREAT-ANALYTICS-NOTIFY",
+              "locator": "set-up-email-notifications-for-report-updates"
             }
           ],
-          "gap": "Partial source-grounded foundations only. Detailed product prerequisites, portal workflow, platform-specific constraints, and authorized hands-on validation remain. Source-batch reconciliation: sc200-2027-defender-operations-foundations.v0.1.0.json; objective remains partial pending atomic fact review. Source-batch reconciliation: sc200-2027-ops-auto-01-depth.v0.1.0.json; objective remains partial pending atomic fact review."
+          "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
         },
         {
           "architecture": "consolidation",
-          "state": "partial_source_grounded_batch",
+          "state": "complete",
           "conceptIds": [
             "defender-notification-scope",
             "xdr-incident-notification-permission",
@@ -223,7 +297,12 @@
             "xdr-alert-notification-navigation",
             "xdr-alert-notification-device-scope",
             "xdr-notification-troubleshoot-delivery",
-            "xdr-notification-deletion-boundary"
+            "xdr-notification-deletion-boundary",
+            "xdr-response-action-notification-permission",
+            "xdr-response-action-notification-filters",
+            "xdr-response-action-notification-constraints",
+            "xdr-threat-analytics-notification-scope",
+            "xdr-threat-analytics-notification-creation-boundary"
           ],
           "activityIds": [
             "consolidation-defender-notification-scope-1",
@@ -234,7 +313,12 @@
             "ops-auto-01-consolidation-xdr-alert-notification-navigation-0",
             "ops-auto-01-consolidation-xdr-alert-notification-device-scope-0",
             "ops-auto-01-consolidation-xdr-notification-troubleshoot-delivery-0",
-            "ops-auto-01-consolidation-xdr-notification-deletion-boundary-0"
+            "ops-auto-01-consolidation-xdr-notification-deletion-boundary-0",
+            "ops-auto-01-consolidation-xdr-response-action-notification-permission-0",
+            "ops-auto-01-consolidation-xdr-response-action-notification-filters-0",
+            "ops-auto-01-consolidation-xdr-response-action-notification-constraints-0",
+            "ops-auto-01-consolidation-xdr-threat-analytics-notification-scope-0",
+            "ops-auto-01-consolidation-xdr-threat-analytics-notification-creation-boundary-0"
           ],
           "assessmentTargetIds": [
             "consolidation-defender-notification-scope-1",
@@ -245,7 +329,12 @@
             "ops-auto-01-consolidation-xdr-alert-notification-navigation-0",
             "ops-auto-01-consolidation-xdr-alert-notification-device-scope-0",
             "ops-auto-01-consolidation-xdr-notification-troubleshoot-delivery-0",
-            "ops-auto-01-consolidation-xdr-notification-deletion-boundary-0"
+            "ops-auto-01-consolidation-xdr-notification-deletion-boundary-0",
+            "ops-auto-01-consolidation-xdr-response-action-notification-permission-0",
+            "ops-auto-01-consolidation-xdr-response-action-notification-filters-0",
+            "ops-auto-01-consolidation-xdr-response-action-notification-constraints-0",
+            "ops-auto-01-consolidation-xdr-threat-analytics-notification-scope-0",
+            "ops-auto-01-consolidation-xdr-threat-analytics-notification-creation-boundary-0"
           ],
           "sourceRefs": [
             {
@@ -287,13 +376,25 @@
             {
               "sourceId": "B-XDR-INCIDENT-NOTIFY",
               "locator": "delete-a-rule"
+            },
+            {
+              "sourceId": "B-XDR-ACTION-NOTIFY",
+              "locator": "permissions-and-scope"
+            },
+            {
+              "sourceId": "B-XDR-ACTION-NOTIFY",
+              "locator": "create-a-rule-for-email-notifications"
+            },
+            {
+              "sourceId": "B-XDR-THREAT-ANALYTICS-NOTIFY",
+              "locator": "set-up-email-notifications-for-report-updates"
             }
           ],
-          "gap": "Partial source-grounded foundations only. Detailed product prerequisites, portal workflow, platform-specific constraints, and authorized hands-on validation remain. Source-batch reconciliation: sc200-2027-defender-operations-foundations.v0.1.0.json; objective remains partial pending atomic fact review. Source-batch reconciliation: sc200-2027-ops-auto-01-depth.v0.1.0.json; objective remains partial pending atomic fact review."
+          "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
         },
         {
           "architecture": "application",
-          "state": "partial_source_grounded_batch",
+          "state": "complete",
           "conceptIds": [
             "defender-notification-scope",
             "xdr-incident-notification-permission",
@@ -303,7 +404,12 @@
             "xdr-alert-notification-navigation",
             "xdr-alert-notification-device-scope",
             "xdr-notification-troubleshoot-delivery",
-            "xdr-notification-deletion-boundary"
+            "xdr-notification-deletion-boundary",
+            "xdr-response-action-notification-permission",
+            "xdr-response-action-notification-filters",
+            "xdr-response-action-notification-constraints",
+            "xdr-threat-analytics-notification-scope",
+            "xdr-threat-analytics-notification-creation-boundary"
           ],
           "activityIds": [
             "application-defender-notification-scope-1",
@@ -314,7 +420,25 @@
             "ops-auto-01-application-xdr-alert-notification-navigation-0",
             "ops-auto-01-application-xdr-alert-notification-device-scope-0",
             "ops-auto-01-application-xdr-notification-troubleshoot-delivery-0",
-            "ops-auto-01-application-xdr-notification-deletion-boundary-0"
+            "ops-auto-01-application-xdr-notification-deletion-boundary-0",
+            "ops-auto-01-application-xdr-response-action-notification-permission-0",
+            "ops-auto-01-application-xdr-response-action-notification-filters-0",
+            "ops-auto-01-application-xdr-response-action-notification-constraints-0",
+            "ops-auto-01-application-xdr-threat-analytics-notification-scope-0",
+            "ops-auto-01-application-xdr-threat-analytics-notification-creation-boundary-0",
+            "ops-auto-01-application-xdr-incident-notification-permission-walkthrough",
+            "ops-auto-01-application-xdr-incident-notification-navigation-walkthrough",
+            "ops-auto-01-application-xdr-incident-notification-conditions-walkthrough",
+            "ops-auto-01-application-xdr-incident-notification-recipients-test-walkthrough",
+            "ops-auto-01-application-xdr-alert-notification-navigation-walkthrough",
+            "ops-auto-01-application-xdr-alert-notification-device-scope-walkthrough",
+            "ops-auto-01-application-xdr-notification-troubleshoot-delivery-walkthrough",
+            "ops-auto-01-application-xdr-notification-deletion-boundary-walkthrough",
+            "ops-auto-01-application-xdr-response-action-notification-permission-walkthrough",
+            "ops-auto-01-application-xdr-response-action-notification-filters-walkthrough",
+            "ops-auto-01-application-xdr-response-action-notification-constraints-walkthrough",
+            "ops-auto-01-application-xdr-threat-analytics-notification-scope-walkthrough",
+            "ops-auto-01-application-xdr-threat-analytics-notification-creation-boundary-walkthrough"
           ],
           "assessmentTargetIds": [
             "application-defender-notification-scope-1",
@@ -325,7 +449,25 @@
             "ops-auto-01-application-xdr-alert-notification-navigation-0",
             "ops-auto-01-application-xdr-alert-notification-device-scope-0",
             "ops-auto-01-application-xdr-notification-troubleshoot-delivery-0",
-            "ops-auto-01-application-xdr-notification-deletion-boundary-0"
+            "ops-auto-01-application-xdr-notification-deletion-boundary-0",
+            "ops-auto-01-application-xdr-response-action-notification-permission-0",
+            "ops-auto-01-application-xdr-response-action-notification-filters-0",
+            "ops-auto-01-application-xdr-response-action-notification-constraints-0",
+            "ops-auto-01-application-xdr-threat-analytics-notification-scope-0",
+            "ops-auto-01-application-xdr-threat-analytics-notification-creation-boundary-0",
+            "ops-auto-01-application-xdr-incident-notification-permission-walkthrough",
+            "ops-auto-01-application-xdr-incident-notification-navigation-walkthrough",
+            "ops-auto-01-application-xdr-incident-notification-conditions-walkthrough",
+            "ops-auto-01-application-xdr-incident-notification-recipients-test-walkthrough",
+            "ops-auto-01-application-xdr-alert-notification-navigation-walkthrough",
+            "ops-auto-01-application-xdr-alert-notification-device-scope-walkthrough",
+            "ops-auto-01-application-xdr-notification-troubleshoot-delivery-walkthrough",
+            "ops-auto-01-application-xdr-notification-deletion-boundary-walkthrough",
+            "ops-auto-01-application-xdr-response-action-notification-permission-walkthrough",
+            "ops-auto-01-application-xdr-response-action-notification-filters-walkthrough",
+            "ops-auto-01-application-xdr-response-action-notification-constraints-walkthrough",
+            "ops-auto-01-application-xdr-threat-analytics-notification-scope-walkthrough",
+            "ops-auto-01-application-xdr-threat-analytics-notification-creation-boundary-walkthrough"
           ],
           "sourceRefs": [
             {
@@ -367,13 +509,25 @@
             {
               "sourceId": "B-XDR-INCIDENT-NOTIFY",
               "locator": "delete-a-rule"
+            },
+            {
+              "sourceId": "B-XDR-ACTION-NOTIFY",
+              "locator": "permissions-and-scope"
+            },
+            {
+              "sourceId": "B-XDR-ACTION-NOTIFY",
+              "locator": "create-a-rule-for-email-notifications"
+            },
+            {
+              "sourceId": "B-XDR-THREAT-ANALYTICS-NOTIFY",
+              "locator": "set-up-email-notifications-for-report-updates"
             }
           ],
-          "gap": "Partial source-grounded foundations only. Detailed product prerequisites, portal workflow, platform-specific constraints, and authorized hands-on validation remain. Source-batch reconciliation: sc200-2027-defender-operations-foundations.v0.1.0.json; objective remains partial pending atomic fact review. Source-batch reconciliation: sc200-2027-ops-auto-01-depth.v0.1.0.json; objective remains partial pending atomic fact review."
+          "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
         },
         {
           "architecture": "creation",
-          "state": "partial_source_grounded_batch",
+          "state": "complete",
           "conceptIds": [
             "defender-notification-scope",
             "xdr-incident-notification-permission",
@@ -383,7 +537,12 @@
             "xdr-alert-notification-navigation",
             "xdr-alert-notification-device-scope",
             "xdr-notification-troubleshoot-delivery",
-            "xdr-notification-deletion-boundary"
+            "xdr-notification-deletion-boundary",
+            "xdr-response-action-notification-permission",
+            "xdr-response-action-notification-filters",
+            "xdr-response-action-notification-constraints",
+            "xdr-threat-analytics-notification-scope",
+            "xdr-threat-analytics-notification-creation-boundary"
           ],
           "activityIds": [
             "creation-defender-notification-scope-1",
@@ -394,7 +553,12 @@
             "ops-auto-01-creation-xdr-alert-notification-navigation-0",
             "ops-auto-01-creation-xdr-alert-notification-device-scope-0",
             "ops-auto-01-creation-xdr-notification-troubleshoot-delivery-0",
-            "ops-auto-01-creation-xdr-notification-deletion-boundary-0"
+            "ops-auto-01-creation-xdr-notification-deletion-boundary-0",
+            "ops-auto-01-creation-xdr-response-action-notification-permission-0",
+            "ops-auto-01-creation-xdr-response-action-notification-filters-0",
+            "ops-auto-01-creation-xdr-response-action-notification-constraints-0",
+            "ops-auto-01-creation-xdr-threat-analytics-notification-scope-0",
+            "ops-auto-01-creation-xdr-threat-analytics-notification-creation-boundary-0"
           ],
           "assessmentTargetIds": [
             "creation-defender-notification-scope-1",
@@ -405,7 +569,12 @@
             "ops-auto-01-creation-xdr-alert-notification-navigation-0",
             "ops-auto-01-creation-xdr-alert-notification-device-scope-0",
             "ops-auto-01-creation-xdr-notification-troubleshoot-delivery-0",
-            "ops-auto-01-creation-xdr-notification-deletion-boundary-0"
+            "ops-auto-01-creation-xdr-notification-deletion-boundary-0",
+            "ops-auto-01-creation-xdr-response-action-notification-permission-0",
+            "ops-auto-01-creation-xdr-response-action-notification-filters-0",
+            "ops-auto-01-creation-xdr-response-action-notification-constraints-0",
+            "ops-auto-01-creation-xdr-threat-analytics-notification-scope-0",
+            "ops-auto-01-creation-xdr-threat-analytics-notification-creation-boundary-0"
           ],
           "sourceRefs": [
             {
@@ -447,9 +616,21 @@
             {
               "sourceId": "B-XDR-INCIDENT-NOTIFY",
               "locator": "delete-a-rule"
+            },
+            {
+              "sourceId": "B-XDR-ACTION-NOTIFY",
+              "locator": "permissions-and-scope"
+            },
+            {
+              "sourceId": "B-XDR-ACTION-NOTIFY",
+              "locator": "create-a-rule-for-email-notifications"
+            },
+            {
+              "sourceId": "B-XDR-THREAT-ANALYTICS-NOTIFY",
+              "locator": "set-up-email-notifications-for-report-updates"
             }
           ],
-          "gap": "Partial source-grounded foundations only. Detailed product prerequisites, portal workflow, platform-specific constraints, and authorized hands-on validation remain. Source-batch reconciliation: sc200-2027-defender-operations-foundations.v0.1.0.json; objective remains partial pending atomic fact review. Source-batch reconciliation: sc200-2027-ops-auto-01-depth.v0.1.0.json; objective remains partial pending atomic fact review."
+          "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
         }
       ]
     },
@@ -10959,7 +11140,8 @@
     "requiredRouteMappings": 270,
     "coveredRouteMappings": 0,
     "partialRouteMappings": 185,
-    "pendingRouteMappings": 85
+    "pendingRouteMappings": 85,
+    "objectivesSourceSemanticComplete": 1
   },
   "completionRule": "No objective can be marked curriculum-complete until each route has source-supported semantic coverage, activity IDs, an assessment or explicitly documented non-assessment reason, and no unresolved source/version conflict.",
   "reconciliation": {
