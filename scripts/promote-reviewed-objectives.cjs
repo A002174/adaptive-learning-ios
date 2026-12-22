@@ -16,6 +16,17 @@ for (const file of fs.readdirSync(reviewDir).filter((name) => /atomic-fact-dossi
 }
 const dossiers = [...latestDossiers.values()];
 let promoted = 0;
+// A later partial dossier is a deliberate reopening of an earlier review.
+// Preserve history, but make the current manifest truthful rather than
+// allowing an old completion state to survive a newly discovered gap.
+for (const dossier of dossiers.filter((item) => item.status === 'partial_source_semantic_review')) {
+  const objective = manifest.objectives.find((item) => item.objectiveId === dossier.objectiveId);
+  if (!objective) throw new Error(`Unknown reviewed objective ${dossier.objectiveId}`);
+  for (const route of objective.requiredRoutes) {
+    route.state = 'partial_source_grounded_decomposition';
+    route.gap = `Reopened by the latest source-semantic dossier: ${(dossier.explicitGaps || []).join(' ')}`;
+  }
+}
 for (const dossier of dossiers.filter((item) => item.status === 'source_semantic_review_complete')) {
   if ((dossier.explicitGaps || []).length) throw new Error(`${dossier.objectiveId}: a complete dossier cannot retain explicit gaps.`);
   const objective = manifest.objectives.find((item) => item.objectiveId === dossier.objectiveId);

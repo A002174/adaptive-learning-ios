@@ -6,8 +6,8 @@
   "concepts": 180,
   "activities": 1985,
   "inAppRouteCoverageComplete": true,
-  "sourceSemanticObjectivesComplete": 4,
-  "sourceSemanticObjectivesPartial": 50,
+  "sourceSemanticObjectivesComplete": 2,
+  "sourceSemanticObjectivesPartial": 52,
   "externalPracticeRequired": false,
   "errors": [],
   "note": "Structural route presence is distinct from source-semantic status. Only objectives promoted by a complete atomic-fact dossier count as source-semantic complete; external labs are optional practice verification."

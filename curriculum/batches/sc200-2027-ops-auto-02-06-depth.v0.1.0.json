@@ -9637,7 +9637,7 @@
     {
       "id": "OPS-AUTO-03",
       "objective": "Source-semantic in-app review for OPS-AUTO-03",
-      "status": "mapped",
+      "status": "partial",
       "conceptIds": [
         "advanced-feature-navigation",
         "scoped-correlation-boundary",
@@ -9652,12 +9652,12 @@
         "sourceId": "A01",
         "locator": "OPS-AUTO-03"
       },
-      "notes": "Expanded through current official Defender documentation; fact-level review, five instructional routes, and self-directed walkthroughs are required before promotion."
+      "notes": "Reopened by current source review. Existing facts remain instructional, but feature- or rule-level source gaps prevent source-semantic promotion."
     },
     {
       "id": "OPS-AUTO-06",
       "objective": "Source-semantic in-app review for OPS-AUTO-06",
-      "status": "mapped",
+      "status": "partial",
       "conceptIds": [
         "asr-purpose-platform",
         "asr-policy-precedence",
@@ -9672,7 +9672,7 @@
         "sourceId": "A01",
         "locator": "OPS-AUTO-06"
       },
-      "notes": "Expanded through current official Defender documentation; fact-level review, five instructional routes, and self-directed walkthroughs are required before promotion."
+      "notes": "Reopened by current source review. Existing facts remain instructional, but feature- or rule-level source gaps prevent source-semantic promotion."
     },
     {
       "id": "OPS-AUTO-04",

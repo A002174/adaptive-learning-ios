@@ -1,0 +1,419 @@
+{
+  "objectiveId": "OPS-AUTO-06",
+  "examBlueprint": {
+    "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200",
+    "version": "Skills measured as of January 19, 2027",
+    "checkedAt": "2026-12-22"
+  },
+  "status": "partial_source_semantic_review",
+  "completedScope": [
+    "Attack surface reduction rules target risky software behavior on Windows devices that attackers commonly exploit. Microsoft recommends enterprise management such as Intune or Microsoft Configuration Manager for deployment rather than unmanaged local changes.",
+    "ASR settings have management precedence. Local Set-MpPreference settings have the lowest precedence; Group Policy overwrites conflicting local settings; MDM behavior relative to Group Policy depends on MDMWinsOverGP; Microsoft warns against configuring the same ASR rule through both Group Policy and MDM without resolving the conflict design.",
+    "ASR deployment should begin with supported prerequisites and staged testing. Use audit or pilot evidence where appropriate, investigate rule events and business impact, then move to enforcement only after the rule’s effect and exclusions are understood.",
+    "ASR exclusions reduce protection and must be narrow, justified, and validated. An exclusion is not a universal fix for application compatibility; its management path and effect depend on the policy channel and rule behavior.",
+    "Each ASR rule has a specific behavior, supported requirements, and configuration identifiers documented in the ASR rules reference. Use the rule reference to validate the exact rule and mode rather than assuming that one ASR rule’s compatibility or telemetry behavior applies to another.",
+    "Microsoft recommends an Intune endpoint security Attack surface reduction policy to deploy ASR rules. In Intune, go to Endpoint security > Attack surface reduction > Create policy, choose Windows and the Attack Surface Reduction Rules profile, configure rule modes and exclusions, then assign the policy to Microsoft Entra device groups; Defender for Endpoint management supports device objects, not user targeting.",
+    "ASR rules can be configured per rule as Off, Block, Audit, Not configured, or Warn. Microsoft recommends testing nonstandard rules in Audit before Block or Warn; after a rule mode is selected, Intune exposes per-rule exclusions, while ASR-only exclusions apply across all ASR rules. Exclusions must be tied to the relevant rule or global need rather than used as broad compatibility bypasses.",
+    "Local Set-MpPreference has the lowest ASR precedence. Group Policy overwrites conflicting local settings; MDM wins over Group Policy only when MDMWinsOverGP is enabled through Policy CSP. Microsoft advises avoiding the same ASR rule in Group Policy and MDM. MDMWinsOverGP is configured through Policy CSP, for example with an Intune custom profile OMA-URI, not through Group Policy or a PowerShell cmdlet."
+  ],
+  "explicitGaps": [
+    "Add individual ASR-rule behaviors, prerequisites, mode-specific effects, management-method exceptions, and Controlled Configuration.",
+    "Complete source-linked rule-level configuration and troubleshooting scenarios before promotion."
+  ],
+  "completionBoundary": "Reopened source-semantic dossier for OPS-AUTO-06. Prior facts remain instructional coverage, but the objective is not complete until the documented feature- or rule-level gaps are closed.",
+  "atomicFacts": [
+    {
+      "id": "asr-purpose-platform",
+      "statement": "Attack surface reduction rules target risky software behavior on Windows devices that attackers commonly exploit. Microsoft recommends enterprise management such as Intune or Microsoft Configuration Manager for deployment rather than unmanaged local changes.",
+      "source": {
+        "sourceId": "B-ASR",
+        "locator": "overview"
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-06-acquisition-asr-purpose-platform-0",
+            "ops-auto-depth-ops-auto-06-acquisition-asr-purpose-platform-1"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-06-comprehension-asr-purpose-platform-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-06-consolidation-asr-purpose-platform-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-06-application-asr-purpose-platform-walkthrough",
+            "ops-auto-depth-ops-auto-06-application-asr-purpose-platform-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-06-creation-asr-purpose-platform-0"
+          ]
+        }
+      ],
+      "validation": "The application scenario is optional objective evidence; Glance and the scenario walkthrough remain non-assessment instructional exposure.",
+      "sourceReview": {
+        "sourceStatementAccuracy": "Paraphrase checked against the cited official Microsoft Learn locator.",
+        "objectiveRelevance": "Directly supports OPS-AUTO-06.",
+        "instructionalEquivalence": "Mapped to Glance, Understand, Recall, Apply, and Create; optional objective evidence is separate."
+      }
+    },
+    {
+      "id": "asr-policy-precedence",
+      "statement": "ASR settings have management precedence. Local Set-MpPreference settings have the lowest precedence; Group Policy overwrites conflicting local settings; MDM behavior relative to Group Policy depends on MDMWinsOverGP; Microsoft warns against configuring the same ASR rule through both Group Policy and MDM without resolving the conflict design.",
+      "source": {
+        "sourceId": "B-ASR",
+        "locator": "how-policy-conflicts-are-handled"
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-06-acquisition-asr-policy-precedence-0",
+            "ops-auto-depth-ops-auto-06-acquisition-asr-policy-precedence-1",
+            "ops-auto-depth-ops-auto-06-acquisition-asr-policy-precedence-2"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-06-comprehension-asr-policy-precedence-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-06-consolidation-asr-policy-precedence-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-06-application-asr-policy-precedence-walkthrough",
+            "ops-auto-depth-ops-auto-06-application-asr-policy-precedence-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-06-creation-asr-policy-precedence-0"
+          ]
+        }
+      ],
+      "validation": "The application scenario is optional objective evidence; Glance and the scenario walkthrough remain non-assessment instructional exposure.",
+      "sourceReview": {
+        "sourceStatementAccuracy": "Paraphrase checked against the cited official Microsoft Learn locator.",
+        "objectiveRelevance": "Directly supports OPS-AUTO-06.",
+        "instructionalEquivalence": "Mapped to Glance, Understand, Recall, Apply, and Create; optional objective evidence is separate."
+      }
+    },
+    {
+      "id": "asr-audit-pilot-enforce",
+      "statement": "ASR deployment should begin with supported prerequisites and staged testing. Use audit or pilot evidence where appropriate, investigate rule events and business impact, then move to enforcement only after the rule’s effect and exclusions are understood.",
+      "source": {
+        "sourceId": "B-ASR",
+        "locator": "configure-asr-rules"
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-06-acquisition-asr-audit-pilot-enforce-0",
+            "ops-auto-depth-ops-auto-06-acquisition-asr-audit-pilot-enforce-1"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-06-comprehension-asr-audit-pilot-enforce-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-06-consolidation-asr-audit-pilot-enforce-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-06-application-asr-audit-pilot-enforce-walkthrough",
+            "ops-auto-depth-ops-auto-06-application-asr-audit-pilot-enforce-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-06-creation-asr-audit-pilot-enforce-0"
+          ]
+        }
+      ],
+      "validation": "The application scenario is optional objective evidence; Glance and the scenario walkthrough remain non-assessment instructional exposure.",
+      "sourceReview": {
+        "sourceStatementAccuracy": "Paraphrase checked against the cited official Microsoft Learn locator.",
+        "objectiveRelevance": "Directly supports OPS-AUTO-06.",
+        "instructionalEquivalence": "Mapped to Glance, Understand, Recall, Apply, and Create; optional objective evidence is separate."
+      }
+    },
+    {
+      "id": "asr-exclusion-boundary",
+      "statement": "ASR exclusions reduce protection and must be narrow, justified, and validated. An exclusion is not a universal fix for application compatibility; its management path and effect depend on the policy channel and rule behavior.",
+      "source": {
+        "sourceId": "B-ASR",
+        "locator": "configure-exclusions"
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-06-acquisition-asr-exclusion-boundary-0",
+            "ops-auto-depth-ops-auto-06-acquisition-asr-exclusion-boundary-1"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-06-comprehension-asr-exclusion-boundary-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-06-consolidation-asr-exclusion-boundary-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-06-application-asr-exclusion-boundary-walkthrough",
+            "ops-auto-depth-ops-auto-06-application-asr-exclusion-boundary-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-06-creation-asr-exclusion-boundary-0"
+          ]
+        }
+      ],
+      "validation": "The application scenario is optional objective evidence; Glance and the scenario walkthrough remain non-assessment instructional exposure.",
+      "sourceReview": {
+        "sourceStatementAccuracy": "Paraphrase checked against the cited official Microsoft Learn locator.",
+        "objectiveRelevance": "Directly supports OPS-AUTO-06.",
+        "instructionalEquivalence": "Mapped to Glance, Understand, Recall, Apply, and Create; optional objective evidence is separate."
+      }
+    },
+    {
+      "id": "asr-rule-reference-validation",
+      "statement": "Each ASR rule has a specific behavior, supported requirements, and configuration identifiers documented in the ASR rules reference. Use the rule reference to validate the exact rule and mode rather than assuming that one ASR rule’s compatibility or telemetry behavior applies to another.",
+      "source": {
+        "sourceId": "B-ASR-REF",
+        "locator": "rules-reference"
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-06-acquisition-asr-rule-reference-validation-0",
+            "ops-auto-depth-ops-auto-06-acquisition-asr-rule-reference-validation-1"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-06-comprehension-asr-rule-reference-validation-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-06-consolidation-asr-rule-reference-validation-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-06-application-asr-rule-reference-validation-walkthrough",
+            "ops-auto-depth-ops-auto-06-application-asr-rule-reference-validation-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-06-creation-asr-rule-reference-validation-0"
+          ]
+        }
+      ],
+      "validation": "The application scenario is optional objective evidence; Glance and the scenario walkthrough remain non-assessment instructional exposure.",
+      "sourceReview": {
+        "sourceStatementAccuracy": "Paraphrase checked against the cited official Microsoft Learn locator.",
+        "objectiveRelevance": "Directly supports OPS-AUTO-06.",
+        "instructionalEquivalence": "Mapped to Glance, Understand, Recall, Apply, and Create; optional objective evidence is separate."
+      }
+    },
+    {
+      "id": "asr-intune-policy-procedure",
+      "statement": "Microsoft recommends an Intune endpoint security Attack surface reduction policy to deploy ASR rules. In Intune, go to Endpoint security > Attack surface reduction > Create policy, choose Windows and the Attack Surface Reduction Rules profile, configure rule modes and exclusions, then assign the policy to Microsoft Entra device groups; Defender for Endpoint management supports device objects, not user targeting.",
+      "source": {
+        "sourceId": "B03-ASR",
+        "locator": "configure-asr-rules-in-intune"
+      },
+      "sourceReview": {
+        "sourceStatementAccuracy": "Checked against the cited current official Microsoft Learn statement on 2026-12-22.",
+        "objectiveRelevance": "Direct configuration or behavior knowledge for OPS-AUTO-06.",
+        "instructionalEquivalence": "Independent Glance, Understand, Recall, Apply walkthrough plus optional scenario, and Create route are shipped."
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-deepened-ops-auto-06-acquisition-asr-intune-policy-procedure-0",
+            "ops-auto-deepened-ops-auto-06-acquisition-asr-intune-policy-procedure-1",
+            "ops-auto-deepened-ops-auto-06-acquisition-asr-intune-policy-procedure-2"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-deepened-ops-auto-06-comprehension-asr-intune-policy-procedure-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-deepened-ops-auto-06-consolidation-asr-intune-policy-procedure-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-deepened-ops-auto-06-application-asr-intune-policy-procedure-walkthrough",
+            "ops-auto-deepened-ops-auto-06-application-asr-intune-policy-procedure-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-deepened-ops-auto-06-creation-asr-intune-policy-procedure-0"
+          ]
+        }
+      ],
+      "validation": "Optional scenario measures a decision; non-assessment walkthrough preserves Self-directed instructional exposure."
+    },
+    {
+      "id": "asr-rule-mode-and-exclusion-procedure",
+      "statement": "ASR rules can be configured per rule as Off, Block, Audit, Not configured, or Warn. Microsoft recommends testing nonstandard rules in Audit before Block or Warn; after a rule mode is selected, Intune exposes per-rule exclusions, while ASR-only exclusions apply across all ASR rules. Exclusions must be tied to the relevant rule or global need rather than used as broad compatibility bypasses.",
+      "source": {
+        "sourceId": "B03-ASR",
+        "locator": "configure-asr-rules-and-exclusions"
+      },
+      "sourceReview": {
+        "sourceStatementAccuracy": "Checked against the cited current official Microsoft Learn statement on 2026-12-22.",
+        "objectiveRelevance": "Direct configuration or behavior knowledge for OPS-AUTO-06.",
+        "instructionalEquivalence": "Independent Glance, Understand, Recall, Apply walkthrough plus optional scenario, and Create route are shipped."
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-deepened-ops-auto-06-acquisition-asr-rule-mode-and-exclusion-procedure-0",
+            "ops-auto-deepened-ops-auto-06-acquisition-asr-rule-mode-and-exclusion-procedure-1",
+            "ops-auto-deepened-ops-auto-06-acquisition-asr-rule-mode-and-exclusion-procedure-2"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-deepened-ops-auto-06-comprehension-asr-rule-mode-and-exclusion-procedure-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-deepened-ops-auto-06-consolidation-asr-rule-mode-and-exclusion-procedure-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-deepened-ops-auto-06-application-asr-rule-mode-and-exclusion-procedure-walkthrough",
+            "ops-auto-deepened-ops-auto-06-application-asr-rule-mode-and-exclusion-procedure-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-deepened-ops-auto-06-creation-asr-rule-mode-and-exclusion-procedure-0"
+          ]
+        }
+      ],
+      "validation": "Optional scenario measures a decision; non-assessment walkthrough preserves Self-directed instructional exposure."
+    },
+    {
+      "id": "asr-management-conflict-remediation",
+      "statement": "Local Set-MpPreference has the lowest ASR precedence. Group Policy overwrites conflicting local settings; MDM wins over Group Policy only when MDMWinsOverGP is enabled through Policy CSP. Microsoft advises avoiding the same ASR rule in Group Policy and MDM. MDMWinsOverGP is configured through Policy CSP, for example with an Intune custom profile OMA-URI, not through Group Policy or a PowerShell cmdlet.",
+      "source": {
+        "sourceId": "B03-ASR",
+        "locator": "how-policy-conflicts-are-handled"
+      },
+      "sourceReview": {
+        "sourceStatementAccuracy": "Checked against the cited current official Microsoft Learn statement on 2026-12-22.",
+        "objectiveRelevance": "Direct configuration or behavior knowledge for OPS-AUTO-06.",
+        "instructionalEquivalence": "Independent Glance, Understand, Recall, Apply walkthrough plus optional scenario, and Create route are shipped."
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-deepened-ops-auto-06-acquisition-asr-management-conflict-remediation-0",
+            "ops-auto-deepened-ops-auto-06-acquisition-asr-management-conflict-remediation-1",
+            "ops-auto-deepened-ops-auto-06-acquisition-asr-management-conflict-remediation-2"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-deepened-ops-auto-06-comprehension-asr-management-conflict-remediation-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-deepened-ops-auto-06-consolidation-asr-management-conflict-remediation-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-deepened-ops-auto-06-application-asr-management-conflict-remediation-walkthrough",
+            "ops-auto-deepened-ops-auto-06-application-asr-management-conflict-remediation-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-deepened-ops-auto-06-creation-asr-management-conflict-remediation-0"
+          ]
+        }
+      ],
+      "validation": "Optional scenario measures a decision; non-assessment walkthrough preserves Self-directed instructional exposure."
+    }
+  ],
+  "sourceReview": {
+    "statementAccuracy": "Current Defender advanced-feature and ASR documentation checked 2026-12-22; additions paraphrase product-specific documented statements.",
+    "objectiveRelevance": "Each atomic fact maps directly to OPS-AUTO-06, not a neighboring capability.",
+    "instructionalEquivalence": "Every fact maps to five architectures with non-assessment Glance and Apply walkthrough content; scenario assessment is optional."
+  }
+}

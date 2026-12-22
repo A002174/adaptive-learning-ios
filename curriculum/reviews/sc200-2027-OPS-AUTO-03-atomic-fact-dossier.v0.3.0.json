@@ -1,0 +1,419 @@
+{
+  "objectiveId": "OPS-AUTO-03",
+  "examBlueprint": {
+    "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200",
+    "version": "Skills measured as of January 19, 2027",
+    "checkedAt": "2026-12-22"
+  },
+  "status": "partial_source_semantic_review",
+  "completedScope": [
+    "To enable or disable a Defender for Endpoint advanced feature, use Microsoft Defender portal Settings > Endpoints > Advanced features, select the feature, set On or Off, and select Save preferences.",
+    "Scoped device group correlation can limit local SOC alert correlations to device groups the local SOC can access. When enabled, an incident spanning device groups is no longer treated as one incident for that local scope; Microsoft advises enabling it only when the access benefit outweighs organization-wide correlation benefits, and the change affects future correlations only.",
+    "Allow or block file is an advanced feature configured at Settings > Endpoints > General > Advanced features. The Microsoft documentation lists organization prerequisites; after the feature is enabled, a blocked file cannot be read, written, or run on organization devices.",
+    "Advanced features expose product capabilities based on the security products in the environment. A saved preference should be followed by validation of the intended capability and monitoring for the expected data or workflow effect; unsupported or unlicensed features must not be inferred from a visible toggle.",
+    "Microsoft Defender for Endpoint advanced features are configured at Settings > Endpoints > Advanced features: select the feature, choose On or Off, and save preferences. Feature availability depends on the Microsoft security products and environment.",
+    "When scoped device group correlation is enabled, alerts that cross device groups are no longer treated as one incident. Local SOC teams can act on incidents for groups they can access, while a global SOC sees separate incidents by device group. The setting affects future correlations only, and Microsoft does not recommend it unless local-operations benefit outweighs the loss of organization-wide correlation.",
+    "Allow or block file settings require Microsoft Defender Antivirus to be the active antimalware solution and cloud-based protection to be enabled. Enable the feature at Settings > Endpoints > General > Advanced features > Allow or block file, choose On or Off, and save preferences; a blocked file cannot be read, written, or run on organizational devices.",
+    "The Live response advanced feature enables appropriately permitted users to start sessions on devices; Live response for servers is a separate feature. Enabling unsigned script execution in Live response expands the ability to run unsigned scripts and therefore requires an explicit authorization boundary."
+  ],
+  "explicitGaps": [
+    "Complete the current advanced-features inventory, including EDR in block mode, automatic alert resolution, tamper protection, custom network indicators, authenticated telemetry, and remaining documented features.",
+    "Deduplicate authored and generated Glance facts and calibrate duration estimates without treating retention repetition as new knowledge."
+  ],
+  "completionBoundary": "Reopened source-semantic dossier for OPS-AUTO-03. Prior facts remain instructional coverage, but the objective is not complete until the documented feature- or rule-level gaps are closed.",
+  "atomicFacts": [
+    {
+      "id": "advanced-feature-navigation",
+      "statement": "To enable or disable a Defender for Endpoint advanced feature, use Microsoft Defender portal Settings > Endpoints > Advanced features, select the feature, set On or Off, and select Save preferences.",
+      "source": {
+        "sourceId": "B-ADVANCED",
+        "locator": "enable-advanced-features"
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-03-acquisition-advanced-feature-navigation-0",
+            "ops-auto-depth-ops-auto-03-acquisition-advanced-feature-navigation-1"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-03-comprehension-advanced-feature-navigation-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-03-consolidation-advanced-feature-navigation-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-03-application-advanced-feature-navigation-walkthrough",
+            "ops-auto-depth-ops-auto-03-application-advanced-feature-navigation-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-03-creation-advanced-feature-navigation-0"
+          ]
+        }
+      ],
+      "validation": "The application scenario is optional objective evidence; Glance and the scenario walkthrough remain non-assessment instructional exposure.",
+      "sourceReview": {
+        "sourceStatementAccuracy": "Paraphrase checked against the cited official Microsoft Learn locator.",
+        "objectiveRelevance": "Directly supports OPS-AUTO-03.",
+        "instructionalEquivalence": "Mapped to Glance, Understand, Recall, Apply, and Create; optional objective evidence is separate."
+      }
+    },
+    {
+      "id": "scoped-correlation-boundary",
+      "statement": "Scoped device group correlation can limit local SOC alert correlations to device groups the local SOC can access. When enabled, an incident spanning device groups is no longer treated as one incident for that local scope; Microsoft advises enabling it only when the access benefit outweighs organization-wide correlation benefits, and the change affects future correlations only.",
+      "source": {
+        "sourceId": "B-ADVANCED",
+        "locator": "scoped-device-group-correlation"
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-03-acquisition-scoped-correlation-boundary-0",
+            "ops-auto-depth-ops-auto-03-acquisition-scoped-correlation-boundary-1"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-03-comprehension-scoped-correlation-boundary-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-03-consolidation-scoped-correlation-boundary-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-03-application-scoped-correlation-boundary-walkthrough",
+            "ops-auto-depth-ops-auto-03-application-scoped-correlation-boundary-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-03-creation-scoped-correlation-boundary-0"
+          ]
+        }
+      ],
+      "validation": "The application scenario is optional objective evidence; Glance and the scenario walkthrough remain non-assessment instructional exposure.",
+      "sourceReview": {
+        "sourceStatementAccuracy": "Paraphrase checked against the cited official Microsoft Learn locator.",
+        "objectiveRelevance": "Directly supports OPS-AUTO-03.",
+        "instructionalEquivalence": "Mapped to Glance, Understand, Recall, Apply, and Create; optional objective evidence is separate."
+      }
+    },
+    {
+      "id": "allow-block-prerequisites",
+      "statement": "Allow or block file is an advanced feature configured at Settings > Endpoints > General > Advanced features. The Microsoft documentation lists organization prerequisites; after the feature is enabled, a blocked file cannot be read, written, or run on organization devices.",
+      "source": {
+        "sourceId": "B-ADVANCED",
+        "locator": "allow-or-block-file"
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-03-acquisition-allow-block-prerequisites-0",
+            "ops-auto-depth-ops-auto-03-acquisition-allow-block-prerequisites-1"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-03-comprehension-allow-block-prerequisites-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-03-consolidation-allow-block-prerequisites-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-03-application-allow-block-prerequisites-walkthrough",
+            "ops-auto-depth-ops-auto-03-application-allow-block-prerequisites-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-03-creation-allow-block-prerequisites-0"
+          ]
+        }
+      ],
+      "validation": "The application scenario is optional objective evidence; Glance and the scenario walkthrough remain non-assessment instructional exposure.",
+      "sourceReview": {
+        "sourceStatementAccuracy": "Paraphrase checked against the cited official Microsoft Learn locator.",
+        "objectiveRelevance": "Directly supports OPS-AUTO-03.",
+        "instructionalEquivalence": "Mapped to Glance, Understand, Recall, Apply, and Create; optional objective evidence is separate."
+      }
+    },
+    {
+      "id": "advanced-feature-change-validation",
+      "statement": "Advanced features expose product capabilities based on the security products in the environment. A saved preference should be followed by validation of the intended capability and monitoring for the expected data or workflow effect; unsupported or unlicensed features must not be inferred from a visible toggle.",
+      "source": {
+        "sourceId": "B-ADVANCED",
+        "locator": "enable-advanced-features"
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-03-acquisition-advanced-feature-change-validation-0",
+            "ops-auto-depth-ops-auto-03-acquisition-advanced-feature-change-validation-1"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-03-comprehension-advanced-feature-change-validation-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-03-consolidation-advanced-feature-change-validation-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-03-application-advanced-feature-change-validation-walkthrough",
+            "ops-auto-depth-ops-auto-03-application-advanced-feature-change-validation-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-depth-ops-auto-03-creation-advanced-feature-change-validation-0"
+          ]
+        }
+      ],
+      "validation": "The application scenario is optional objective evidence; Glance and the scenario walkthrough remain non-assessment instructional exposure.",
+      "sourceReview": {
+        "sourceStatementAccuracy": "Paraphrase checked against the cited official Microsoft Learn locator.",
+        "objectiveRelevance": "Directly supports OPS-AUTO-03.",
+        "instructionalEquivalence": "Mapped to Glance, Understand, Recall, Apply, and Create; optional objective evidence is separate."
+      }
+    },
+    {
+      "id": "advanced-feature-portal-change-control",
+      "statement": "Microsoft Defender for Endpoint advanced features are configured at Settings > Endpoints > Advanced features: select the feature, choose On or Off, and save preferences. Feature availability depends on the Microsoft security products and environment.",
+      "source": {
+        "sourceId": "B03-ADVANCED",
+        "locator": "enable-advanced-features"
+      },
+      "sourceReview": {
+        "sourceStatementAccuracy": "Checked against the cited current official Microsoft Learn statement on 2026-12-22.",
+        "objectiveRelevance": "Direct configuration or behavior knowledge for OPS-AUTO-03.",
+        "instructionalEquivalence": "Independent Glance, Understand, Recall, Apply walkthrough plus optional scenario, and Create route are shipped."
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-deepened-ops-auto-03-acquisition-advanced-feature-portal-change-control-0",
+            "ops-auto-deepened-ops-auto-03-acquisition-advanced-feature-portal-change-control-1",
+            "ops-auto-deepened-ops-auto-03-acquisition-advanced-feature-portal-change-control-2"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-deepened-ops-auto-03-comprehension-advanced-feature-portal-change-control-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-deepened-ops-auto-03-consolidation-advanced-feature-portal-change-control-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-deepened-ops-auto-03-application-advanced-feature-portal-change-control-walkthrough",
+            "ops-auto-deepened-ops-auto-03-application-advanced-feature-portal-change-control-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-deepened-ops-auto-03-creation-advanced-feature-portal-change-control-0"
+          ]
+        }
+      ],
+      "validation": "Optional scenario measures a decision; non-assessment walkthrough preserves Self-directed instructional exposure."
+    },
+    {
+      "id": "advanced-feature-scoped-correlation-effect",
+      "statement": "When scoped device group correlation is enabled, alerts that cross device groups are no longer treated as one incident. Local SOC teams can act on incidents for groups they can access, while a global SOC sees separate incidents by device group. The setting affects future correlations only, and Microsoft does not recommend it unless local-operations benefit outweighs the loss of organization-wide correlation.",
+      "source": {
+        "sourceId": "B03-ADVANCED",
+        "locator": "restrict-correlation-to-within-scoped-device-groups"
+      },
+      "sourceReview": {
+        "sourceStatementAccuracy": "Checked against the cited current official Microsoft Learn statement on 2026-12-22.",
+        "objectiveRelevance": "Direct configuration or behavior knowledge for OPS-AUTO-03.",
+        "instructionalEquivalence": "Independent Glance, Understand, Recall, Apply walkthrough plus optional scenario, and Create route are shipped."
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-deepened-ops-auto-03-acquisition-advanced-feature-scoped-correlation-effect-0",
+            "ops-auto-deepened-ops-auto-03-acquisition-advanced-feature-scoped-correlation-effect-1",
+            "ops-auto-deepened-ops-auto-03-acquisition-advanced-feature-scoped-correlation-effect-2"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-deepened-ops-auto-03-comprehension-advanced-feature-scoped-correlation-effect-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-deepened-ops-auto-03-consolidation-advanced-feature-scoped-correlation-effect-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-deepened-ops-auto-03-application-advanced-feature-scoped-correlation-effect-walkthrough",
+            "ops-auto-deepened-ops-auto-03-application-advanced-feature-scoped-correlation-effect-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-deepened-ops-auto-03-creation-advanced-feature-scoped-correlation-effect-0"
+          ]
+        }
+      ],
+      "validation": "Optional scenario measures a decision; non-assessment walkthrough preserves Self-directed instructional exposure."
+    },
+    {
+      "id": "advanced-feature-allow-block-prerequisites",
+      "statement": "Allow or block file settings require Microsoft Defender Antivirus to be the active antimalware solution and cloud-based protection to be enabled. Enable the feature at Settings > Endpoints > General > Advanced features > Allow or block file, choose On or Off, and save preferences; a blocked file cannot be read, written, or run on organizational devices.",
+      "source": {
+        "sourceId": "B03-ADVANCED",
+        "locator": "configure-allow-or-block-file-settings"
+      },
+      "sourceReview": {
+        "sourceStatementAccuracy": "Checked against the cited current official Microsoft Learn statement on 2026-12-22.",
+        "objectiveRelevance": "Direct configuration or behavior knowledge for OPS-AUTO-03.",
+        "instructionalEquivalence": "Independent Glance, Understand, Recall, Apply walkthrough plus optional scenario, and Create route are shipped."
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-deepened-ops-auto-03-acquisition-advanced-feature-allow-block-prerequisites-0",
+            "ops-auto-deepened-ops-auto-03-acquisition-advanced-feature-allow-block-prerequisites-1",
+            "ops-auto-deepened-ops-auto-03-acquisition-advanced-feature-allow-block-prerequisites-2"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-deepened-ops-auto-03-comprehension-advanced-feature-allow-block-prerequisites-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-deepened-ops-auto-03-consolidation-advanced-feature-allow-block-prerequisites-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-deepened-ops-auto-03-application-advanced-feature-allow-block-prerequisites-walkthrough",
+            "ops-auto-deepened-ops-auto-03-application-advanced-feature-allow-block-prerequisites-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-deepened-ops-auto-03-creation-advanced-feature-allow-block-prerequisites-0"
+          ]
+        }
+      ],
+      "validation": "Optional scenario measures a decision; non-assessment walkthrough preserves Self-directed instructional exposure."
+    },
+    {
+      "id": "advanced-feature-live-response-boundary",
+      "statement": "The Live response advanced feature enables appropriately permitted users to start sessions on devices; Live response for servers is a separate feature. Enabling unsigned script execution in Live response expands the ability to run unsigned scripts and therefore requires an explicit authorization boundary.",
+      "source": {
+        "sourceId": "B03-ADVANCED",
+        "locator": "enable-live-response"
+      },
+      "sourceReview": {
+        "sourceStatementAccuracy": "Checked against the cited current official Microsoft Learn statement on 2026-12-22.",
+        "objectiveRelevance": "Direct configuration or behavior knowledge for OPS-AUTO-03.",
+        "instructionalEquivalence": "Independent Glance, Understand, Recall, Apply walkthrough plus optional scenario, and Create route are shipped."
+      },
+      "activities": [
+        {
+          "architecture": "acquisition",
+          "activityIds": [
+            "ops-auto-deepened-ops-auto-03-acquisition-advanced-feature-live-response-boundary-0",
+            "ops-auto-deepened-ops-auto-03-acquisition-advanced-feature-live-response-boundary-1",
+            "ops-auto-deepened-ops-auto-03-acquisition-advanced-feature-live-response-boundary-2"
+          ]
+        },
+        {
+          "architecture": "comprehension",
+          "activityIds": [
+            "ops-auto-deepened-ops-auto-03-comprehension-advanced-feature-live-response-boundary-0"
+          ]
+        },
+        {
+          "architecture": "consolidation",
+          "activityIds": [
+            "ops-auto-deepened-ops-auto-03-consolidation-advanced-feature-live-response-boundary-0"
+          ]
+        },
+        {
+          "architecture": "application",
+          "activityIds": [
+            "ops-auto-deepened-ops-auto-03-application-advanced-feature-live-response-boundary-walkthrough",
+            "ops-auto-deepened-ops-auto-03-application-advanced-feature-live-response-boundary-0"
+          ]
+        },
+        {
+          "architecture": "creation",
+          "activityIds": [
+            "ops-auto-deepened-ops-auto-03-creation-advanced-feature-live-response-boundary-0"
+          ]
+        }
+      ],
+      "validation": "Optional scenario measures a decision; non-assessment walkthrough preserves Self-directed instructional exposure."
+    }
+  ],
+  "sourceReview": {
+    "statementAccuracy": "Current Defender advanced-feature and ASR documentation checked 2026-12-22; additions paraphrase product-specific documented statements.",
+    "objectiveRelevance": "Each atomic fact maps directly to OPS-AUTO-03, not a neighboring capability.",
+    "instructionalEquivalence": "Every fact maps to five architectures with non-assessment Glance and Apply walkthrough content; scenario assessment is optional."
+  }
+}

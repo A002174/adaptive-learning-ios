@@ -243,7 +243,7 @@ const specialChecks = [
 const mobileCourse = {
   schemaVersion: '1.0',
   packageId: 'sc200-2027-mobile-course',
-  revision: '0.10.0',
+  revision: '0.11.0',
   title: 'SC-200 Security Operations Analyst — Mobile Course',
   description: 'Original, source-grounded mobile course covering the current SC-200 objectives through five independent learning routes. Optional external practice is not required for in-app curriculum completion.',
   syntheticDemo: false,

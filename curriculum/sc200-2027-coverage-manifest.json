@@ -947,7 +947,7 @@
       "requiredRoutes": [
         {
           "architecture": "acquisition",
-          "state": "complete",
+          "state": "partial_source_grounded_decomposition",
           "conceptIds": [
             "mde-advanced-feature-boundary",
             "advanced-feature-navigation",
@@ -1045,11 +1045,11 @@
               "locator": "enable-live-response"
             }
           ],
-          "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
+          "gap": "Reopened by the latest source-semantic dossier: Complete the current advanced-features inventory, including EDR in block mode, automatic alert resolution, tamper protection, custom network indicators, authenticated telemetry, and remaining documented features. Deduplicate authored and generated Glance facts and calibrate duration estimates without treating retention repetition as new knowledge."
         },
         {
           "architecture": "comprehension",
-          "state": "complete",
+          "state": "partial_source_grounded_decomposition",
           "conceptIds": [
             "mde-advanced-feature-boundary",
             "advanced-feature-navigation",
@@ -1121,11 +1121,11 @@
               "locator": "enable-live-response"
             }
           ],
-          "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
+          "gap": "Reopened by the latest source-semantic dossier: Complete the current advanced-features inventory, including EDR in block mode, automatic alert resolution, tamper protection, custom network indicators, authenticated telemetry, and remaining documented features. Deduplicate authored and generated Glance facts and calibrate duration estimates without treating retention repetition as new knowledge."
         },
         {
           "architecture": "consolidation",
-          "state": "complete",
+          "state": "partial_source_grounded_decomposition",
           "conceptIds": [
             "mde-advanced-feature-boundary",
             "advanced-feature-navigation",
@@ -1197,11 +1197,11 @@
               "locator": "enable-live-response"
             }
           ],
-          "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
+          "gap": "Reopened by the latest source-semantic dossier: Complete the current advanced-features inventory, including EDR in block mode, automatic alert resolution, tamper protection, custom network indicators, authenticated telemetry, and remaining documented features. Deduplicate authored and generated Glance facts and calibrate duration estimates without treating retention repetition as new knowledge."
         },
         {
           "architecture": "application",
-          "state": "complete",
+          "state": "partial_source_grounded_decomposition",
           "conceptIds": [
             "mde-advanced-feature-boundary",
             "advanced-feature-navigation",
@@ -1289,11 +1289,11 @@
               "locator": "enable-live-response"
             }
           ],
-          "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
+          "gap": "Reopened by the latest source-semantic dossier: Complete the current advanced-features inventory, including EDR in block mode, automatic alert resolution, tamper protection, custom network indicators, authenticated telemetry, and remaining documented features. Deduplicate authored and generated Glance facts and calibrate duration estimates without treating retention repetition as new knowledge."
         },
         {
           "architecture": "creation",
-          "state": "complete",
+          "state": "partial_source_grounded_decomposition",
           "conceptIds": [
             "mde-advanced-feature-boundary",
             "advanced-feature-navigation",
@@ -1365,7 +1365,7 @@
               "locator": "enable-live-response"
             }
           ],
-          "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
+          "gap": "Reopened by the latest source-semantic dossier: Complete the current advanced-features inventory, including EDR in block mode, automatic alert resolution, tamper protection, custom network indicators, authenticated telemetry, and remaining documented features. Deduplicate authored and generated Glance facts and calibrate duration estimates without treating retention repetition as new knowledge."
         }
       ]
     },
@@ -1481,7 +1481,7 @@
               "locator": "supported-endpoint-security-policies"
             }
           ],
-          "gap": "Reopened after objective-specific source correction; final source-semantic promotion is pending expanded fact-level review. Source-batch reconciliation: sc200-2027-defender-operations-foundations.v0.1.0.json; objective remains partial pending atomic fact review. Source-batch reconciliation: sc200-2027-ops-auto-02-06-depth.v0.1.0.json; objective remains partial pending atomic fact review."
+          "gap": "Reopened by the latest source-semantic dossier: Complete table-by-table custom-event schema and version-compatibility review remains before OPS-AUTO-05 promotion. Complete policy-template-by-platform and every policy-conflict exception review remains before OPS-AUTO-04 promotion."
         },
         {
           "architecture": "comprehension",
@@ -1561,7 +1561,7 @@
               "locator": "supported-endpoint-security-policies"
             }
           ],
-          "gap": "Reopened after objective-specific source correction; final source-semantic promotion is pending expanded fact-level review. Source-batch reconciliation: sc200-2027-defender-operations-foundations.v0.1.0.json; objective remains partial pending atomic fact review. Source-batch reconciliation: sc200-2027-ops-auto-02-06-depth.v0.1.0.json; objective remains partial pending atomic fact review."
+          "gap": "Reopened by the latest source-semantic dossier: Complete table-by-table custom-event schema and version-compatibility review remains before OPS-AUTO-05 promotion. Complete policy-template-by-platform and every policy-conflict exception review remains before OPS-AUTO-04 promotion."
         },
         {
           "architecture": "consolidation",
@@ -1641,7 +1641,7 @@
               "locator": "supported-endpoint-security-policies"
             }
           ],
-          "gap": "Reopened after objective-specific source correction; final source-semantic promotion is pending expanded fact-level review. Source-batch reconciliation: sc200-2027-defender-operations-foundations.v0.1.0.json; objective remains partial pending atomic fact review. Source-batch reconciliation: sc200-2027-ops-auto-02-06-depth.v0.1.0.json; objective remains partial pending atomic fact review."
+          "gap": "Reopened by the latest source-semantic dossier: Complete table-by-table custom-event schema and version-compatibility review remains before OPS-AUTO-05 promotion. Complete policy-template-by-platform and every policy-conflict exception review remains before OPS-AUTO-04 promotion."
         },
         {
           "architecture": "application",
@@ -1736,7 +1736,7 @@
               "locator": "supported-endpoint-security-policies"
             }
           ],
-          "gap": "Reopened after objective-specific source correction; final source-semantic promotion is pending expanded fact-level review. Source-batch reconciliation: sc200-2027-defender-operations-foundations.v0.1.0.json; objective remains partial pending atomic fact review. Source-batch reconciliation: sc200-2027-ops-auto-02-06-depth.v0.1.0.json; objective remains partial pending atomic fact review."
+          "gap": "Reopened by the latest source-semantic dossier: Complete table-by-table custom-event schema and version-compatibility review remains before OPS-AUTO-05 promotion. Complete policy-template-by-platform and every policy-conflict exception review remains before OPS-AUTO-04 promotion."
         },
         {
           "architecture": "creation",
@@ -1816,7 +1816,7 @@
               "locator": "supported-endpoint-security-policies"
             }
           ],
-          "gap": "Reopened after objective-specific source correction; final source-semantic promotion is pending expanded fact-level review. Source-batch reconciliation: sc200-2027-defender-operations-foundations.v0.1.0.json; objective remains partial pending atomic fact review. Source-batch reconciliation: sc200-2027-ops-auto-02-06-depth.v0.1.0.json; objective remains partial pending atomic fact review."
+          "gap": "Reopened by the latest source-semantic dossier: Complete table-by-table custom-event schema and version-compatibility review remains before OPS-AUTO-05 promotion. Complete policy-template-by-platform and every policy-conflict exception review remains before OPS-AUTO-04 promotion."
         }
       ]
     },
@@ -1935,7 +1935,7 @@
               "locator": "monitor-and-troubleshoot"
             }
           ],
-          "gap": "Reopened after objective-specific source correction; final source-semantic promotion is pending expanded fact-level review. Source-batch reconciliation: sc200-2027-defender-operations-foundations.v0.1.0.json; objective remains partial pending atomic fact review. Source-batch reconciliation: sc200-2027-ops-auto-02-06-depth.v0.1.0.json; objective remains partial pending atomic fact review."
+          "gap": "Reopened by the latest source-semantic dossier: Complete table-by-table custom-event schema and version-compatibility review remains before OPS-AUTO-05 promotion. Complete policy-template-by-platform and every policy-conflict exception review remains before OPS-AUTO-04 promotion."
         },
         {
           "architecture": "comprehension",
@@ -2019,7 +2019,7 @@
               "locator": "monitor-and-troubleshoot"
             }
           ],
-          "gap": "Reopened after objective-specific source correction; final source-semantic promotion is pending expanded fact-level review. Source-batch reconciliation: sc200-2027-defender-operations-foundations.v0.1.0.json; objective remains partial pending atomic fact review. Source-batch reconciliation: sc200-2027-ops-auto-02-06-depth.v0.1.0.json; objective remains partial pending atomic fact review."
+          "gap": "Reopened by the latest source-semantic dossier: Complete table-by-table custom-event schema and version-compatibility review remains before OPS-AUTO-05 promotion. Complete policy-template-by-platform and every policy-conflict exception review remains before OPS-AUTO-04 promotion."
         },
         {
           "architecture": "consolidation",
@@ -2103,7 +2103,7 @@
               "locator": "monitor-and-troubleshoot"
             }
           ],
-          "gap": "Reopened after objective-specific source correction; final source-semantic promotion is pending expanded fact-level review. Source-batch reconciliation: sc200-2027-defender-operations-foundations.v0.1.0.json; objective remains partial pending atomic fact review. Source-batch reconciliation: sc200-2027-ops-auto-02-06-depth.v0.1.0.json; objective remains partial pending atomic fact review."
+          "gap": "Reopened by the latest source-semantic dossier: Complete table-by-table custom-event schema and version-compatibility review remains before OPS-AUTO-05 promotion. Complete policy-template-by-platform and every policy-conflict exception review remains before OPS-AUTO-04 promotion."
         },
         {
           "architecture": "application",
@@ -2202,7 +2202,7 @@
               "locator": "monitor-and-troubleshoot"
             }
           ],
-          "gap": "Reopened after objective-specific source correction; final source-semantic promotion is pending expanded fact-level review. Source-batch reconciliation: sc200-2027-defender-operations-foundations.v0.1.0.json; objective remains partial pending atomic fact review. Source-batch reconciliation: sc200-2027-ops-auto-02-06-depth.v0.1.0.json; objective remains partial pending atomic fact review."
+          "gap": "Reopened by the latest source-semantic dossier: Complete table-by-table custom-event schema and version-compatibility review remains before OPS-AUTO-05 promotion. Complete policy-template-by-platform and every policy-conflict exception review remains before OPS-AUTO-04 promotion."
         },
         {
           "architecture": "creation",
@@ -2286,7 +2286,7 @@
               "locator": "monitor-and-troubleshoot"
             }
           ],
-          "gap": "Reopened after objective-specific source correction; final source-semantic promotion is pending expanded fact-level review. Source-batch reconciliation: sc200-2027-defender-operations-foundations.v0.1.0.json; objective remains partial pending atomic fact review. Source-batch reconciliation: sc200-2027-ops-auto-02-06-depth.v0.1.0.json; objective remains partial pending atomic fact review."
+          "gap": "Reopened by the latest source-semantic dossier: Complete table-by-table custom-event schema and version-compatibility review remains before OPS-AUTO-05 promotion. Complete policy-template-by-platform and every policy-conflict exception review remains before OPS-AUTO-04 promotion."
         }
       ]
     },
@@ -2298,7 +2298,7 @@
       "requiredRoutes": [
         {
           "architecture": "acquisition",
-          "state": "complete",
+          "state": "partial_source_grounded_decomposition",
           "conceptIds": [
             "mde-asr-policy-validation",
             "asr-purpose-platform",
@@ -2410,11 +2410,11 @@
               "locator": "how-policy-conflicts-are-handled"
             }
           ],
-          "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
+          "gap": "Reopened by the latest source-semantic dossier: Add individual ASR-rule behaviors, prerequisites, mode-specific effects, management-method exceptions, and Controlled Configuration. Complete source-linked rule-level configuration and troubleshooting scenarios before promotion."
         },
         {
           "architecture": "comprehension",
-          "state": "complete",
+          "state": "partial_source_grounded_decomposition",
           "conceptIds": [
             "mde-asr-policy-validation",
             "asr-purpose-platform",
@@ -2496,11 +2496,11 @@
               "locator": "how-policy-conflicts-are-handled"
             }
           ],
-          "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
+          "gap": "Reopened by the latest source-semantic dossier: Add individual ASR-rule behaviors, prerequisites, mode-specific effects, management-method exceptions, and Controlled Configuration. Complete source-linked rule-level configuration and troubleshooting scenarios before promotion."
         },
         {
           "architecture": "consolidation",
-          "state": "complete",
+          "state": "partial_source_grounded_decomposition",
           "conceptIds": [
             "mde-asr-policy-validation",
             "asr-purpose-platform",
@@ -2582,11 +2582,11 @@
               "locator": "how-policy-conflicts-are-handled"
             }
           ],
-          "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
+          "gap": "Reopened by the latest source-semantic dossier: Add individual ASR-rule behaviors, prerequisites, mode-specific effects, management-method exceptions, and Controlled Configuration. Complete source-linked rule-level configuration and troubleshooting scenarios before promotion."
         },
         {
           "architecture": "application",
-          "state": "complete",
+          "state": "partial_source_grounded_decomposition",
           "conceptIds": [
             "mde-asr-policy-validation",
             "asr-purpose-platform",
@@ -2684,11 +2684,11 @@
               "locator": "how-policy-conflicts-are-handled"
             }
           ],
-          "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
+          "gap": "Reopened by the latest source-semantic dossier: Add individual ASR-rule behaviors, prerequisites, mode-specific effects, management-method exceptions, and Controlled Configuration. Complete source-linked rule-level configuration and troubleshooting scenarios before promotion."
         },
         {
           "architecture": "creation",
-          "state": "complete",
+          "state": "partial_source_grounded_decomposition",
           "conceptIds": [
             "mde-asr-policy-validation",
             "asr-purpose-platform",
@@ -2770,7 +2770,7 @@
               "locator": "how-policy-conflicts-are-handled"
             }
           ],
-          "gap": "Source-semantic in-app review complete. Optional external practice is tracked separately and is not an exam-readiness claim."
+          "gap": "Reopened by the latest source-semantic dossier: Add individual ASR-rule behaviors, prerequisites, mode-specific effects, management-method exceptions, and Controlled Configuration. Complete source-linked rule-level configuration and troubleshooting scenarios before promotion."
         }
       ]
     },
@@ -12594,10 +12594,10 @@
   "summary": {
     "objectiveCount": 54,
     "requiredRouteMappings": 270,
-    "coveredRouteMappings": 20,
-    "partialRouteMappings": 250,
+    "coveredRouteMappings": 10,
+    "partialRouteMappings": 260,
     "pendingRouteMappings": 0,
-    "objectivesSourceSemanticComplete": 4
+    "objectivesSourceSemanticComplete": 2
   },
   "completionRule": "No objective can be marked curriculum-complete until each route has source-supported semantic coverage, activity IDs, an assessment or explicitly documented non-assessment reason, and no unresolved source/version conflict.",
   "reconciliation": {
